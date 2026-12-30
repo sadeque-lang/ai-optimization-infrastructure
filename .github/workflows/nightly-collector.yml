@@ -14,7 +14,7 @@ on:
         required: false
         default: false
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: aiopt-nightly-collector
   cancel-in-progress: false
@@ -50,12 +50,3 @@ jobs:
             data/research.sqlite3
             reports/
           if-no-files-found: error
-      - name: Commit database and CSV
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.csv data/research.sqlite3 reports/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update research collection"
-            git push
-          fi
