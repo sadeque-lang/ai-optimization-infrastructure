@@ -314,3 +314,7 @@ Operating rule: choose metrics by task, not by a single generic accuracy number.
 - Product implication: validate a distinctive mechanic with strangers, measure wishlist/demo/playtest conversion and retention, and avoid extrapolating breakout outcomes from hit-heavy samples.
 
 The live recheck was performed on 2026-12-31. It updates source notes, not the original historical dataset or market cohort.
+
+
+### Roblox platform market metric (secondary, scoped)
+Newzoo's Dec 2026 article reports 7.38 billion Roblox PC/console play hours from January–October 2026 (+7.1% year over year) across the 37 markets it tracks, excluding China and India. This is a third-party panel/model estimate with a stated geography and platform scope; it is not Roblox's global first-party analytics and should not be treated as total-platform usage. Source: https://newzoo.com/articles/games-market-2026-trends.
