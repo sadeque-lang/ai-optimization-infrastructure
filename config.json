@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "3.1.0",
+    "version": "3.2.0",
     "description": "Evidence-aware research collector; heuristic scores are triage, not verification."
   },
   "output": {
