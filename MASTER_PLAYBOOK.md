@@ -286,3 +286,24 @@ A first bounded Responses API runner has been prepared on branch `feat/openai-ov
 - Seven focused safety tests are included; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
 
 Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
+
+
+# PART 7: Repository-wide audit and branch governance (2026-12-31)
+
+The canonical current audit is [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md). Workstream ownership and merge flow are defined in [docs/BRANCH_STRATEGY.md](docs/BRANCH_STRATEGY.md).
+
+## Operating state
+- Main is an integration baseline. Independent workflow, data and research workstreams are separated into dedicated branches.
+- Collector and repository-quality safety fixes are proposed on their own branches; do not describe them as live on main until their PRs merge.
+- Computer Vision has a dedicated track; its models and benchmark metrics remain candidates until measured.
+- Roblox/Steam are documented research and workflow tracks, not live platform integrations.
+- 39 original bundle sources remain unaudited at claim level; the word "verified" in the source bundle is not accepted as evidence.
+- OpenAI runner is manual-only; hosted API success is unverified; token ceiling is not a USD cap.
+- No production publishing, paid compute, account permission changes or automatic merging without approval.
+
+## Governance requirements
+- Protect main with required CI checks, review and no force-push.
+- Keep generated data artifact-first; promote reviewed snapshots via PR.
+- Use one workstream per branch and preserve provenance in the source ledger.
+- Record statuses as implemented, tested, pending, blocked or not implemented; never infer success from a queued or cancelled run.
+- See the audit for P0/P1/P2 priorities and outstanding risks.
