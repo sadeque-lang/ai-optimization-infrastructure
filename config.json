@@ -1,20 +1,118 @@
 {
+  "meta": {
+    "version": "3.1.0",
+    "description": "Evidence-aware research collector; heuristic scores are triage, not verification."
+  },
+  "output": {
+    "csv_path": "data/research.csv",
+    "sqlite_path": "data/research.sqlite3",
+    "nightly_digest_path": "reports/nightly_digest.md",
+    "weekly_digest_path": "reports/weekly_digest.md"
+  },
   "filters": {
     "min_evidence_tier": 3,
     "require_ai_relevance": true,
-    "blocked_domains": []
+    "blocked_domains": [
+      "medium.com",
+      "towardsdatascience.com",
+      "x.com",
+      "twitter.com",
+      "linkedin.com",
+      "facebook.com",
+      "tiktok.com",
+      "wsj.com",
+      "ft.com",
+      "bloomberg.com",
+      "theinformation.com",
+      "businessinsider.com"
+    ]
   },
   "blogs": {
     "enabled": true,
+    "max_posts_per_feed": 10,
     "feeds": [
-      {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "batch": "Batch 1"},
-      {"name": "LangChain Blog", "url": "https://blog.langchain.dev/rss/", "batch": "Batch 1"},
-      {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "batch": "Batch 4"},
-      {"name": "PyTorch Blog", "url": "https://pytorch.org/blog/feed.xml", "batch": "Batch 3"}
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "batch": "Batch 2: Inference & Local Serving"
+      },
+      {
+        "name": "LangChain Blog",
+        "url": "https://blog.langchain.dev/rss/",
+        "batch": "Batch 1: Agentic & Context"
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "batch": "Batch 1: Agentic & Context"
+      },
+      {
+        "name": "Simon Willison Weblog",
+        "url": "https://simonwillison.net/atom/everything/",
+        "batch": "Batch 4: AI Coding & MCP"
+      },
+      {
+        "name": "PyTorch Blog",
+        "url": "https://pytorch.org/blog/feed.xml",
+        "batch": "Batch 3: Training, Kernels & RL"
+      },
+      {
+        "name": "vLLM Blog",
+        "url": "https://blog.vllm.ai/feed.xml",
+        "batch": "Batch 2: Inference & Local Serving"
+      }
     ]
   },
-  "output": {
-    "sqlite_path": "data/research.sqlite3",
-    "csv_path": "data/research.csv"
+  "arxiv": {
+    "enabled": true,
+    "max_results_per_query": 8,
+    "request_delay_seconds": 1,
+    "queries_by_batch": {
+      "Batch 1: Agentic & Context": [
+        "(\"agentic workflow\" OR \"context engineering\" OR \"multi-agent\") AND (optimization OR benchmark)"
+      ],
+      "Batch 2: Inference & Local Serving": [
+        "(\"KV cache\" OR \"speculative decoding\" OR \"quantization\" OR \"inference serving\") AND LLM"
+      ],
+      "Batch 3: Training, Kernels & RL": [
+        "(\"FlashAttention\" OR \"Triton kernel\" OR \"GRPO\" OR \"QLoRA\") AND (throughput OR memory)"
+      ],
+      "Batch 4: AI Coding & MCP": [
+        "(\"coding agent\" OR \"software engineering agent\" OR \"Model Context Protocol\") AND benchmark"
+      ],
+      "Batch 5: RAG, Evals & LLMOps": [
+        "(\"retrieval-augmented generation\" OR \"LLM evaluation\" OR \"reranking\") AND (benchmark OR faithfulness)"
+      ]
+    }
+  },
+  "github": {
+    "enabled": true,
+    "request_delay_seconds": 2,
+    "per_query_limit": 8,
+    "queries_by_batch": {
+      "Batch 1: Agentic & Context": [
+        "topic:ai-agents OR topic:langgraph OR \"context engineering\""
+      ],
+      "Batch 2: Inference & Local Serving": [
+        "topic:vllm OR topic:sglang OR topic:llama-cpp"
+      ],
+      "Batch 3: Training, Kernels & RL": [
+        "topic:triton-kernels OR topic:flash-attention OR topic:unsloth"
+      ],
+      "Batch 4: AI Coding & MCP": [
+        "topic:mcp-server OR topic:model-context-protocol"
+      ],
+      "Batch 5: RAG, Evals & LLMOps": [
+        "topic:llm-evaluation OR topic:rag-evaluation OR topic:promptfoo"
+      ]
+    }
+  },
+  "youtube": {
+    "enabled": false,
+    "disabled_reason": "No supported, terms-compliant public channel adapter is implemented."
+  },
+  "instagram_public": {
+    "enabled": false,
+    "disabled_reason": "No public adapter implemented; no scraping or login automation."
   }
 }
