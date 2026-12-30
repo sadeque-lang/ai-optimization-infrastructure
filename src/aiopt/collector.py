@@ -12,6 +12,7 @@ import os
 import re
 import sqlite3
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -62,7 +63,7 @@ def request(url: str, token: str|None=None, timeout: int=20) -> bytes:
                 time.sleep(min(int(retry),30) if retry and retry.isdigit() else 2**attempt)
     raise RuntimeError(f"Request failed: {last}")
 
-def parse_feed(data: bytes, name: str, batch: str) -> list[dict]:
+def parse_feed(data: bytes, name: str, batch: str, limit: int|None=None) -> list[dict]:
     root=ET.fromstring(data); out=[]
     for node in root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry"):
         title=(node.findtext("title") or node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
@@ -71,7 +72,7 @@ def parse_feed(data: bytes, name: str, batch: str) -> list[dict]:
             el=node.find("{http://www.w3.org/2005/Atom}link"); link=el.attrib.get("href","") if el is not None else ""
         summary=(node.findtext("description") or node.findtext("{http://www.w3.org/2005/Atom}summary") or "").strip()
         if title and link: out.append(dict(batch=batch,format="Article",lane="RSS/Atom",source=name,title=title,url=normalize_url(link),summary=re.sub(r"<[^>]+>"," ",summary)[:1200]))
-    return out
+    return out[:limit] if limit is not None else out
 
 def init_db(conn):
     conn.execute("""CREATE TABLE IF NOT EXISTS items(url TEXT PRIMARY KEY,date_collected TEXT NOT NULL,batch TEXT,format TEXT,lane TEXT,tier INTEGER,score INTEGER,source TEXT,title TEXT,summary TEXT,signals TEXT)""")
@@ -101,21 +102,45 @@ def export_csv(conn,path: Path):
     finally:
         if os.path.exists(tmp): os.unlink(tmp)
 
-def collect(cfg):
+def collect(cfg, token=None):
     found=[]
-    for feed in cfg.get("blogs",{}).get("feeds",[]) if cfg.get("blogs",{}).get("enabled") else []:
-        try: found.extend(parse_feed(request(feed["url"]),feed["name"],feed.get("batch","Batch 5")))
+    blogs=cfg.get("blogs",{})
+    for feed in blogs.get("feeds",[]) if blogs.get("enabled") else []:
+        try:
+            found.extend(parse_feed(request(feed["url"]),feed["name"],feed.get("batch","Batch 5"),
+                                    blogs.get("max_posts_per_feed")))
         except Exception as e: logging.warning("Feed %s failed: %s",feed.get("name"),e)
+    arxiv=cfg.get("arxiv",{})
+    if arxiv.get("enabled"):
+        for batch,queries in arxiv.get("queries_by_batch",{}).items():
+            for query in queries:
+                params=urllib.parse.urlencode({"search_query":query,"start":0,"max_results":arxiv.get("max_results_per_query",8)})
+                try: found.extend(parse_feed(request("https://export.arxiv.org/api/query?"+params),"arXiv",batch))
+                except Exception as e: logging.warning("arXiv query failed (%s): %s",batch,e)
+                time.sleep(float(arxiv.get("request_delay_seconds",1)))
+    github=cfg.get("github",{})
+    if github.get("enabled"):
+        for batch,queries in github.get("queries_by_batch",{}).items():
+            for query in queries:
+                params=urllib.parse.urlencode({"q":query,"sort":"updated","order":"desc","per_page":github.get("per_query_limit",8)})
+                try:
+                    payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token))
+                    for repo in payload.get("items",[]):
+                        url=normalize_url(repo.get("html_url",""))
+                        found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
+                                      "title":repo.get("full_name",""),"url":url,"summary":(repo.get("description") or "")[:1200]})
+                except Exception as e: logging.warning("GitHub query failed (%s): %s",batch,e)
+                time.sleep(float(github.get("request_delay_seconds",2)))
     return found
 
 def main(argv=None):
     p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None)
-    a=p.parse_args(argv); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg)
+    a=p.parse_args(argv); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg,os.getenv("GITHUB_TOKEN"))
     if a.dry_run:
         print(f"Dry run: discovered {len(items)}; no files modified"); return 0
     out=cfg.get("output",{}); db=Path(out.get("sqlite_path","data/research.sqlite3")); db.parent.mkdir(parents=True,exist_ok=True)
     with sqlite3.connect(db) as conn:
-        init_db(conn); inserted=store_items(conn,items,a.min_tier or cfg.get("filters",{}).get("min_evidence_tier",3),cfg.get("filters",{}))
+        init_db(conn); inserted=store_items(conn,items,a.min_tier if a.min_tier is not None else cfg.get("filters",{}).get("min_evidence_tier",3),cfg.get("filters",{}))
         export_csv(conn,Path(out.get("csv_path","data/research.csv")))
     print(f"Discovered {len(items)}; inserted {inserted}"); return 0
 
