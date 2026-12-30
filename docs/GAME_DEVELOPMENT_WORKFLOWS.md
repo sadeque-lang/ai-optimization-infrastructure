@@ -2,10 +2,21 @@
 
 ## Roblox recommended baseline
 - Roblox Studio + Luau.
-- Partially managed Rojo: Git is source of truth for scripts/config; Studio remains source of truth for place assets and Team Create collaboration.
-- Rokit pins tool versions; Wally manages community packages; Lune supports standalone Luau automation where compatible.
+- Partially managed Rojo: Git is source of truth for code; Roblox places/assets remain in Studio and Team Create. Roblox Creator Hub recommends this arrangement for most teams using Git. Rojo is community-maintained, so pin and test versions.
+- Pin Rojo, Wally and Lune per project with Rokit; use Wally for packages and Lune for standalone automation where suitable.
 - StyLua formats, Selene lints, Luau Language Server provides editor diagnostics.
 - CI runs format/lint/type/test/build and retains .rbxl artifacts. Publishing is separate and manually approved.
+
+### AI-assisted Studio loop
+Roblox Studio's built-in local MCP server can connect an AI client to Studio over stdio. Current documented capabilities include script read/search/grep and multi-edit, DataModel exploration, playtest control, asset search/insertion, AI asset generation, and targeting multiple Studio instances with an explicit studio_id. Capabilities evolve; check current Creator Hub docs before automating against tool names.
+
+Safe loop:
+1. Create a development place and commit/export a baseline.
+2. Connect one trusted MCP client; explicitly select the intended Studio instance.
+3. Ask the agent to inspect and plan before editing.
+4. Apply small changes; run playtests and inspect output.
+5. Export/sync to Git, inspect diffs, run tests and CI.
+6. Publish only from a protected release workflow with human approval.
 
 ### CI sequence
 1. Checkout; install pinned toolchain.
@@ -24,16 +35,20 @@ Prototype one compelling social loop before producing content. The loop should b
 ### Engine selection spike
 Compare Unity, Godot and Unreal using a 2–3 day multiplayer prototype. Measure iteration speed, build time, networking stability, input support, CI complexity and team familiarity. Avoid multi-engine abstraction until a real project requires it.
 
-### Prototype loop
-1. One-sentence hook; one 30-second core loop.
-2. Greybox one map, one objective, one hazard, one failure/recovery and one rematch trigger.
-3. Test with 3–6 external players.
-4. Track time-to-first-fun, onboarding confusion, session length, rematch intent, disconnects and memorable moments.
-5. Add content only after repeatable social moments appear.
-6. Start store-page/demo/trailer validation when the hook is understandable.
+### Steam session architecture
+Steam lobbies provide grouping, discovery, metadata and invites; gameplay still needs a separate networking transport or dedicated server. Design disconnect, host-loss, reconnect, NAT and packet-loss behavior before content production. Remote Play Together is appropriate for local multiplayer/shared-screen designs: only the host needs to own/install the game and invited friends connect via streaming. It is not a replacement for online multiplayer transport. Use Steam Playtest for controlled external testing.
 
-### Steam integration
-Steamworks app setup; lobbies/invites/presence; suitable networking transport; reconnect and host-loss behavior; controller/input; crash reports; optional achievements/cloud saves. Use Steam Playtest for controlled testing. Remote Play Together fits local multiplayer/shared-screen games: friends stream the host's session, so it does not replace online multiplayer networking.
+### Market research: don't mistake category growth for easy entry
+Newzoo's December 2026 article defines friendslop as low-cost, PC-first co-op and tracks a basket of 24 titles because there is no industry-wide definition. It estimates about $690M in digital revenue across six Western markets from Jan 2024 to Oct 2026; the 2026 Jan-Oct segment is $237M. The basket is concentrated: Schedule I, R.E.P.O. and PEAK account for nearly half of tracked revenue. Newzoo says a typical title earns about 60% of lifetime revenue in its first three months. This is a defined 24-game sample, not the entire genre.
+
+Solarsuit Analytics' Oct 28, 2026 report uses its own Steam database snapshot and a tag + manual-description definition. It reports 444 releases since Jan 2025 through Sep 2026 and 1,109 games in development. At equal wishlist rank, 7/10 tracked friendslop games started lower in Top Sellers than a typical game. The author discloses that some groups are small and virality is inferred through wishlist growth rather than observed directly. Treat it as secondary market research, not a guaranteed launch recipe.
+
+Practical implications:
+- Do not clone a hit because the category is growing. Build a distinct mechanic and visual identity.
+- Test whether strangers understand the hook from a short clip.
+- Build a minimal Steam page and collect demo/playtest feedback before content scope expands.
+- Keep a playable release candidate close if a clip gains traction, but never ship broken networking to chase a trend.
+- Track wishlist velocity, demo conversion, playtest completion, first-session failure, review quality and cohort retention.
 
 ### AI production automation
 Use agents for scoped code patches, test scaffolds, placeholder assets, issue drafts and playtest synthesis. CI gates every code change. Human review remains required for fun, accessibility, originality, asset licensing, store claims and release decisions.
