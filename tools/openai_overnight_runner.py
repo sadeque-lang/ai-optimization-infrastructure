@@ -42,7 +42,7 @@ def apply_patch(root,diff):
 def check(root,name):
  cmds={"compile":[sys.executable,"-m","compileall","-q","src","run_collector.py","tools/openai_overnight_runner.py"],"tests":[sys.executable,"-m","unittest","discover","-s","tests","-v"],"json-config":[sys.executable,"-m","json.tool","config.json"]}
  if name not in cmds: raise ValueError("unknown check")
- env={"PATH":os.environ.get("PATH",""),"PYTHONPATH":"src","PYTHONDONTWRITEBYTECODE":"1"}
+ env={"PATH":os.environ.get("PATH",""),"PYTHONPATH":os.pathsep.join([".","src"]),"PYTHONDONTWRITEBYTECODE":"1"}
  p=subprocess.run(cmds[name],cwd=root,env=env,text=True,capture_output=True,timeout=180)
  return json.dumps({"check":name,"exit_code":p.returncode,"passed":p.returncode==0,"output":(p.stdout+p.stderr)[-12000:]})
 def tool(root,name,args):
