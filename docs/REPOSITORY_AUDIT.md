@@ -90,3 +90,6 @@ This audit inspects repository files, workflow definitions, branch metadata and 
 | OpenAI API | Not directly connected as a chat app; runner expects GitHub Actions secret | User reported secret creation, but secret value is not readable/verified. Previous pasted key must be considered compromised and revoked. |
 
 These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
+
+### Immediate operational warning
+A scheduled collector run on `main` (GitHub Actions run `52835436007`) was observed queued while the old main-branch workflow still had `contents: write` and a generated-data push step. The safer artifact-only workflow is proposed in PR #3 and is not yet merged. The available GitHub connection does not expose a workflow-cancel action. **Cancel run #52835436007 manually in Actions before it starts**, or accept that it may commit the generated collection snapshot to main. This is not a code-execution or secret-exfiltration finding; it is a governance/write-scope issue.
