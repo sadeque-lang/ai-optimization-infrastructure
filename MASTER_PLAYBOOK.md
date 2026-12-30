@@ -246,3 +246,28 @@ The committed `tools/overnight_runner.py` is Claude Code CLI-only. It is not an 
 
 ### Next implementation gate
 Build a separate `tools/openai_overnight_runner.py` using Responses API function calling, not by silently changing the existing Claude runner. Add mocked unit tests for tool-call validation, path traversal rejection, task-progress invariants, timeouts and budget stops. Keep the two providers' adapters separate while sharing queue parsing, verification and reporting. A live smoke test requires a user-supplied API key in the local environment; never request or store the key in GitHub.
+
+
+## 2026-12-31 free compute execution plan
+
+### Default free runner: GitHub Actions
+The repository is public, so standard GitHub-hosted Actions runners are the default zero-cost execution environment for this project. Use `ubuntu-latest` (currently documented as 4 vCPU, 16 GB RAM and 14 GB SSD) for Python tests, static analysis, collector runs, artifact builds and bounded benchmark tasks. Public repositories receive free, unlimited use of standard hosted runners; confirm current platform policy before relying on this for a long-running workload.
+
+GitHub-hosted runners are ephemeral: each job receives a fresh VM and the machine is decommissioned after the job. Persist only intentional outputs via Git commits or workflow artifacts. Do not treat Actions as a continuously running VM or store mutable long-lived state on its local disk.
+
+### Workload split
+- GitHub Actions: primary zero-cost CPU execution for CI, repository maintenance, collector jobs and reproducible benchmark harnesses.
+- Kaggle Notebooks: optional free GPU experiments (quota/session limited); use only for tasks that genuinely need CUDA and save checkpoints/results to durable storage.
+- Google Colab: optional interactive notebook runtime for short experiments; resource availability and session lifetime are dynamic and not guaranteed.
+- Oracle Cloud Always Free: possible persistent VM option, but account eligibility, home-region capacity and signup/payment verification can be friction points. Never assume provisioning will succeed.
+
+### Security and budget controls
+- Do not place OpenAI or Hugging Face tokens in workflow YAML, commits, artifacts or logs. Use repository Actions secrets only after explicit configuration by the owner.
+- The OpenAI agent runner remains blocked until a replacement API key is configured as a GitHub Actions secret or in a controlled runtime. Never reuse the key previously exposed in chat.
+- Use `permissions: contents: read` by default; grant write access only to a job that needs to commit verified outputs.
+- Pin third-party Actions to immutable commit SHAs, cap job duration and concurrency, and upload only non-sensitive artifacts.
+- Free compute does not mean free model inference: any external API calls remain separately billable and must have a hard spend cap.
+- No persistent background process is assumed. Scheduled workflows are discrete jobs and must checkpoint all durable state.
+
+### Current execution boundary
+The repository already has a public-repo quality workflow on `ubuntu-latest`, a scheduled collector workflow and a Roblox build workflow. A push to the default branch triggers the quality workflow. A successful run must be observed before reporting the hosted checks as passing. The GitHub Actions VM can execute deterministic project work now; it cannot make authenticated OpenAI calls until the owner configures a valid secret.
