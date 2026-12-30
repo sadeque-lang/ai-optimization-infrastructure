@@ -1,0 +1,55 @@
+name: Nightly research collection
+on:
+  schedule:
+    - cron: "0 20 * * *" # 02:00 Asia/Dhaka
+  workflow_dispatch:
+    inputs:
+      min_tier:
+        description: "Discovery cutoff (1=strictest, 3=all)"
+        required: false
+        default: "3"
+permissions:
+  contents: write
+concurrency:
+  group: aiopt-nightly-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # immutable commit
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d # immutable commit
+        with:
+          python-version: "3.12"
+      - name: Validate and test
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m compileall -q src run_collector.py
+          python -m unittest discover -s tests -v
+          python -m json.tool config.json > /dev/null
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Collect public research sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python run_collector.py --config config.json --min-tier "${{ inputs.min_tier || '3' }}" --verbose
+      - name: Upload collection snapshot
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # immutable commit
+        with:
+          name: research-snapshot-${{ github.run_id }}
+          path: |
+            data/research.csv
+            data/research.sqlite3
+          if-no-files-found: error
+      - name: Commit database and CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.csv data/research.sqlite3
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update research collection"
+            git push
+          fi
