@@ -1,7 +1,6 @@
 name: Playtest feedback
 description: Report a Roblox or Steam co-op playtest session
 title: "[Playtest] "
-labels: [playtest-feedback]
 body:
   - type: input
     id: build
