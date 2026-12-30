@@ -47,17 +47,17 @@ def domain_blocked(url: str, blocked: list[str]) -> bool:
     host=(urllib.parse.urlsplit(url).hostname or "").lower()
     return any(host==d.lower() or host.endswith("."+d.lower()) for d in blocked)
 
-def request(url: str, token: str|None=None, timeout: int=20) -> bytes:
+def request(url: str, token: str|None=None, timeout: float=10, retries: int=2) -> bytes:
     headers={"User-Agent":"AI-Optimization-Research-Collector/3.2","Accept":"application/atom+xml, application/rss+xml, application/json"}
     if token: headers["Authorization"]="Bearer "+token
     last=None
-    for attempt in range(3):
+    for attempt in range(retries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=timeout) as r: return r.read()
         except (urllib.error.URLError,TimeoutError,urllib.error.HTTPError) as e:
             last=e
             if isinstance(e,urllib.error.HTTPError) and e.code not in (403,429,500,502,503,504): raise
-            if attempt<2:
+            if attempt<retries-1:
                 retry=e.headers.get("Retry-After") if isinstance(e,urllib.error.HTTPError) else None
                 import time
                 time.sleep(min(int(retry),30) if retry and retry.isdigit() else 2**attempt)
