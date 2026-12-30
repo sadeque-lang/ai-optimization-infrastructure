@@ -1,5 +1,7 @@
 # AI Optimization Infrastructure
 
+**Version:** 3.2.0
+
 A modular workspace for evidence-aware AI optimization, research collection, and automated game-development workflows.
 
 ## Repository contents
@@ -25,6 +27,8 @@ aiopt-collect --config config.json --dry-run
 ```
 
 The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication, atomic CSV export and Markdown digests. GitHub authentication is optional via GITHUB_TOKEN. YouTube and Instagram adapters are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
+
+The scheduled GitHub Actions collector is configured for 20:00 UTC (02:00 Bangladesh time). Its first hosted run has not yet been confirmed.
 
 ## Game development
 - Roblox: Studio MCP + partially managed Rojo/Git workflow. See the starter template and game workflow docs.
