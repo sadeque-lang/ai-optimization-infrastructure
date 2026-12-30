@@ -34,7 +34,7 @@ RUN_TIMEOUT_SECONDS = 1800
 MAX_BUDGET_USD = "2.00"
 
 PROMPT = """You are executing one bounded task from this repository queue.
-Read STATUS.md and tasks_queue.md, then select exactly the first unchecked task.
+Read tools/STATUS.md and tools/tasks_queue.md, then select exactly the first unchecked task.
 Do not work on any other queue item.
 If the task is ambiguous, unsafe, or outside the repository scope, move it to
 tasks_blocked.md with a precise reason, remove it from the active queue, and
@@ -58,7 +58,7 @@ def init_files() -> None:
     if not QUEUE_FILE.exists():
         QUEUE_FILE.write_text(
             "# Overnight task queue\n\n"
-            "- [ ] Review current GitHub Actions status and diagnose queued/cancelled runs.\n"
+            "- [ ] Review CI workflow configuration and document missing or weak checks.\n"
             "- [ ] Run Python compile and unit tests; fix only reproducible failures.\n"
             "- [ ] Audit Roblox starter template and document missing automated checks.\n",
             encoding="utf-8",
@@ -91,7 +91,7 @@ def run_one(budget: str, timeout: int) -> int:
         "--output-format", "json",
     ]
     completed = subprocess.run(
-        cmd, cwd=ROOT, text=True, capture_output=True, timeout=timeout, check=False
+        cmd, cwd=ROOT.parent, text=True, capture_output=True, timeout=timeout, check=False
     )
     with (ROOT / "overnight.log").open("a", encoding="utf-8") as log:
         log.write(f"\n[{now()}] exit={completed.returncode}\n")
