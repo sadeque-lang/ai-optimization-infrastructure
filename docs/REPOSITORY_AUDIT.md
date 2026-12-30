@@ -93,3 +93,12 @@ These are connection/setup observations, not proof of a working end-to-end integ
 
 ### Immediate operational warning
 A scheduled collector run on `main` (GitHub Actions run `52835436007`) was observed queued while the old main-branch workflow still had `contents: write` and a generated-data push step. The safer artifact-only workflow is proposed in PR #3 and is not yet merged. The available GitHub connection does not expose a workflow-cancel action. **Cancel run #52835436007 manually in Actions before it starts**, or accept that it may commit the generated collection snapshot to main. This is not a code-execution or secret-exfiltration finding; it is a governance/write-scope issue.
+
+
+## Local Claude CLI runner review
+
+`tools/overnight_runner.py` is a separate local runner and is not part of the hosted OpenAI workflow. It permits Claude Code Read/Write/Edit access within its repository context and selected Bash patterns. Unlike the OpenAI runner, it does not enforce a clean working tree, does not impose a hard global budget, and its default `$2.00` budget is per run (up to 12 runs by default, so a nominal maximum of $24 per invocation). It inherits the local process environment. Use only in a disposable/clean clone with secrets removed, review Claude Code permissions and set a strict budget/run cap. Do not run it unattended on a machine containing credentials or uncommitted user work until these controls are hardened.
+
+## Documentation hygiene
+
+The main README had a duplicated OpenAI runner link and a literal escaped newline in the rendered Markdown. This is corrected on the master governance branch. Version/README metadata should be updated together when the package version changes.
