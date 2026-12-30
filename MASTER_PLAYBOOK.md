@@ -312,3 +312,7 @@ The canonical current audit is [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.
 ## Connected service inventory (2026-12-31)
 
 GitHub, Hugging Face, Dropbox, Notion, Slack, Todoist and Vercel are connected. Hugging Face Jobs previously returned HTTP 402 and no compute was created. Notion has a private control-center draft; Todoist has the infrastructure project/tasks. Slack has no alert messages; Vercel has no project/deployment. Google Drive is unavailable because its connector is disabled. OpenAI API is consumed only by the manual GitHub runner via `OPENAI_API_KEY`; the secret value cannot be independently inspected. No paid GPU or public deployment has started. See the service inventory in [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
+
+
+## Immediate workflow warning
+The scheduled collector run `52835436007` on main was observed queued under the old write-enabled workflow. The artifact-only replacement is in PR #3 and is not merged. Cancel that queued run manually in GitHub Actions before it starts; the connected GitHub action set cannot cancel workflow runs. This is a generated-data write governance risk, not evidence of secret exposure.
