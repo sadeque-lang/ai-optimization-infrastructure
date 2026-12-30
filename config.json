@@ -1,0 +1,20 @@
+{
+  "filters": {
+    "min_evidence_tier": 3,
+    "require_ai_relevance": true,
+    "blocked_domains": []
+  },
+  "blogs": {
+    "enabled": true,
+    "feeds": [
+      {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "batch": "Batch 1"},
+      {"name": "LangChain Blog", "url": "https://blog.langchain.dev/rss/", "batch": "Batch 1"},
+      {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "batch": "Batch 4"},
+      {"name": "PyTorch Blog", "url": "https://pytorch.org/blog/feed.xml", "batch": "Batch 3"}
+    ]
+  },
+  "output": {
+    "sqlite_path": "data/research.sqlite3",
+    "csv_path": "data/research.csv"
+  }
+}
