@@ -38,7 +38,7 @@ The workflow caps each response at 1,500 output tokens, six model turns, 12 tool
 
 ## Verification and status
 
-Eight local safety tests passed during initial implementation, and the runner compiled. This does not verify OpenAI authentication or live function calling. The first live workflow run must be inspected for API authentication, model access, tool-call behavior, verification results and artifact output before the runner is considered operational.
+Seven focused safety tests are included for path handling, patch validation and fixed-check allowlisting. The latest GitHub quality workflow is pending; no live OpenAI request has been made yet. The first live workflow run must be inspected for API authentication, model access, tool-call behavior, verification results and artifact output before the runner is considered operational.
 
 ## References
 
