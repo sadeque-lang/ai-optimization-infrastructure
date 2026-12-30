@@ -1,0 +1,41 @@
+name: Roblox template build
+on:
+  push:
+    paths:
+      - 'templates/roblox/**'
+      - '.github/workflows/roblox-quality.yml'
+  pull_request:
+    paths:
+      - 'templates/roblox/**'
+      - '.github/workflows/roblox-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roblox-template-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-place:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates/roblox
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # immutable commit
+      - name: Install pinned Roblox toolchain
+        uses: paradoxum-games/setup-rokit@29e6ee09651a3711e3a287a1037671d7b74db6d0 # immutable commit
+        with:
+          path: templates/roblox
+          cache: true
+      - name: Validate project JSON
+        run: python -m json.tool default.project.json > /dev/null
+      - name: Build Roblox place
+        run: |
+          mkdir -p ../../build
+          rojo build -o ../../build/RobloxStarter.rbxl
+      - name: Upload place artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # immutable commit
+        with:
+          name: RobloxStarter-place
+          path: build/RobloxStarter.rbxl
+          if-no-files-found: error
