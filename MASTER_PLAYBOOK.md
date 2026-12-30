@@ -168,3 +168,16 @@ Use separate architect, researcher, implementer, test engineer, reviewer and int
 - GitHub workflows are configured and active: repository quality, Roblox template build and scheduled research collection. A successful hosted Actions run has not yet been confirmed in this session.
 - The 39 inherited sources are listed in data/source_verification_ledger.csv. All remain marked not independently audited until their live claims and methods are checked.
 
+
+
+### Steam playtesting and networking architecture
+Steam Playtest is a free, low-risk testing feature using an associated child App ID, separate from the main game's app. It can gate tester access and let signups remain on the main store page without mixing playtest activity into the main game's review/wishlist signals. Use it to collect early external-session data before release.
+
+Steam's newer networking APIs include ISteamNetworkingMessages and ISteamNetworkingSockets. Steam Datagram Relay can route peer and dedicated-server traffic over Valve's relay network, protecting player/server IP addresses and in some cases improving routes. Lobbies remain the grouping/invite layer; select and test gameplay transport separately. Steam's docs mark the older ISteamNetworking API deprecated.
+
+Official references:
+- https://partner.steamgames.com/doc/features/playtest
+- https://partner.steamgames.com/doc/features/multiplayer/networking
+- https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay
+- https://partner.steamgames.com/doc/features/multiplayer/matchmaking
+
