@@ -316,3 +316,8 @@ GitHub, Hugging Face, Dropbox, Notion, Slack, Todoist and Vercel are connected. 
 
 ## Immediate workflow warning
 The scheduled collector run `52835436007` on main was observed queued under the old write-enabled workflow. The artifact-only replacement is in PR #3 and is not merged. Cancel that queued run manually in GitHub Actions before it starts; the connected GitHub action set cannot cancel workflow runs. This is a generated-data write governance risk, not evidence of secret exposure.
+
+
+## Local runner boundary
+
+The local Claude CLI queue runner is not equivalent to the restricted OpenAI GitHub runner. It permits broad repository Read/Write/Edit operations, inherits local environment variables, has no enforced clean-tree guard and applies its USD budget per run rather than globally. Keep it opt-in and run only in a clean disposable clone with secrets removed until hardened. See the local-runner audit in [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
