@@ -5,7 +5,7 @@ import argparse
 import json
 from unittest.mock import patch
 from pathlib import Path
-from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked
+from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,run,collect
 
 class CollectorTests(unittest.TestCase):
     def test_url_tracking_and_legitimate_params(self):
@@ -25,4 +25,41 @@ class CollectorTests(unittest.TestCase):
                 init_db(conn); self.assertEqual(store_items(conn,[item,item],3,{"require_ai_relevance":True,"blocked_domains":[]}),1)
                 p=Path(d)/"out.csv"; export_csv(conn,p); lines=p.read_text().splitlines()
                 self.assertEqual(len(lines),2); self.assertEqual(len(HEADERS),len(lines[0].split(",")))
+
+    def test_atom_feed_parsing_and_limit(self):
+        xml = b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>LLM benchmark A</title><link href="https://example.com/a"/><summary>Latency</summary></entry><entry><title>LLM benchmark B</title><link href="https://example.com/b"/></entry></feed>'
+        rows = parse_feed(xml, "Example", "Batch X", limit=1)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["batch"], "Batch X")
+        self.assertEqual(rows[0]["url"], "https://example.com/a")
+
+    def test_dry_run_does_not_create_output_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = {"output": {"sqlite_path": str(Path(tmp)/"db.sqlite"), "csv_path": str(Path(tmp)/"out.csv")}}
+            config_path = Path(tmp)/"config.json"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            args = argparse.Namespace(config=str(config_path), dry_run=True, min_tier=None)
+            with patch("aiopt.collector.collect", return_value=[]):
+                self.assertEqual(run(args), 0)
+            self.assertFalse((Path(tmp)/"db.sqlite").exists())
+            self.assertFalse((Path(tmp)/"out.csv").exists())
+
+    def test_arxiv_and_github_adapters_use_public_responses(self):
+        atom = b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>LLM retrieval benchmark</title><link href="https://arxiv.org/abs/2601.00001"/><summary>Latency benchmark</summary></entry></feed>'
+        github = json.dumps({"items": [{"full_name": "example/llm-agent", "html_url": "https://github.com/example/llm-agent", "description": "LLM agent benchmark"}]}).encode()
+        config = {
+            "blogs": {"enabled": False},
+            "arxiv": {"enabled": True, "max_results_per_query": 1, "request_delay_seconds": 0,
+                      "queries_by_batch": {"Batch A": ["LLM benchmark"]}},
+            "github": {"enabled": True, "per_query_limit": 1, "request_delay_seconds": 0,
+                       "queries_by_batch": {"Batch B": ["topic:llm"]}},
+        }
+        with patch("aiopt.collector.request", side_effect=[atom, github]) as mocked, patch("aiopt.collector.time.sleep"):
+            items = collect(config, token="test-token")
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["source"], "arXiv")
+        self.assertEqual(items[1]["source"], "example/llm-agent")
+        self.assertEqual(mocked.call_count, 2)
+        self.assertEqual(mocked.call_args_list[1].kwargs["token"], "test-token")
+
 if __name__=="__main__": unittest.main()
