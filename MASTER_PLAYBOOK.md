@@ -307,3 +307,8 @@ The canonical current audit is [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.
 - Use one workstream per branch and preserve provenance in the source ledger.
 - Record statuses as implemented, tested, pending, blocked or not implemented; never infer success from a queued or cancelled run.
 - See the audit for P0/P1/P2 priorities and outstanding risks.
+
+
+## Connected service inventory (2026-12-31)
+
+GitHub, Hugging Face, Dropbox, Notion, Slack, Todoist and Vercel are connected. Hugging Face Jobs previously returned HTTP 402 and no compute was created. Notion has a private control-center draft; Todoist has the infrastructure project/tasks. Slack has no alert messages; Vercel has no project/deployment. Google Drive is unavailable because its connector is disabled. OpenAI API is consumed only by the manual GitHub runner via `OPENAI_API_KEY`; the secret value cannot be independently inspected. No paid GPU or public deployment has started. See the service inventory in [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
