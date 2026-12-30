@@ -137,8 +137,8 @@ def collect(cfg, token=None):
     return found
 
 def main(argv=None):
-    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None); p.add_argument("--version",action="version",version="aiopt-collect 3.2.0")
-    a=p.parse_args(argv); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg,os.getenv("GITHUB_TOKEN"))
+    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None); p.add_argument("--version",action="version",version="aiopt-collect 3.2.0"); p.add_argument("--verbose",action="store_true")
+    a=p.parse_args(argv); logging.basicConfig(level=logging.INFO if a.verbose else logging.WARNING,format="%(levelname)s %(message)s"); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg,os.getenv("GITHUB_TOKEN"))
     if a.dry_run:
         print(f"Dry run: discovered {len(items)}; no files modified"); return 0
     out=cfg.get("output",{}); db=Path(out.get("sqlite_path","data/research.sqlite3")); db.parent.mkdir(parents=True,exist_ok=True)
