@@ -1,11 +1,11 @@
 import sqlite3
 import tempfile
 import unittest
-import argparse
 import json
+import sys
 from unittest.mock import patch
 from pathlib import Path
-from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,run,collect
+from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,main,collect
 
 class CollectorTests(unittest.TestCase):
     def test_url_tracking_and_legitimate_params(self):
@@ -38,9 +38,8 @@ class CollectorTests(unittest.TestCase):
             config = {"output": {"sqlite_path": str(Path(tmp)/"db.sqlite"), "csv_path": str(Path(tmp)/"out.csv")}}
             config_path = Path(tmp)/"config.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
-            args = argparse.Namespace(config=str(config_path), dry_run=True, min_tier=None)
-            with patch("aiopt.collector.collect", return_value=[]):
-                self.assertEqual(run(args), 0)
+            with patch.object(sys, "argv", ["aiopt-collect", "--config", str(config_path), "--dry-run"]), patch("aiopt.collector.collect", return_value=[]):
+                self.assertEqual(main(), 0)
             self.assertFalse((Path(tmp)/"db.sqlite").exists())
             self.assertFalse((Path(tmp)/"out.csv").exists())
 
