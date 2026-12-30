@@ -286,3 +286,31 @@ A first bounded Responses API runner has been prepared on branch `feat/openai-ov
 - Seven focused safety tests are included; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
 
 Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
+
+
+## 2026-12-31 roster expansion: Computer Vision
+
+Computer Vision is now a first-class research and engineering track alongside the six AI infrastructure layers. Scope includes classification, detection, segmentation, pose/keypoints, gesture recognition, tracking, OCR, depth, video analytics, vision-language models and edge inference. The detailed baseline stack, evaluation contract, optimization order, OBS gesture-app metrics and privacy guardrails are in [docs/COMPUTER_VISION_WORKFLOW.md](docs/COMPUTER_VISION_WORKFLOW.md).
+
+Operating rule: choose metrics by task, not by a single generic accuracy number. Record dataset provenance/splits, model/checkpoint/license, preprocessing, hardware, end-to-end p50/p95 latency, FPS, memory and per-class failures. The OBS gesture project is a CV benchmark target; its historical 1–5% error goal remains unverified until tested on representative held-out data.
+
+## 2026-12-31 Roblox and Steam evidence recheck
+
+### Roblox
+- Official Studio MCP documentation confirms local stdio integration, script read/search/edit, Luau execution and playtest controls. It also warns that a connected client can interact with any place the user can open in Studio; use a development place and least-privilege permission grants. See https://create.roblox.com/docs/studio/mcp and https://create.roblox.com/docs/studio/mcp-open-cloud.
+- Current Creator Hub AI workflow docs confirm MCP-assisted data-model interaction, script editing, playtesting and asset workflows: https://create.roblox.com/docs/ai/accelerated-workflows.
+- The December 2026 Creator Hub/DevForum updates describe expanded MCP permissions, edit-during-playtest and plugin workflows. Treat exact capabilities as rolling and re-check docs before scripting against tool names: https://devforum.roblox.com/t/studio-updates-better-studio-performance-and-new-mcp-capabilities/5035671.
+- Keep the established security baseline: server-authoritative progression/economy, validate client-originated remotes, idempotent persistence, low-end device profiling, and manual production publishing.
+
+### Steam
+- Official Steam Playtest docs confirm a separate child App ID, access gating and reduced store/community setup; this remains the recommended controlled external-test path: https://partner.steamgames.com/doc/features/playtest.
+- Steam lobbies are for discovery/grouping/invites; select a separate gameplay transport. Steam Networking documents modern messaging/sockets APIs and relay-first routing: https://partner.steamgames.com/doc/features/multiplayer/networking.
+- Steam Datagram Relay documentation describes authenticated, encrypted and rate-limited relay traffic that hides endpoint IPs and can improve routes: https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay.
+- Remote Play Together is specifically for local/shared-screen multiplayer streamed from the host; only the host needs to own/install the game. It is not a substitute for online game networking: https://partner.steamgames.com/doc/features/remoteplay.
+
+### Market data: qualified, not a forecast
+- Newzoo's Dec 2026 report describes a defined 24-title friendslop basket and estimates about $690M digital revenue across six Western markets from Jan 2024 to Oct 2026. It says three titles account for nearly half of that basket's revenue. This is basket-specific third-party market intelligence, not total genre revenue or a forecast: https://newzoo.com/articles/games-market-2026-trends.
+- Solarsuit's Oct 28, 2026 analysis reports its own Steam-database cohort and methodology (tagged plus manually classified untagged games), including 444 releases Jan 2025–Sep 2026 and 1,109 in development. It discloses analyst limitations and should remain secondary evidence, not a sales guarantee: https://analytics.solarsuit.games/posts/friendslop-virality-to-sales.
+- Product implication: validate a distinctive mechanic with strangers, measure wishlist/demo/playtest conversion and retention, and avoid extrapolating breakout outcomes from hit-heavy samples.
+
+The live recheck was performed on 2026-12-31. It updates source notes, not the original historical dataset or market cohort.
