@@ -47,7 +47,21 @@ def domain_blocked(url: str, blocked: list[str]) -> bool:
     host=(urllib.parse.urlsplit(url).hostname or "").lower()
     return any(host==d.lower() or host.endswith("."+d.lower()) for d in blocked)
 
+def retry_delay(attempt: int, retry_after: str|None=None) -> int:
+    """Return a bounded retry delay; malformed headers fall back to backoff."""
+    if retry_after is not None:
+        try:
+            return max(0, min(int(retry_after.strip()), 30))
+        except (ValueError, AttributeError):
+            pass
+    return min(2 ** max(0, attempt), 30)
+
+
 def request(url: str, token: str|None=None, timeout: float=10, retries: int=2) -> bytes:
+    if timeout <= 0:
+        raise ValueError("timeout must be greater than zero")
+    if retries < 1:
+        raise ValueError("retries must be at least one (total attempts)")
     headers={"User-Agent":"AI-Optimization-Research-Collector/3.2","Accept":"application/atom+xml, application/rss+xml, application/json"}
     if token: headers["Authorization"]="Bearer "+token
     last=None
@@ -56,12 +70,11 @@ def request(url: str, token: str|None=None, timeout: float=10, retries: int=2) -
             with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=timeout) as r: return r.read()
         except (urllib.error.URLError,TimeoutError,urllib.error.HTTPError) as e:
             last=e
-            if isinstance(e,urllib.error.HTTPError) and e.code not in (403,429,500,502,503,504): raise
+            if isinstance(e,urllib.error.HTTPError) and e.code not in (403,408,429,500,502,503,504): raise
             if attempt<retries-1:
-                retry=e.headers.get("Retry-After") if isinstance(e,urllib.error.HTTPError) else None
-                import time
-                time.sleep(min(int(retry),30) if retry and retry.isdigit() else 2**attempt)
-    raise RuntimeError(f"Request failed: {last}")
+                retry=e.headers.get("Retry-After") if isinstance(e,urllib.error.HTTPError) and e.headers else None
+                time.sleep(retry_delay(attempt, retry))
+    raise RuntimeError(f"Request failed after {retries} attempt(s): {last}")
 
 def parse_feed(data: bytes, name: str, batch: str, limit: int|None=None) -> list[dict]:
     root=ET.fromstring(data); out=[]
