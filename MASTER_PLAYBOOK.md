@@ -132,3 +132,27 @@ Solarsuit Analytics' Oct 28, 2026 report uses its own Steam market database snap
 4. Track wishlist velocity, demo conversion, playtest completion, first-session failure, positive review rate and cohort retention. Separate observable metrics from guesses about virality.
 5. Use a prototype kill/continue gate: if external players do not understand the objective quickly, produce memorable cooperative stories, and ask for another round, revise the loop before adding content.
 
+
+
+## 2026-12-31 implementation and automation update
+
+### Research collector scope
+The repository collector now has three implemented public-source adapters: RSS/Atom feeds, arXiv Atom API queries, and GitHub repository search. It supports feed-specific batch labels and item caps, URL canonicalization, domain blocks, heuristic relevance/evidence triage, SQLite deduplication, and atomic CSV export. GitHub token use is optional and supplied only through the workflow runtime. YouTube and Instagram are explicitly disabled/not implemented; do not imply they are being collected. See docs/ADAPTER_STATUS.md.
+
+The original 39-source catalogue is preserved in data/source_verification_ledger.csv with the source bundle's "verified" label retained as a historical claim, while independent audit status is set to not_independently_audited. A source is promoted only after checking the live URL, exact claim, metric, methodology, version/date and access.
+
+### Reusable Roblox starter and CI
+A minimal Rojo-first Luau scaffold is in templates/roblox. Tool versions are pinned in rokit.toml (Rojo 7.7.1, Wally 0.3.2, Lune 0.10.4). A dedicated workflow installs the pinned toolchain, validates the project JSON, builds an .rbxl artifact and uploads it. It does not publish to Roblox. The tool versions reflect the current Creator Hub example and should be upgraded deliberately after testing.
+
+### Engine automation choice
+- Roblox: Studio MCP + partially managed Rojo/Git is a practical default for Roblox-specific production.
+- Godot: evaluate first for small Steam co-op prototypes when open-source tooling and low-friction headless CI matter. Official docs support headless command-line export; export templates and presets still need configuration.
+- Unity: choose when team experience or required packages justify it. GameCI supports GitHub Actions, but requires Unity license activation and secrets.
+
+References:
+- https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html
+- https://game.ci/docs/github/getting-started/
+- https://game.ci/docs/github/activation/
+
+### Cost-efficient agent collaboration
+Use separate architect, researcher, implementer, test engineer, reviewer and integrator roles. Split by files and contracts, use isolated worktrees, keep long logs in files, use small models for bounded extraction/scaffolding after quality is measured, and reserve stronger models for architecture/security/review. The repository's agent workflow is a process definition; it does not provision or run external agents by itself. See docs/AGENT_WORKFLOW.md.
