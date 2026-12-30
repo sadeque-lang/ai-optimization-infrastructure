@@ -7,6 +7,7 @@ A modular workspace for evidence-aware AI optimization, research collection, and
 ## Repository contents
 - [Master playbook](MASTER_PLAYBOOK.md): six-layer AI architecture, Roblox and Steam co-op/friendslop strategy.
 - [Game development workflows](docs/GAME_DEVELOPMENT_WORKFLOWS.md): production and QA workflows.
+- [Playtest metrics](docs/PLAYTEST_METRICS.md): minimal telemetry schema, metrics and feedback loop.
 - [Engine automation comparison](docs/ENGINE_AUTOMATION_COMPARISON.md): Roblox vs Godot vs Unity trade-offs.
 - [Collector adapter status](docs/ADAPTER_STATUS.md): implemented and planned research adapters.
 - [Research register](docs/RESEARCH_REGISTER.md): official platform docs separated from secondary market data.
