@@ -102,6 +102,16 @@ def export_csv(conn,path: Path):
     finally:
         if os.path.exists(tmp): os.unlink(tmp)
 
+
+def write_digest(conn,path: Path,days: int=1):
+    since=(dt.datetime.now(dt.timezone.utc).date()-dt.timedelta(days=days-1)).isoformat()
+    rows=conn.execute("SELECT date_collected,batch,format,lane,tier,score,source,title,url,summary,signals FROM items WHERE date_collected>=? ORDER BY tier,score DESC,title",(since,)).fetchall()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    lines=[f"# AI optimization research digest ({days} day(s))","","> Discovery scores are heuristic triage signals, not verified evidence grades.","",f"Items: {len(rows)}",""]
+    for date,batch,fmt,lane,tier,score,source,title,url,summary,signals in rows:
+        lines.extend([f"## {title}",f"- Date: {date}",f"- Batch: {batch}",f"- Type: {fmt} / {lane}",f"- Discovery tier: {tier}; score: {score}",f"- Signals: {signals}",f"- Source: {source}",f"- URL: {url}",f"- Summary: {summary[:500]}",""])
+    path.write_text("\n".join(lines),encoding="utf-8")
+
 def collect(cfg, token=None):
     found=[]
     network=cfg.get("network",{})
@@ -137,14 +147,13 @@ def collect(cfg, token=None):
     return found
 
 def main(argv=None):
-    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None); p.add_argument("--version",action="version",version="aiopt-collect 3.2.0"); p.add_argument("--verbose",action="store_true")
+    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None); p.add_argument("--version",action="version",version="aiopt-collect 3.2.0"); p.add_argument("--verbose",action="store_true"); p.add_argument("--weekly",action="store_true")
     a=p.parse_args(argv); logging.basicConfig(level=logging.INFO if a.verbose else logging.WARNING,format="%(levelname)s %(message)s"); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg,os.getenv("GITHUB_TOKEN"))
     if a.dry_run:
         print(f"Dry run: discovered {len(items)}; no files modified"); return 0
     out=cfg.get("output",{}); db=Path(out.get("sqlite_path","data/research.sqlite3")); db.parent.mkdir(parents=True,exist_ok=True)
     with sqlite3.connect(db) as conn:
         init_db(conn); inserted=store_items(conn,items,a.min_tier if a.min_tier is not None else cfg.get("filters",{}).get("min_evidence_tier",3),cfg.get("filters",{}))
-        export_csv(conn,Path(out.get("csv_path","data/research.csv")))
-    print(f"Discovered {len(items)}; inserted {inserted}"); return 0
+        export_csv(conn,Path(out.get("csv_path","data/research.csv")))\n        write_digest(conn,Path(out.get("nightly_digest_path","reports/nightly_digest.md")),1)\n        if a.weekly: write_digest(conn,Path(out.get("weekly_digest_path","reports/weekly_digest.md")),7)\n    print(f"Discovered {len(items)}; inserted {inserted}"); return 0
 
 if __name__=="__main__": raise SystemExit(main())
