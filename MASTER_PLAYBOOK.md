@@ -185,3 +185,6 @@ Official references:
 
 ### Playtest data and automated feedback loop
 Instrument a minimal, privacy-conscious event schema (build ID, pseudonymous session ID, platform, party size, round ID, event name and timestamp). Measure time to first objective, objective completion, round duration, disconnect/reconnect, rematch intent and party return. Ask players directly about the first memorable moment; do not infer fun from raw telemetry. Feed consented session summaries into an AI triage step that drafts issues; a human reviews priority and closes bugs only after reproduction. See docs/PLAYTEST_METRICS.md.
+
+### Release gate
+Use docs/GAME_RELEASE_CHECKLIST.md to verify Roblox security, persistence, platform QA and rollback; for Steam, verify lobbies, gameplay transport, reconnect/host-loss, Steam Playtest, store assets and release support. CI can build and archive; a human approves production publishing and SteamPipe uploads.
