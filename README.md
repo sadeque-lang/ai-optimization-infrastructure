@@ -17,7 +17,7 @@ A modular workspace for evidence-aware AI optimization, Computer Vision, researc
 - [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.
 - [Benchmark suite](benchmarks/README.md): repeatable model and agent evaluations with Python, Roblox and Steam task contracts.
 - [Claude overnight runner](docs/OVERNIGHT_RUNNER.md): bounded Claude CLI task queue, setup, limits and safety.
-- [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.\n- [OpenAI runner contract](docs/OPENAI_OVERNIGHT_RUNNER.md): Responses API function-calling design, tool permissions, run limits and live-status caveats.
+- [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.- [OpenAI runner contract](docs/OPENAI_OVERNIGHT_RUNNER.md): Responses API function-calling design, tool permissions, run limits and live-status caveats.
 - [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md): private evaluation registry and model discovery.
 - [Source verification ledger](data/source_verification_ledger.csv): provenance and verification status for inherited and newly reviewed sources.
 - [Computer Vision workflow](docs/COMPUTER_VISION_WORKFLOW.md): task taxonomy, open-source stack, evaluation gates and deployment choices.
