@@ -44,3 +44,7 @@ The scheduled GitHub Actions collector is configured for 20:00 UTC (02:00 Bangla
 
 ## Security and release policy
 Never commit API keys, Roblox cookies, Steamworks credentials or signing keys. Production publishing, SteamPipe uploads, account permission changes, destructive operations and paid cloud spend require explicit approval. CI does not publish games.
+
+
+## Workstream branches
+See [branch strategy](docs/BRANCH_STRATEGY.md) and [repository audit](docs/REPOSITORY_AUDIT.md). Workflows, data, Computer Vision, Roblox, Steam and master governance have separate branches. `main` remains the integration branch.
