@@ -1,0 +1,122 @@
+"""Standard-library-first AI research collector core.
+
+Evidence scores are discovery heuristics, never independent verification.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import datetime as dt
+import json
+import logging
+import os
+import re
+import sqlite3
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HEADERS = ["Date_Collected","Batch","Format","Discovery_Lane","Evidence_Tier","Evidence_Score","Source_Name","Title","URL","Summary_Snippet","Evidence_Signals"]
+TRACKING = {"fbclid","gclid","dclid","mc_cid","mc_eid","igshid"}
+AI_RE = re.compile(r"\b(llm|agent|rag|retrieval|inference|transformer|embedding|fine.?tun|quantiz|vllm|sglang|dspy|mcp|prompt|evaluation|machine learning|artificial intelligence)\b", re.I)
+METRIC_RE = re.compile(r"\b(\d+(\.\d+)?\s*(%|x|ms|s|tok/s|gb|mb)|ttft|p95|p99|f1|benchmark|throughput|latency)\b", re.I)
+
+def normalize_url(raw: str) -> str:
+    p=urllib.parse.urlsplit(raw.strip())
+    if p.scheme not in {"http","https"} or not p.netloc: raise ValueError(f"Unsupported URL: {raw!r}")
+    host=(p.hostname or "").lower()
+    if not host: raise ValueError(f"Invalid URL: {raw!r}")
+    port=f":{p.port}" if p.port and p.port not in (80,443) else ""
+    path=re.sub(r"/{2,}","/",p.path or "/")
+    if path!="/": path=path.rstrip("/")
+    query=urllib.parse.urlencode(sorted((k,v) for k,v in urllib.parse.parse_qsl(p.query,keep_blank_values=True) if not k.lower().startswith("utm_") and k.lower() not in TRACKING))
+    return urllib.parse.urlunsplit((p.scheme.lower(),host+port,path,query,""))
+
+def evidence(title: str, summary: str, url: str) -> tuple[int,int,str]:
+    text=f"{title} {summary} {url}"; score=0; signals=[]
+    if AI_RE.search(text): score+=1; signals.append("AI relevance phrase")
+    if METRIC_RE.search(text): score+=2; signals.append("metric/benchmark phrase")
+    if "arxiv.org" in url.lower(): score+=1; signals.append("paper host")
+    if "github.com" in url.lower(): score+=1; signals.append("repository host")
+    return (1 if score>=4 else 2 if score>=2 else 3,score,"; ".join(signals) or "no strong heuristic signals")
+
+def domain_blocked(url: str, blocked: list[str]) -> bool:
+    host=(urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(host==d.lower() or host.endswith("."+d.lower()) for d in blocked)
+
+def request(url: str, token: str|None=None, timeout: int=20) -> bytes:
+    headers={"User-Agent":"AI-Optimization-Research-Collector/3.1","Accept":"application/atom+xml, application/rss+xml, application/json"}
+    if token: headers["Authorization"]="Bearer "+token
+    last=None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=timeout) as r: return r.read()
+        except (urllib.error.URLError,TimeoutError,urllib.error.HTTPError) as e:
+            last=e
+            if isinstance(e,urllib.error.HTTPError) and e.code not in (403,429,500,502,503,504): raise
+            if attempt<2:
+                retry=e.headers.get("Retry-After") if isinstance(e,urllib.error.HTTPError) else None
+                import time
+                time.sleep(min(int(retry),30) if retry and retry.isdigit() else 2**attempt)
+    raise RuntimeError(f"Request failed: {last}")
+
+def parse_feed(data: bytes, name: str, batch: str) -> list[dict]:
+    root=ET.fromstring(data); out=[]
+    for node in root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry"):
+        title=(node.findtext("title") or node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
+        link=node.findtext("link") or ""
+        if not link:
+            el=node.find("{http://www.w3.org/2005/Atom}link"); link=el.attrib.get("href","") if el is not None else ""
+        summary=(node.findtext("description") or node.findtext("{http://www.w3.org/2005/Atom}summary") or "").strip()
+        if title and link: out.append(dict(batch=batch,format="Article",lane="RSS/Atom",source=name,title=title,url=normalize_url(link),summary=re.sub(r"<[^>]+>"," ",summary)[:1200]))
+    return out
+
+def init_db(conn):
+    conn.execute("""CREATE TABLE IF NOT EXISTS items(url TEXT PRIMARY KEY,date_collected TEXT NOT NULL,batch TEXT,format TEXT,lane TEXT,tier INTEGER,score INTEGER,source TEXT,title TEXT,summary TEXT,signals TEXT)""")
+    conn.commit()
+
+def store_items(conn,items,min_tier=3,filters=None):
+    filters=filters or {}; today=dt.datetime.now(dt.timezone.utc).date().isoformat(); count=0
+    with conn:
+        for item in items:
+            url=normalize_url(item["url"])
+            if domain_blocked(url,filters.get("blocked_domains",[])): continue
+            if filters.get("require_ai_relevance",True) and not AI_RE.search(item["title"]+" "+item.get("summary","")): continue
+            tier,score,signals=evidence(item["title"],item.get("summary",""),url)
+            if tier>min_tier: continue
+            cur=conn.execute("INSERT OR IGNORE INTO items VALUES(?,?,?,?,?,?,?,?,?,?,?)",(url,today,item.get("batch",""),item.get("format","Article"),item.get("lane",""),tier,score,item.get("source",""),item["title"],item.get("summary",""),signals))
+            count+=cur.rowcount
+    return count
+
+def export_csv(conn,path: Path):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    rows=conn.execute("SELECT date_collected,batch,format,lane,tier,score,source,title,url,summary,signals FROM items ORDER BY date_collected DESC,title").fetchall()
+    fd,tmp=tempfile.mkstemp(dir=path.parent,prefix=path.name+".",suffix=".tmp")
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8",newline="") as f:
+            w=csv.writer(f); w.writerow(HEADERS); w.writerows(rows); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+
+def collect(cfg):
+    found=[]
+    for feed in cfg.get("blogs",{}).get("feeds",[]) if cfg.get("blogs",{}).get("enabled") else []:
+        try: found.extend(parse_feed(request(feed["url"]),feed["name"],feed.get("batch","Batch 5")))
+        except Exception as e: logging.warning("Feed %s failed: %s",feed.get("name"),e)
+    return found
+
+def main(argv=None):
+    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None)
+    a=p.parse_args(argv); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg)
+    if a.dry_run:
+        print(f"Dry run: discovered {len(items)}; no files modified"); return 0
+    out=cfg.get("output",{}); db=Path(out.get("sqlite_path","data/research.sqlite3")); db.parent.mkdir(parents=True,exist_ok=True)
+    with sqlite3.connect(db) as conn:
+        init_db(conn); inserted=store_items(conn,items,a.min_tier or cfg.get("filters",{}).get("min_evidence_tier",3),cfg.get("filters",{}))
+        export_csv(conn,Path(out.get("csv_path","data/research.csv")))
+    print(f"Discovered {len(items)}; inserted {inserted}"); return 0
+
+if __name__=="__main__": raise SystemExit(main())
