@@ -4,7 +4,7 @@ Last reviewed: 2026-12-31
 
 | Adapter | Status | Notes |
 |---|---|---|
-| RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication and CSV export. |
+| RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 | GitHub repository search | Implemented | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
