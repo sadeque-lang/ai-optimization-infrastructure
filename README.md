@@ -9,7 +9,8 @@ A modular workspace for evidence-aware AI optimization, research collection, and
 - [Collector adapter status](docs/ADAPTER_STATUS.md): implemented and planned research adapters.
 - [Research register](docs/RESEARCH_REGISTER.md): official platform docs separated from secondary market data.
 - [Roblox starter template](templates/roblox/README.md): pinned Rojo/Wally/Lune scaffold.
-- [Agent instructions](AGENTS.md): safe, reviewable repository operating rules.\n- [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.\n- [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
+- [Agent instructions](AGENTS.md): safe, reviewable repository operating rules.
+- [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.\n- [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
 
 ## Quick start (Python collector)
 Requires Python 3.10+.
