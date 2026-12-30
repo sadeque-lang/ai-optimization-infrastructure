@@ -1,0 +1,64 @@
+name: Playtest feedback
+description: Report a Roblox or Steam co-op playtest session
+title: "[Playtest] "
+labels: [playtest-feedback]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build / version
+      placeholder: Commit SHA, build number, or Roblox place version
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Roblox PC
+        - Roblox mobile
+        - Roblox console
+        - Steam Windows
+        - Steam Linux / Steam Deck
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: party_size
+    attributes:
+      label: Party size
+      options: ["1", "2", "3", "4", "5", "6", "7", "8"]
+    validations:
+      required: true
+  - type: textarea
+    id: first_fun
+    attributes:
+      label: First fun / memorable moment
+      description: What happened, and how long after joining?
+    validations:
+      required: true
+  - type: textarea
+    id: confusion
+    attributes:
+      label: Confusing or frustrating moments
+    validations:
+      required: false
+  - type: dropdown
+    id: rematch
+    attributes:
+      label: Would the group play another round?
+      options: ["Yes", "Maybe", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: reliability
+    attributes:
+      label: Crashes, disconnects, lag, or save issues
+    validations:
+      required: false
+  - type: textarea
+    id: clips
+    attributes:
+      label: Clip or screenshot links (only with participant consent)
+    validations:
+      required: false
