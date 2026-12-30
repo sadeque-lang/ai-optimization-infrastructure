@@ -21,7 +21,7 @@ from pathlib import Path
 
 HEADERS = ["Date_Collected","Batch","Format","Discovery_Lane","Evidence_Tier","Evidence_Score","Source_Name","Title","URL","Summary_Snippet","Evidence_Signals"]
 TRACKING = {"fbclid","gclid","dclid","mc_cid","mc_eid","igshid"}
-AI_RE = re.compile(r"\b(llm|agent|rag|retrieval|inference|transformer|embedding|fine.?tun|quantiz|vllm|sglang|dspy|mcp|prompt|evaluation|machine learning|artificial intelligence)\b", re.I)
+AI_RE = re.compile(r"\b(llm|agent|rag|retrieval|inference|transformer|embedding|fine.?tun|quantiz|vllm|sglang|dspy|mcp|prompt|evaluation|machine learning|artificial intelligence|computer vision|vision-language|image classification|object detection|instance segmentation|semantic segmentation|keypoint detection|pose estimation|visual tracking|object tracking|optical flow|depth estimation|ocr|image recognition|video analytics)\b", re.I)
 METRIC_RE = re.compile(r"\b(\d+(\.\d+)?\s*(%|x|ms|s|tok/s|gb|mb)|ttft|p95|p99|f1|benchmark|throughput|latency)\b", re.I)
 
 def normalize_url(raw: str) -> str:
