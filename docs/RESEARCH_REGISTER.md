@@ -43,3 +43,4 @@
 | Steam Remote Play | https://partner.steamgames.com/doc/features/remoteplay | Official | Rechecked 2026-12-31; Remote Play Together is host-streamed local multiplayer. |
 | Newzoo friendslop 2026 | https://newzoo.com/articles/games-market-2026-trends | Secondary market data | Dec 2026; 24-title basket, six-market digital revenue, 37-market MAU; hit concentration explicit. |
 | Solarsuit friendslop | https://analytics.solarsuit.games/posts/friendslop-virality-to-sales | Secondary market data | Oct 28 2026; self-collected Steam database, tagged/manual cohort, analyst caveats disclosed. |
+| Roblox platform usage | https://newzoo.com/articles/games-market-2026-trends | Secondary market data | Dec 2026: 7.38B PC/console play hours Jan–Oct 2026 (+7.1% YoY) in 37 tracked markets, excluding China and India; not global first-party Roblox analytics. |
