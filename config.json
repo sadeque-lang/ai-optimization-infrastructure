@@ -114,5 +114,9 @@
   "instagram_public": {
     "enabled": false,
     "disabled_reason": "No public adapter implemented; no scraping or login automation."
+  },
+  "network": {
+    "timeout_seconds": 10,
+    "max_retries": 2
   }
 }
