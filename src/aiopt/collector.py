@@ -154,6 +154,9 @@ def main(argv=None):
     out=cfg.get("output",{}); db=Path(out.get("sqlite_path","data/research.sqlite3")); db.parent.mkdir(parents=True,exist_ok=True)
     with sqlite3.connect(db) as conn:
         init_db(conn); inserted=store_items(conn,items,a.min_tier if a.min_tier is not None else cfg.get("filters",{}).get("min_evidence_tier",3),cfg.get("filters",{}))
-        export_csv(conn,Path(out.get("csv_path","data/research.csv")))\n        write_digest(conn,Path(out.get("nightly_digest_path","reports/nightly_digest.md")),1)\n        if a.weekly: write_digest(conn,Path(out.get("weekly_digest_path","reports/weekly_digest.md")),7)\n    print(f"Discovered {len(items)}; inserted {inserted}"); return 0
+        export_csv(conn,Path(out.get("csv_path","data/research.csv")))
+        write_digest(conn,Path(out.get("nightly_digest_path","reports/nightly_digest.md")),1)
+        if a.weekly: write_digest(conn,Path(out.get("weekly_digest_path","reports/weekly_digest.md")),7)
+    print(f"Discovered {len(items)}; inserted {inserted}"); return 0
 
 if __name__=="__main__": raise SystemExit(main())
