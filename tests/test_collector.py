@@ -5,7 +5,7 @@ import json
 import sys
 from unittest.mock import patch
 from pathlib import Path
-from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,main,collect
+from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,main,collect,write_digest
 
 class CollectorTests(unittest.TestCase):
     def test_url_tracking_and_legitimate_params(self):
@@ -60,5 +60,19 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(items[1]["source"], "example/llm-agent")
         self.assertEqual(mocked.call_count, 2)
         self.assertEqual(mocked.call_args_list[1].kwargs["token"], "test-token")
+
+
+    def test_digest_marks_scores_as_heuristic(self):
+        item={"batch":"Batch 1","format":"Article","lane":"RSS","source":"test","title":"LLM benchmark",
+              "url":"https://example.com/post","summary":"Measured latency"}
+        with tempfile.TemporaryDirectory() as tmp:
+            with sqlite3.connect(Path(tmp)/"db.sqlite") as conn:
+                init_db(conn)
+                store_items(conn,[item],3,{"require_ai_relevance":True})
+                path=Path(tmp)/"digest.md"
+                write_digest(conn,path,1)
+                content=path.read_text(encoding="utf-8")
+                self.assertIn("heuristic triage signals",content)
+                self.assertIn("LLM benchmark",content)
 
 if __name__=="__main__": unittest.main()
