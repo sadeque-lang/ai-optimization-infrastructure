@@ -101,3 +101,34 @@ References:
 - Steam Matchmaking & Lobbies: https://partner.steamgames.com/doc/features/multiplayer/matchmaking
 - Steam Networking: https://partner.steamgames.com/doc/features/multiplayer/networking
 - Steam multiplayer overview: https://partner.steamgames.com/doc/features/multiplayer
+
+
+## 2026-12-31 research update: Studio MCP capabilities and friendslop market signals
+
+### Roblox Studio MCP: capability update
+The current Creator Hub documentation describes the built-in local Studio MCP server as more than a script editor. Its documented tool families include script read/search/grep and multi-edit; asset search/insertion; AI generation for animations, meshes, materials, procedural models and avatars; DataModel exploration; playtest controls; and multi-Studio instance targeting via a studio_id. Exact capabilities can change, so query the live docs before building automation against tool names. The server can modify any place the connected Studio session can open; use a development place, Git checkpoint, explicit instance selection and review before publishing.
+
+- Current setup and tool reference: https://create.roblox.com/docs/studio/mcp
+- Roblox AI workflow overview: https://create.roblox.com/docs/ai/accelerated-workflows
+
+### Roblox repository workflow
+Creator Hub describes Rojo as community-maintained, not a Roblox-maintained dependency. It recommends partially managed Rojo for most Git-using teams: Git is source of truth for code, while places/assets remain on Roblox and can be edited through Team Create/packages. Fully managed Rojo places all assets/models in Git and can support CI-built/published places. Pin Rojo/Wally/Lune via Rokit per project; upgrade intentionally and test.
+
+- https://create.roblox.com/docs/projects/rojo
+
+### Friendslop market: evidence update
+Newzoo's December 8, 2026 market article defines friendslop as low-cost, PC-first co-op and tracks a basket of 24 titles because there is no industry-wide definition. Its estimate is about $690M digital revenue across six Western markets from Jan 2024 to Oct 2026; the 2026 Jan-Oct portion is $237M. Its 24-title basket is concentrated: Schedule I, R.E.P.O. and PEAK account for nearly half of tracked revenue. It reports that a typical title earns around 60% of lifetime revenue in its first three months and falls below 10% of peak after roughly four to five months. Treat these as Newzoo's basket and geography, not the whole market.
+
+- https://newzoo.com/articles/games-market-2026-trends
+
+Solarsuit Analytics' Oct 28, 2026 report uses its own Steam market database snapshot. It defines friendslop with tag-based and manually inspected store-page descriptions; it compares Top Wishlisted rank before launch with Top Sellers/reviews and discloses that some samples are small, TikTok virality is not observed directly, and recent launches are still accumulating reviews. Its findings suggest that wishlists alone are not enough: at equal wishlist rank, 7/10 tracked friendslop games started lower in Top Sellers than a typical game. Its sample indicates a highly hit-driven market and short marketing windows for games whose clips suddenly take off. Treat these as secondary market research, not a guaranteed launch formula.
+
+- https://analytics.solarsuit.games/posts/friendslop-virality-to-sales
+
+### Practical decision rules from this research
+1. Do not greenlight a clone because the category is growing. Build a differentiating social mechanic and test whether strangers understand it from a short clip.
+2. Build a minimal Steam page and capture playtest footage early enough to test the hook before content scope expands.
+3. Keep a playable release candidate close if a clip gains traction, but never ship unstable networking or a broken first session to chase a trend.
+4. Track wishlist velocity, demo conversion, playtest completion, first-session failure, positive review rate and cohort retention. Separate observable metrics from guesses about virality.
+5. Use a prototype kill/continue gate: if external players do not understand the objective quickly, produce memorable cooperative stories, and ask for another round, revise the loop before adding content.
+
