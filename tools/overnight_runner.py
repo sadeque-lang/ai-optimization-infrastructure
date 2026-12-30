@@ -143,8 +143,16 @@ def main() -> int:
                 print(f"[{now()}] Queue empty; stopping.")
                 break
             print(f"[{now()}] Run {iteration}/{args.max_runs}", flush=True)
+            before = queue_items()
             try:
                 run_one(args.max_budget_usd, args.timeout_seconds)
+                after = queue_items()
+                if len(after) != len(before) - 1:
+                    raise RuntimeError(
+                        "Expected exactly one queue item to be completed or blocked; "
+                        f"queue count changed from {len(before)} to {len(after)}. "
+                        "Stopping to prevent duplicate or skipped work."
+                    )
             except Exception as exc:
                 with BLOCKED_FILE.open("a", encoding="utf-8") as blocked:
                     blocked.write(f"- [{now()}] Runner error: {exc}\n")
