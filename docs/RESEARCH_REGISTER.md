@@ -17,3 +17,8 @@
 - Store retrieval date and methodology alongside numeric claims.
 - Do not use market estimates as a forecast for a new project.
 - Recheck tool versions before pinning; the platform documentation is rolling.
+
+
+| Steam Playtest | https://partner.steamgames.com/doc/features/playtest | Official | Separate child App ID; gate playtest access and avoid mixing test feedback with main app review/wishlist signals. |
+| Steam Networking | https://partner.steamgames.com/doc/features/multiplayer/networking | Official | SteamNetworkingMessages and SteamNetworkingSockets; newer APIs and relay support. |
+| Steam Datagram Relay | https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay | Official | Relay can protect player/server IPs and improve routing; evaluate for P2P and dedicated servers. |
