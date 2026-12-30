@@ -215,3 +215,34 @@ The HTTP request helper now validates positive timeout and total-attempt values,
 
 ### Compute access status
 Hugging Face authentication and the private evaluation registry are available. A CPU Jobs smoke-test request returned HTTP 402 (billing, payment method or Pro subscription required); no job was created and no compute was consumed. Continue using GitHub-hosted CI or local execution; do not repeatedly submit metered jobs until billing is explicitly available and a task budget is set.
+
+
+
+## 2026-12-31 OpenAI execution architecture update
+
+### Correct API and execution model
+For new OpenAI-powered automation, use the Responses API rather than treating a text-generation call as a coding agent. The API supports typed function-call items and built-in tools; the application remains responsible for validating and executing client-owned functions and returning each result using its call_id. Keep the model, API, and local execution environment as separate layers.
+
+Official references:
+- Responses API migration and capabilities: https://developers.openai.com/api/docs/guides/migrate-to-responses
+- Function calling and execution loop: https://developers.openai.com/api/docs/guides/function-calling
+- Tool integration patterns: https://developers.openai.com/api/docs/guides/tools
+- API quickstart: https://developers.openai.com/api/docs/quickstart
+
+### Required architecture for a repository task runner
+1. Read exactly one unchecked queue task and freeze its task ID/text for the run.
+2. Give the model a minimal repository map, relevant file excerpts and explicit acceptance criteria; do not send the entire repository by default.
+3. Expose narrow function tools such as read_file, propose_patch, apply_patch, run_tests and git_diff. Do not expose unrestricted shell or arbitrary filesystem access.
+4. Enforce repository-root path containment, file-size limits, patch size limits, allowed command templates, subprocess timeouts and output truncation in the host application.
+5. Require the model to propose a patch; validate it before applying. Keep a clean baseline and isolate each task in a branch or worktree.
+6. Run deterministic tests and inspect the final diff. Permit at most one bounded repair cycle unless the task contract explicitly says otherwise.
+7. Mark exactly one task complete only after verification. If verification fails, preserve evidence and mark it blocked; never silently skip or repeat it.
+8. Record response ID, model ID, API request ID where available, tool calls, elapsed time, token usage, estimated/actual cost, test commands, exit codes and final diff hash. Unknown cost remains unknown.
+9. Apply hard limits for wall-clock time, model turns, tool calls, input/output tokens and USD budget. Stop on refusal, incomplete output, tool schema mismatch or limit exhaustion.
+10. Keep secrets in environment variables or a secret manager. Never write API keys into prompts, logs, repository files or model-visible tool output.
+
+### Current execution status (truthful)
+The committed `tools/overnight_runner.py` is Claude Code CLI-only. It is not an OpenAI runner. The OpenAI SDK package is installed in the current execution environment, but `OPENAI_API_KEY` is not present; therefore no OpenAI API request can be authenticated or run here. No OpenAI spend has occurred. Do not label the OpenAI path operational until a real authenticated run completes a task and its tests.
+
+### Next implementation gate
+Build a separate `tools/openai_overnight_runner.py` using Responses API function calling, not by silently changing the existing Claude runner. Add mocked unit tests for tool-call validation, path traversal rejection, task-progress invariants, timeouts and budget stops. Keep the two providers' adapters separate while sharing queue parsing, verification and reporting. A live smoke test requires a user-supplied API key in the local environment; never request or store the key in GitHub.
