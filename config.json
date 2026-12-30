@@ -60,11 +60,6 @@
         "name": "vLLM Blog",
         "url": "https://blog.vllm.ai/feed.xml",
         "batch": "Batch 2: Inference & Local Serving"
-      },
-      {
-        "name": "Roboflow Blog",
-        "url": "https://roboflow.com/blog/rss",
-        "batch": "Batch 6: Computer Vision"
       }
     ]
   },
