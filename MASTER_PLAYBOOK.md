@@ -188,3 +188,30 @@ Instrument a minimal, privacy-conscious event schema (build ID, pseudonymous ses
 
 ### Release gate
 Use docs/GAME_RELEASE_CHECKLIST.md to verify Roblox security, persistence, platform QA and rollback; for Steam, verify lobbies, gameplay transport, reconnect/host-loss, Steam Playtest, store assets and release support. CI can build and archive; a human approves production publishing and SteamPipe uploads.
+
+
+## 2026-12-31 benchmark and reliability update
+
+### Reproducible model/agent evaluation
+A versioned benchmark suite now defines three initial engineering tasks:
+- Python collector retry bug: deterministic tests for bounded retry behavior and malformed headers.
+- Roblox server-authoritative round loop: lobby/countdown/active/results/reset lifecycle, remote validation and player departure handling.
+- Steam co-op session reconnect: explicit separation of lobby membership from gameplay transport, reconnect identity, host-loss behavior and failure tests.
+
+The benchmark protocol requires identical task inputs and tool budgets, clean workspaces, pinned model revisions/backends, repeat trials, execution evidence, and human review for subjective criteria. The scorecard weights correctness (40), regression safety (20), maintainability (15), tool efficiency (10), evidence (5), and cost/latency (10). A critical security or data-integrity failure blocks a passing status.
+
+Result records must include model revision, quantization, runtime, tool versions, elapsed time, tokens where available, cost, retries, human repair time, test artifacts and review outcome. Unknown cost must remain unknown, not be recorded as zero.
+
+Repository entry points:
+- `benchmarks/README.md`
+- `benchmarks/tasks/python-collector-bug.md`
+- `benchmarks/tasks/roblox-round-loop.md`
+- `benchmarks/tasks/steam-session-reconnect.md`
+- `benchmarks/RESULTS_TEMPLATE.md`
+- Private Hugging Face evaluation registry: https://huggingface.co/datasets/sadeque-lang/aiopt-evaluations
+
+### Collector retry hardening
+The HTTP request helper now validates positive timeout and total-attempt values, uses bounded exponential backoff, caps numeric Retry-After delays at 30 seconds, safely handles malformed Retry-After headers, and treats HTTP 408 as transient. Unit tests cover the retry-delay boundaries and invalid configuration. Hosted CI is the authoritative check; do not claim the change passed until its run concludes successfully.
+
+### Compute access status
+Hugging Face authentication and the private evaluation registry are available. A CPU Jobs smoke-test request returned HTTP 402 (billing, payment method or Pro subscription required); no job was created and no compute was consumed. Continue using GitHub-hosted CI or local execution; do not repeatedly submit metered jobs until billing is explicitly available and a task budget is set.
