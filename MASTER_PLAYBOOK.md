@@ -271,3 +271,18 @@ GitHub-hosted runners are ephemeral: each job receives a fresh VM and the machin
 
 ### Current execution boundary
 The repository already has a public-repo quality workflow on `ubuntu-latest`, a scheduled collector workflow and a Roblox build workflow. A push to the default branch triggers the quality workflow. A successful run must be observed before reporting the hosted checks as passing. The GitHub Actions VM can execute deterministic project work now; it cannot make authenticated OpenAI calls until the owner configures a valid secret.
+
+
+## 2026-12-31 implementation update: first OpenAI runner
+
+A first bounded Responses API runner has been prepared on branch `feat/openai-overnight-runner`.
+
+- Uses the OpenAI Python SDK and Responses API function-call loop.
+- Tool allowlist: bounded repository file reads, validated text-only patch application, three fixed checks, and bounded git diff inspection.
+- Rejects path traversal, symlinks, binary patches, deletions, renames, credential-like paths, and modifications to CI/dependency policy.
+- Requires a clean checkout; does not expose arbitrary shell, network access, package installation, credential reads, deploy, publish, commit, or merge.
+- Manual GitHub Actions workflow reads `OPENAI_API_KEY` from repository Actions secrets and uploads proposed patch/status artifacts for review.
+- Limits: six turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, 30-minute job timeout. Token ceilings are not a USD spend cap.
+- Eight local safety tests passed during initial implementation; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
+
+Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
