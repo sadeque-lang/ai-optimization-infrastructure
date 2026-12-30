@@ -48,7 +48,7 @@ def domain_blocked(url: str, blocked: list[str]) -> bool:
     return any(host==d.lower() or host.endswith("."+d.lower()) for d in blocked)
 
 def request(url: str, token: str|None=None, timeout: int=20) -> bytes:
-    headers={"User-Agent":"AI-Optimization-Research-Collector/3.1","Accept":"application/atom+xml, application/rss+xml, application/json"}
+    headers={"User-Agent":"AI-Optimization-Research-Collector/3.2","Accept":"application/atom+xml, application/rss+xml, application/json"}
     if token: headers["Authorization"]="Bearer "+token
     last=None
     for attempt in range(3):
@@ -134,7 +134,7 @@ def collect(cfg, token=None):
     return found
 
 def main(argv=None):
-    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None)
+    p=argparse.ArgumentParser(); p.add_argument("--config",default="config.json"); p.add_argument("--dry-run",action="store_true"); p.add_argument("--min-tier",type=int,choices=(1,2,3),default=None); p.add_argument("--version",action="version",version="aiopt-collect 3.2.0")
     a=p.parse_args(argv); cfg=json.loads(Path(a.config).read_text(encoding="utf-8")); items=collect(cfg,os.getenv("GITHUB_TOKEN"))
     if a.dry_run:
         print(f"Dry run: discovered {len(items)}; no files modified"); return 0
