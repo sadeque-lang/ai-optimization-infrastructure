@@ -14,7 +14,10 @@ A modular workspace for evidence-aware AI optimization, research collection, and
 - [Research register](docs/RESEARCH_REGISTER.md): official platform docs separated from secondary market data.
 - [Roblox starter template](templates/roblox/README.md): pinned Rojo/Wally/Lune scaffold.
 - [Agent instructions](AGENTS.md): safe, reviewable repository operating rules.
-- [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.\n- [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
+- [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.
+- [Benchmark suite](benchmarks/README.md): repeatable model and agent evaluations with Python, Roblox and Steam task contracts.
+- [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md): private evaluation registry and model discovery.
+- [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
 
 ## Quick start (Python collector)
 Requires Python 3.10+.
