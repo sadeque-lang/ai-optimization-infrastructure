@@ -58,3 +58,14 @@ P0: pinned toolchain, repo template, lint/type/test/build CI, secret scanning.
 P1: smoke tests, save/load, deterministic replay, multiplayer disconnect/reconnect, playtest feedback intake.
 P2: asset validation, performance budgets, release candidate packaging.
 Never auto-publish production builds.
+
+### Steam Playtest and relay networking
+Steam Playtest uses a separate child App ID associated with the main game. It allows gated external testing without mixing the playtest app's review/wishlist signals with the main app. Use it for controlled sessions and capacity-managed playtests.
+
+Steam lobbies provide discovery, grouping and invites, while gameplay packets use a separate networking API or dedicated server. Evaluate SteamNetworkingMessages / SteamNetworkingSockets and Steam Datagram Relay for P2P or dedicated-server transport. Relay can hide player/server IP addresses and sometimes improve routing. Avoid the older deprecated ISteamNetworking API for new work.
+
+References:
+- https://partner.steamgames.com/doc/features/playtest
+- https://partner.steamgames.com/doc/features/multiplayer/networking
+- https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay
+
