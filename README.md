@@ -23,7 +23,7 @@ python -m unittest discover -s tests -v
 aiopt-collect --config config.json --dry-run
 ```
 
-The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication and atomic CSV export. GitHub authentication is optional via GITHUB_TOKEN. YouTube and Instagram adapters are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
+The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication, atomic CSV export and Markdown digests. GitHub authentication is optional via GITHUB_TOKEN. YouTube and Instagram adapters are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
 
 ## Game development
 - Roblox: Studio MCP + partially managed Rojo/Git workflow. See the starter template and game workflow docs.
