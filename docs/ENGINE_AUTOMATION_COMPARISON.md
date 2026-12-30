@@ -23,3 +23,11 @@ Choose the engine that makes iteration and multiplayer reliability easiest for t
 - GameCI Unity license activation: https://game.ci/docs/github/activation/
 - Roblox Studio MCP: https://create.roblox.com/docs/studio/mcp
 - Roblox Rojo: https://create.roblox.com/docs/projects/rojo
+
+
+## Steam platform note
+Steamworks is not an engine. For co-op, use Steam Playtest (separate child App ID) to gate external tests; use Steam lobbies for grouping/invites and select a separate gameplay transport. Evaluate SteamNetworkingMessages / SteamNetworkingSockets and Steam Datagram Relay for peer or dedicated-server traffic. The older ISteamNetworking API is deprecated.
+
+- https://partner.steamgames.com/doc/features/playtest
+- https://partner.steamgames.com/doc/features/multiplayer/networking
+- https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay
