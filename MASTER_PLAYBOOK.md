@@ -73,3 +73,31 @@ Secondary market research (not audited primary sales data):
 
 ## Guardrails
 No secrets in Git. No automatic game publishing, SteamPipe uploads, account permission changes, destructive repo actions, paid cloud spend or public release without explicit approval. Keep original source data intact and annotate corrections rather than silently rewriting history.
+
+
+## 2026-12-31 research addendum: direct editor automation and multiplayer validation
+
+### Roblox Studio AI automation
+Roblox Studio includes a local MCP server that can let connected AI clients inspect the DataModel, read/search scripts, apply multi-edits, run Luau and test in Play mode. This is the highest-leverage automation bridge for editor tasks, but it can modify any place the connected Studio session can open. Connect only trusted clients, keep source control as the recovery point, work in a development place, and review diffs before publishing. Roblox Studio Assistant can also create/modify objects and scripts and insert Creator Store assets; generated or inserted assets still need licensing, security and quality review.
+
+References:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp
+- AI on Roblox: https://create.roblox.com/docs/ai/accelerated-workflows
+- Assistant for Studio: https://create.roblox.com/docs/assistant/guide
+
+### Roblox networking and security
+Use RemoteEvents for one-way messages, RemoteFunctions only when a synchronous response is genuinely required, and UnreliableRemoteEvents for frequent non-critical state where ordering/reliability can be traded for performance. Validate all client-originated data server-side; clients can fabricate arguments, spam remotes and manipulate local state. Evaluate Roblox server-authority/prediction features for movement-heavy games rather than implementing naïve server-only input response.
+
+References:
+- Remote events: https://create.roblox.com/docs/scripting/events/remote
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- Server authority: https://create.roblox.com/docs/projects/server-authority
+
+### Steam playtest and session architecture
+Steam lobbies provide discovery, grouping, metadata and invite flows; they do not themselves provide gameplay packet transport. Select Steam Networking, engine networking or dedicated servers separately based on party size, persistence, latency and cheat-resistance requirements. Steam Playtest uses a separate child app and can gate tester access without mixing test feedback with the main game's review/wishlist flow. Friend Invites are an experimental Playtest feature; enable only if server capacity can handle compounding invitations.
+
+References:
+- Steam Playtest: https://partner.steamgames.com/doc/features/playtest
+- Steam Matchmaking & Lobbies: https://partner.steamgames.com/doc/features/multiplayer/matchmaking
+- Steam Networking: https://partner.steamgames.com/doc/features/multiplayer/networking
+- Steam multiplayer overview: https://partner.steamgames.com/doc/features/multiplayer
