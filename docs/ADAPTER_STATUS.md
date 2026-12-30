@@ -17,7 +17,7 @@ Evidence tiers and scores are lexical discovery heuristics, not source verificat
 Do not bypass paywalls, logins, robots restrictions, platform controls, or terms. Prefer official APIs and public RSS/Atom endpoints. Never commit cookies or tokens. Use GitHub Actions secrets for optional GITHUB_TOKEN.
 
 ## Next
-1. Add mocked integration tests for arXiv and GitHub adapters.
+1. Add opt-in live smoke tests (separate from PR CI) with conservative request limits.
 2. Apply GitHub star/activity lanes and rate-limit-aware pacing.
 3. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
 4. Add canonical-source resolution for syndication.
