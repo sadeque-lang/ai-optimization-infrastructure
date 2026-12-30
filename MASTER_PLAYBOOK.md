@@ -283,6 +283,6 @@ A first bounded Responses API runner has been prepared on branch `feat/openai-ov
 - Requires a clean checkout; does not expose arbitrary shell, network access, package installation, credential reads, deploy, publish, commit, or merge.
 - Manual GitHub Actions workflow reads `OPENAI_API_KEY` from repository Actions secrets and uploads proposed patch/status artifacts for review.
 - Limits: six turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, 30-minute job timeout. Token ceilings are not a USD spend cap.
-- Eight local safety tests passed during initial implementation; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
+- Seven focused safety tests are included; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
 
 Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
