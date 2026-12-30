@@ -104,10 +104,13 @@ def export_csv(conn,path: Path):
 
 def collect(cfg, token=None):
     found=[]
+    network=cfg.get("network",{})
+    timeout=float(network.get("timeout_seconds",10))
+    retries=int(network.get("max_retries",2))
     blogs=cfg.get("blogs",{})
     for feed in blogs.get("feeds",[]) if blogs.get("enabled") else []:
         try:
-            found.extend(parse_feed(request(feed["url"]),feed["name"],feed.get("batch","Batch 5"),
+            found.extend(parse_feed(request(feed["url"],timeout=timeout,retries=retries),feed["name"],feed.get("batch","Batch 5"),
                                     blogs.get("max_posts_per_feed")))
         except Exception as e: logging.warning("Feed %s failed: %s",feed.get("name"),e)
     arxiv=cfg.get("arxiv",{})
@@ -115,7 +118,7 @@ def collect(cfg, token=None):
         for batch,queries in arxiv.get("queries_by_batch",{}).items():
             for query in queries:
                 params=urllib.parse.urlencode({"search_query":query,"start":0,"max_results":arxiv.get("max_results_per_query",8)})
-                try: found.extend(parse_feed(request("https://export.arxiv.org/api/query?"+params),"arXiv",batch))
+                try: found.extend(parse_feed(request("https://export.arxiv.org/api/query?"+params,timeout=timeout,retries=retries),"arXiv",batch))
                 except Exception as e: logging.warning("arXiv query failed (%s): %s",batch,e)
                 time.sleep(float(arxiv.get("request_delay_seconds",1)))
     github=cfg.get("github",{})
@@ -124,7 +127,7 @@ def collect(cfg, token=None):
             for query in queries:
                 params=urllib.parse.urlencode({"q":query,"sort":"updated","order":"desc","per_page":github.get("per_query_limit",8)})
                 try:
-                    payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token))
+                    payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token,timeout=timeout,retries=retries))
                     for repo in payload.get("items",[]):
                         url=normalize_url(repo.get("html_url",""))
                         found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
