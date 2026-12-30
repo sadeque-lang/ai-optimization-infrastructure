@@ -1,0 +1,24 @@
+# Roblox Starter Template
+
+Minimal Rojo-first scaffold for Roblox Studio + Luau. It intentionally contains no game-specific mechanics or secrets.
+
+## Toolchain
+Install Rokit using the official instructions, then run:
+
+```sh
+rokit install
+rojo build -o build/RobloxStarter.rbxl
+rojo serve
+```
+
+Open the resulting place in Studio and connect the Rojo plugin to the running server. The versions in rokit.toml are explicit pins; update them intentionally and test before merging.
+
+## Recommended workflow
+1. Keep source scripts/configuration in Git; keep large place assets in Studio/Team Create until the project needs fully managed Rojo.
+2. Use a development place and create a Git checkpoint before AI/MCP edits.
+3. Ask agents to inspect before editing; keep patches small and run a Studio playtest.
+4. Export/sync to Git, inspect diffs, run tests and have a human verify multiplayer behavior.
+5. Publish only from a protected release process with approval.
+
+## Security
+Server owns currency, inventory, rewards, damage and progression. Validate every remote payload's schema, bounds, ownership, distance, cooldown and legal state transition. Do not put Roblox cookies or Open Cloud secrets in source files.
