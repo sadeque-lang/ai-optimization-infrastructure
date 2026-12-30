@@ -2,28 +2,18 @@
 
 | Topic | Source | Classification | Notes |
 |---|---|---|---|
-| Rojo filesystem workflow | https://create.roblox.com/docs/projects/rojo | Official | Community tool, not maintained by Roblox |
-| File-based workflow choices | https://create.roblox.com/docs/projects/file-based-workflows | Official | Studio-native, partially managed, fully managed |
-| Fully managed Rojo | https://create.roblox.com/docs/projects/rojo/fully-managed | Official | Git source of truth for code/assets/level layout |
-| Third-party tools | https://create.roblox.com/docs/projects/external-tools | Official | Rojo, Rokit, Wally and sync considerations |
-| Developer onboarding | https://create.roblox.com/docs/onboarding/developers | Official | External editor and Studio MCP overview |
-| Foreman | https://github.com/Roblox/foreman | Source repository | Toolchain manager alternative to evaluate |
-| Steam Remote Play | https://partner.steamgames.com/doc/features/remoteplay | Official | Remote Play Together streams host local multiplayer |
-| GameCI | https://game.ci/docs/github/getting-started/ | Project documentation | Unity CI; license activation and runner requirements apply |
-| Friendslop market report | https://analytics.solarsuit.games/posts/friendslop-virality-to-sales | Secondary, 2026-10-28 | Market dataset and methodology require scrutiny |
-| Friendslop saturation analysis | https://howtomarketagame.com/2026/07/30/is-friendslop-saturated/ | Secondary, 2026-07-30 | Analyst interpretation, not guaranteed demand |
-| AppMagic category analysis | https://appmagic.rocks/blog/friendslop-steam-games-2025 | Secondary | Third-party estimates, not audited Steam sales |
+| Roblox Studio MCP | https://create.roblox.com/docs/studio/mcp | Official | Local stdio MCP; scripts, DataModel, asset tools, playtests, multiple Studio instances. Broad edit reach: trust boundary matters. |
+| AI on Roblox | https://create.roblox.com/docs/ai/accelerated-workflows | Official | AI-assisted build workflow and Studio MCP setup. |
+| Rojo | https://create.roblox.com/docs/projects/rojo | Official | Community-maintained file-first sync/build tool; partial/fully managed modes and Rokit pinning. |
+| Steam lobbies | https://partner.steamgames.com/doc/features/multiplayer/matchmaking | Official | Lobby discovery/grouping; actual game session networking remains a separate design choice. |
+| Steam Remote Play | https://partner.steamgames.com/doc/features/remoteplay | Official | Invited friends can join host local multiplayer through streaming; host owns/installs game. |
+| Newzoo 2026 market report | https://newzoo.com/articles/games-market-2026-trends | Secondary market data | Dec 8, 2026; 24-title friendslop basket, 6 Western markets for revenue and 37 markets for MAU. Basket is hit-concentrated. |
+| Solarsuit friendslop analysis | https://analytics.solarsuit.games/posts/friendslop-virality-to-sales | Secondary market data | Oct 28, 2026 Steam database snapshot; custom tag/manual description cohort, small subgroup caveats, virality inferred indirectly. |
+| How To Market A Game | https://howtomarketagame.com/2026/07/30/is-friendslop-saturated/ | Secondary analysis | Co-op concurrency trend for a selected set of titles; do not treat as sales data. |
+| GameCI | https://game.ci/docs/github/getting-started/ | Project documentation | Unity CI; check licensing and runner constraints. |
 
-Do not label a source verified until opened and its claims checked. Separate official capability statements from secondary market estimates and anecdotal observations.
-
-
-| Studio MCP server | https://create.roblox.com/docs/studio/mcp | Official | AI client can inspect/edit scripts and test an open Studio session; trust boundary is broad |
-| AI on Roblox | https://create.roblox.com/docs/ai/accelerated-workflows | Official | End-to-end AI workflow overview |
-| Assistant for Studio | https://create.roblox.com/docs/assistant/guide | Official | Can create/modify objects and insert Creator Store assets |
-| Remote events and callbacks | https://create.roblox.com/docs/scripting/events/remote | Official | RemoteEvents, RemoteFunctions and UnreliableRemoteEvents trade-offs |
-| Roblox security tactics | https://create.roblox.com/docs/scripting/security/security-tactics | Official | Client data must be treated as untrusted |
-| Roblox server authority | https://create.roblox.com/docs/projects/server-authority | Official | Server source of truth with client prediction |
-| Steam Playtest | https://partner.steamgames.com/doc/features/playtest | Official | Separate child app for low-risk external testing |
-| Steam matchmaking and lobbies | https://partner.steamgames.com/doc/features/multiplayer/matchmaking | Official | Lobbies handle grouping/invites, not gameplay transport |
-| Steam Networking | https://partner.steamgames.com/doc/features/multiplayer/networking | Official | Peer networking/relay options |
-| Steam multiplayer overview | https://partner.steamgames.com/doc/features/multiplayer | Official | Decision points for P2P vs dedicated server |
+## Research hygiene
+- Distinguish official capability documentation from third-party market estimates.
+- Store retrieval date and methodology alongside numeric claims.
+- Do not use market estimates as a forecast for a new project.
+- Recheck tool versions before pinning; the platform documentation is rolling.
