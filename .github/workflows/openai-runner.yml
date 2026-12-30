@@ -1,0 +1,44 @@
+name: OpenAI bounded repository runner
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: One bounded repository task
+        required: true
+        type: string
+        default: "Review the Python collector and improve one concrete reliability issue with a regression test."
+permissions:
+  contents: read
+concurrency:
+  group: openai-runner-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  run-one-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[openai]'
+      - name: Run bounded OpenAI task
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-5-mini
+          TASK: ${{ inputs.task }}
+        run: python tools/openai_overnight_runner.py --task "$TASK"
+      - name: Save proposed changes
+        if: always()
+        run: |
+          git add -N .
+          git diff --no-ext-diff > openai-runner.patch
+          git status --short > openai-runner-status.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: openai-runner-review-${{ github.run_id }}
+          path: |
+            openai-runner.patch
+            openai-runner-status.txt
+          retention-days: 7
