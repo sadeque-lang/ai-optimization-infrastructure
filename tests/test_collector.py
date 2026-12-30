@@ -5,7 +5,7 @@ import json
 import sys
 from unittest.mock import patch
 from pathlib import Path
-from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,main,collect,write_digest
+from aiopt.collector import normalize_url,evidence,init_db,store_items,export_csv,HEADERS,domain_blocked,parse_feed,main,collect,write_digest,retry_delay,request
 
 class CollectorTests(unittest.TestCase):
     def test_url_tracking_and_legitimate_params(self):
@@ -15,6 +15,21 @@ class CollectorTests(unittest.TestCase):
     def test_evidence_is_heuristic(self):
         tier,score,signals=evidence("LLM benchmark","TTFT 120ms","https://arxiv.org/abs/1234")
         self.assertLessEqual(tier,2); self.assertGreater(score,0); self.assertIn("metric/benchmark phrase",signals)
+    def test_retry_delay_is_bounded_and_defensive(self):
+        self.assertEqual(retry_delay(0, "12"), 12)
+        self.assertEqual(retry_delay(0, "999"), 30)
+        self.assertEqual(retry_delay(0, "-9"), 0)
+        self.assertEqual(retry_delay(2, "not-a-number"), 4)
+        self.assertEqual(retry_delay(99, None), 30)
+
+    def test_request_rejects_invalid_retry_and_timeout_values(self):
+        with self.assertRaises(ValueError):
+            request("https://example.com", retries=0)
+        with self.assertRaises(ValueError):
+            request("https://example.com", retries=-1)
+        with self.assertRaises(ValueError):
+            request("https://example.com", timeout=0)
+
     def test_domain_boundary(self):
         self.assertTrue(domain_blocked("https://news.example.com/a",["example.com"]))
         self.assertFalse(domain_blocked("https://notexample.com/a",["example.com"]))
