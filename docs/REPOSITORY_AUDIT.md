@@ -74,3 +74,19 @@ P3: unified dashboard and notifications after reliable data contracts exist.
 ## Verification boundaries
 
 This audit inspects repository files, workflow definitions, branch metadata and recorded workflow statuses. It does not prove external service availability, model quality, game security, market forecasts, billing limits or successful hosted API execution. CI jobs observed queued/cancelled are not passing checks.
+
+## Connected service inventory
+
+| Service | Observed state | Operational boundary |
+|---|---|---|
+| GitHub | Connected; repository and branches accessible | Main currently unprotected; no branch rules changed. |
+| Hugging Face | Connected; account is not Pro | Prior HF Jobs attempt returned HTTP 402; no VM/job was created and no compute was consumed. |
+| Dropbox | Connected | No production data sync or archive automation verified. |
+| Notion | Connected; private control-center draft exists | No automatic sync pipeline verified. |
+| Slack | Connected; workspace channels visible | No notification messages or alert routing configured. |
+| Todoist | Connected; AI Optimization Infrastructure project/tasks created | Task tracking exists; no automated task sync verified. |
+| Vercel | Connected; Hobby team, no project | No dashboard or app deployed. |
+| Google Drive | Connector disabled by platform admin | Not available for current integration. |
+| OpenAI API | Not directly connected as a chat app; runner expects GitHub Actions secret | User reported secret creation, but secret value is not readable/verified. Previous pasted key must be considered compromised and revoked. |
+
+These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
