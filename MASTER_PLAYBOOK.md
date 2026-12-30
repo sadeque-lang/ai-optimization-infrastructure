@@ -156,3 +156,15 @@ References:
 
 ### Cost-efficient agent collaboration
 Use separate architect, researcher, implementer, test engineer, reviewer and integrator roles. Split by files and contracts, use isolated worktrees, keep long logs in files, use small models for bounded extraction/scaffolding after quality is measured, and reserve stronger models for architecture/security/review. The repository's agent workflow is a process definition; it does not provision or run external agents by itself. See docs/AGENT_WORKFLOW.md.
+
+
+## Release note: infrastructure 3.2.0 (2026-12-31)
+
+- Collector adapters: RSS/Atom, arXiv API and GitHub repository search.
+- Bounded network timeout/retry configuration; optional GitHub token is supplied from the workflow environment.
+- SQLite deduplication, atomic CSV export, nightly Markdown digest and optional rolling seven-day digest.
+- Dry-run, URL normalization, feed item caps and explicit heuristic-evidence labelling covered by unit tests.
+- Roblox template: pinned toolchain, Rojo project map, minimal server/client/shared Luau structure and build-artifact workflow.
+- GitHub workflows are configured and active: repository quality, Roblox template build and scheduled research collection. A successful hosted Actions run has not yet been confirmed in this session.
+- The 39 inherited sources are listed in data/source_verification_ledger.csv. All remain marked not independently audited until their live claims and methods are checked.
+
