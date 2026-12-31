@@ -1,44 +1,51 @@
-# OpenAI overnight runner
+# OpenAI bounded repository runner
 
-Status: merged. The first bounded hosted Responses API smoke succeeded on GPT-6 Luna using the GitHub Actions secret.
+Status: bounded prototype; the shared task contract and patch-scope enforcement are now integrated on the hardening branch. A full hosted coding-task run remains unverified.
 
-## GitHub Actions setup
+## Hosted workflow
 
-1. Add a repository Actions secret named `OPENAI_API_KEY`.
-2. Merge the implementation branch into the default branch.
-3. Open Actions → OpenAI bounded repository runner → Run workflow.
-4. Enter one bounded task. The default task reviews collector reliability.
-5. Inspect the uploaded `openai-runner-review-*` artifact. Changes are not automatically committed or merged.
+The GitHub Actions workflow is manual-only. It reads `OPENAI_API_KEY` from the repository Actions secret, uses `gpt-6-luna`, and uploads a patch/status artifact for review. It does not commit, push, merge, deploy, or publish changes.
 
-The workflow is manual-only, uses `gpt-6-luna`, has read-only GitHub token permissions and does not deploy. It uploads a patch and status file for review.
+The workflow's one-off API smoke successfully authenticated, invoked the allowlisted `read_file` tool, and uploaded an empty patch artifact. That smoke did not perform a coding task. Run the official workflow only with a bounded task and inspect the artifact before considering any change for a PR.
 
-## Local setup
+## Shared task contract and boundaries
 
-```bash
-python -m pip install -e '.[openai]'
-# PowerShell: $env:OPENAI_API_KEY = '...'
-# macOS/Linux: export OPENAI_API_KEY='...'
-python tools/openai_overnight_runner.py --task 'Review collector retry behavior and add a regression test.'
-```
+The runner now creates and validates an `aiopt.automation.TaskSpec` before making an API request. The contract declares:
+- one task identifier derived from the task text;
+- the platform topic and explicit objective;
+- acceptance criteria for inspection, scope, safety, and verification;
+- the four allowed tools;
+- a write scope limited to `src/`, `tests/`, and `docs/`;
+- one attempt, a 30-minute task timeout declaration, and human review required.
 
-Never put the key in source files, prompts, task text, logs or chat. The runner reads it only from the process environment.
+Patch application rejects paths outside that write scope. Workflow files, dependency-policy files, sensitive files, binary patches, deletions, renames, mode changes, absolute/traversal paths, and symlinks are rejected. Reads of common credential files and key/certificate formats are blocked. The tool bridge does not expose arbitrary shell, network, environment access, package installation, deployment, publishing, commit, or merge operations.
 
-## Tool allowlist
-
-- `read_file(path)`: read bounded UTF-8 text inside the repository.
-- `apply_patch(unified_diff)`: validate and apply a small text-only unified diff.
-- `run_check(check_id)`: execute only `compile`, `tests` or `json-config` fixed checks.
-- `git_diff()`: return a bounded text diff.
-
-The runner rejects absolute/traversal paths, symlinks, binary patches, deletions, renames, credential-like files and changes to CI workflow/dependency policy. It requires a clean working tree. Subprocess commands are fixed and time-bounded. No arbitrary shell, network, package installation, credential reads, deployment, publishing, auto-commit or merge is exposed.
+The declared TaskSpec budget field is metadata, not an enforced USD spending cap. The runner has token and call ceilings, but actual cost must still be monitored in API usage/billing. Human approval remains a repository governance step: the runner only produces a review artifact.
 
 ## Execution limits
 
-The workflow caps each response at 1,500 output tokens, six model turns, 12 tool calls, 30,000 reported total tokens and 30 minutes per job. Token ceilings are not a guaranteed USD spend cap; monitor API billing and usage separately. The workflow is manual-only. No automatic schedule is enabled.
+- 6 model turns maximum.
+- 12 tool calls maximum.
+- 1,500 output tokens per model response.
+- 30,000 reported total tokens maximum.
+- OpenAI client timeout: 60 seconds, one retry.
+- Fixed check subprocess timeout: 180 seconds.
+- GitHub Actions job timeout: 30 minutes.
 
-## Verification and status
+These are workload ceilings, not a guaranteed USD budget cap.
 
-Seven focused safety tests pass for path handling, patch validation and fixed-check allowlisting. One hosted smoke run successfully authenticated with GPT-6 Luna, invoked the allowlisted read_file tool, returned a two-bullet summary and uploaded an artifact with an empty patch. The test made no repository edits. The official manual workflow remains manual-only and has not been directly dispatched; the smoke validates the runner code and key/model/tool-call path, not long-running coding-task quality.
+## Fixed tool allowlist
+
+- `read_file(path)`: read bounded, non-sensitive UTF-8 repository files.
+- `apply_patch(unified_diff)`: validate and apply a text-only patch inside the task write scope.
+- `run_check(check_id)`: run only `compile`, `tests`, or `json-config`.
+- `git_diff()`: return the bounded current diff.
+
+The runner requires a clean checkout. Checks execute with a reduced environment that does not include the OpenAI API key.
+
+## Verification status
+
+The original implementation included seven focused safety tests. The hardening branch adds tests for sensitive-file read rejection, patch-scope enforcement, and sensitive patch rejection. Hosted CI must pass before merge. The first full coding-task execution through the official manual workflow remains pending; do not describe the runner as a proven autonomous coding system until a real patch, test results, and artifact have been independently reviewed.
 
 ## References
 
