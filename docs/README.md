@@ -5,7 +5,7 @@
 - **Research/data:** [Research register](research/RESEARCH_REGISTER.md), [Source audit](research/SOURCE_AUDIT_2026-12-31.md), [Adapter status](research/ADAPTER_STATUS.md), [Data catalog](research/DATA_CATALOG.md), [Ledger](../data/research/source_verification_ledger.csv).
 - **Automation:** [Research intelligence adapter](automation/RESEARCH_INTELLIGENCE_ADAPTER.md), [Agent workflow](automation/AGENT_WORKFLOW.md), [OpenAI runner](automation/OPENAI_OVERNIGHT_RUNNER.md), [Claude runner](automation/OVERNIGHT_RUNNER.md), [Hugging Face](automation/HUGGING_FACE_INTEGRATION.md).
 - **Computer Vision:** [CV workflow](computer-vision/COMPUTER_VISION_WORKFLOW.md).
-- **Game development:** [Overview](game-development/GAME_DEVELOPMENT_WORKFLOWS.md), [Roblox audit](game-development/ROBLOX_AUDIT.md), [Steam audit](game-development/STEAM_AUDIT.md), [Playtest metrics](game-development/PLAYTEST_METRICS.md), [Release checklist](game-development/GAME_RELEASE_CHECKLIST.md), [Engine comparison](game-development/ENGINE_AUTOMATION_COMPARISON.md).
+- **Game development:** [Roblox AI development and release guide](game-development/ROBLOX_AI_DEVELOPMENT_AND_RELEASE_GUIDE.md), [Overview](game-development/GAME_DEVELOPMENT_WORKFLOWS.md), [Roblox audit](game-development/ROBLOX_AUDIT.md), [Steam audit](game-development/STEAM_AUDIT.md), [Playtest metrics](game-development/PLAYTEST_METRICS.md), [Release checklist](game-development/GAME_RELEASE_CHECKLIST.md), [Engine comparison](game-development/ENGINE_AUTOMATION_COMPARISON.md).
 - **References:** [Trusted source register](references/TRUSTED_SOURCES.md).
 - **Workstreams:** branch map files in [workstreams](workstreams/).
 
