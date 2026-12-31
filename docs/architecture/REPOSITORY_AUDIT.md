@@ -4,7 +4,7 @@
 
 The repository is a governed, staged AI-automation foundation, not a fully autonomous production platform. Main has required CI and an active ruleset. The collector and collector-to-review artifact pipeline are implemented, the OpenAI runner has bounded tool and patch controls, and the public field guide has a production deployment. Important end-to-end behavior remains unverified: the first scheduled collector-to-review handoff, a complete hosted OpenAI coding task, measured Computer Vision baselines, and live Roblox/Steam integrations.
 
-**Current main snapshot after PR #34:** `53998798cfdca3e4e421bd114f0328a5a3182cbb`.
+**Current main snapshot after PR #37:** `6a10fb01adeab88743b1d7e078c39dc8402ab153`.
 
 ## Current verified state
 
@@ -20,7 +20,7 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 | Computer Vision | Research coverage and evaluation guidance exist. | No committed dataset/split, measured model baseline, FPS/p95 latency, memory or dropped-frame result is claimed. |
 | Roblox | Starter template and CI build path exist; security and release guidance is documented. | No live Studio, multiplayer, DataStore or production publishing integration is verified. |
 | Steam/co-op | Networking, playtest and release guidance exists. | No live Steamworks partner integration, App ID, SteamPipe or public release automation is configured. |
-| Production field guide | Vercel production deployment for main commit `956e72a53dd0c41fa93f0e3b0d40c4fe2625253e` reached READY and was assigned the stable alias https://ai-optimization-field-guide.vercel.app. | Subsequent main commits are repository/docs-only; no later website content change is claimed. A READY deployment record is not a browser-level accessibility or UX audit. |
+| Production field guide | PR #37 production deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` reached READY for main commit `6a10fb01adeab88743b1d7e078c39dc8402ab153` and stable alias https://ai-optimization-field-guide.vercel.app. | Portal includes local curated Q&A, architecture, workflow/deployment plans, research, development logs and searchable docs. READY metadata does not replace browser-level UX/accessibility verification. |
 
 ## Workflow-by-workflow audit
 
@@ -84,3 +84,8 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 ## Verification boundaries
 
 This audit is based on repository files, branch/ruleset metadata, and observed GitHub Actions/Vercel run records. It does not claim local full-suite execution, scheduled collector execution, first automatic review handoff, full hosted coding-task success, measured CV performance, live game integrations, or guaranteed API spend. An artifact existing is not the same as its content being reviewed; a workflow definition is not proof of a completed run; a deployment marked READY is not a browser-level UX audit.
+
+
+## Portal release update — 31 December 2026
+
+PR #37 redesigned and deployed the public site as a full Workflow engineering portal. Its static Q&A and search are local curated matching, not a live LLM service. The resource catalog adds 19 entries, ledger IDs 50–68. Main quality run [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) and production deployment run [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) passed; deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` is READY. Browser-level accessibility and interaction testing is still pending because the preview is protected and the available public web reader could not retrieve the production page.
