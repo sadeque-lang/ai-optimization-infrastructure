@@ -6,7 +6,7 @@ Last reviewed: 2026-12-31
 |---|---|---|
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
-| GitHub repository search | Implemented | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. |
+| GitHub repository search | Implemented; Batch 1 query corrected in PR | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. Historical 422 cause confirmed: old workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` used qualifier-only OR expressions in batches 2–5; replaying all four exact queries returned HTTP 422. Current main already splits those four batches. The exact Batch 1 outcome in the historical run is not verifiable from retained request logs; replay of the configured mixed OR form returns HTTP 422. This PR splits it into three independent queries and tests that no configured query uses qualifier-only OR syntax. |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
 | Instagram | Disabled / not implemented | No scraping or login automation. |
 | Google News RSS | Not implemented | Candidate future adapter; aggregator results require canonical-source resolution. |
@@ -48,3 +48,13 @@ Do not bypass paywalls, logins, robots restrictions, platform controls, or terms
 4. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
 5. Add canonical-source resolution for syndication.
 6. Evaluate YouTube only through an appropriate official/public API strategy.
+
+
+### GitHub query syntax regression
+
+The query `topic:ai-agents OR topic:langgraph OR "context engineering"` was rejected by GitHub with HTTP 422 because logical operators apply to text terms, not topic qualifiers. Batch 1 now runs `topic:ai-agents`, `topic:langgraph`, and `"context engineering"` independently. The change is guarded by `test_github_config_splits_qualifier_or_query`; rerun the collector to verify the whole adapter, since prior logs did not preserve all four 422 request bodies.
+
+
+### Confirmed historical GitHub 422 root cause
+
+The scheduled run's four warnings were Batch 2 (Inference & Local Serving), Batch 3 (Training, Kernels & RL), Batch 4 (AI Coding & MCP), and Batch 5 (RAG, Evals & LLMOps). The exact config at the run's older commit used OR between topic qualifiers in each batch. Replaying all four exact queries returns HTTP 422 with GitHub's validation message that logical operators apply to text, not qualifiers. Current main already separates those queries. The retained historical logs do not establish Batch 1's actual response. A replay of the configured mixed OR form returns HTTP 422, so this PR splits it into three individual queries. A new collector run remains necessary to validate the full current workflow.

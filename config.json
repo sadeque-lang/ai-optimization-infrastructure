@@ -95,7 +95,9 @@
     "per_query_limit": 8,
     "queries_by_batch": {
       "Batch 1: Agentic & Context": [
-        "topic:ai-agents OR topic:langgraph OR \"context engineering\""
+        "topic:ai-agents",
+        "topic:langgraph",
+        "\"context engineering\""
       ],
       "Batch 2: Inference & Local Serving": [
         "topic:vllm",

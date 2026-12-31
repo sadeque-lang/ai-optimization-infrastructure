@@ -105,6 +105,14 @@ class CollectorTests(unittest.TestCase):
             self.assertFalse((Path(tmp)/"db.sqlite").exists())
             self.assertFalse((Path(tmp)/"out.csv").exists())
 
+    def test_github_config_splits_qualifier_or_query(self):
+        config_path = Path(__file__).resolve().parents[1] / "config.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        queries = config["github"]["queries_by_batch"]["Batch 1: Agentic & Context"]
+        self.assertEqual(queries, ["topic:ai-agents", "topic:langgraph", '"context engineering"'])
+        all_queries = [query for batch in config["github"]["queries_by_batch"].values() for query in batch]
+        self.assertFalse(any(" OR " in query for query in all_queries))
+
     def test_arxiv_and_github_adapters_use_public_responses(self):
         atom = b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>LLM retrieval benchmark</title><link href="https://arxiv.org/abs/2601.00001"/><summary>Latency benchmark</summary></entry></feed>'
         github = json.dumps({"items": [{"full_name": "example/llm-agent", "html_url": "https://github.com/example/llm-agent", "description": "LLM agent benchmark"}]}).encode()
