@@ -166,3 +166,14 @@ explicit human approval.
 - [ ] Human approval recorded for high-impact actions.
 - [ ] Rollback and post-release smoke plan exist.
 - [ ] Status documentation updated with run IDs and commit SHA.
+
+
+## Bounded subagents and token efficiency
+
+Use the supervisor-plus-specialists pattern defined in [Bounded Subagents and Token-Efficient Orchestration](BOUNDED_SUBAGENTS_AND_TOKEN_EFFICIENCY.md). The supervisor owns the task contract, state, budgets, and final decision; children receive only scoped context and permissions. Start with one agent and delegate only independent tasks. Initial concurrency ceiling is three, with no recursive spawning.
+
+Token efficiency is achieved through deterministic preprocessing, selective file/line retrieval, artifact references instead of raw tool dumps, canonical-URL deduplication, compact typed handoffs, phase summaries, stable prompt/tool prefixes for cache reuse, and routing routine tasks to cheaper models. Preserve provenance, uncertainty, safety constraints, and test failures; never compress these away.
+
+Every child task must specify acceptance criteria, allowed paths/tools, forbidden actions, budget, deadline, and required artifacts. Children cannot expand their own scope or budget. Use isolated branches/worktrees for code, separate implementation from verification, and retain human approval for merge, production publishing, destructive actions, paid compute, and permission changes.
+
+Measure baseline versus delegated runs for task quality, total/cached tokens, cost, latency, tool calls, retries, duplicate work, and escaped defects. Delegation is retained only when quality does not regress and measured savings justify coordination overhead. This policy is a documented rollout target; it does not claim subagent runtime integration is already deployed.
