@@ -46,12 +46,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           existing_branch="$(gh pr list --state open --base main --limit 1000 --json headRefName --jq '.[] | select(.headRefName | startswith("automation/context-compaction-")) | .headRefName' | head -n 1)"
-          if [[ -z "$existing_branch" ]]; then
-            existing_branch="$(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*' | head -n 1 | awk '{sub("refs/heads/","",$2); print $2}')"
-          fi
           if [[ -n "$existing_branch" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Open context proposal exists on $existing_branch; waiting for review before creating another."
+            exit 0
+          fi
+          matching_branch=""
+          while IFS= read -r candidate; do
+            [[ -n "$candidate" ]] || continue
+            if git fetch --no-tags --depth=1 origin "refs/heads/$candidate" >/dev/null 2>&1 && \
+              git show FETCH_HEAD:AI_Optimization_Infrastructure_Unified_Master.md 2>/dev/null | \
+              grep -Fq "**Source revision:** \`$GITHUB_SHA\`"; then
+              matching_branch="$candidate"
+              break
+            fi
+          done < <(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*' | awk '{sub("refs/heads/","",$2); print $2}')
+          if [[ -n "$matching_branch" ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A compaction branch already exists for source revision $GITHUB_SHA: $matching_branch"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
