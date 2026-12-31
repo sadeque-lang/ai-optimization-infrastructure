@@ -104,10 +104,10 @@ The scheduled workflow is configured for `20:00 UTC` daily (02:00 Asia/Dhaka). I
 ### 4.3 Claude CLI task queue
 **File:** `tools/overnight_runner.py`.
 
-This is a local-machine runner, not a hosted persistent VM. It requires a machine with Claude Code CLI installed and authenticated, a task queue, and a user-controlled process lifetime. The documented limits and budget cap are in [Overnight runner](OVERNIGHT_RUNNER.md). It must not be described as running after the current ChatGPT session ends.
+This is a local-machine runner, not a hosted persistent VM. It requires a machine with Claude Code CLI installed and authenticated, a task queue, and a user-controlled process lifetime. The documented limits and budget cap are in [Overnight runner](../automation/OVERNIGHT_RUNNER.md). It must not be described as running after the current ChatGPT session ends.
 
 ### 4.4 Computer Vision research and benchmarking
-**File:** [Computer Vision workflow](COMPUTER_VISION_WORKFLOW.md).
+**File:** [Computer Vision workflow](../computer-vision/COMPUTER_VISION_WORKFLOW.md).
 
 Coverage includes classification, detection, segmentation, pose/gesture, tracking, OCR, depth, VLMs and real-time camera pipelines. Candidate stack includes PyTorch, torchvision, OpenCV, timm, Transformers, RF-DETR, MediaPipe, supervision and FiftyOne. Inclusion in the roster does not mean dependencies are installed or model benchmarks have been run.
 
@@ -145,7 +145,7 @@ Runs on push, pull request and manual dispatch. It compiles Python, runs unittes
 | `benchmarks/` | Task contracts and benchmark result templates | Version-controlled test definitions |
 | `build/RobloxStarter.rbxl` | Built Roblox template | CI artifact, not a production publish |
 
-See [Data catalog](DATA_CATALOG.md) for field definitions and handling.
+See [Data catalog](../research/DATA_CATALOG.md) for field definitions and handling.
 
 ## 6. Branch and review model
 
@@ -182,16 +182,16 @@ Before promoting a claim:
 ## 9. Related documentation
 
 - [Repository audit](REPOSITORY_AUDIT.md)
-- [Master playbook](../MASTER_PLAYBOOK.md)
-- [Agent workflow](AGENT_WORKFLOW.md)
-- [Adapter status](ADAPTER_STATUS.md)
-- [Research register](RESEARCH_REGISTER.md)
-- [Hugging Face integration](HUGGING_FACE_INTEGRATION.md)
-- [OpenAI runner](OPENAI_OVERNIGHT_RUNNER.md)
-- [Claude runner](OVERNIGHT_RUNNER.md)
-- [Computer Vision](COMPUTER_VISION_WORKFLOW.md)
-- [Game development](GAME_DEVELOPMENT_WORKFLOWS.md)
-- [Playtest metrics](PLAYTEST_METRICS.md)
-- [Game release checklist](GAME_RELEASE_CHECKLIST.md)
+- [Master playbook](MASTER_PLAYBOOK.md)
+- [Agent workflow](../automation/AGENT_WORKFLOW.md)
+- [Adapter status](../research/ADAPTER_STATUS.md)
+- [Research register](../research/RESEARCH_REGISTER.md)
+- [Hugging Face integration](../automation/HUGGING_FACE_INTEGRATION.md)
+- [OpenAI runner](../automation/OPENAI_OVERNIGHT_RUNNER.md)
+- [Claude runner](../automation/OVERNIGHT_RUNNER.md)
+- [Computer Vision](../computer-vision/COMPUTER_VISION_WORKFLOW.md)
+- [Game development](../game-development/GAME_DEVELOPMENT_WORKFLOWS.md)
+- [Playtest metrics](../game-development/PLAYTEST_METRICS.md)
+- [Game release checklist](../game-development/GAME_RELEASE_CHECKLIST.md)
 - [Branch strategy](BRANCH_STRATEGY.md)
-- [Source verification ledger](../data/source_verification_ledger.csv)
+- [Source verification ledger](../../data/research/source_verification_ledger.csv)
