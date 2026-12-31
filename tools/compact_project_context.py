@@ -242,7 +242,6 @@ def update(root: Path, keep: int = 5, now: datetime | None = None, commit_sha: s
     digest = digest_sources(root)
     backup_dir = root / "backups" / "master-context"
     backup_dir.mkdir(parents=True, exist_ok=True)
-    retention_changed = rotate_backups(backup_dir, keep)
     current = master_path.read_text(encoding="utf-8")
     original_backup = backup_dir / ORIGINAL_BACKUP_NAME
     if not original_backup.exists():
@@ -256,6 +255,7 @@ def update(root: Path, keep: int = 5, now: datetime | None = None, commit_sha: s
             )
         else:
             original_backup.write_text(current, encoding="utf-8")
+    retention_changed = rotate_backups(backup_dir, keep)
     if previous_digest(current) == digest:
         return retention_changed
     instant = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
