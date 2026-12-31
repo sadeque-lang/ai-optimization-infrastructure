@@ -467,11 +467,3 @@ PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44)
 - Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
 
 This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
-
-
-### GitHub collector query 422 root-cause test — 31 December 2026
-
-- Directly replayed the Batch 1 GitHub search query through the connected GitHub search endpoint. The exact query `topic:ai-agents OR topic:langgraph OR "context engineering"` returned HTTP 422: “The search contains only logical operators (AND / OR / NOT) without any search terms. Logical operators only apply to text, not to qualifiers.”
-- Confirmed `topic:ai-agents`, `topic:langgraph`, and the free-text phrase `"context engineering"` each execute independently. Replaced the invalid combined query with those three separate queries.
-- Added a regression test to pin the config and prevent reintroducing the qualifier-only OR expression.
-- Recovered the exact collector config at old workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6`: batches 2–5 also used qualifier-only OR expressions. Replayed all four exact queries; each returned the same HTTP 422 validation error. These match the four batch names in the scheduled run log, so the historical four warnings are now explained. Current main already has those four batches split into separate queries. The remaining Batch 1 query returned zero results in replay; this PR splits it into three independent queries. A fresh full collector run is still required to prove current execution end to end.
