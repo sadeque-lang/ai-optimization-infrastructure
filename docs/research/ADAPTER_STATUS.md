@@ -26,7 +26,7 @@ Last reviewed: 2026-12-31
 
 - Manual workflow: `.github/workflows/research-review.yml`.
 - CLI: `tools/research_review_adapter.py`.
-- The workflow accepts a collector run ID, downloads its `research-snapshot-<run_id>` artifact, runs the adapter, and uploads a separate `research-review-<review_run_id>` artifact.
+- A successful main-branch collector run automatically triggers the workflow; a manual dispatch can replay any successful run with an unexpired snapshot artifact. The workflow downloads `research-snapshot-<run_id>`, runs the adapter, and uploads a separate `research-review-<review_run_id>` artifact.
 - Permissions are limited to `contents: read` and `actions: read`; no repository writes or model/API calls.
 - Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, a summary JSON, and a provenance manifest with source/output SHA-256 checksums.
 - Unit coverage is in `tests/test_research_review_cli.py`.
