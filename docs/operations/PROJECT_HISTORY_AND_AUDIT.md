@@ -182,7 +182,7 @@ This closes the specific root-directory, floating-CLI, and Node 20 action-runtim
 
 | Area | Evidence-backed status | Remaining risk / qualification |
 |---|---|---|
-| Main branch | Latest confirmed main commit at this audit update is `6fa27a87d5af4fc9b877e59041737ba9e13aae68`. | Main remains unprotected; review branch governance. |
+| Main branch | Latest confirmed main commit at this audit update is `1c53499a8114eda8c3c24cf49c9eef66e5282a7b`; the last code/test change is `6fa27a87d5af4fc9b877e59041737ba9e13aae68`, followed by documentation-only updates. | Main remains unprotected; review branch governance. |
 | Repository quality CI | Python compile, tests, JSON validation, website JS syntax, and website/data static tests passed on runs 52889718600, 52889823253, and 52889865093. The latest run executed 27 tests. | This does not test every external integration or browser interaction. |
 | Vercel deploy | Corrected and pinned-CLI/Node24-action production workflows succeeded on runs 52888969073, 52889509913, and 52889650531; latest deployment is READY at commit `0641e81`. | Test the public site anonymously and exercise every page/interaction. |
 | Vercel credential | Deployment workflow successfully linked, pulled settings, and deployed. | Secret value was not read or exposed; rotate if it was ever shared outside GitHub. |
