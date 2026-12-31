@@ -354,3 +354,8 @@ A follow-on branch, `feat/research-review-artifact-pipeline`, adds a reusable ma
 The workflow has read-only `contents` and `actions` permissions. It does not call an LLM, change collector data, write to the repository, publish claims, or automatically promote source trust. The first hosted end-to-end artifact handoff remains unverified until the workflow is run against a successful collector run and its output artifact is inspected.
 
 The current execution environment could not clone the public repository because DNS/network access was unavailable. Therefore local full-suite execution was not claimed; the pull request's GitHub Actions `python-tests` result is the authoritative code validation. Production deployment of the website is gated on PR merge and the Vercel workflow result.
+
+
+### Automatic collector-to-review trigger follow-up
+
+The follow-on branch `feat/automatic-research-review-trigger` extends the manual review handoff with a `workflow_run` trigger. A successful **Nightly research collection** run on `main` automatically launches the review bundle workflow; failed/cancelled collector runs are gated out. Manual dispatch remains available for replay. The workflow still downloads data as an inert SQLite artifact and uses read-only permissions. This follow-up is not yet merged or live until its PR checks and production deployment succeed.
