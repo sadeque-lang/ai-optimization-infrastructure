@@ -25,3 +25,8 @@ Open the resulting place in Studio and connect the Rojo plugin to the running se
 
 ## Security
 Server owns currency, inventory, rewards, damage and progression. Validate every remote payload's schema, bounds, ownership, distance, cooldown and legal state transition. Do not put Roblox cookies or Open Cloud secrets in source files.
+
+
+## Reproducible lint definitions
+
+Selene uses the committed `selene.toml` and `roblox.yml` with `roblox-std-source = "pinned"`. The pinned standard library is deliberately a minimal, reviewed subset of the generated Roblox definitions: it exposes the `game` global used by this starter and inherits Luau built-ins. Expand the local YAML as the template adopts additional Roblox APIs; do not fall back to a floating, auto-refreshed API definition in CI.
