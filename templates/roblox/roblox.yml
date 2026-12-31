@@ -1,0 +1,7 @@
+# Pinned minimal Roblox standard library for this starter template.
+# Keep the API surface explicit; extend it as the template uses more Roblox globals.
+base: luau
+name: roblox
+globals:
+  game:
+    any: true

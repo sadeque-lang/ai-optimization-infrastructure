@@ -18,3 +18,8 @@ Official Creator Hub docs reviewed: https://create.roblox.com/docs/studio/mcp ; 
 
 ## Not yet verified
 No live Studio session, place, DataStore, remote-event exploit test, live multiplayer session or production experience was audited. This is a documented platform/workflow review, not a game-specific security certification.
+
+
+## CI foundation added in PR
+
+The Roblox template quality workflow now pins StyLua 2.7.0 and Selene 0.33.0 alongside the existing Rokit toolchain, checks formatting and lint, runs a Lune test for deterministic server-owned round-state transitions, and builds the `.rbxl` artifact. This is a CI foundation only: no live Studio playtest, multiplayer, DataStore, exploit test or production publishing is claimed. Luau type analysis and secret scanning remain follow-up items until separately integrated and verified.
