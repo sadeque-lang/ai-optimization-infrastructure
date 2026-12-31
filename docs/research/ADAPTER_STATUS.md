@@ -6,7 +6,7 @@ Last reviewed: 2026-12-31
 |---|---|---|
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
-| GitHub repository search | Implemented | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. |
+| GitHub repository search | Implemented; Batch 1 query corrected in PR | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. The original Batch 1 qualifier-only OR expression returned HTTP 422; split into three independent queries and added a regression test. Other historical 422 batch warnings remain unverified until a fresh run. |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
 | Instagram | Disabled / not implemented | No scraping or login automation. |
 | Google News RSS | Not implemented | Candidate future adapter; aggregator results require canonical-source resolution. |
@@ -48,3 +48,8 @@ Do not bypass paywalls, logins, robots restrictions, platform controls, or terms
 4. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
 5. Add canonical-source resolution for syndication.
 6. Evaluate YouTube only through an appropriate official/public API strategy.
+
+
+### GitHub query syntax regression
+
+The query `topic:ai-agents OR topic:langgraph OR "context engineering"` was rejected by GitHub with HTTP 422 because logical operators apply to text terms, not topic qualifiers. Batch 1 now runs `topic:ai-agents`, `topic:langgraph`, and `"context engineering"` independently. The change is guarded by `test_github_config_splits_qualifier_or_query`; rerun the collector to verify the whole adapter, since prior logs did not preserve all four 422 request bodies.
