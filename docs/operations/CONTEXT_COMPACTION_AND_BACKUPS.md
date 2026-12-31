@@ -33,7 +33,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 
 ## Acceptance checks
 
-- Unit tests verify idempotency, archival of the original full file, fail-closed behavior for missing source docs, and five-file backup rotation.
+- Unit tests verify idempotency, archival of the original full file, fail-closed behavior for missing source docs, and five rolling compact backups plus a permanent original-full-master backup.
 - The first hosted run must create a reviewable PR and a backup.
 - The next run with unchanged sources must produce no PR.
 - After merge, confirm the live portal and the repository master link still work.
@@ -42,7 +42,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 
 ## Editing policy
 
-The root unified master file is generated output after the first hosted compaction. Update the detailed source documents (architecture bundle, project history, repository audit, roadmap and domain workstreams) instead of hand-editing the compact file. Each compaction archives the prior full file first. Restore a previous version from backups through a normal PR if needed.
+The root unified master file is generated output after the first hosted compaction. Update the detailed source documents (architecture bundle, project history, repository audit, roadmap and domain workstreams) instead of hand-editing the compact file. Each compaction archives the prior compact snapshot; the original full master remains in its permanent backup file. Restore a previous version from backups through a normal PR if needed.
 
 
 ## Current hosted verification — 1 January 2027
