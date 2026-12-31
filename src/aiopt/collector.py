@@ -100,8 +100,8 @@ def parse_feed(data: bytes, name: str, batch: str, limit: int|None=None) -> list
         # RSS publishers sometimes emit bare ampersands or illegal XML control bytes.
         # Repair only those well-known lexical errors; structural XML errors still fail.
         text = data.decode("utf-8-sig", errors="replace")
-        text = re.sub(r"[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]", "", text)
-        text = re.sub(r"&(?!#(?:\\d+|x[0-9a-fA-F]+);|amp;|lt;|gt;|quot;|apos;)", "&amp;", text)
+        text = "".join(ch for ch in text if ord(ch) >= 0x20 or ch in "\t\n\r")
+        text = re.sub(r"&(?!#\d+;|#x[0-9a-fA-F]+;|amp;|lt;|gt;|quot;|apos;)", "&amp;", text)
         root = ET.fromstring(text)
         logging.warning("Feed %s contained malformed XML entities/control bytes; sanitized before parsing", name)
     out=[]
