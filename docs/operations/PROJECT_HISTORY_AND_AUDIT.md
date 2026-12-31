@@ -504,3 +504,11 @@ This release publishes documentation and portal updates. It does **not** install
 - Opened [PR #52](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/52) for mocked OpenAI Responses API integration tests. The tests exercise bounded read/patch/test/review flow and prove a patch after tests invalidates the test pass. Repository quality run [53012911302](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53012911302) completed Python tests, JSON, website JavaScript and portal validation successfully; the workflow-run wrapper still reported the job as in progress at the last check. This is mocked integration evidence, not a live API coding task.
 - PR #46–#49 remain open and unmerged. No new changes are live on the production site. Human approval remains required for all merges/releases.
 - The connected GitHub controls available during this work did not expose a manual workflow-dispatch action. The first real hosted OpenAI coding task and first hosted topic-research collection/review handoff remain outstanding.
+
+
+### Computer Vision dataset review — 31 December 2026
+
+- Added public dataset candidates to the CV evaluation guide: HaGRID/HaGRIDv2 for static gestures, Qualcomm Jester for dynamic video gestures, and an EgoHands derivative for hand localization only.
+- HaGRIDv2's official repository reports 1,086,158 FullHD images, 33 gesture classes, 1.5 TB, and a 76/9/15 split by subject `user_id`; a 512px variant is listed at 119.4 GB. The repository describes its license as a variant of CC BY-SA 4.0 and links a specific license PDF. Exact terms remain to be reviewed before download or commercial use.
+- Qualcomm states Jester is for research use; it is not selected as the default for a potentially commercial app. EgoHands is not a gesture-classification dataset.
+- No dataset has been downloaded, no compute/storage has been purchased, and no model benchmark has been run. HaGRID is only the preferred candidate pending license review, class selection and storage approval.
