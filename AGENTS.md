@@ -2,7 +2,7 @@
 
 ## Read first
 - Read the master playbook at docs/architecture/MASTER_PLAYBOOK.md and the relevant workstream guide before changing architecture or behavior.
-- Use canonical documentation under docs/domain/. Root-level moved-document files are compatibility pointers; do not edit them as the source of truth.
+- Use canonical documentation under docs/ by workstream. Root-level and legacy moved-document files are compatibility pointers; do not edit them as the source of truth.\n- For Blood-language work, read docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md and the exact upstream release's AGENTS.md and skills/blood/SKILL.md; do not treat pre-alpha ownership checking as a complete security boundary.
 - Check current issues, pull requests and CI before duplicating work.
 
 ## Engineering workflow

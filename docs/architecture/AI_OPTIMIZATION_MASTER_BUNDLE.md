@@ -95,7 +95,7 @@ Use the current tested collector and artifact workflow. Port additional features
 ## Research source catalogue and claim hygiene
 
 The original bundle's 39 source rows have been migrated into the repository's claim-level ledger, then expanded with Roblox, Steam and Computer Vision sources:
-- [Source verification ledger](../../data/research/source_verification_ledger.csv) — 85 entries at this snapshot.
+- [Source verification ledger](../../data/research/source_verification_ledger.csv) — 83 entries at this snapshot.
 - [Trusted source registry](../../data/research/trusted_source_registry.csv) — publisher trust class and scope.
 - [Research register](RESEARCH_REGISTER.md) — topic-oriented index.
 - [Source audit](SOURCE_AUDIT_2026-12-31.md) — first-pass verification and corrections.
@@ -191,3 +191,8 @@ Scheduled collector run [52835436007](https://github.com/sadeque-lang/ai-optimiz
 The job's final legacy commit/push step failed because the run used older workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` and `main` had advanced to `84b19953e6a6e0fccaa7a24b8c607ffee1d7ea31`; GitHub rejected the non-fast-forward push. Current `main` workflow is artifact-only with read-only contents permission. Do not add a force-push workaround. This is one successful collection/artifact attempt but not a clean job success or proof of recurring reliability.
 
 OpenAI evidence: hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` tool call. A full coding task, reviewed patch, and acceptance evidence remain outstanding.
+
+
+## Blood language evaluation
+
+Blood is tracked as an experimental systems-language candidate, not a replacement for the current Python/JavaScript/Luau stack. Its upstream project documents native/WebAssembly compilation, incremental checks, service-injected tests, property-based tests, finite-state model checking and structured concurrency. The upstream README labels it early pre-alpha, warns of known ownership-checker gaps and says outside pull requests are not accepted. No compiler/toolchain or dependency has been installed and no Blood code has been executed. See [the Blood integration assessment](BLOOD_LANGUAGE_INTEGRATION.md) for version pinning, license, security, benchmark and adoption gates.

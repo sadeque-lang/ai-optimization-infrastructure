@@ -62,7 +62,7 @@ The collector creates a URL deduplication table and stores canonical URL hash, U
 
 ## 3. Source verification ledger
 
-Path: `data/source_verification_ledger.csv`.
+Path: `data/research/source_verification_ledger.csv` (canonical current ledger; the former root-level CSV is a superseded historical copy in Git).
 
 Declared target schema:
 `id,title,url,source_bundle_claimed_verified,verification_status,last_checked_utc,verification_notes`
@@ -78,7 +78,7 @@ Suggested review states (do not silently rewrite existing statuses): verified so
 
 ## 4. Benchmark records
 
-Benchmark task contracts live under `benchmarks/tasks/`. Use `benchmarks/RESULTS_TEMPLATE.md` for recorded outcomes.
+Benchmark task contracts live under `evaluation/benchmarks/tasks/`. Use `evaluation/benchmarks/RESULTS_TEMPLATE.md` for recorded outcomes.
 
 Each result should identify:
 - task ID and version;

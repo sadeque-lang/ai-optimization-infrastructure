@@ -541,6 +541,15 @@ This release publishes documentation and portal updates. It does **not** install
 - PR #49 merged: Roblox Luau formatting, pinned Selene definitions, round-state tests and Rojo build are now on main. This remains a template CI/build foundation, not proof of Studio playtesting, multiplayer, DataStore or public publishing.
 - PR #51 merged: the Computer Vision evaluator now rejects non-finite derived throughput. Synthetic fixtures only; no real dataset/model benchmark has run.
 - PR #52 merged: the OpenAI runner stops before a seventh Responses API request, and tests execute in a bubblewrap network/PID-isolated copy with sensitive-path exclusion. The first live hosted OpenAI coding task is still pending.
-- PR #57 is the mainline rebuild of context compaction after PR #46/#48/#49/#51/#52. It includes the sandbox allowlist for the inert compaction workflow fixture; latest-head CI and Preview are still running.
-- PR #55 is the Roblox/Steam intake proposal; a clean rebuild on the latest main is pending because its old PR branch used a stale base commit. No hosted collection/review handoff is claimed.
-- PR #54's Blood integration and duplicate-file cleanup are not yet merged or live; the cleanup/Blood work will be rebuilt against the current main after the portal PRs.
+- PR #57 merged the deterministic context compaction workflow and compact master snapshot after repository-quality and Vercel checks passed. The first hosted run generated a backup and branch but could not open its PR because repository Actions settings prohibit workflow-created pull requests; PR #60 hardens this fallback and sandbox policy.
+- PR #61 merged the isolated Roblox/Luau and Steam/co-op research intake, including separate query provenance, fail-closed query handling, and a read-only review-artifact handoff. First scheduled hosted collection and review artifact remain pending.
+- PR #54 was closed as stale; PR #62 is the current-main rebuild of the Blood experimental evaluation track and duplicate-file cleanup. Blood remains uninstalled and unadopted.
+
+
+### 1 January 2027 — release and research intake reconciliation
+
+- PR #60 merged: context compaction rejects symlinked/external/sensitive workflow fixtures, includes generator code/version in its freshness digest, detects orphaned compaction branches, and reports the required repository setting when workflow PR creation is blocked. The independent Codex review service failed during setup; deterministic CI passed.
+- PR #61 merged after its initial test failures were corrected. GitHub query provenance now lives in the source field rather than the evidence summary, so query qualifiers cannot inflate the standard AI-relevance gate or evidence score. The research-review guide now documents both nightly and topic collector triggers.
+- PR #62 is the current-main Blood integration and repository-cleanup proposal. It adds a read-only Blood research specialist and records upstream pre-alpha maturity, known ownership-checker gaps, MIT license, version pinning and a no-production-adoption gate. It removes five root benchmark duplicates only after verifying byte-identical copies under `evaluation/benchmarks/`, and removes the superseded root ledger in favor of the 83-row canonical research ledger.
+- The latest Vercel production release after PR #57 succeeded; PR #61's portal additions are in main but production deployment verification is still pending.
+- Repository Actions must be configured to allow GitHub Actions to create pull requests for scheduled context compaction to become fully hands-off. Until then, the workflow preserves a generated branch and reports a manual compare link.
