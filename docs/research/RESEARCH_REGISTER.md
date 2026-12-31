@@ -59,3 +59,6 @@ The portal redesign adds 19 newly checked resource records (ledger IDs 50–68):
 - Ultralytics YOLO26 deployment articles/videos and repository (AGPL-3.0; review commercial terms).
 
 See [full resource catalog](RESOURCE_CATALOG_2026-12-31.md) for source dates, descriptions and caveats. These are source/metadata checks, not endorsements or evidence that any integration has been implemented. Vendor benchmark claims remain vendor-reported until reproduced on the target workload and hardware.
+
+
+Additional current OpenAI references added 31 December 2026: [Agents SDK guide](https://developers.openai.com/api/docs/guides/agents/sdk), [Agents API tracing](https://developers.openai.com/api/docs/guides/agents-api/tracing), and [AgentKit lifecycle notice](https://openai.com/index/introducing-agentkit/). The AgentKit page's 2026-06-03 update records the 2026-11-30 wind-down of Agent Builder and Evals; prefer current code-first Agents SDK docs for new code-based workflows. See ledger IDs 69–71.
