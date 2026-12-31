@@ -63,6 +63,13 @@ def section(text: str, heading: str, limit: int = 2600) -> str:
     return value
 
 
+def section_body(text: str, heading: str, limit: int) -> str:
+    value = section(text, heading, limit)
+    if value.startswith(heading + "\\n"):
+        return value.split("\\n", 1)[1].strip()
+    return value
+
+
 def compact_excerpt(text: str, limit: int) -> str:
     """Keep complete source lines when trimming long excerpts."""
     text = text.strip()
@@ -148,7 +155,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "> This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.",
         "",
         "## Mission",
-        rewrite_root_relative_links(section(master, "## Mission", 2200), SOURCE_FILES[0]),
+        rewrite_root_relative_links(section_body(master, "## Mission", 2200), SOURCE_FILES[0]),
         "",
         "## Architecture",
         rewrite_root_relative_links(section(master, "## Six-layer optimization blueprint", 3600), SOURCE_FILES[0]),
