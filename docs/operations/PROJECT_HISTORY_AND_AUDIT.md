@@ -334,3 +334,23 @@ The most important deployment failure was identified precisely and corrected. Th
 - PR #24 merged as `2f7da29f6193160f52fcf38d48353c191559dfed`; repository quality run [52893440911](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893440911) passed and Vercel deployment `dpl_FXzQoWKfsZyqQLD96pu2XCGMUx7x` reached READY.
 - PR #25 merged as `cf9b361cb1ba45039a6373d799ff9f133690b0e0`; documentation/site status snapshot checks [52893569903](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893569903) and [52893569929](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893569929) passed.
 - PR #26 merged as `e54a2ad19041fb74469888e0f3fbc98945da66d5`; repository quality CI run [52895437870](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52895437870) passed, and Vercel production deployment `dpl_CKQnpmDSWVvuf8DWSp22pYEdvEN5` reached READY. The stable production alias remains https://ai-optimization-field-guide.vercel.app.
+
+
+---
+
+## 10. Research adapter snapshot validation and artifact handoff (31 December 2026)
+
+PR #28 was squash-merged as `856d38ea6179c0812e7b557433f12773f05ebf50` after its required `python-tests` check passed. It records the real collector snapshot validation: 140 read-only candidates, topic distribution of 106 AI research, 28 Computer Vision, 4 platform, 2 Steam/co-op, and 0 Roblox. The source SQLite row count and SHA-256 remained unchanged; candidates remained unverified.
+
+A follow-on branch, `feat/research-review-artifact-pipeline`, adds a reusable manual collector-to-review handoff:
+
+- `.github/workflows/research-review.yml` accepts a collector run ID and downloads that run's `research-snapshot-<run_id>` artifact.
+- `tools/research_review_adapter.py` runs the deterministic adapter and writes a review-only bundle.
+- The bundle contains Markdown, JSON, JSONL, summary JSON, and a provenance manifest with the collector run ID, adapter commit, source database SHA-256, and generated-output SHA-256 checksums.
+- `tests/test_research_review_cli.py` tests the CLI, output creation, manifest, and read-only database behavior.
+- `docs/research/RESEARCH_REVIEW_PIPELINE.md` documents the manual procedure and safety boundaries.
+- The public field guide is updated to explain the handoff and distinguish implementation from the first hosted run.
+
+The workflow has read-only `contents` and `actions` permissions. It does not call an LLM, change collector data, write to the repository, publish claims, or automatically promote source trust. The first hosted end-to-end artifact handoff remains unverified until the workflow is run against a successful collector run and its output artifact is inspected.
+
+The current execution environment could not clone the public repository because DNS/network access was unavailable. Therefore local full-suite execution was not claimed; the pull request's GitHub Actions `python-tests` result is the authoritative code validation. Production deployment of the website is gated on PR merge and the Vercel workflow result.
