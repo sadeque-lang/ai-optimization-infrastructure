@@ -72,6 +72,12 @@ class ResearchScoutTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "size limit"):
                 run_research_scout([oversized], tmp)
 
+    def test_rejects_huge_string_before_json_encoder_allocates_escape_copy(self):
+        oversized = self.candidate(summary="x" * (MAX_BATCH_BYTES // 6 + 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "size limit"):
+                run_research_scout([oversized], tmp)
+
     def test_windows_environment_retains_required_runtime_variables_only(self):
         env = _child_environment({
             "PATH": "C:\\Python", "SYSTEMROOT": "C:\\Windows",
