@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 
 from .models import TaskSpec, TaskStatus
@@ -28,7 +29,7 @@ def transition(task: TaskSpec, next_status: TaskStatus) -> TaskSpec:
         raise ValueError(f"invalid task transition: {task.status.value} -> {next_status.value}")
     if next_status is TaskStatus.COMPLETED and task.approval_required and task.status is not TaskStatus.AWAITING_REVIEW:
         raise ValueError("task requires human review before completion")
-    return TaskSpec(**{**task.__dict__, "status": next_status})
+    return replace(task, status=next_status)
 
 
 class TaskStateStore:
