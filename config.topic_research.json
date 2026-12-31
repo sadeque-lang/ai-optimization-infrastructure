@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Separate weekly public GitHub research intake for Roblox/Luau and Steam/co-op game development. Discovery only; candidates remain unverified."
+  },
+  "output": {
+    "csv_path": "data/research.csv",
+    "sqlite_path": "data/research.sqlite3",
+    "nightly_digest_path": "reports/nightly_digest.md",
+    "weekly_digest_path": "reports/weekly_digest.md"
+  },
+  "filters": {
+    "min_evidence_tier": 3,
+    "require_ai_relevance": false,
+    "blocked_domains": []
+  },
+  "blogs": { "enabled": false, "feeds": [] },
+  "arxiv": { "enabled": false, "queries_by_batch": {} },
+  "github": {
+    "enabled": true,
+    "request_delay_seconds": 2,
+    "per_query_limit": 8,
+    "queries_by_batch": {
+      "Roblox and Luau": [
+        "topic:roblox",
+        "topic:luau",
+        "topic:rojo",
+        "\"Roblox Studio\""
+      ],
+      "Steam and co-op": [
+        "topic:steamworks",
+        "topic:multiplayer",
+        "topic:coop",
+        "\"friendslop\"",
+        "\"Steam multiplayer\""
+      ]
+    }
+  },
+  "network": {
+    "timeout_seconds": 10,
+    "max_retries": 2,
+    "max_response_bytes": 5242880
+  }
+}

@@ -1,7 +1,7 @@
 name: Research review bundle
 on:
   workflow_run:
-    workflows: ["Nightly research collection"]
+    workflows: ["Nightly research collection", "Topic research collection"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

@@ -14,6 +14,7 @@ openai = ["openai>=2.0.0,<3.0.0"]
 
 [project.scripts]
 aiopt-collect = "aiopt.collector:main"
+aiopt-collect-topics = "aiopt.topic_research:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

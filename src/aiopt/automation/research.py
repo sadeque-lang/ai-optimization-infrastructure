@@ -22,7 +22,7 @@ _TOPIC_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"image classification|pose estimation|visual tracking|depth estimation|"
         r"vision-language|video analytics)\b", re.I)),
     ("roblox", re.compile(r"\b(roblox|luau|rojo)\b", re.I)),
-    ("steam", re.compile(r"\b(steamworks|steam|co-op|multiplayer|matchmaking)\b", re.I)),
+    ("steam", re.compile(r"\b(steamworks|steam|co[- ]?op|friendslop|multiplayer|matchmaking)\b", re.I)),
     ("platform", re.compile(
         r"\b(github actions|ci/cd|devops|deployment|observability|workflow automation|"
         r"vercel|infrastructure as code)\b", re.I)),
