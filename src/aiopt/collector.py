@@ -158,8 +158,10 @@ def write_digest(conn,path: Path,days: int=1):
         lines.extend([f"## {title}",f"- Date: {date}",f"- Batch: {batch}",f"- Type: {fmt} / {lane}",f"- Discovery tier: {tier}; score: {score}",f"- Signals: {signals}",f"- Source: {source}",f"- URL: {url}",f"- Summary: {summary[:500]}",""])
     path.write_text("\n".join(lines),encoding="utf-8")
 
-def collect(cfg, token=None):
+def collect(cfg, token=None, stats=None):
     found=[]
+    if stats is not None:
+        stats.update({"github_queries_attempted": 0, "github_queries_succeeded": 0, "github_queries_failed": 0})
     network=cfg.get("network",{})
     timeout=float(network.get("timeout_seconds",10))
     retries=int(network.get("max_retries",2))
@@ -183,13 +185,20 @@ def collect(cfg, token=None):
         for batch,queries in github.get("queries_by_batch",{}).items():
             for query in queries:
                 params=urllib.parse.urlencode({"q":query,"sort":"updated","order":"desc","per_page":github.get("per_query_limit",8)})
+                if stats is not None:
+                    stats["github_queries_attempted"] += 1
                 try:
                     payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token,timeout=timeout,retries=retries,max_response_bytes=max_response_bytes))
+                    if stats is not None:
+                        stats["github_queries_succeeded"] += 1
                     for repo in payload.get("items",[]):
                         url=normalize_url(repo.get("html_url",""))
                         found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
                                       "title":repo.get("full_name",""),"url":url,"summary":(f"GitHub query: {query}; " + (repo.get("description") or ""))[:1200]})
-                except Exception as e: logging.warning("GitHub query failed (%s): %s",batch,e)
+                except Exception as e:
+                    if stats is not None:
+                        stats["github_queries_failed"] += 1
+                    logging.warning("GitHub query failed (%s): %s",batch,e)
                 time.sleep(float(github.get("request_delay_seconds",2)))
     return found
 
