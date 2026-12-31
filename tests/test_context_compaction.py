@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.compact_project_context import (MASTER_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
+from tools.compact_project_context import (MASTER_NAME, ORIGINAL_BACKUP_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
 
 
 class ContextCompactionTests(unittest.TestCase):
@@ -16,11 +16,11 @@ class ContextCompactionTests(unittest.TestCase):
                 f"## Existing implementation map\nStatus {index}.\n",
                 encoding="utf-8",
             )
-        (root / MASTER_NAME).write_text(
-            "# Unified master\n\nOperator notes stay intact.\n\n"
-            "<!-- AUTO-CONTEXT:BEGIN -->\n<!-- AUTO-CONTEXT:END -->\n",
-            encoding="utf-8",
-        )
+        original = "# Unified master\n\nOperator notes stay intact.\n\n<!-- AUTO-CONTEXT:BEGIN -->\n<!-- AUTO-CONTEXT:END -->\n"
+        (root / MASTER_NAME).write_text(original, encoding="utf-8")
+        backup_dir = root / "backups" / "master-context"
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        (backup_dir / ORIGINAL_BACKUP_NAME).write_text(original, encoding="utf-8")
 
     def test_compacts_once_archives_original_and_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -34,9 +34,10 @@ class ContextCompactionTests(unittest.TestCase):
             self.assertNotIn("## Mission\n## Mission", output)
             self.assertIn("Input SHA-256:", output)
             self.assertFalse(update(root, now=fixed, commit_sha="abc123"))
-            backups = list((root / "backups" / "master-context").glob("*.md"))
+            backup_dir = root / "backups" / "master-context"
+            backups = list(backup_dir.glob("master-context-*.md"))
             self.assertEqual(len(backups), 1)
-            self.assertIn("Operator notes stay intact.", backups[0].read_text(encoding="utf-8"))
+            self.assertIn("Operator notes stay intact.", (backup_dir / ORIGINAL_BACKUP_NAME).read_text(encoding="utf-8"))
 
     def test_backup_rotation_keeps_latest_five(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -53,6 +54,7 @@ class ContextCompactionTests(unittest.TestCase):
             self.assertTrue(update(root, keep=5, now=fixed))
             backups = sorted(backup_dir.glob("master-context-*.md"))
             self.assertEqual(len(backups), 5)
+            self.assertTrue((backup_dir / ORIGINAL_BACKUP_NAME).is_file())
 
     def test_noop_run_still_applies_lower_backup_retention(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -67,6 +69,7 @@ class ContextCompactionTests(unittest.TestCase):
                 )
             self.assertTrue(update(root, keep=2, now=fixed, commit_sha="abc123"))
             self.assertEqual(len(list(backup_dir.glob("master-context-*.md"))), 2)
+            self.assertTrue((backup_dir / ORIGINAL_BACKUP_NAME).is_file())
             self.assertFalse(update(root, keep=2, now=fixed, commit_sha="abc123"))
 
     def test_workflow_skips_open_proposals_and_dispatches_quality(self) -> None:
