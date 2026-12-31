@@ -512,3 +512,8 @@ This release publishes documentation and portal updates. It does **not** install
 - HaGRIDv2's official repository reports 1,086,158 FullHD images, 33 gesture classes, 1.5 TB, and a 76/9/15 split by subject `user_id`; a 512px variant is listed at 119.4 GB. The repository describes its license as a variant of CC BY-SA 4.0 and links a specific license PDF. Exact terms remain to be reviewed before download or commercial use.
 - Qualcomm states Jester is for research use; it is not selected as the default for a potentially commercial app. EgoHands is not a gesture-classification dataset.
 - No dataset has been downloaded, no compute/storage has been purchased, and no model benchmark has been run. HaGRID is only the preferred candidate pending license review, class selection and storage approval.
+
+
+### Topic-routing follow-up — 31 December 2026
+
+- PR #50 additionally preserves the originating GitHub search query in each repository snippet and updates the deterministic topic classifier to recognize `topic:coop` and `friendslop` provenance as Steam/co-op. Regression tests cover both forms. This latest change remains on the PR #50 branch, stacked on PR #48, and awaits a fresh main-targeted CI run after the base PR is merged/retargeted.
