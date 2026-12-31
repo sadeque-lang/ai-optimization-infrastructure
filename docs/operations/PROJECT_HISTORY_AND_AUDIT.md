@@ -443,3 +443,14 @@ The official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent
 - Authenticated preview smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`; the served page/data/scripts contain the new subagent section and portal renderer.
 - Automated Codex review service reported that it could not complete a fresh review. Earlier inline findings on the scout implementation were addressed: collection-date label corrected, iterable and JSON input bounded incrementally, CLI limit validated, Windows runtime variables retained without forwarding secrets, UTF-8 byte protocol used on both streams, and invalid URL ports rejected. Regression tests were added and CI passed. Do not report the failed review service as an approval.
 - PR remains open. No merge or production deployment was performed; production continues to serve the last merged main commit until a human-approved merge and production deployment.
+
+
+## 16. 31 December 2026 — Expanded subagent source review
+
+Reviewed and integrated the three requested references into [Subagent integration options](../automation/SUBAGENT_INTEGRATION_OPTIONS.md), the Master Bundle, documentation index and public portal:
+
+- Official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app): ChatGPT web delegation is available to eligible accounts; at most intelligence levels it must be requested explicitly. Codex desktop/CLI/IDE supports native delegation and project TOML roles. Child agents inherit parent permissions/provider/MCP settings; each performs additional model/tool work and may increase token use.
+- Community [gpt-subagents-api](https://github.com/Wally-Ahmed/gpt-subagents-api): an MCP server/CLI for Claude Code to call a selected OpenAI model through `ask_gpt`, with pattern helpers. It requires Node 18+ and an OpenAI API key; the project describes secret redaction as a best-effort backstop. Recorded as an optional, unadopted candidate pending source/dependency/security review and a sandboxed budgeted pilot.
+- Secondary [Codex subagents guide](https://www.codex-docs.com/en/docs/agent-configuration/subagents): incorporated its operational patterns—independent tasks, one editor per file, scoped outputs and parent reconciliation—while preferring official product docs for availability and permission behavior.
+
+**Decision:** native ChatGPT/Codex paths remain the default; the Python scout remains deterministic and model-free; no community MCP bridge, dependency, API key or provider execution was added. Token savings are not assumed. Any pilot must record provider usage, cost, quality and latency against a single-agent baseline. No merge/production claim is implied by this documentation update.
