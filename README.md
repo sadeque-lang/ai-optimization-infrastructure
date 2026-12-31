@@ -17,7 +17,7 @@ A modular workspace for evidence-aware AI optimization, research collection, and
 - [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.
 - [Benchmark suite](benchmarks/README.md): repeatable model and agent evaluations with Python, Roblox and Steam task contracts.
 - [Claude overnight runner](docs/OVERNIGHT_RUNNER.md): bounded Claude CLI task queue, setup, limits and safety.
-- [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.\n- [OpenAI runner contract](docs/OPENAI_OVERNIGHT_RUNNER.md): Responses API function-calling design, tool permissions, run limits and live-status caveats.
+- [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.
 - [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md): private evaluation registry and model discovery.
 - [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
 
@@ -44,3 +44,7 @@ The scheduled GitHub Actions collector is configured for 20:00 UTC (02:00 Bangla
 
 ## Security and release policy
 Never commit API keys, Roblox cookies, Steamworks credentials or signing keys. Production publishing, SteamPipe uploads, account permission changes, destructive operations and paid cloud spend require explicit approval. CI does not publish games.
+
+
+## Workstream branches
+See [branch strategy](docs/BRANCH_STRATEGY.md) and [repository audit](docs/REPOSITORY_AUDIT.md). Workflows, data, Computer Vision, Roblox, Steam and master governance have separate branches. `main` remains the integration branch.
