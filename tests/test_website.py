@@ -67,6 +67,18 @@ class WebsiteStaticTests(unittest.TestCase):
         self.assertEqual(missing, [], f"JavaScript references missing HTML ids: {missing}")
 
 
+    def test_quickstart_paths_are_present_and_link_to_existing_sections(self) -> None:
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="quickstart"', html)
+        self.assertEqual(html.count('class="quickstart-card"'), 4)
+        for target in ("architecture", "workflows", "research", "docs"):
+            self.assertIn(f'href="#{target}"', html)
+
+    def test_mobile_navigation_has_escape_and_active_section_support(self) -> None:
+        script = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertIn('event.key==="Escape"', script)
+        self.assertIn('aria-current","location"', script)
+
     def test_portal_data_asset_is_loaded_before_application(self) -> None:
         html = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertTrue((SITE / "portal-data.js").is_file(), "Portal data asset is missing")
