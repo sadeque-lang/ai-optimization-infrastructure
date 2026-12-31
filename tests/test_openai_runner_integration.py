@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from tools.openai_overnight_runner import _successful_test_check, _usage_counts, apply_patch, check, path, read_file, run
+from tools.openai_overnight_runner import _sandboxed_test_run, _successful_test_check, _usage_counts, apply_patch, check, path, read_file, run
 
 
 class SafetyTests(unittest.TestCase):
@@ -103,6 +103,31 @@ class SafetyTests(unittest.TestCase):
         self.assertIn("unittest", command)
         self.assertNotIn("OPENAI_API_KEY", environment)
         self.assertNotIn("GITHUB_TOKEN", environment)
+
+    def test_sandbox_copy_excludes_all_sensitive_paths(self):
+        temp, root = self._repo()
+        self.addCleanup(temp.cleanup)
+        (root / "config").mkdir()
+        (root / "config" / "credentials.json").write_text("must-not-copy", encoding="utf-8")
+        (root / "certs").mkdir()
+        (root / "certs" / "private.pem").write_text("must-not-copy", encoding="utf-8")
+        (root / ".pypirc").write_text("must-not-copy", encoding="utf-8")
+        (root / ".env.custom").write_text("must-not-copy", encoding="utf-8")
+        (root / "safe.txt").write_text("safe", encoding="utf-8")
+        completed = SimpleNamespace(returncode=0, stdout="sandbox ok", stderr="")
+        def inspect_copy(command, **kwargs):
+            workspace = Path(command[command.index("--bind") + 1])
+            self.assertTrue((workspace / "safe.txt").is_file())
+            self.assertFalse((workspace / "config" / "credentials.json").exists())
+            self.assertFalse((workspace / "certs" / "private.pem").exists())
+            self.assertFalse((workspace / ".pypirc").exists())
+            self.assertFalse((workspace / ".env.custom").exists())
+            self.assertFalse((workspace / ".git").exists())
+            return completed
+        with patch("tools.openai_overnight_runner.shutil.which", return_value="/usr/bin/bwrap"), \
+             patch("tools.openai_overnight_runner.subprocess.run", side_effect=inspect_copy):
+            result = _sandboxed_test_run(root)
+        self.assertEqual(result.returncode, 0)
 
     def test_unknown_check(self):
         with self.assertRaises(ValueError):
