@@ -31,6 +31,7 @@ class ContextCompactionTests(unittest.TestCase):
             output = (root / MASTER_NAME).read_text(encoding="utf-8")
             self.assertNotIn("Operator notes stay intact.", output)
             self.assertIn("Unified Master Context", output)
+            self.assertEqual(output.count("## Mission"), 1)
             self.assertIn("Input SHA-256:", output)
             self.assertFalse(update(root, now=fixed, commit_sha="abc123"))
             backups = list((root / "backups" / "master-context").glob("*.md"))
