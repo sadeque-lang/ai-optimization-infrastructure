@@ -95,7 +95,7 @@ Use the current tested collector and artifact workflow. Port additional features
 ## Research source catalogue and claim hygiene
 
 The original bundle's 39 source rows have been migrated into the repository's claim-level ledger, then expanded with Roblox, Steam and Computer Vision sources:
-- [Source verification ledger](../../data/research/source_verification_ledger.csv) — 49 entries at this snapshot.
+- [Source verification ledger](../../data/research/source_verification_ledger.csv) — 85 entries at this snapshot, including three hand-gesture dataset records added in PR #51.
 - [Trusted source registry](../../data/research/trusted_source_registry.csv) — publisher trust class and scope.
 - [Research register](RESEARCH_REGISTER.md) — topic-oriented index.
 - [Source audit](SOURCE_AUDIT_2026-12-31.md) — first-pass verification and corrections.
