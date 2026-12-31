@@ -8,8 +8,8 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 
 | Area | Finding | Severity | Status / action |
 |---|---|---:|---|
-| Scheduled collector | The previous workflow had `contents: write` and committed generated CSV/SQLite/digests directly to `main`. This bypassed review and mixed generated data with source changes. | High | Fixed on `workflow/research-collector`: read-only token and artifact-only output. PR required. |
-| Repository quality CI | `cancel-in-progress: true` cancelled earlier checks during rapid branch commits. | Medium | Fixed on `workflow/repository-quality`: no cancellation of in-progress checks; 15-minute timeout. PR required. |
+| Scheduled collector | The previous workflow had `contents: write` and committed generated CSV/SQLite/digests directly to `main`. This bypassed review and mixed generated data with source changes. | High | Merged as PR #3 on main: read-only token and artifact-only output; no generated-data push. |
+| Repository quality CI | `cancel-in-progress: true` cancelled earlier checks during rapid branch commits. | Medium | Merged as PR #4 on main: no cancellation of in-progress checks; 15-minute timeout. Post-merge quality run passed. |
 | Source provenance | All 39 inherited bundle rows are marked `not_independently_audited`; the bundle's "verified" label is not substantiated by the repository ledger. | High | Preserve as unaudited. Verification ledger has its own branch. |
 | Collector evidence | Evidence score is keyword/host heuristic; it does not inspect paper methods, reproduce metrics, or verify authorship/claims. | High | Explicitly label as discovery triage only. |
 | Collector resilience | No response-body size ceiling; HTTP-date Retry-After is not parsed; malformed URLs can abort a batch during normalization; source-level health is mostly warning logs. | Medium | Follow-up hardening required. |
@@ -64,7 +64,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 
 ## Prioritized next steps
 
-P0: rotate exposed key; protect main with required checks; merge reviewed CI safety fixes.
+P0: exposed key revoked (user-confirmed); protect main with required checks. CI safety PRs #3 and #4 are merged and main quality CI passed.
 P1: collector response-size/Retry-After/URL hardening; source-health report; independent audit of 39 legacy sources.
 P1: hosted OpenAI smoke test with spend monitoring and artifact inspection.
 P2: Roblox security/integration test harness and Steam multiplayer test harness.
@@ -87,12 +87,12 @@ This audit inspects repository files, workflow definitions, branch metadata and 
 | Todoist | Connected; AI Optimization Infrastructure project/tasks created | Task tracking exists; no automated task sync verified. |
 | Vercel | Connected; Hobby team, no project | No dashboard or app deployed. |
 | Google Drive | Connector disabled by platform admin | Not available for current integration. |
-| OpenAI API | Not directly connected as a chat app; runner expects GitHub Actions secret | User reported secret creation, but secret value is not readable/verified. Previous pasted key must be considered compromised and revoked. |
+| OpenAI API | Not directly connected as a chat app; runner expects GitHub Actions secret | User reported secret creation, but secret value is not readable/verified. Previous pasted key was revoked (user-confirmed). Replacement-secret presence/value cannot be inspected through the GitHub connector; never paste it into chat or repository. |
 
 These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
 
-### Immediate operational warning
-A scheduled collector run on `main` (GitHub Actions run `52835436007`) was observed queued while the old main-branch workflow still had `contents: write` and a generated-data push step. The safer artifact-only workflow is proposed in PR #3 and is not yet merged. The available GitHub connection does not expose a workflow-cancel action. **Cancel run #52835436007 manually in Actions before it starts**, or accept that it may commit the generated collection snapshot to main. This is not a code-execution or secret-exfiltration finding; it is a governance/write-scope issue.
+### Collector safety state
+The old scheduled collector run `52835436007` was cancelled. PR #3 is merged on main. The current collector workflow uses `contents: read` and uploads generated outputs as artifacts; it does not commit or push generated data. The earlier warning is historical and no longer an active cancellation instruction.
 
 
 ## Local Claude CLI runner review
