@@ -42,7 +42,7 @@ class MergedBranchCleanupTests(unittest.TestCase):
             open_prs = Path(directory) / "open-pr-heads.txt"
             open_prs.write_text("", encoding="utf-8")
             refs = subprocess.CompletedProcess(
-                ["git"], 0, "origin/main\\norigin/feature/merged\\n", ""
+                ["git"], 0, "origin/main\norigin/feature/merged\n", ""
             )
             with patch.object(cleanup, "git", return_value=refs) as git_call:
                 with patch("sys.argv", ["cleanup", "--open-prs-file", str(open_prs)]):
