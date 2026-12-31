@@ -32,6 +32,9 @@ class ResearchReviewCliTests(unittest.TestCase):
             self.assertTrue((output / "research_review_queue.md").is_file())
             self.assertTrue((output / "research_candidates.json").is_file())
             self.assertTrue((output / "proposed_review_tasks.jsonl").is_file())
+            manifest = json.loads((output / "run_manifest.json").read_text())
+            self.assertTrue(manifest["source_database_sha256"])
+            self.assertIn("digest", manifest["output_sha256"])
             records = json.loads((output / "research_candidates.json").read_text())
             self.assertEqual(records[0]["review_status"], "candidate_unverified")
             with sqlite3.connect(database) as db:
