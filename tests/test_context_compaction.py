@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.compact_project_context import (MASTER_NAME, ORIGINAL_BACKUP_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
+from tools.compact_project_context import (LEGACY_ORIGINAL_BACKUP_NAME, MASTER_NAME, ORIGINAL_BACKUP_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
 
 
 class ContextCompactionTests(unittest.TestCase):
@@ -71,6 +71,27 @@ class ContextCompactionTests(unittest.TestCase):
             self.assertEqual(len(list(backup_dir.glob("master-context-*.md"))), 2)
             self.assertTrue((backup_dir / ORIGINAL_BACKUP_NAME).is_file())
             self.assertFalse(update(root, keep=2, now=fixed, commit_sha="abc123"))
+
+
+    def test_legacy_original_is_copied_before_backup_rotation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_repo(root)
+            backup_dir = root / "backups" / "master-context"
+            original = backup_dir / ORIGINAL_BACKUP_NAME
+            original.unlink()
+            legacy = backup_dir / LEGACY_ORIGINAL_BACKUP_NAME
+            legacy.write_text("original full master", encoding="utf-8")
+            for index in range(6):
+                (backup_dir / f"master-context-20261231T00000{index}Z.md").write_text(
+                    f"compact backup {index}", encoding="utf-8"
+                )
+            (root / SOURCE_FILES[0]).write_text("changed source for migration", encoding="utf-8")
+            fixed = datetime(2026, 12, 31, 18, 0, tzinfo=timezone.utc)
+            self.assertTrue(update(root, keep=5, now=fixed))
+            self.assertEqual(original.read_text(encoding="utf-8"), "original full master")
+            self.assertFalse(legacy.exists())
+            self.assertEqual(len(list(backup_dir.glob("master-context-*.md"))), 5)
 
     def test_workflow_skips_open_proposals_and_dispatches_quality(self) -> None:
         workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "context-compaction.yml").read_text(encoding="utf-8")
