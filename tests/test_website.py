@@ -5,6 +5,7 @@ in the repository's existing CI without extra dependencies.
 """
 from __future__ import annotations
 
+import csv
 import re
 import unittest
 from html.parser import HTMLParser
@@ -61,6 +62,25 @@ class WebsiteStaticTests(unittest.TestCase):
         )
         missing = sorted(referenced_ids - set(parser.ids))
         self.assertEqual(missing, [], f"JavaScript references missing HTML ids: {missing}")
+
+
+    def test_source_ledger_csv_has_consistent_schema(self) -> None:
+        ledger = ROOT / "data" / "research" / "source_verification_ledger.csv"
+        with ledger.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.reader(stream))
+
+        self.assertGreater(len(rows), 1, "Source verification ledger has no data rows")
+        expected_columns = len(rows[0])
+        self.assertEqual(expected_columns, 7, "Unexpected source ledger header width")
+        for line_number, row in enumerate(rows[1:], start=2):
+            self.assertEqual(
+                len(row),
+                expected_columns,
+                f"Malformed source ledger row at line {line_number}",
+            )
+
+        ids = [row[0] for row in rows[1:]]
+        self.assertEqual(len(ids), len(set(ids)), "Duplicate source ledger IDs")
 
     def test_vercel_security_headers_are_present(self) -> None:
         import json
