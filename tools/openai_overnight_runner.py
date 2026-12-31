@@ -136,6 +136,13 @@ def _sandboxed_test_run(root):
             return ignored
 
         shutil.copytree(root_path, sandbox_root, ignore=ignore_test_copy)
+        # One inert workflow definition is an explicit test fixture for the
+        # compaction guard; never copy the runner workflow or other CI files.
+        workflow_source = root_path / ".github" / "workflows" / "context-compaction.yml"
+        if workflow_source.is_file():
+            workflow_target = sandbox_root / ".github" / "workflows" / "context-compaction.yml"
+            workflow_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(workflow_source, workflow_target)
         command = [
             bwrap,
             "--unshare-net",
