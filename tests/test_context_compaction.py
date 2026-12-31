@@ -22,18 +22,20 @@ class ContextCompactionTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def test_updates_once_and_is_idempotent(self) -> None:
+    def test_compacts_once_archives_original_and_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.make_repo(root)
             fixed = datetime(2026, 12, 31, 18, 0, tzinfo=timezone.utc)
             self.assertTrue(update(root, now=fixed, commit_sha="abc123"))
             output = (root / MASTER_NAME).read_text(encoding="utf-8")
-            self.assertIn("Operator notes stay intact.", output)
+            self.assertNotIn("Operator notes stay intact.", output)
+            self.assertIn("Unified Master Context", output)
             self.assertIn("Input SHA-256:", output)
             self.assertFalse(update(root, now=fixed, commit_sha="abc123"))
             backups = list((root / "backups" / "master-context").glob("*.md"))
             self.assertEqual(len(backups), 1)
+            self.assertIn("Operator notes stay intact.", backups[0].read_text(encoding="utf-8"))
 
     def test_backup_rotation_keeps_latest_five(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
