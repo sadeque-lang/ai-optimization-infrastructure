@@ -8,7 +8,7 @@ Budgets are at most six Responses API requests, twelve tool calls, 30,000 total 
 
 ## Completion gate
 
-A proposed patch is not marked ready unless a full test-suite check returns an explicit `{"check":"tests","passed":true}` result after the last patch. Tests run from a credential-free copy of the workspace inside bubblewrap with a new PID namespace, network namespace isolation, a restricted read-only system filesystem and a writable temporary workspace. The sandbox is required; if bubblewrap is missing or cannot initialize, the check fails closed. The copy excludes .git, workflow files, virtual environments and credential files. Any later patch invalidates the prior test result. The task ends in `awaiting_review`; human approval is required. No commit or merge is performed by the runner.
+A proposed patch is not marked ready unless a full test-suite check returns an explicit `{"check":"tests","passed":true}` result after the last patch. Tests run from a credential-free copy of the workspace inside bubblewrap with a new PID namespace, network namespace isolation, a restricted read-only system filesystem and a writable temporary workspace. The sandbox is required; if bubblewrap is missing or cannot initialize, the check fails closed. The copy uses the same sensitive-path policy as read_file/apply_patch and excludes all matching credential filenames, directories and suffixes, plus .git, workflow files and virtual environments. Any later patch invalidates the prior test result. The task ends in `awaiting_review`; human approval is required. No commit or merge is performed by the runner.
 
 ## Hosted execution
 
