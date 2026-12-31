@@ -13,3 +13,18 @@ Steamworks,Lobbies,https://partner.steamgames.com/doc/features/multiplayer/match
 Steamworks,Networking,https://partner.steamgames.com/doc/features/multiplayer/networking,P1,Networking APIs,2026-12-31,No target network test
 Computer Vision,COCO dataset,https://cocodataset.org/#home,P2,Dataset scope,2026-12-31,Not all deployment domains
 Computer Vision,COCO detection evaluation,https://cocodataset.org/#detection-eval,P2,AP AR and IoU metrics,2026-12-31,Comparable scores need aligned protocol
+Roblox Creator Hub,Studio MCP Open Cloud,https://create.roblox.com/docs/studio/mcp-open-cloud,P1,Studio MCP permission and Open Cloud behavior,2026-12-31,Does not prove project credentials or live publishing
+Roblox,Official Studio agent plugin,https://github.com/Roblox/roblox-studio-agent-plugin,P1,Official plugin setup and supported AI clients,2026-12-31,Local Studio access is powerful; review trust and granted scopes
+Anthropic,Claude Code hooks reference,https://code.claude.com/docs/en/hooks,P1,Hook lifecycle and configuration behavior,2026-12-31,Repository-specific hook safety requires code review
+OpenAI,Agent workflow evaluation guide,https://developers.openai.com/api/docs/guides/agent-evals,P1,Tracing and eval design guidance,2026-12-31,Does not prove project runner correctness or model quality
+vLLM,Mooncake agentic serving report,https://vllm.ai/blog/2026-05-06-mooncake-store,P1,Maintainer architecture and vendor-reported performance,2026-12-31,Performance is workload/hardware-specific and not independently reproduced
+Ultralytics,YOLO26 documentation,https://docs.ultralytics.com/,P1,"Model API, tasks and deployment formats",2026-12-31,Check AGPL and model-weight terms; benchmark on target data
+Ultralytics,YOLO26 edge deployment article,https://www.ultralytics.com/blog/ultralytics-yolo26-the-new-standard-for-edge-first-vision-ai,P2,Vendor architecture and deployment claims,2026-12-31,Vendor claims require independent target-hardware reproduction
+LangChain,Deep Agents comparison,https://www.langchain.com/blog/deep-agents-vs-langchain-vs-langgraph,P2,Maintainer architecture comparison,2026-12-31,Vendor-authored; validate operational fit
+Google Cloud Tech,Agent evaluation clinic video,https://www.youtube.com/watch?v=wPdoZRbvaF4,P3,Educational evaluation walkthrough,2026-12-31,Video tutorial; stack and measured outcomes are example-specific
+Langfuse,Tracing and evaluation walkthrough,https://www.youtube.com/watch?v=THfB4p2xCFY,P3,Vendor product walkthrough,2026-12-31,Demonstration only; measure operational overhead
+Community,Roblox Hub toolkit,https://github.com/rodrigo-guerraa/roblox-hub,P3,Community template and reusable systems,2026-12-31,MIT license; audit implementation and dependency licenses
+Community,BloxForge toolkit,https://github.com/princeofscale/bloxforge,P3,Community local Studio MCP tooling,2026-12-31,MIT license; audit local security and capabilities
+Community,Roblox AI tutorial by SyphoDev,https://www.youtube.com/watch?v=afuKhenJldY,P3,Community end-to-end workflow tutorial,2026-12-31,Not an official workflow or security review
+Community,Roblox AI course by fwjelaa,https://www.youtube.com/watch?v=z6HJrng9Zr4,P3,Community multi-part development course,2026-12-31,Contains third-party tools and sponsored content
+Community,StackdAI Roblox AI tutorial,https://www.youtube.com/watch?v=ljxjPBWo71U,P3,Community beginner tutorial,2026-12-31,Review publishing and monetization steps against official policy
