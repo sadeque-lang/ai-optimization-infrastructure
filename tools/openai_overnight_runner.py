@@ -51,6 +51,20 @@ def _in_write_scope(rel, scopes):
     return False
 
 
+def _usage_counts(usage):
+    """Extract provider-reported usage without guessing unavailable telemetry."""
+    if usage is None:
+        return 0, 0, 0
+    input_tokens = int(getattr(usage, "input_tokens", 0) or 0)
+    output_tokens = int(getattr(usage, "output_tokens", 0) or 0)
+    details = getattr(usage, "input_tokens_details", None)
+    cached_tokens = int(getattr(details, "cached_tokens", 0) or 0) if details else 0
+    total_tokens = int(getattr(usage, "total_tokens", 0) or 0)
+    if input_tokens == 0 and output_tokens == 0 and total_tokens:
+        input_tokens = total_tokens
+    return input_tokens, output_tokens, cached_tokens
+
+
 def _successful_test_check(result):
     try:
         value = json.loads(result)
@@ -125,7 +139,7 @@ def run(root, task, model):
         raise RuntimeError("OPENAI_API_KEY missing")
     if not task.strip() or len(task) > 8000:
         raise ValueError("task length invalid")
-    from aiopt.automation import RiskLevel, TaskSpec, TaskStatus, transition
+    from aiopt.automation import RiskLevel, TaskSpec, TaskStatus, UsageLedger, transition
     task_spec = TaskSpec(
         task_id="openai-" + hashlib.sha256(task.encode("utf-8")).hexdigest()[:16],
         topic="platform",
@@ -153,21 +167,26 @@ def run(root, task, model):
     from openai import OpenAI
     client = OpenAI(timeout=60, max_retries=1)
     response = client.responses.create(model=model, instructions=INSTRUCTIONS, input=f"Repository: {root}\nTask contract: {json.dumps(task_spec.to_dict())}", tools=TOOLS, max_output_tokens=1500)
-    tokens = calls = 0
+    ledger = UsageLedger(budget_tokens=30000)
+    calls = 0
     tests_passed = False
     for _ in range(6):
         usage = getattr(response, "usage", None)
-        if usage:
-            tokens += int(getattr(usage, "total_tokens", 0) or 0)
-        if tokens > 30000:
-            raise RuntimeError("total token ceiling reached")
         function_calls = [item for item in response.output if getattr(item, "type", None) == "function_call"]
+        input_tokens, output_tokens, cached_tokens = _usage_counts(usage)
+        ledger.record(
+            child_task_id=task_spec.task_id,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            cached_input_tokens=cached_tokens,
+            tool_calls=len(function_calls),
+        )
         if not function_calls:
             if not tests_passed:
                 raise RuntimeError("no successful full test-suite run after the final patch; artifact requires review")
             task_spec = transition(task_spec, TaskStatus.VERIFYING)
             task_spec = transition(task_spec, TaskStatus.AWAITING_REVIEW, verification_passed=True)
-            return (getattr(response, "output_text", "") or "No final text.") + "\n\nTask status: awaiting_review. Human approval is required; no commit or merge was performed."
+            return (getattr(response, "output_text", "") or "No final text.") + "\n\nUsage: " + json.dumps(ledger.snapshot(), sort_keys=True) + "\nTask status: awaiting_review. Human approval is required; no commit or merge was performed."
         outputs = []
         for item in function_calls:
             calls += 1

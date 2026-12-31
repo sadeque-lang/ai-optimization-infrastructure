@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.openai_overnight_runner import _successful_test_check, apply_patch, check, path, read_file
+from tools.openai_overnight_runner import _successful_test_check, _usage_counts, apply_patch, check, path, read_file
 
 
 class SafetyTests(unittest.TestCase):
@@ -59,6 +59,21 @@ class SafetyTests(unittest.TestCase):
     def test_secret_patch_rejected(self):
         with self.assertRaisesRegex(ValueError, "protected"):
             apply_patch(self.r, "--- a/.env\n+++ b/.env\n@@ -1 +1 @@\n-SECRET=old\n+SECRET=new\n")
+
+    def test_usage_counts_preserve_cached_tokens_and_fallback_total(self):
+        class Details:
+            cached_tokens = 12
+        class Usage:
+            input_tokens = 80
+            output_tokens = 20
+            total_tokens = 100
+            input_tokens_details = Details()
+        self.assertEqual(_usage_counts(Usage()), (80, 20, 12))
+
+        class LegacyUsage:
+            total_tokens = 55
+        self.assertEqual(_usage_counts(LegacyUsage()), (55, 0, 0))
+        self.assertEqual(_usage_counts(None), (0, 0, 0))
 
     def test_successful_test_check_requires_tests_and_true_pass(self):
         self.assertTrue(_successful_test_check('{"check":"tests","passed":true}'))
