@@ -390,3 +390,8 @@ HaGRID/HaGRIDv2 is the preferred static-gesture candidate pending review of its 
 ### Topic-routing correction — 31 December 2026
 
 PR #53 preserves GitHub search-query provenance and explicitly routes `topic:coop` and `friendslop` results to Steam/co-op, with regression coverage. Its repository-quality CI passed; it remains stacked on PR #48 and no hosted collector/review run is claimed.
+
+
+### GitHub search query smoke test — 31 December 2026
+
+All nine configured Roblox/Steam GitHub search forms were accepted and returned up to eight candidate repositories each. Narrower Luau/Rojo and Steamworks C#/C++ queries also returned candidates. Broad multiplayer/co-op tags are noisy; candidates remain unverified and no repositories were cloned or executed. This does not prove the scheduled collector-to-review workflow is operational.
