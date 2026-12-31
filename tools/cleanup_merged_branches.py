@@ -47,6 +47,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="origin/main")
     parser.add_argument("--open-prs-file", required=True)
+    parser.add_argument("--protected-branches-file")
     parser.add_argument("--apply", action="store_true", help="Actually delete eligible remote refs")
     args = parser.parse_args()
 
@@ -63,7 +64,13 @@ def main() -> int:
         "--format=%(refname:short)", "refs/remotes/origin",
     )
     refs = refs_result.stdout.splitlines()
-    candidates = select_merged_branches(refs, args.base, open_heads)
+    protected = set(PROTECTED_BRANCHES)
+    if args.protected_branches_file:
+        protected.update(
+            line.strip() for line in Path(args.protected_branches_file).read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    candidates = select_merged_branches(refs, args.base, open_heads, protected)
 
     if not candidates:
         print("No merged remote branches eligible for cleanup.")
