@@ -467,3 +467,14 @@ PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44)
 - Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
 
 This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
+
+
+### Context compaction and master backup automation — 31 December 2026
+
+- Added root canonical file `AI_Optimization_Infrastructure_Unified_Master.md`, seeded from the user's supplied unified master record and extended with this automation contract.
+- Added `tools/compact_project_context.py`: deterministic, network-free compaction from eight versioned project sources; source SHA-256 makes it idempotent; it preserves operator-authored content and refreshes only the managed snapshot block.
+- Added `.github/workflows/context-compaction.yml`: scheduled every 15 minutes (best-effort), manual dispatch, and push-triggered on relevant documentation changes. It generates a review branch and PR; it does not write directly to protected `main`, auto-merge, or deploy.
+- Added rolling dated backups under `backups/master-context/`, retaining five by default. Git history remains the longer-term audit trail.
+- Added tests for idempotency, preserving manual content, missing-source fail-closed behavior, and backup rotation.
+- Added a portal workflow entry and docs index links. The portal only links to GitHub Actions; no GitHub write token is exposed in client-side JavaScript.
+- Acceptance still pending: PR CI, first hosted compaction PR/backup, unchanged-source no-op run, and production portal verification after merge. Scheduled execution is not yet claimed as operational.
