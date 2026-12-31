@@ -47,3 +47,4 @@ id,title,url,source_bundle_claimed_verified,verification_status,last_checked_utc
 46,Newzoo Games Market 2026,https://newzoo.com/articles/games-market-2026-trends,No,secondary_page_opened_2026-12-31,2026-12-31,24-title basket and six-market revenue scope rechecked; not total genre revenue or forecast.
 47,Solarsuit friendslop analysis,https://analytics.solarsuit.games/posts/friendslop-virality-to-sales,No,secondary_page_opened_2026-12-31,2026-12-31,Self-collected Steam cohort/methodology and analyst caveats reviewed; not independently reproduced.
 48,RF-DETR project and benchmark documentation,https://github.com/roboflow/rf-detr,No,project_page_opened_2026-12-31,2026-12-31,Project page and benchmark claims inspected; hardware/runtime and per-variant license caveats apply.
+49,Roboflow supervision,https://github.com/roboflow/supervision,No,project_page_opened_2026-12-31,2026-12-31,"Project page inspected for tracking, dataset and evaluation utility scope."
