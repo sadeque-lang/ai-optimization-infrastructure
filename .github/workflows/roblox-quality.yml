@@ -29,6 +29,12 @@ jobs:
           cache: true
       - name: Validate project JSON
         run: python -m json.tool default.project.json > /dev/null
+      - name: Format and lint Luau
+        run: |
+          stylua --check src tests
+          selene src tests
+      - name: Test round-state transitions
+        run: lune run tests/round_state.spec.luau
       - name: Build Roblox place
         run: |
           mkdir -p ../../build
