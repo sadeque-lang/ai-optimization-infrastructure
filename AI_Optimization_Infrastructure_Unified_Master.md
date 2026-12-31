@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2026-12-31 19:15:43
-**Source revision:** `81a16bc2075cd0f3ecb613686a8296638d3f79b5`
-**Input SHA-256:** `9294f293bcdc20403042a307dd8d45a753a94fecb71fdad6fe93e1f82280bef9`
+**Generated (UTC):** 2026-12-31 19:18:33
+**Source revision:** `76f6fb1bf81bc2de6849bd1f61ca01111c2189b3`
+**Input SHA-256:** `31c7578f51e1a9e7ba4398ae2c8f9ca4f2941bb933fe96d6dada2afde13f1875`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -76,14 +76,6 @@ Run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure
 The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call, as recorded in `docs/operations/EXECUTION_LOG_2026-12-31.md`. The correct boundary is: API authentication and a single read-only tool-call smoke are proven; a full coding task through the official workflow, with a reviewed patch and acceptance evidence, remains unproven.
 
 ## Latest project history
-### PR #44 merge and production release — 31 December 2026
-
-PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44) was squash-merged to `main` as `8e8d0b1f315e1ae6b497ded4c1b54ebb3acd3fdd` after repository quality CI and the Vercel Preview both passed for the final PR head `35ad054b8ac8bb10b4bd7ed527007ad3eeef2eda`. All seven inline review threads were resolved; the final review finding on oversized string allocation was fixed with pre-encoding string bounds and a regression test.
-
-- PR quality: [run 53006568971](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568971) — success.
-- PR preview: [run 53006568964](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568964) — success; preview URL [ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app](https://ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app).
-- Main quality: [run 53006702925](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702925) — success.
-- Production Vercel workflow: [run 53006702951](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702951) — success; deployment READY at [deployment URL](https://ai-optimization-field-guide-bo2en7xoo-azman-sadeque.vercel.app), aliased to [https://ai-optimization-field-guide.vercel.app](https://ai-optimization-field-guide.vercel.app).
 - Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
 
 This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
@@ -93,21 +85,31 @@ This release publishes documentation and portal updates. It does **not** install
 
 - Retried scheduled collector run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007), attempt 2. Python validation, all 18 unit tests, package installation, collection and artifact upload passed. Collection discovered 80 candidates and inserted 43. Artifact [18347442127](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007/artifacts/18347442127) contains `data/research.csv`, `data/research.sqlite3` and `reports/nightly_digest.md` (49,231 bytes; SHA-256 `721c5f3cdb2f27606e316a9436d2c043aa9d6b52b8863ad2017e08ce39b4e1e2`).
 - The CSV contains 43 RSS/Atom records: 36 arXiv, 3 Hugging Face Blog, 3 PyTorch Blog and 1 Simon Willison Weblog. The run logged a malformed LangChain feed, a vLLM feed HTTP 404, and four GitHub search batches with HTTP 422. These source failures need investigation; the 43 records are discovery candidates, not verified claims.
+- The job concluded failure only at its legacy `Commit database and CSV` step. That workflow revision checked out commit `3887525bd54485c77ff5b449b0c6517d5514b0c6`, created local commit `424f59a`, then the push was rejected as non-fast-forward because `main` had advanced to `84b19953e6a6e0fccaa7a24b8c607ffee1d7ea31`. Current `main` workflow is artifact-only with `contents: read` and does not commit generated data. No force push or bypass was attempted.
+- Reconciliation: one scheduled retry now proves a real collection and artifact-upload attempt, but not a clean full-job success, multiple scheduled cycles, or successful collector-to-review handoff. Do not describe nightly operation as reliable yet.
+- Corrected the OpenAI runner evidence boundary: hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call; full coding-task execution and reviewed patch acceptance remain pending.
+- Next: fix GitHub search query 422s and stale feeds in a scoped PR; run the current artifact-only workflow; inspect the review-bundle handoff and its manifest; observe multiple schedule cycles; then run one bounded full OpenAI coding task and inspect its artifact.
+
+
+### Context compaction and master backup automation — 31 December 2026
+
+- Added root canonical file `AI_Optimization_Infrastructure_Unified_Master.md`, seeded from the user's supplied unified master record and extended with this automation contract.
 
 … middle omitted; full source remains versioned …
 
-- PR #54 was closed as stale; PR #62 merged the Blood experimental evaluation track and duplicate-file cleanup. Blood remains uninstalled and unadopted.
-
-
-### 1 January 2027 — release and research intake reconciliation
-
-- PR #60 merged: context compaction rejects symlinked/external/sensitive workflow fixtures, includes generator code/version in its freshness digest, detects orphaned compaction branches, and reports the required repository setting when workflow PR creation is blocked. The independent Codex review service failed during setup; deterministic CI passed.
-- PR #61 merged after its initial test failures were corrected. GitHub query provenance now lives in the source field rather than the evidence summary, so query qualifiers cannot inflate the standard AI-relevance gate or evidence score. The research-review guide now documents both nightly and topic collector triggers.
-- PR #62 is the current-main Blood integration and repository-cleanup proposal. It adds a read-only Blood research specialist and records upstream pre-alpha maturity, known ownership-checker gaps, MIT license, version pinning and a no-production-adoption gate. It removes five root benchmark duplicates only after verifying byte-identical copies under `evaluation/benchmarks/`, and removes the superseded root ledger in favor of the 83-row canonical research ledger.
 - The Vercel production deployment after PR #62 succeeded (run [53022387637](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53022387637)); the portal now contains the Roblox/Steam intake and Blood evaluation links/status.
 - Repository Actions must be configured to allow GitHub Actions to create pull requests for scheduled context compaction to become fully hands-off. Until then, the workflow preserves a generated branch and reports a manual compare link.
 
 - PR #63 fixes a follow-up discovered in hosted execution: stale orphan compaction branches no longer block refreshes after main advances. It skips only an orphan branch whose generated master records the exact current source revision; CI is green and the PR is awaiting final review/merge.
+
+
+### 1 January 2027 — compact master and final workflow reconciliation
+
+- PR #64 merged: compaction excerpts now preserve complete lines, relative Markdown links are rewritten to repository-root paths, copied audit baselines are explicitly historical, and five backups are documented as the default retention.
+- PR #65 merged: the first compact master snapshot was published and the original full master was preserved in `backups/master-context/`.
+- PR #66 merged: corrected compact output and the previous compact snapshot were added to the rolling backup history. The root master now has one Mission heading, complete excerpts, root-relative links and a current source digest.
+- PR #63 merged: stale orphan branches only suppress compaction when their source revision matches the current main commit; branch-list/fetch failures fail closed and fallback branches receive explicit quality dispatch.
+- GitHub Actions still cannot create pull requests under the repository's current Actions setting. Scheduled compaction can generate a branch and dispatch CI, but an operator must create the PR manually until the setting is enabled.
 
 ## Delivery roadmap
 # Topic-Specific AI Automation Systems — Delivery Roadmap
