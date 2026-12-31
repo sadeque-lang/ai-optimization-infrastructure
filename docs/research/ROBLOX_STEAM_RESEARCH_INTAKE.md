@@ -7,7 +7,7 @@ This is a separate, weekly public-repository discovery lane for Roblox/Luau deve
 ## Execution
 
 - Workflow: [Topic research collection](../../.github/workflows/topic-research.yml)
-- Schedule: Monday 02:30 Asia/Dhaka; manual dispatch is also available.
+- Schedule: Monday 02:30 Asia/Dhaka (Sunday 20:30 UTC); manual dispatch is also available. GitHub Actions cron is interpreted in UTC.
 - Configuration: [config.topic_research.json](../../config.topic_research.json)
 - Runner: [topic_research_collector.py](../../tools/topic_research_collector.py)
 - Output artifact: `research-snapshot-<run_id>`; the existing review workflow consumes this artifact and creates a separate review-only artifact.
@@ -33,3 +33,4 @@ No scraping of logged-in platforms, Steam account access, Roblox account access,
 - Unit tests prove non-AI-labelled Roblox repositories can pass this lane's filter.
 - Dry-run creates no output files.
 - The GitHub Actions artifact must be inspected after the first hosted run; workflow configuration and PR CI alone do not prove the collector-to-review handoff.
+- If every GitHub search query errors, the collector exits nonzero and does not upload a misleading empty snapshot. A successful query returning zero matches remains a valid empty discovery result.
