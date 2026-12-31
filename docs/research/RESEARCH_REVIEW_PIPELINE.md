@@ -19,6 +19,7 @@ The collector run must have an unexpired `research-snapshot-<collector_run_id>` 
 - `research_candidates.json`: normalized candidate records and provenance.
 - `proposed_review_tasks.jsonl`: review task proposals; they are not executed.
 - `summary.json`: count and topic distribution for the batch.
+- `run_manifest.json`: collector run ID, adapter commit, source database SHA-256, candidate/topic counts, and SHA-256 checksums for each generated review file.
 
 All records remain `candidate_unverified`. Collector discovery tiers and scores are lexical heuristics, not source-quality grades. Reviewers must inspect the primary source and record claim-level evidence before changing a candidate's review state.
 
