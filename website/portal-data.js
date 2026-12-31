@@ -88,6 +88,7 @@ window.PORTAL_DATA = {
     {date:"2026-12-31",title:"Project history correction",pr:"#33",summary:"Updated project history and accurately recorded the pending first scheduled research handoff.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/33",check:"52900357501"},
     {date:"2026-12-31",title:"Post-patch verification gate",pr:"#34",summary:"Require the full test suite to pass after the final patch; runner stops at awaiting_review.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/34",check:"52900467343"},
     {date:"2026-12-31",title:"Repository audit reconciliation",pr:"#35",summary:"Reconciled deployment, automation and platform status against repository evidence.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/35",check:"52900697724"},
-    {date:"2026-12-31",title:"Verification milestone in project history",pr:"#36",summary:"Recorded the OpenAI runner verification gate in durable project history.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/36",check:"52900882457"}
+    {date:"2026-12-31",title:"Verification milestone in project history",pr:"#36",summary:"Recorded the OpenAI runner verification gate in durable project history.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/36",check:"52900882457"},
+    {date:"2026-12-31",title:"Workflow portal redesign and research expansion",pr:"#37",summary:"Published local curated Q&A, six-layer architecture, workflow and deployment plans, searchable docs, dev logs and 19 newly reviewed research resources.",url:"https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/37",check:"52902741110"}
   ]
 };
