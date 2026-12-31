@@ -2,6 +2,22 @@
 
 **Status:** Shared contracts and deterministic budget enforcement implemented; provider-specific child execution is not yet connected.
 
+## Native ChatGPT and Codex agents
+
+For eligible ChatGPT web sessions, request subagent delegation explicitly when independent parallel work is useful. ChatGPT web runs children in its hosted environment using tools available to the parent; this project-local configuration does not control that hosted environment.
+
+For Codex desktop/CLI/IDE clients, the repository includes:
+- `.codex/config.toml`: agents enabled, three concurrent threads maximum, interruption messages retained.
+- `.codex/agents/explorer.toml`: read-only repository mapping.
+- `.codex/agents/research-scout.toml`: read-only source discovery and provenance.
+- `.codex/agents/reviewer.toml`: independent read-only correctness/security review.
+- `.codex/agents/docs-researcher.toml`: read-only primary-documentation verification.
+- `.codex/agents/worker.toml`: one scoped implementation task.
+
+No model is hard-coded; child agents inherit the parent model and reasoning settings unless the supervisor explicitly selects a supported configuration. Read-only role instructions and feature reductions are defense-in-depth only. All agents inherit parent sandbox, approval, provider and MCP settings; custom agent files cannot create a separate sandbox or elevate/replace permissions.
+
+Native subagents add model/tool work and may increase total token use. Parallelize only independent tasks, ask the supervisor to wait for and reconcile all requested handoffs, and compare total usage and quality with a single-agent baseline.
+
 ## Components
 
 - `AgentRole`: registered specialist roles (research scout, implementer, verifier, security reviewer, documentation).
