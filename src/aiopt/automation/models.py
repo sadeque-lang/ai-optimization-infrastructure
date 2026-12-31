@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from enum import StrEnum
+from enum import Enum
 from typing import Any
 
 
-class TaskStatus(StrEnum):
+class TaskStatus(str, Enum):
     QUEUED = "queued"
     VALIDATED = "validated"
     PLANNED = "planned"
@@ -18,7 +18,7 @@ class TaskStatus(StrEnum):
     BLOCKED = "blocked"
 
 
-class RiskLevel(StrEnum):
+class RiskLevel(str, Enum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
