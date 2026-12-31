@@ -24,6 +24,7 @@ jobs:
   deploy:
     name: Deploy website
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Avoid exposing deployment credentials to forked pull requests.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
@@ -40,7 +41,7 @@ jobs:
           node-version: 22
 
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install --global vercel@69.12.0
 
       # Link from the repository root so Vercel applies its configured
       # website/ Root Directory exactly once, rather than resolving website/website.
