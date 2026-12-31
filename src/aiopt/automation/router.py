@@ -14,7 +14,7 @@ class TopicRouter:
     """Route only explicit, registered topic labels to known adapters."""
 
     def __init__(self, routes: dict[str, str] | None = None) -> None:
-        self._routes = routes or {
+        self._routes = routes if routes is not None else {
             "ai_research": "research",
             "computer_vision": "computer_vision",
             "roblox": "roblox",
