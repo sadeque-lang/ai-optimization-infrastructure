@@ -394,3 +394,29 @@ PR #30 merged the `feat/automatic-research-review-trigger` follow-up as `956e72a
 - Post-merge main quality [52904278729](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278729) passed. Production deployment [52904278776](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278776) passed; deployment `dpl_iLwjAtHZBfV2zupcDrXZQqWutDsD` is READY for main commit `b29425dd5eb7dc4d9cde87bb0dc0adaaed05b19b`, with stable alias https://ai-optimization-field-guide.vercel.app.
 - Authenticated HTTP smoke checks returned 200 for the production page and `portal-data.js`, `app.js`, `styles.css`; served data contains 16 Q&A items and 33 resources. No full visual, keyboard, screen-reader or real-user interaction audit is claimed.
 - Remaining work: first scheduled collector-to-review handoff, full hosted OpenAI coding task, Claude TaskSpec integration, measured CV baseline, live Roblox production publishing and Steamworks integration.
+
+
+---
+
+## 2026-12-31 — Bounded delegation and repository/portal usability pass
+
+PR [#41](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/41) was squash-merged as `76402f5088a70093ae40b18a8848752927d53d65` after required Python CI passed. It documents the bounded supervisor/specialist model and token-efficiency policy.
+
+PR [#42](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/42) was squash-merged as `238bd0a074a64fd31ee349eece5913b6e1073fa6`. It added:
+
+- Shared child-task, role, delegation-plan and evidence-backed handoff contracts.
+- Maximum three child tasks per plan, no recursive spawning, one retry, and read-only research/verifier roles.
+- Explicit supervisor/child token ceilings and a usage ledger for provider-reported input, output, cached tokens and tool calls. The OpenAI runner now uses this ledger.
+- Regression tests for delegation, handoff and token accounting.
+- A clearer root README and canonical documentation index; malformed literal newline sequences were removed.
+- Four guided start paths on the public portal, Escape-to-close mobile navigation and active-section indication.
+
+Validation evidence:
+- PR #42 repository quality CI: [52915030040](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52915030040) — success, including Python compile/tests, JSON config, website JavaScript syntax and portal data/internal-link validation.
+- Main quality workflow after merge: [52915142580](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52915142580) — success.
+- Vercel production workflow: [52915142571](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52915142571) — success.
+- Production deployment: `dpl_6DrZJhYrJMENqsmDXwiSasccVqpR`, state READY, deployed commit `238bd0a074a64fd31ee349eece5913b6e1073fa6`, stable alias [ai-optimization-field-guide.vercel.app](https://ai-optimization-field-guide.vercel.app).
+
+Important boundary: the shared orchestration contracts and OpenAI usage accounting are implemented, but provider-backed child agents are not yet spawning. The next implementation stage is a read-only research-scout adapter with isolated context, scoped tools, persisted artifacts and independently checked telemetry. No token savings are claimed until baseline and delegated runs are measured.
+
+The documentation tree contains legacy path stubs that point to canonical files under domain folders. They are compatibility pointers, not duplicate full documents; preserve them unless references are migrated and link checks prove removal safe.
