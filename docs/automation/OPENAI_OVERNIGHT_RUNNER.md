@@ -41,11 +41,11 @@ These are workload ceilings, not a guaranteed USD budget cap.
 - `run_check(check_id)`: run only `compile`, `tests`, or `json-config`.
 - `git_diff()`: return the bounded current diff.
 
-The runner requires a clean checkout. Checks execute with a reduced environment that does not include the OpenAI API key.
+The runner requires a clean checkout. It will not report a review-ready result unless the full fixed test suite has passed after the most recent applied patch; applying another patch invalidates the previous test result. The task state advances only to `awaiting_review`, never `completed`. Checks execute with a reduced environment that does not include the OpenAI API key.
 
 ## Verification status
 
-The original implementation included seven focused safety tests. The hardening branch adds tests for sensitive-file read rejection, patch-scope enforcement, and sensitive patch rejection. Hosted CI must pass before merge. The first full coding-task execution through the official manual workflow remains pending; do not describe the runner as a proven autonomous coding system until a real patch, test results, and artifact have been independently reviewed.
+The original implementation included seven focused safety tests. The hardening work adds tests for sensitive-file read rejection, patch-scope enforcement, sensitive patch rejection, and strict test-result parsing. The verification gate requires a successful `tests` check after the final patch; compile-only or a model's own claim is insufficient. Hosted CI must pass before merge. The first full coding-task execution through the official manual workflow remains pending; do not describe the runner as a proven autonomous coding system until a real patch, test results, and artifact have been independently reviewed.
 
 ## References
 
