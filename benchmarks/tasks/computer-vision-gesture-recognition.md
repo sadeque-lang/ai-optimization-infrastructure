@@ -29,3 +29,8 @@ Record model ID and immutable revision, framework/runtime and versions, preproce
 ## Initial scope boundary
 
 The first harness supports image-level multi-label classification only. It does not calculate detection mAP, segmentation IoU, OCR error rates or tracking metrics. Add separate, task-appropriate evaluators rather than misusing classification F1.
+
+
+## Dataset candidate decision
+
+HaGRIDv2 is the preferred static-gesture candidate, pending exact license-PDF review and storage approval. The official repository reports 1,086,158 FullHD images, 33 gesture classes, 1.5 TB, and a 76/9/15 subject-ID split; a 512px variant is listed at 119.4 GB. Its license is described as a variant of CC BY-SA 4.0, with a specific license PDF that must be reviewed before download or commercial use. Jester offers 148,092 video clips at 12 FPS but is licensed for research purposes. EgoHands is a possible hand-localization dataset, not a gesture-label dataset.
