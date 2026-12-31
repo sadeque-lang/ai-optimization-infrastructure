@@ -85,14 +85,26 @@ def request(url: str, token: str|None=None, timeout: float=10, retries: int=2,
                 return data
         except (urllib.error.URLError,TimeoutError,urllib.error.HTTPError) as e:
             last=e
-            if isinstance(e,urllib.error.HTTPError) and e.code not in (403,408,429,500,502,503,504): raise
+            if isinstance(e,urllib.error.HTTPError) and e.code not in (403,408,429,500,502,503,504):
+                body = e.read(2048).decode("utf-8", errors="replace")
+                raise RuntimeError(f"HTTP {e.code} for {url}: {body[:1000]}") from e
             if attempt<retries-1:
                 retry=e.headers.get("Retry-After") if isinstance(e,urllib.error.HTTPError) and e.headers else None
                 time.sleep(retry_delay(attempt, retry))
     raise RuntimeError(f"Request failed after {retries} attempt(s): {last}")
 
 def parse_feed(data: bytes, name: str, batch: str, limit: int|None=None) -> list[dict]:
-    root=ET.fromstring(data); out=[]
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        # RSS publishers sometimes emit bare ampersands or illegal XML control bytes.
+        # Repair only those well-known lexical errors; structural XML errors still fail.
+        text = data.decode("utf-8-sig", errors="replace")
+        text = "".join(ch for ch in text if ord(ch) >= 0x20 or ch in "\t\n\r")
+        text = re.sub(r"&(?!#\d+;|#x[0-9a-fA-F]+;|amp;|lt;|gt;|quot;|apos;)", "&amp;", text)
+        root = ET.fromstring(text)
+        logging.warning("Feed %s contained malformed XML entities/control bytes; sanitized before parsing", name)
+    out=[]
     for node in root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry"):
         title=(node.findtext("title") or node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
         link=node.findtext("link") or ""

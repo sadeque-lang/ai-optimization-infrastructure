@@ -38,7 +38,7 @@
       },
       {
         "name": "LangChain Blog",
-        "url": "https://blog.langchain.dev/rss/",
+        "url": "https://www.langchain.com/blog/rss.xml",
         "batch": "Batch 1: Agentic & Context"
       },
       {
@@ -58,7 +58,7 @@
       },
       {
         "name": "vLLM Blog",
-        "url": "https://blog.vllm.ai/feed.xml",
+        "url": "https://vllm.ai/blog/rss.xml",
         "batch": "Batch 2: Inference & Local Serving"
       }
     ]
@@ -98,20 +98,29 @@
         "topic:ai-agents OR topic:langgraph OR \"context engineering\""
       ],
       "Batch 2: Inference & Local Serving": [
-        "topic:vllm OR topic:sglang OR topic:llama-cpp"
+        "topic:vllm",
+        "topic:sglang",
+        "topic:llama-cpp"
       ],
       "Batch 3: Training, Kernels & RL": [
-        "topic:triton-kernels OR topic:flash-attention OR topic:unsloth"
+        "topic:triton-kernels",
+        "topic:flash-attention",
+        "topic:unsloth"
       ],
       "Batch 4: AI Coding & MCP": [
-        "topic:mcp-server OR topic:model-context-protocol"
+        "topic:mcp-server",
+        "topic:model-context-protocol"
       ],
       "Batch 5: RAG, Evals & LLMOps": [
-        "topic:llm-evaluation OR topic:rag-evaluation OR topic:promptfoo"
+        "topic:llm-evaluation",
+        "topic:rag-evaluation",
+        "topic:promptfoo"
       ],
       "Batch 6: Computer Vision": [
-        "topic:computer-vision OR topic:object-detection OR topic:image-segmentation",
-        "topic:pose-estimation OR topic:visual-tracking OR topic:ocr"
+        "topic:computer-vision",
+        "topic:object-detection",
+        "topic:pose-estimation",
+        "topic:ocr"
       ]
     }
   },

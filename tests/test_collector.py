@@ -70,6 +70,13 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["url"], "https://example.com/good")
 
+    def test_feed_sanitizes_bare_ampersands_and_control_bytes(self):
+        xml = b'<?xml version="1.0"?><rss><channel><item><title>AI R&D benchmark</title><link>https://example.com/a</link><description>Latency 10ms\x01 & throughput</description></item></channel></rss>'
+        rows = parse_feed(xml, "Malformed Example", "Batch X")
+        self.assertEqual(len(rows), 1)
+        self.assertIn("R&D", rows[0]["title"])
+        self.assertIn("throughput", rows[0]["summary"])
+
     def test_domain_boundary(self):
         self.assertTrue(domain_blocked("https://news.example.com/a",["example.com"]))
         self.assertFalse(domain_blocked("https://notexample.com/a",["example.com"]))
