@@ -46,3 +46,15 @@ The discovery score is heuristic triage, not independent verification. 236 disco
 - PR quality: [52902741110](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741110) passed. Main quality: [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) passed.
 - Vercel preview: [52902741122](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741122) succeeded. Production: [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) succeeded; deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` READY and stable alias attached.
 - Browser-level visual and accessibility checks remain pending; do not infer them from deployment readiness.
+
+
+## Portal research refresh — 31 December 2026
+
+- Branch: feat/portal-research-refresh-20261231.
+- Added 11 unique videos, articles and repositories after checking the existing resource cards and ledger IDs 1–71.
+- Added ledger records 72–82 and extended the trusted source registry.
+- Portal Q&A expanded from 12 to 16 curated local answers. New shortcuts cover Headless Studio, Roblox coding harness, edge CV profiling and Agents SDK references.
+- Research library expanded from 19 to 30 items. Q&A is static local matching; no user query is sent to an external LLM or backend.
+- Roblox guide now documents Headless Studio MCP EAP boundaries. CV guide adds end-to-end target-hardware profiling and warns that EdgeFirst Profiler CLI license metadata is unresolved.
+- All new sources remain metadata-checked only; no inherited verified status or implementation claim was promoted.
+- CI, preview and production deployment evidence to be recorded after the PR lifecycle completes.

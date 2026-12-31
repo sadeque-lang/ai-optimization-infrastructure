@@ -21,14 +21,14 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 - `website/portal-data.js` stores the curated Q&A, resource metadata, workflow summaries and documentation index.
 - `website/app.js` performs client-side token matching and renders the best matching reviewed answer.
 - The search is static and local. It does not call an LLM, external search API or backend and does not submit user queries to a server.
-- Each answer links to the source files or official resources.
+- The 16 curated answers cover the six-layer architecture, deployment, collector, OpenAI/Claude runners, Roblox Studio MCP and Headless Studio EAP, Computer Vision profiling, Steam, resource provenance and query behavior. Each answer links to canonical source files or official resources.
 - Weak matches return related sources instead of fabricating an answer.
 - Search ranking is heuristic topic matching; it is not semantic retrieval and must not be represented as an AI chatbot.
 
 ## Content governance
 
 - Status statements must distinguish implemented, CI-passed, deployment-ready, runtime-verified and pending.
-- Every research item must carry source class and limitations.
+- Every research item must carry source class and limitations. The library is searchable by type (video/article/repository), topic and text; 33 resources are currently curated, including 11 additions in the 31 December 2026 refresh.
 - Vendor performance claims must identify publisher and test scope.
 - Community resources must be marked as community material and checked for license/security.
 - New resources must be deduplicated against the source ledger before adding.
@@ -47,3 +47,8 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 ## Deployment and verification
 
 Use [Deployment Master Plan](../operations/DEPLOYMENT_MASTER_PLAN.md) and [Vercel deployment guide](../operations/VERCEL_DEPLOYMENT.md). PR preview must be checked before merge; production commit and alias must be verified after deployment.
+
+
+## December 2026 research refresh
+
+The 31 December refresh adds 11 unique resources (four videos, four articles/documentation pages and three repositories) as source-led records 72–82. The site exposes them in the research library and adds Q&A shortcuts for Headless Roblox Studio, Roblox coding-harness setup, edge Computer Vision profiling and OpenAI Agents SDK references. The answer set remains static and locally matched; it is not a live chatbot or semantic retrieval service.

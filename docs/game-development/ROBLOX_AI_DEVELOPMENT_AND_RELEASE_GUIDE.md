@@ -25,6 +25,23 @@ Write a GDD before implementation: player fantasy, core loop, first-session expe
 
 Official setup: [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp), [AI on Roblox](https://create.roblox.com/docs/ai/accelerated-workflows), [official Roblox Studio agent plugin](https://github.com/Roblox/roblox-studio-agent-plugin). Roblox notes that connected MCP clients can read and modify places accessible to Studio; connect only clients you trust.
 
+### 2A. Headless Studio MCP (experimental early access, December 2026)
+
+Roblox announced an Early Access Program for headless Studio on 18 December 2026, with a 25 December update. Headless Studio launches without the UI and exposes the same Studio MCP workflow to an external agent. One process works on one place; parallel agents require separate Studio processes and separate places. This may eventually support more automated build/test workers, but it is not a stable Linux CI runner or a production publishing guarantee.
+
+**Current EAP boundaries to preserve:**
+- Windows and macOS only; Linux is not supported in the announced EAP.
+- `ChangeHistoryService` undo is disabled in headless mode. Use Git commits and Roblox place versioning as recovery points.
+- `TeleportService`, `StudioTestService` and device emulators are unavailable in headless mode.
+- Plugin APIs that prompt users return errors; rendering/screenshot paths may be slower without a GPU.
+- The user must already be signed in through normal Studio on the same machine/account.
+- Do not open the same local place file in desktop Studio and headless Studio at the same time.
+- Confirm the exact destination place and permissions before any save/publish operation.
+
+**Recommended experiment:** use a disposable private place, create a clean Git checkpoint, launch one headless Studio process, verify its `studio_id`, run read-only inspection, then a small edit and automated playtest. Capture logs and compare against the desktop Studio workflow. Do not enable unattended production publishing until EAP limitations, rollback and explicit approval are addressed.
+
+Sources: [Headless Studio MCP EAP announcement](https://devforum.roblox.com/t/early-access-program-headless-roblox-studio-mcp/5038555), [Studio MCP documentation](https://create.roblox.com/docs/studio/mcp), [Build with a coding harness](https://create.roblox.com/docs/ai/coding-harness).
+
 ### 3. Reproducible source project
 Use Git and a Rojo project mapping. A common layout is `src/server`, `src/client`, and `src/shared`. Use strict Luau typing, pinned tools, lockfiles and a documented split between Studio-managed assets and file-managed code/assets. Add `AGENTS.md` and/or `CLAUDE.md` describing architecture, commands, naming, tests, forbidden actions and approval gates.
 
@@ -70,6 +87,8 @@ Roblox documents limitations for EditableImage, EditableMesh, PartOperation, Sur
 - [Luau Programming Full Course (Codynn, 2026)](https://www.youtube.com/watch?v=9kdRHP-FZCA): language fundamentals, types, tables, functions and control flow.
 
 ### Toolchain and release
+- [Build with a coding harness (Roblox Creator Hub)](https://create.roblox.com/docs/ai/coding-harness): official guide and walkthrough for Git, Script Sync and Studio MCP.
+- [Headless Roblox Studio MCP EAP](https://devforum.roblox.com/t/early-access-program-headless-roblox-studio-mcp/5038555): experimental no-UI Studio mode; use the limitations above.
 - [Rojo for Roblox Actually Explained (Distracted Games)](https://www.youtube.com/watch?v=Zhl_NAPMztY): why and how to use file-first workflows.
 - [How to use Rojo to easily create Roblox games (MonzterDEV)](https://www.youtube.com/watch?v=18-cGOjfrKw): VS Code, Rojo, Studio plugin and Luau LSP setup.
 - [Open Cloud CI/CD workflows — Connect talk](https://www.youtube.com/watch?v=gapG2tH-etI): CI gates and automated publishing concepts; verify current API behavior against official docs.
