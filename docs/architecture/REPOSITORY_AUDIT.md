@@ -4,7 +4,7 @@
 
 The repository is a governed, staged AI-automation foundation, not a fully autonomous production platform. Main has required CI and an active ruleset. The collector and collector-to-review artifact pipeline are implemented, the OpenAI runner has bounded tool and patch controls, and the public field guide has a production deployment. Important end-to-end behavior remains unverified: the first scheduled collector-to-review handoff, a complete hosted OpenAI coding task, measured Computer Vision baselines, and live Roblox/Steam integrations.
 
-**Current main snapshot:** `8ee6e80313abfa3f22e3f28e2da1e1ad5b73fde3` (PR #33). PR #34 is open and adds a stricter post-patch test gate; do not treat it as merged until its required check passes and the PR is merged.
+**Current main snapshot after PR #34:** `53998798cfdca3e4e421bd114f0328a5a3182cbb`.
 
 ## Current verified state
 
@@ -15,7 +15,7 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 | Source verification ledger | PR #32 repaired `data/source_verification_ledger.csv`. It has 49 data rows and every row now parses as exactly seven columns. | Schema repair does not independently verify the 49 claims; existing review statuses were preserved. |
 | Research collector | RSS/Atom, arXiv and GitHub repository search are implemented. A real artifact-only run (52877449348) produced a SQLite snapshot with 140 rows. | Discovery scores are heuristics, not verification. YouTube/Instagram are not implemented. No recurring scheduled execution has been observed in the inspected Actions history. |
 | Collector → review handoff | PR #29 added the deterministic adapter and review artifact; PR #30 added automatic `workflow_run` triggering after successful main-branch nightly collection. Manual replay remains available. | No scheduled collector run or automatic review workflow run was found in the current Actions history. The first hosted end-to-end handoff remains unverified. |
-| OpenAI runner | PR #31 integrates the shared `TaskSpec`, explicit tool allowlist, write scope limited to `src/`, `tests/`, and `docs/`, sensitive-file read/patch rejection, and regression tests. It still writes review artifacts only. | A one-off API/tool-call smoke passed, but the official workflow has not completed a full coding task. PR #34 adds a mandatory successful full-test check after the final patch and is still pending. The TaskSpec budget field is metadata, not a USD cap. |
+| OpenAI runner | PR #31 integrates the shared `TaskSpec`, explicit tool allowlist, write scope limited to `src/`, `tests/`, and `docs/`, sensitive-file read/patch rejection, and regression tests. It still writes review artifacts only. | A one-off API/tool-call smoke passed, but the official workflow has not completed a full coding task. PR #34 merged the mandatory successful full-test check after the final patch. The TaskSpec budget field is metadata, not a USD cap. |
 | Claude CLI runner | `tools/overnight_runner.py` is a local CLI queue runner with a per-run budget and a process lock. | It is not a hosted service and does not yet share the same enforced task contract or patch-scope controls as the OpenAI runner. Do not run it unattended in a credential-bearing or unclean working tree. |
 | Computer Vision | Research coverage and evaluation guidance exist. | No committed dataset/split, measured model baseline, FPS/p95 latency, memory or dropped-frame result is claimed. |
 | Roblox | Starter template and CI build path exist; security and release guidance is documented. | No live Studio, multiplayer, DataStore or production publishing integration is verified. |
@@ -48,7 +48,7 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 - Patch scope is `src/`, `tests/`, and `docs/`; workflow/dependency-policy paths and common credential files are blocked.
 - Limits include six model turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, and a 30-minute GitHub job timeout.
 - No auto-commit, push, merge, deploy, publish or approval.
-- PR #34 adds a hard requirement that the full test suite pass after the final applied patch before a review-ready response is returned. Until #34 passes CI and merges, that stricter gate is not part of main.
+- PR #34 merged after required CI passed; the full test suite must now pass after the final applied patch before a review-ready response is returned.
 - Token limits do not guarantee a USD spending cap. Monitor API usage/billing separately.
 
 ### Claude CLI overnight runner
