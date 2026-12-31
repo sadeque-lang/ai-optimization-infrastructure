@@ -10,7 +10,7 @@ Status: first implementation prepared on branch `feat/openai-overnight-runner`; 
 4. Enter one bounded task. The default task reviews collector reliability.
 5. Inspect the uploaded `openai-runner-review-*` artifact. Changes are not automatically committed or merged.
 
-The workflow is manual-only, uses `gpt-5-mini`, has read-only GitHub token permissions and does not deploy. It uploads a patch and status file for review.
+The workflow is manual-only, uses `gpt-6-luna`, has read-only GitHub token permissions and does not deploy. It uploads a patch and status file for review.
 
 ## Local setup
 
