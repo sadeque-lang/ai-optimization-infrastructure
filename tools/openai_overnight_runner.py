@@ -115,15 +115,27 @@ def _sandboxed_test_run(root):
     python_root = python_exe.parents[1]
     with tempfile.TemporaryDirectory(prefix="aiopt-openai-tests-") as temporary:
         sandbox_root = Path(temporary) / "workspace"
-        shutil.copytree(
-            root,
-            sandbox_root,
-            ignore=shutil.ignore_patterns(
-                ".git", ".github", ".venv", "venv", "node_modules", "build", "dist",
-                "__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", ".cache",
-                ".env", ".env.*", ".netrc", ".ssh", ".aws", ".kube",
-            ),
+        root_path = Path(root).resolve()
+        ignored_by_pattern = shutil.ignore_patterns(
+            ".git", ".github", ".venv", "venv", "node_modules", "build", "dist",
+            "__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", ".cache",
         )
+
+        def ignore_test_copy(directory, names):
+            ignored = set(ignored_by_pattern(directory, names))
+            current = Path(directory)
+            for name in names:
+                candidate = current / name
+                try:
+                    relative = candidate.relative_to(root_path).as_posix()
+                except ValueError:
+                    ignored.add(name)
+                    continue
+                if _sensitive(relative):
+                    ignored.add(name)
+            return ignored
+
+        shutil.copytree(root_path, sandbox_root, ignore=ignore_test_copy)
         command = [
             bwrap,
             "--unshare-net",
