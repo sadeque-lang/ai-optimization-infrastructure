@@ -9,7 +9,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 - Workflow: [Context compaction and master backup](../../.github/workflows/context-compaction.yml)
 - Cadence: every 15 minutes, plus manual dispatch and relevant pushes to `main`.
 - Manual entry: GitHub → Actions → Context compaction and master backup → Run workflow.
-- Inputs: backup retention count (default 5).
+- Input: rolling compact-snapshot retention count (default 5); the permanent original full master is not counted.
 - Inputs: architecture bundle, project history, repository audit, topic roadmap, adapter status, and Roblox/Steam/Computer Vision workstream docs.
 - Output: root unified master file and `backups/master-context/`.
 
@@ -18,8 +18,8 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 - The compactor uses deterministic extraction, complete-line excerpts and repository-root-relative Markdown links. It makes no model or network calls.
 - A SHA-256 digest of all source documents plus the compactor implementation/version determines whether the master file needs an update.
 - If the source digest is unchanged and backup retention is already satisfied, no file, backup, commit, or PR is created. If the requested retention is lower, stale backups are pruned and the deletion is proposed in a PR.
-- Before a changed master file is compacted and replaced, the previous full version is copied into the backup directory. The root file is then regenerated as a shorter navigation/handoff snapshot from detailed versioned source documents. The previous full content is preserved only in the dated backup and Git history; it is not retained in the compact root file. Keep durable operator notes in the detailed source documents, not in generated root output.
-- Only the five newest backups are retained by default. A no-op run still enforces a lower requested retention count and can therefore create a review PR containing backup deletions. Git history remains the long-term audit trail.
+- The original full master is preserved permanently as backups/master-context/original-full-master.md. Before each changed compact master is replaced, the previous compact version is copied into a dated snapshot. The root file is regenerated as a shorter navigation/handoff snapshot from detailed versioned source documents. Keep durable operator notes in the detailed source documents, not in generated root output.
+- The five newest dated compact snapshots are retained by default; the permanent original-full-master.md is excluded from rotation. A no-op run still enforces a lower requested rolling retention count and can therefore create a review PR containing compact-snapshot deletions. Git history remains the long-term audit trail.
 - The workflow opens a PR and explicitly dispatches the repository quality workflow on that generated branch. It never merges the PR, writes directly to `main`, deploys the site, changes secrets, or bypasses branch rules.
 - Workflow permissions are limited to repository contents, PR creation, and dispatching the repository quality workflow. After creating a PR with `GITHUB_TOKEN`, the workflow explicitly dispatches `quality.yml` against the generated branch rather than relying on a `pull_request` event from the token.
 - If a compaction PR is already open, scheduled/manual runs skip before generating another branch or backup; merge or close the proposal to resume. If GitHub Actions is not allowed to create PRs in repository settings, the workflow will leave the pushed branch for manual PR creation and report the error.
@@ -34,7 +34,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 ## Acceptance checks
 
 - Unit tests verify idempotency, archival of the original full file, fail-closed behavior for missing source docs, and five rolling compact backups plus a permanent original-full-master backup.
-- The first hosted run must create a reviewable PR and a backup.
+- The first hosted run must create a reviewable PR, preserve the permanent original full master, and create a rolling compact snapshot.
 - The next run with unchanged sources must produce no PR.
 - After merge, confirm the live portal and the repository master link still work.
 - Scheduled runs may be delayed by GitHub; the 15-minute cadence is best-effort, not a real-time SLA.
