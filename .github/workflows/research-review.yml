@@ -1,5 +1,9 @@
 name: Research review bundle
 on:
+  workflow_run:
+    workflows: ["Nightly research collection"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       collector_run_id:
@@ -15,17 +19,18 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: research-review-${{ inputs.collector_run_id }}
+  group: research-review-${{ github.event.workflow_run.id || inputs.collector_run_id }}
   cancel-in-progress: false
 jobs:
   build-review-bundle:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Validate collector run ID
         env:
-          RUN_ID: ${{ inputs.collector_run_id }}
-          LIMIT: ${{ inputs.candidate_limit }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.collector_run_id }}
+          LIMIT: ${{ inputs.candidate_limit || '500' }}
         run: |
           [[ "$RUN_ID" =~ ^[0-9]{6,20}$ ]] || { echo "Invalid collector run ID"; exit 1; }
           [[ "$LIMIT" =~ ^[1-9][0-9]{0,4}$ ]] || { echo "Invalid candidate limit"; exit 1; }
@@ -36,19 +41,20 @@ jobs:
       - name: Download collector snapshot
         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16
         with:
-          name: research-snapshot-${{ inputs.collector_run_id }}
+          name: research-snapshot-${{ github.event.workflow_run.id || inputs.collector_run_id }}
           path: incoming
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.collector_run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.collector_run_id }}
       - name: Install project
         run: python -m pip install -e .
       - name: Build source-preserving review bundle
         env:
-          LIMIT: ${{ inputs.candidate_limit }}
+          LIMIT: ${{ inputs.candidate_limit || '500' }}
+          COLLECTOR_RUN_ID: ${{ github.event.workflow_run.id || inputs.collector_run_id }}
         run: |
           test -s incoming/data/research.sqlite3
-          python tools/research_review_adapter.py --database incoming/data/research.sqlite3 --output-dir reports/research-review --limit "$LIMIT" --collector-run-id "${{ inputs.collector_run_id }}" --adapter-commit "${{ github.sha }}" | tee reports/research-review/summary.json
+          python tools/research_review_adapter.py --database incoming/data/research.sqlite3 --output-dir reports/research-review --limit "$LIMIT" --collector-run-id "$COLLECTOR_RUN_ID" --adapter-commit "${{ github.sha }}" | tee reports/research-review/summary.json
           test -s reports/research-review/research_review_queue.md
           test -s reports/research-review/research_candidates.json
           test -s reports/research-review/proposed_review_tasks.jsonl
