@@ -2,14 +2,13 @@
 
 ## Purpose
 
-The research review workflow turns a previously completed collector snapshot into a separate, source-preserving review artifact. It is intentionally manual and read-only: a person supplies the collector GitHub Actions run ID, the workflow downloads that run's `research-snapshot-<run_id>` artifact, and the adapter writes a Markdown queue, JSON candidate snapshot, and JSONL proposed review tasks.
+The research review workflow turns a completed collector snapshot into a separate, source-preserving review artifact. It runs automatically after a successful main-branch **Nightly research collection** workflow. It can also be run manually to reprocess a selected collector run ID.
 
 ## Run
 
-1. Open **Actions → Research review bundle → Run workflow**.
-2. Enter the run ID of a successful **Nightly research collection** run.
-3. Keep the candidate limit at 500 unless a smaller review batch is desired.
-4. Inspect the resulting `research-review-<review_run_id>` artifact.
+**Automatic path:** a successful main-branch collector run triggers the review workflow and uploads `research-review-<review_run_id>`. Failed or cancelled collector runs do not trigger processing.
+
+**Manual replay:** open **Actions → Research review bundle → Run workflow**, enter a successful collector run ID, and choose a candidate limit (default 500). Inspect the resulting review artifact.
 
 The collector run must have an unexpired `research-snapshot-<collector_run_id>` artifact containing `data/research.sqlite3`. The workflow does not trigger collection or modify the collector artifact.
 
