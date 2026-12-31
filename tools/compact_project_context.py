@@ -183,7 +183,7 @@ def main() -> int:
     parser.add_argument("--commit-sha", default="")
     args = parser.parse_args()
     changed = update(args.repo_root.resolve(), keep=args.keep, commit_sha=args.commit_sha)
-    print("Master context compacted; previous file backed up." if changed else "Context unchanged; no backup or PR required.")
+    print("Master context or backup retention changed; review PR required." if changed else "Context and backup retention unchanged; no PR required.")
     return 0
 
 
