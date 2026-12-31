@@ -70,7 +70,7 @@ class ContextCompactionTests(unittest.TestCase):
 
     def test_workflow_skips_open_proposals_and_dispatches_quality(self) -> None:
         workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "context-compaction.yml").read_text(encoding="utf-8")
-        self.assertIn("Skip if a compaction proposal is already open", workflow)
+        self.assertIn("Skip if a compaction proposal or pending branch exists", workflow)
         self.assertIn("actions: write", workflow)
         self.assertIn("gh workflow run quality.yml --ref", workflow)
         self.assertIn('cron: "*/15 * * * *"', workflow)
