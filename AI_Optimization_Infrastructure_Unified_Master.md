@@ -375,10 +375,10 @@ Append or revise this record after each material change:
 
 ## 17. Domain intake, Computer Vision and OpenAI runner validation — 31 December 2026
 
-- PR #50 adds separate Roblox/Luau and Steam/co-op public GitHub discovery, isolated from the AI-only collector relevance filter. It preserves query provenance for topic routing and sends artifacts to the review-only adapter. It is stacked on PR #48; latest-head CI remains pending until the base is merged/retargeted. No hosted handoff is yet verified.
+- PR #50 adds separate Roblox/Luau and Steam/co-op public GitHub discovery, isolated from the AI-only collector relevance filter. It preserves query provenance for topic routing and sends artifacts to the review-only adapter. It is stacked on PR #48; latest-head CI remains pending until the base is merged/retargeted. Repository quality CI [53013497727](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53013497727) passed; no hosted collector/review handoff is yet verified.
 - PR #51 adds a deterministic multi-label classification evaluator and a real-time gesture-recognition benchmark contract. CI run [53012734633](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53012734633) passed. The fixtures are synthetic; no real dataset/model baseline is claimed.
 - PR #52 adds mocked OpenAI runner integration tests for the read/patch/test/awaiting-review loop and the final-test invalidation rule. CI run [53012911302](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53012911302) completed successfully, including Python tests, JSON, website JavaScript and portal validation. No live API coding task is claimed.
-- PRs #46–#52 remain unmerged unless separately updated. Production site and main are unchanged by these proposed changes. Human approval is required before merge/release.
+- PRs #46–#49, #51–#53 remain open and unmerged; PR #50 was closed as superseded. No new changes are live on the production site. Production site and main are unchanged by these proposed changes. Human approval is required before merge/release.
 - Manual hosted Actions dispatch remains outstanding; the connected GitHub controls available in this session expose run inspection but not workflow dispatch.
 
 
@@ -389,4 +389,4 @@ HaGRID/HaGRIDv2 is the preferred static-gesture candidate pending review of its 
 
 ### Topic-routing correction — 31 December 2026
 
-PR #50 preserves GitHub search-query provenance and explicitly routes `topic:coop` and `friendslop` results to Steam/co-op, with regression coverage. It remains stacked on PR #48; no latest-head hosted CI or collector/review run is claimed.
+PR #53 preserves GitHub search-query provenance and explicitly routes `topic:coop` and `friendslop` results to Steam/co-op, with regression coverage. Its repository-quality CI passed; it remains stacked on PR #48 and no hosted collector/review run is claimed.
