@@ -28,7 +28,8 @@ The public portal contains a local curated Q&A/search interface, six-layer archi
 | `tools/` | Provider runners and deterministic review utilities |
 | `config.json` | Collector configuration |
 | `data/research/` | Research data and source-verification ledger |
-| `evaluation/` | Benchmark definitions and result templates |
+| `evaluation/benchmarks/` | Canonical benchmark definitions, tasks and result templates |
+| `docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md` | Blood language evaluation, adoption gates and security boundaries |
 | `tests/` | Offline regression and safety tests |
 | `templates/roblox/` | Roblox/Rojo starter project |
 | `docs/architecture/` | Master blueprint, platform architecture and audit |
