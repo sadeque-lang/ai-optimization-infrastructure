@@ -139,10 +139,21 @@ def _sandboxed_test_run(root):
         # One inert workflow definition is an explicit test fixture for the
         # compaction guard; never copy the runner workflow or other CI files.
         workflow_source = root_path / ".github" / "workflows" / "context-compaction.yml"
-        if workflow_source.is_file():
+        if workflow_source.exists() or workflow_source.is_symlink():
+            # Do not follow links from the host repository into credential or
+            # arbitrary files while constructing the model-visible sandbox.
+            if workflow_source.is_symlink():
+                raise ValueError("context-compaction workflow fixture must not be a symlink")
+            resolved_source = workflow_source.resolve(strict=True)
+            try:
+                relative_source = resolved_source.relative_to(root_path).as_posix()
+            except ValueError as exc:
+                raise ValueError("context-compaction workflow fixture must stay inside the repository") from exc
+            if _sensitive(relative_source) or not resolved_source.is_file():
+                raise ValueError("context-compaction workflow fixture must be a regular non-sensitive file")
             workflow_target = sandbox_root / ".github" / "workflows" / "context-compaction.yml"
             workflow_target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(workflow_source, workflow_target)
+            shutil.copyfile(resolved_source, workflow_target)
         command = [
             bwrap,
             "--unshare-net",
