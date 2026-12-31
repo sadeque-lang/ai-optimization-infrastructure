@@ -6,10 +6,10 @@ This directory contains project-scoped custom agent definitions. Codex clients t
 
 | Agent | Use it for | Write access |
 |---|---|---|
-| `explorer` | Map code paths, symbols, tests and evidence | No; feature-reduced and instructed read-only |
-| `research_scout` | Discover sources and extract claim-level provenance | No; feature-reduced and instructed read-only |
-| `reviewer` | Independent correctness, security and regression review | No; feature-reduced and instructed read-only |
-| `docs_researcher` | Verify current product/API documentation | No; feature-reduced and instructed read-only |
+| `explorer` | Map code paths, symbols, tests and evidence | No; instructed read-only (run the parent session with read-only permissions) |
+| `research_scout` | Discover sources and extract claim-level provenance | No; instructed read-only (run the parent session with read-only permissions) |
+| `reviewer` | Independent correctness, security and regression review | No; instructed read-only (run the parent session with read-only permissions) |
+| `docs_researcher` | Verify current product/API documentation | No; instructed read-only (run the parent session with read-only permissions) |
 | `worker` | One scoped implementation after exploration | Only the parent-approved task scope |
 
 ## Example Codex request
@@ -31,7 +31,9 @@ For implementation, use one worker only after the supervisor has accepted the ex
 - No recursive spawning; one retry maximum per child.
 - No model is hard-coded; child model/reasoning defaults inherit from the parent unless explicitly routed to a supported choice.
 - Child agents inherit the parent session's permissions, sandbox, approval mode, provider and MCP servers.
-- Custom instructions and feature flags do not create an independent OS sandbox. Keep parent permissions restrictive and use a separate restricted environment for hostile workloads.
+- Read-only agent instructions do not create a security boundary. Set the parent session to a read-only sandbox/approval mode before launching explorer, research, reviewer or docs agents. These roles retain inspection tools; the custom agent cannot set a different sandbox for itself.
+- For the worker, use a parent session with only the required scoped write permissions, then run one worker at a time. Do not assume its instructions enforce path scope at the operating-system level.
+- Children inherit parent permissions, sandbox, approval mode, provider and MCP servers. Custom agent files cannot create a separate OS sandbox or override those settings. Use a separate restricted environment for hostile workloads.
 - Native ChatGPT web subagents are hosted and distinct from this project-local Codex configuration.
 
 Subagents do additional model/tool work and can increase total tokens. Record provider-reported usage and compare against a single-agent baseline before claiming savings.
