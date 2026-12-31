@@ -127,7 +127,8 @@ class CollectorTests(unittest.TestCase):
             items = collect(config, token="test-token")
         self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["source"], "arXiv")
-        self.assertEqual(items[1]["source"], "example/llm-agent")
+        self.assertEqual(items[1]["summary"], "LLM agent benchmark")
+        self.assertEqual(items[1]["source"], "example/llm-agent [query: topic:llm]")
         self.assertEqual(mocked.call_count, 2)
         self.assertEqual(mocked.call_args_list[1].kwargs["token"], "test-token")
 
