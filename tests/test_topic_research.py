@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from aiopt import topic_research_collector as topic
+from aiopt.automation.research import classify_topic
 
 
 class TopicResearchTests(unittest.TestCase):
@@ -38,13 +39,17 @@ class TopicResearchTests(unittest.TestCase):
             config["output"] = {
                 "sqlite_path": str(Path(tmp) / "research.sqlite3"),
                 "csv_path": str(Path(tmp) / "research.csv"),
-                "nightly_digest_path": str(Path(tmp) / "digest.md"),
+                "weekly_digest_path": str(Path(tmp) / "digest.md"),
             }
             with patch.object(topic, "collect", return_value=[item]):
                 discovered, inserted = topic.run(config)
             self.assertEqual((discovered, inserted), (1, 1))
             self.assertTrue((Path(tmp) / "research.csv").exists())
             self.assertIn("example/obby", (Path(tmp) / "digest.md").read_text(encoding="utf-8"))
+
+    def test_query_provenance_routes_topic_candidates(self):
+        self.assertEqual(classify_topic("example/game", "GitHub query: topic:roblox"), "roblox")
+        self.assertEqual(classify_topic("example/game", "GitHub query: topic:steamworks"), "steam")
 
     def test_dry_run_does_not_write_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
