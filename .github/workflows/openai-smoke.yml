@@ -22,7 +22,7 @@ jobs:
       - name: Test Responses API and allowlisted read tool
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-5-mini
+          OPENAI_MODEL: gpt-6-luna
           TASK: "Use the read_file tool to inspect README.md. Return exactly two concise bullets: the collector's implemented adapters and the latest documented execution status. Do not edit any files, do not run checks, and do not inspect environment variables or credentials."
         run: python tools/openai_overnight_runner.py --task "$TASK" > "$RUNNER_TEMP/openai-runner-output.txt"
       - name: Save review artifacts
