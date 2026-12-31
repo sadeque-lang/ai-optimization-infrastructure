@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d16">
+  <meta name="description" content="An interactive field guide to the AI Optimization Infrastructure: what it does, how its workflows work, why they are designed this way, and what is implemented today.">
+  <meta property="og:title" content="AI Optimization Infrastructure — Field Guide">
+  <meta property="og:description" content="Understand the system. Explore the architecture, workflows, evidence, and guardrails.">
+  <title>AI Optimization Infrastructure — Field Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="AI Optimization Infrastructure home">
+      <span class="brand-mark">A<span>↗</span></span>
+      <span>AI OPTIMIZATION<br><b>INFRASTRUCTURE</b></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#system">System</a><a href="#workflows">Workflows</a><a href="#evidence">Evidence</a><a href="#guardrails">Guardrails</a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-trigger" id="searchOpen" type="button"><span>⌕</span> Search <kbd>/</kbd></button>
+      <a class="github-link" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav"><a href="#system">System</a><a href="#workflows">Workflows</a><a href="#evidence">Evidence</a><a href="#guardrails">Guardrails</a></div>
+
+  <main id="main">
+    <section class="hero shell" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> AN OPEN, EVOLVING ENGINEERING WORKSPACE</div>
+        <h1>Make complex AI<br><em>workflows understandable.</em></h1>
+        <p class="hero-lede">A field guide to the what, how, and why behind an infrastructure project that brings AI research, model evaluation, automation, Computer Vision, and game-development workflows into one reviewable system.</p>
+        <div class="hero-buttons"><a class="button primary" href="#system">Explore the system <span>↓</span></a><a class="button secondary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">Explore the source ↗</a></div>
+        <div class="hero-facts"><div><b>6</b><span>optimization layers</span></div><div><b>7+</b><span>connected workstreams</span></div><div><b>Human-first</b><span>review and release model</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Conceptual diagram of connected research, agents, evaluation and deployment layers">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-label label-a">RESEARCH</div><div class="orbit-label label-b">BUILD</div><div class="orbit-label label-c">EVALUATE</div><div class="orbit-label label-d">IMPROVE</div>
+        <div class="core"><div class="core-symbol">A<span>↗</span></div><b>AI / OPT</b><small>CONTROL PLANE</small></div>
+        <div class="node node-top">⌁<small>DATA</small></div><div class="node node-right">◈<small>AGENTS</small></div><div class="node node-bottom">◎<small>TESTS</small></div><div class="node node-left">⌘<small>TOOLS</small></div>
+        <div class="art-caption">DISCOVER → DESIGN → VERIFY → SHIP</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Project domains"><div class="ticker-track"><span>AI SYSTEMS</span><i>✳</i><span>RESEARCH AUTOMATION</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>ROBLOX</span><i>✳</i><span>STEAM & CO-OP</span><i>✳</i><span>RELIABLE DELIVERY</span><i>✳</i><span>AI SYSTEMS</span><i>✳</i><span>RESEARCH AUTOMATION</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>ROBLOX</span><i>✳</i><span>STEAM & CO-OP</span><i>✳</i><span>RELIABLE DELIVERY</span></div></section>
+
+    <section class="section shell intro-grid" id="system">
+      <div class="section-kicker"><span>01 / THE BIG PICTURE</span><span class="line"></span></div>
+      <div class="section-main">
+        <div class="section-heading"><h2>One workspace.<br><em>Many specialized systems.</em></h2><p>The project is not one giant AI. It is a set of smaller workflows that collect evidence, make bounded changes, test outcomes, and keep people in control.</p></div>
+        <div class="three-questions">
+          <article><span class="q-number">01</span><h3>What is it?</h3><p>A modular engineering and research workspace. It combines a public-source collector, AI-assisted task runners, evaluation practices, CV research, and Roblox/Steam development guidance.</p><a href="#architecture">See the architecture ↗</a></article>
+          <article><span class="q-number">02</span><h3>How does it work?</h3><p>Work is split into lanes. Each lane has inputs, tools, outputs, checks, and explicit boundaries. Artifacts and pull requests make results inspectable before they affect the main project.</p><a href="#workflows">Explore workflows ↗</a></article>
+          <article><span class="q-number">03</span><h3>Why build it this way?</h3><p>Specialized systems are easier to test, cheaper to operate, safer to change, and simpler to improve than an opaque autonomous loop with broad permissions.</p><a href="#principles">Read the principles ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture">
+      <div class="shell">
+        <div class="section-kicker"><span>02 / SYSTEM ARCHITECTURE</span><span class="line"></span><span>THE SIX-LAYER BLUEPRINT</span></div>
+        <div class="section-heading architecture-heading"><h2>Optimization is<br><em>a system, not a trick.</em></h2><p>Each layer targets a different source of waste or failure. The best result comes from measuring the whole path—not chasing one impressive benchmark.</p></div>
+        <div class="architecture-layout">
+          <div class="layer-stack" role="list" aria-label="Six optimization layers">
+            <button class="layer active" data-layer="0"><span>01</span><b>Inference & routing</b><small>Serve the right model efficiently</small><i>↗</i></button>
+            <button class="layer" data-layer="1"><span>02</span><b>Context & retrieval</b><small>Find the right information</small><i>↗</i></button>
+            <button class="layer" data-layer="2"><span>03</span><b>Orchestration</b><small>Coordinate tools and state</small><i>↗</i></button>
+            <button class="layer" data-layer="3"><span>04</span><b>Coding pipeline</b><small>Turn intent into tested changes</small><i>↗</i></button>
+            <button class="layer" data-layer="4"><span>05</span><b>Prompting & training</b><small>Improve task performance</small><i>↗</i></button>
+            <button class="layer" data-layer="5"><span>06</span><b>Evaluation & observability</b><small>Know what actually improved</small><i>↗</i></button>
+          </div>
+          <article class="layer-detail" aria-live="polite">
+            <div class="detail-top"><span id="layerTag">LAYER 01</span><span class="detail-icon" id="layerIcon">◉</span></div>
+            <h3 id="layerTitle">Inference & routing</h3><p id="layerWhat">Choose a serving engine and model path that fit the workload rather than forcing every request through the same stack.</p>
+            <div class="detail-columns"><div><label>HOW</label><p id="layerHow">Profile prompt length, concurrency, cache reuse, throughput, latency and memory. Route workloads to a suitable runtime.</p></div><div><label>WHY</label><p id="layerWhy">Inference is often the largest recurring cost and latency source. Workload-aware serving can improve both without changing the task.</p></div></div>
+            <div class="tool-row" id="layerTools"><span>SGLang</span><span>vLLM</span><span>llama.cpp</span></div>
+            <div class="detail-note">Candidate technologies are research directions—not claims that every component is installed or running.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="workflows">
+      <div class="section-kicker"><span>03 / WORKSTREAMS</span><span class="line"></span><span>WHAT RUNS WHERE</span></div>
+      <div class="section-heading"><h2>Different jobs need<br><em>different tools.</em></h2><p>Explore each lane to see its purpose, execution path, output, and current maturity. A documented workflow is not automatically a live integration.</p></div>
+      <div class="filter-bar"><div class="filter-tabs" role="group" aria-label="Filter workstreams"><button class="filter active" data-filter="all">All workstreams</button><button class="filter" data-filter="research">Research</button><button class="filter" data-filter="automation">Automation</button><button class="filter" data-filter="vision">Computer Vision</button><button class="filter" data-filter="games">Game development</button></div><span id="workCount">7 WORKSTREAMS</span></div>
+      <div class="workflow-grid" id="workflowGrid">
+        <article class="workflow-card" data-category="research"><div class="card-top"><span class="card-icon mint">⌕</span><span class="status implemented">IMPLEMENTED</span></div><div class="card-meta">01 / DISCOVERY</div><h3>Research collector</h3><p>Collects public research and engineering signals from feeds, arXiv, and GitHub; normalizes and deduplicates candidate records.</p><div class="card-flow"><span>RSS / arXiv / GitHub</span><b>→</b><span>CSV + SQLite + digest</span></div><button class="expand-card" data-open="research-detail">How it works <span>↗</span></button><div class="card-detail" id="research-detail"><b>How:</b> adapters fetch public records, normalize URLs, apply lexical evidence triage, store deduplication state and export a reviewable snapshot. <b>Why:</b> reduce repetitive discovery and create a traceable starting point for human verification. <b>Boundary:</b> evidence tiers are heuristics; YouTube, Instagram, Steam sales and Roblox live analytics adapters are not implemented.</div></article>
+        <article class="workflow-card" data-category="automation"><div class="card-top"><span class="card-icon blue">⌘</span><span class="status limited">LIMITED / SMOKE-TESTED</span></div><div class="card-meta">02 / TASK EXECUTION</div><h3>OpenAI runner</h3><p>A manual, bounded repository assistant that can inspect files, propose patches, and run fixed checks.</p><div class="card-flow"><span>Task + API secret</span><b>→</b><span>Patch artifact</span></div><button class="expand-card" data-open="openai-detail">How it works <span>↗</span></button><div class="card-detail" id="openai-detail"><b>How:</b> a manually dispatched GitHub Actions job uses an API secret and allowlisted tools with a read-only repository token. <b>Why:</b> let an agent help with narrow tasks without giving it unrestricted shell or merge access. <b>Boundary:</b> authentication and a read-file tool call passed a smoke test; a complete coding task through the official workflow remains unverified.</div></article>
+        <article class="workflow-card" data-category="automation"><div class="card-top"><span class="card-icon violet">◷</span><span class="status documented">LOCAL RUNNER</span></div><div class="card-meta">03 / TASK QUEUE</div><h3>Claude CLI runner</h3><p>A local task-queue runner for a machine with the CLI installed, authenticated, and kept running.</p><div class="card-flow"><span>Queue file</span><b>→</b><span>Local run + logs</span></div><button class="expand-card" data-open="claude-detail">How it works <span>↗</span></button><div class="card-detail" id="claude-detail"><b>How:</b> the local Python runner reads queued tasks, invokes the authenticated CLI within configured limits and records outcomes. <b>Why:</b> batch repeatable tasks while retaining local control. <b>Boundary:</b> it is not a persistent hosted worker; it stops when the local process or machine stops.</div></article>
+        <article class="workflow-card" data-category="vision"><div class="card-top"><span class="card-icon cyan">◎</span><span class="status research">RESEARCH TRACK</span></div><div class="card-meta">04 / PERCEPTION</div><h3>Computer Vision</h3><p>A research and evaluation lane for image, video, gesture, detection, segmentation, OCR, tracking, and real-time camera systems.</p><div class="card-flow"><span>Dataset + model</span><b>→</b><span>Metrics + profile</span></div><button class="expand-card" data-open="vision-detail">How it works <span>↗</span></button><div class="card-detail" id="vision-detail"><b>How:</b> define task and dataset splits, pin model and preprocessing, evaluate quality and profile end-to-end latency, FPS, memory and dropped frames. <b>Why:</b> make model choice measurable against the actual application. <b>Boundary:</b> CV is on the research roster; no baseline benchmark or production model is claimed.</div></article>
+        <article class="workflow-card" data-category="games"><div class="card-top"><span class="card-icon coral">◇</span><span class="status implemented">TEMPLATE CI</span></div><div class="card-meta">05 / GAME PLATFORM</div><h3>Roblox development</h3><p>Luau/Rojo project structure, quality checks, build artifacts, and server-authoritative gameplay guidance.</p><div class="card-flow"><span>Luau source</span><b>→</b><span>CI build artifact</span></div><button class="expand-card" data-open="roblox-detail">How it works <span>↗</span></button><div class="card-detail" id="roblox-detail"><b>How:</b> CI validates project configuration, installs pinned tooling, builds a place file and uploads the artifact. <b>Why:</b> catch project and build issues before opening Studio or sharing a build. <b>Boundary:</b> CI does not publish; live DataStore, multiplayer, Studio automation and game-specific security require separate tests.</div></article>
+        <article class="workflow-card" data-category="games"><div class="card-top"><span class="card-icon amber">⌁</span><span class="status documented">DOCUMENTED</span></div><div class="card-meta">06 / DISTRIBUTION</div><h3>Steam & co-op</h3><p>Game architecture, lobby discovery, playtesting, telemetry and release-readiness guidance.</p><div class="card-flow"><span>Prototype + playtest</span><b>→</b><span>Evidence + release plan</span></div><button class="expand-card" data-open="steam-detail">How it works <span>↗</span></button><div class="card-detail" id="steam-detail"><b>How:</b> prototype the core loop, choose lobby and gameplay transport separately, test failure/reconnect cases, then use controlled playtests and release checklists. <b>Why:</b> validate player experience and technical risks before launch. <b>Boundary:</b> no live Steamworks partner, App ID, lobby, Playtest or SteamPipe integration is claimed.</div></article>
+        <article class="workflow-card" data-category="research automation"><div class="card-top"><span class="card-icon lime">✓</span><span class="status implemented">CI CHECKS</span></div><div class="card-meta">07 / QUALITY & GOVERNANCE</div><h3>Quality and evidence</h3><p>Automated tests, source-claim tracking, pull-request review, artifact inspection and explicit approval boundaries.</p><div class="card-flow"><span>Code + claims</span><b>→</b><span>Checks + review</span></div><button class="expand-card" data-open="quality-detail">How it works <span>↗</span></button><div class="card-detail" id="quality-detail"><b>How:</b> CI compiles Python, runs tests and validates configuration. A source ledger records what is supported, pending or caveated. <b>Why:</b> separate a plausible result from a reproducible, reviewable result. <b>Boundary:</b> CI success does not verify every research claim or protect the default branch unless branch rules are enabled.</div></article>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="shell">
+        <div class="section-kicker"><span>04 / THE OPERATING LOOP</span><span class="line"></span><span>FROM QUESTION TO EVIDENCE</span></div>
+        <div class="section-heading"><h2>Every useful change<br><em>leaves a trail.</em></h2><p>Work moves through a repeatable sequence. The checkpoints make failures visible and make it possible to stop before a risky action.</p></div>
+        <div class="process-line">
+          <article><span class="step">01</span><div class="step-symbol">⌕</div><h3>Discover</h3><p>Collect sources, requirements, issues, or a task request.</p><small>INPUTS & CONTEXT</small></article>
+          <article><span class="step">02</span><div class="step-symbol">⌘</div><h3>Plan</h3><p>Define scope, constraints, acceptance criteria, and safe tools.</p><small>BOUNDED PLAN</small></article>
+          <article><span class="step">03</span><div class="step-symbol">⚙</div><h3>Execute</h3><p>Run a deterministic workflow or a constrained agent task.</p><small>REPRODUCIBLE ACTION</small></article>
+          <article><span class="step">04</span><div class="step-symbol">✓</div><h3>Verify</h3><p>Test, inspect evidence, review diffs, and record limitations.</p><small>CHECKS & REVIEW</small></article>
+          <article><span class="step">05</span><div class="step-symbol">↗</div><h3>Release</h3><p>Publish only after the required human approval and checks.</p><small>CONTROLLED DELIVERY</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="evidence">
+      <div class="section-kicker"><span>05 / EVIDENCE & STATUS</span><span class="line"></span><span>WHAT WE KNOW — AND WHAT WE DON'T</span></div>
+      <div class="section-heading"><h2>Honest status is<br><em>a feature.</em></h2><p>The site intentionally distinguishes implementation, successful smoke tests, documentation, and work that still needs verification. Status is a snapshot, not a live monitoring feed.</p></div>
+      <div class="evidence-layout">
+        <div class="evidence-panel">
+          <div class="panel-head"><span>IMPLEMENTATION SNAPSHOT</span><span class="snapshot-date">31 DEC 2026</span></div>
+          <div class="evidence-row"><span class="dot green"></span><div><b>Public-source collector</b><small>Hosted one-off collection succeeded; scheduled trigger still needs a confirmed schedule event.</small></div><span class="evidence-state">RUN VERIFIED</span></div>
+          <div class="evidence-row"><span class="dot green"></span><div><b>Repository quality CI</b><small>Latest main quality run passed in the recorded audit.</small></div><span class="evidence-state">PASS</span></div>
+          <div class="evidence-row"><span class="dot amber"></span><div><b>OpenAI runner</b><small>API and allowlisted read-file smoke passed; full coding task pending.</small></div><span class="evidence-state">PARTIAL</span></div>
+          <div class="evidence-row"><span class="dot amber"></span><div><b>Computer Vision</b><small>Research coverage documented; no measured baseline benchmark yet.</small></div><span class="evidence-state">RESEARCH</span></div>
+          <div class="evidence-row"><span class="dot amber"></span><div><b>Roblox</b><small>Template build workflow exists; no live game publish claimed.</small></div><span class="evidence-state">TEMPLATE CI</span></div>
+          <div class="evidence-row"><span class="dot gray"></span><div><b>Steamworks</b><small>Architecture and release guidance; no live partner integration.</small></div><span class="evidence-state">DOCUMENTED</span></div>
+          <div class="evidence-row"><span class="dot gray"></span><div><b>Persistent cloud VM</b><small>No persistent Hugging Face VM/job is running.</small></div><span class="evidence-state">NOT RUNNING</span></div>
+        </div>
+        <aside class="evidence-aside"><span class="aside-icon">!</span><h3>Do not confuse a plan with a result.</h3><p>A successful build proves that a build completed. It does not prove that a live game works, a model is accurate, or a source claim is true.</p><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/REPOSITORY_AUDIT.md" target="_blank" rel="noreferrer">Read the repository audit ↗</a></aside>
+      </div>
+    </section>
+
+    <section class="section principles-section" id="principles">
+      <div class="shell">
+        <div class="section-kicker"><span>06 / DESIGN PRINCIPLES</span><span class="line"></span><span>WHY THE GUARDRAILS EXIST</span></div>
+        <div class="principles-grid">
+          <div class="principles-intro"><h2>Autonomy<br>with <em>boundaries.</em></h2><p>Automation should increase leverage—not quietly increase blast radius. These principles shape the architecture and the release process.</p></div>
+          <div class="principle-list">
+            <article><span>01</span><div><h3>Least privilege by default</h3><p>Collector and runner workflows use read-only repository permissions where possible. Tools are allowlisted and narrowly scoped.</p></div></article>
+            <article><span>02</span><div><h3>Artifacts before mutations</h3><p>Research snapshots and proposed patches are uploaded for inspection. Generated data is not silently committed and agent changes are not auto-merged.</p></div></article>
+            <article><span>03</span><div><h3>Measure the actual workload</h3><p>Latency, throughput, quality, memory, reliability and cost are evaluated against the target task—not a generic leaderboard.</p></div></article>
+            <article><span>04</span><div><h3>Separate discovery from verification</h3><p>Search scores help prioritize reading. They do not prove a claim. Every important statement needs a source and a scope.</p></div></article>
+            <article><span>05</span><div><h3>Humans approve irreversible steps</h3><p>Paid compute, production publishing, account changes, destructive operations and governance changes require explicit approval.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="faq">
+      <div class="section-kicker"><span>07 / QUICK ANSWERS</span><span class="line"></span><span>FAQ</span></div>
+      <div class="faq-layout"><div><h2>Good questions<br><em>deserve clear answers.</em></h2><p>Short explanations of common assumptions and limitations.</p></div>
+        <div class="faq-list">
+          <details><summary>Is this one autonomous AI agent?</summary><p>No. It is a modular set of scripts, CI workflows, documentation, evaluation practices and bounded AI-assisted tasks. Some components are automated; others are research or design guidance.</p></details>
+          <details><summary>Does it run continuously in the cloud?</summary><p>No persistent worker is currently claimed. GitHub Actions jobs are ephemeral. The Claude queue runner is local. The collector has a daily schedule configured, but a schedule event must be observed to confirm it has run on schedule.</p></details>
+          <details><summary>Can an AI agent change or publish the project by itself?</summary><p>The current OpenAI workflow is designed to produce a patch artifact with read-only repository access. It does not auto-commit or auto-merge. Publishing, account changes and other high-impact actions require human approval.</p></details>
+          <details><summary>Are all listed research sources verified?</summary><p>No. Source discovery, source existence and claim verification are separate. The source ledger contains first-pass statuses and caveats; important claims still need exact-source review.</p></details>
+          <details><summary>Is Computer Vision already benchmarked?</summary><p>No baseline result is claimed. The project documents the CV task roster and the metrics needed to evaluate candidate models and pipelines.</p></details>
+          <details><summary>Can I contribute or reproduce a workflow?</summary><p>Yes. Start with the repository README and operations runbook, inspect the workflow and configuration, run tests locally, and open a pull request with evidence and a clear scope.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="shell cta-inner"><div><span class="eyebrow">GO DEEPER / READ THE SOURCE</span><h2>Understand the idea.<br><em>Inspect the implementation.</em></h2><p>The documentation explains the architecture; the repository shows the code, checks, evidence and current work.</p></div><div class="cta-actions"><a class="button primary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">Open GitHub ↗</a><a class="button secondary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/OPERATIONS_RUNBOOK.md" target="_blank" rel="noreferrer">Read the runbook ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-mark">A<span>↗</span></span><span>AI OPTIMIZATION<br><b>INFRASTRUCTURE</b></span></a><p>Built for clarity, evidence, and controlled iteration.</p><div><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">SOURCE ↗</a><span>·</span><a href="#top">BACK TO TOP ↑</a></div><small>Documentation snapshot · 31 December 2026 · Verify current implementation in the repository.</small></footer>
+
+  <div class="search-modal" id="searchModal" aria-hidden="true"><div class="search-box" role="dialog" aria-modal="true" aria-label="Search this guide"><div class="search-input-row"><span>⌕</span><input id="siteSearch" type="search" placeholder="Search workflows, concepts, status…" autocomplete="off"><kbd>ESC</kbd></div><div id="searchResults" class="search-results"><p class="search-hint">Try “collector”, “Computer Vision”, “security”, or “Steam”.</p></div></div></div>
+</body>
+</html>
