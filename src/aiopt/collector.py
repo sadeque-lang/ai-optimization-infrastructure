@@ -193,8 +193,8 @@ def collect(cfg, token=None, stats=None):
                         stats["github_queries_succeeded"] += 1
                     for repo in payload.get("items",[]):
                         url=normalize_url(repo.get("html_url",""))
-                        found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
-                                      "title":repo.get("full_name",""),"url":url,"summary":(f"GitHub query: {query}; " + (repo.get("description") or ""))[:1200]})
+                        found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":f'{repo.get("full_name","GitHub")} [query: {query}]',
+                                      "title":repo.get("full_name",""),"url":url,"summary":(repo.get("description") or "")[:1200]})
                 except Exception as e:
                     if stats is not None:
                         stats["github_queries_failed"] += 1
