@@ -1,104 +1,86 @@
-# Repository-wide audit — 2026-12-31
+# Repository-wide audit — 31 December 2026
 
 ## Executive status
 
-The repository is a useful staged foundation, not a fully deployed autonomous optimization platform. Core Python collection, basic tests, a Roblox starter template and a bounded OpenAI runner are present. Computer Vision is a first-class track (PR #5 merged); its models and benchmark metrics remain candidates until measured. No production game publishing, Steamworks integration, live Studio integration, GPU training, persistent VM or autonomous production deployment is verified.
+The repository is a governed, staged AI-automation foundation, not a fully autonomous production platform. Main has required CI and an active ruleset. The collector and collector-to-review artifact pipeline are implemented, the OpenAI runner has bounded tool and patch controls, and the public field guide has a production deployment. Important end-to-end behavior remains unverified: the first scheduled collector-to-review handoff, a complete hosted OpenAI coding task, measured Computer Vision baselines, and live Roblox/Steam integrations.
 
-## Findings
+**Current main snapshot after PR #34:** `53998798cfdca3e4e421bd114f0328a5a3182cbb`.
 
-| Area | Finding | Severity | Status / action |
-|---|---|---:|---|
-| Scheduled collector | The previous workflow had `contents: write` and committed generated CSV/SQLite/digests directly to `main`. This bypassed review and mixed generated data with source changes. | High | Merged as PR #3 on main: read-only token and artifact-only output; no generated-data push. |
-| Repository quality CI | `cancel-in-progress: true` cancelled earlier checks during rapid branch commits. | Medium | Merged as PR #4 on main: no cancellation of in-progress checks; 15-minute timeout. Post-merge quality run passed. |
-| Source provenance | All 39 inherited bundle rows now have a first-pass status in `data/source_verification_ledger.csv`; several remain partial, secondary, unsupported or pending. The bundle's blanket "verified" label is not substantiated. | High | Preserve as unaudited. Verification ledger has its own branch. |
-| Collector evidence | Evidence score is keyword/host heuristic; it does not inspect paper methods, reproduce metrics, or verify authorship/claims. | High | Explicitly label as discovery triage only. |
-| Collector resilience | PR #13 adds a configurable 5 MiB response ceiling, HTTP-date Retry-After parsing and per-item malformed-URL handling. Source-level health reporting and feed health summaries remain incomplete. | Medium | PR #13 merged; further health instrumentation pending. |
-| Collector coverage | RSS/Atom, arXiv and GitHub are implemented. YouTube and Instagram are deliberately disabled. No Steam sales API, Roblox analytics, Steamworks partner or Studio live adapter is implemented. | Medium | Keep unsupported lanes disabled and state this in dashboards. |
-| OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. A one-off hosted smoke passed with GPT-6 Luna: API authentication and the allowlisted read_file function call succeeded; no patch was produced. The main manual workflow was not directly dispatched. | Medium | Keep manual-only; the bounded API smoke passed and its artifact was reviewed. The official workflow remains manual-only. |
-| API cost | Token ceiling is not a monetary budget. | Medium | Add billing alerts/explicit cost cap outside CI before recurring API work. |
-| Roblox | Platform/security workflow audit is merged on main (PR #6). It does not test a live Studio session, DataStore or real multiplayer behavior. | Medium | Treat as documented workflow guidance only, not a game-specific security audit. |
-| Steam | Playtest, networking and release docs are guidance. No App ID, partner integration, live lobby, Steam Playtest or SteamPipe build is configured. | Medium | Treat as design checklist, not integration. |
-| Computer Vision | CV charter and collector query coverage are merged on main (PR #5). No dataset, trained model, GPU run or measured OBS gesture benchmark is committed. | Medium | Benchmark design is present; results pending. |
-| Branch governance | Repository had no branch protection enabled; main is unprotected. | High | Configure required checks, PR review and no force-push in GitHub settings. Connector has not changed protection. |
-| Secrets | Earlier API key was pasted into chat and treated as compromised. Current replacement secret cannot be read/verified through GitHub connector. User confirmed the previous key is revoked. | High | Keep replacement only in GitHub Actions secret `OPENAI_API_KEY`; verify with a manual bounded run. Never paste it into chat or repository. |
-| Dependency governance | Python core has no runtime deps; OpenAI is optional. No lock file or automated dependency vulnerability/update policy. | Medium | Add lock/pinning only when dependencies are introduced; review transitive dependency risk. |
-| Observability | Artifacts and logs exist, but no unified health dashboard or verified alert route is configured. | Medium | Add health summaries and failure notifications after pipeline reliability is stable. |
+## Current verified state
+
+| Area | Current evidence | Boundary / remaining work |
+|---|---|---|
+| Main governance | Active repository ruleset #30948594 targets the default branch. It requires PRs, successful `python-tests`, resolved review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. | Required approving reviews are set to zero. Continue merging only after required checks pass. |
+| Repository quality | Main quality runs after PR #31 and #32 passed: [52900182918](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900182918) and [52900240292](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900240292). PR #33's required check [52900357501](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900357501) passed. | CI success validates configured checks, not external service behavior or model quality. |
+| Source verification ledger | PR #32 repaired `data/source_verification_ledger.csv`. It has 49 data rows and every row now parses as exactly seven columns. | Schema repair does not independently verify the 49 claims; existing review statuses were preserved. |
+| Research collector | RSS/Atom, arXiv and GitHub repository search are implemented. A real artifact-only run (52877449348) produced a SQLite snapshot with 140 rows. | Discovery scores are heuristics, not verification. YouTube/Instagram are not implemented. No recurring scheduled execution has been observed in the inspected Actions history. |
+| Collector → review handoff | PR #29 added the deterministic adapter and review artifact; PR #30 added automatic `workflow_run` triggering after successful main-branch nightly collection. Manual replay remains available. | No scheduled collector run or automatic review workflow run was found in the current Actions history. The first hosted end-to-end handoff remains unverified. |
+| OpenAI runner | PR #31 integrates the shared `TaskSpec`, explicit tool allowlist, write scope limited to `src/`, `tests/`, and `docs/`, sensitive-file read/patch rejection, and regression tests. It still writes review artifacts only. | A one-off API/tool-call smoke passed, but the official workflow has not completed a full coding task. PR #34 merged the mandatory successful full-test check after the final patch. The TaskSpec budget field is metadata, not a USD cap. |
+| Claude CLI runner | `tools/overnight_runner.py` is a local CLI queue runner with a per-run budget and a process lock. | It is not a hosted service and does not yet share the same enforced task contract or patch-scope controls as the OpenAI runner. Do not run it unattended in a credential-bearing or unclean working tree. |
+| Computer Vision | Research coverage and evaluation guidance exist. | No committed dataset/split, measured model baseline, FPS/p95 latency, memory or dropped-frame result is claimed. |
+| Roblox | Starter template and CI build path exist; security and release guidance is documented. | No live Studio, multiplayer, DataStore or production publishing integration is verified. |
+| Steam/co-op | Networking, playtest and release guidance exists. | No live Steamworks partner integration, App ID, SteamPipe or public release automation is configured. |
+| Production field guide | Vercel production deployment for main commit `956e72a53dd0c41fa93f0e3b0d40c4fe2625253e` reached READY and was assigned the stable alias https://ai-optimization-field-guide.vercel.app. | Subsequent main commits are repository/docs-only; no later website content change is claimed. A READY deployment record is not a browser-level accessibility or UX audit. |
 
 ## Workflow-by-workflow audit
 
 ### Nightly research collector
-- Schedule `0 20 * * *` UTC equals 02:00 Asia/Dhaka.
-- Uses Python 3.12 and pinned action SHAs.
-- Collector writes CSV/SQLite/digests; artifact retention and source-health summaries should be reviewed.
-- Previous direct push to main is removed on the dedicated workflow branch.
-- Network collection is still dependent on third-party feed availability and GitHub/arXiv rate limits.
 
-### Repository quality
-- Compile, unit tests and JSON syntax validation are present.
-- Concurrency no longer cancels active jobs on the dedicated branch.
-- PR #13 adds tests for malformed URLs, response-size bounds and HTTP-date Retry-After. Rate-limit reset, corrupt feed and source-specific health summaries remain follow-up work.
+- Schedule: `0 20 * * *` UTC (02:00 Asia/Dhaka).
+- Uses Python 3.12 and pinned GitHub Actions.
+- Uses read-only repository permissions and uploads generated CSV/SQLite/report files as artifacts.
+- No scheduled-event run was found in the latest inspected Actions history. The cron definition alone does not prove recurring execution.
+- Third-party feed availability, GitHub/arXiv rate limits and source-health visibility remain operational dependencies.
+
+### Research review bundle
+
+- `.github/workflows/research-review.yml` listens for completion of **Nightly research collection** on `main`.
+- It runs only after a successful main-branch collector run; failed/cancelled collector runs are gated out.
+- It downloads the collector snapshot as data, executes the deterministic adapter and uploads a review-only artifact.
+- Permissions are `contents: read` and `actions: read`.
+- It does not call a model, modify the collector database, write to the repository, publish claims or promote source trust.
+- The first automatic hosted handoff remains pending until a scheduled collector run and its review artifact are observed and checked.
 
 ### OpenAI bounded runner
-- Manual dispatch, read-only workflow token, restricted function tools and review artifact.
-- No arbitrary shell, package installation, deployment, publishing, secret reads or commits.
-- One-off hosted API smoke on GPT-6 Luna passed: authentication and the allowlisted read_file tool worked; no file patch was produced. The official manual workflow has not yet been directly dispatched.
-- Usage token ceiling is not a dollar cap.
 
-### Roblox template build
-- Pinned setup-rokit action, JSON validation, Rojo build and artifact upload.
-- Does not include Selene/StyLua/Luau type tests or live Studio integration.
-- No production publish workflow.
+- Manual GitHub Actions workflow; uses the repository secret `OPENAI_API_KEY`.
+- Exposes only `read_file`, `apply_patch`, fixed checks (`compile`, `tests`, `json-config`) and `git_diff`.
+- Patch scope is `src/`, `tests/`, and `docs/`; workflow/dependency-policy paths and common credential files are blocked.
+- Limits include six model turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, and a 30-minute GitHub job timeout.
+- No auto-commit, push, merge, deploy, publish or approval.
+- PR #34 merged after required CI passed; the full test suite must now pass after the final applied patch before a review-ready response is returned.
+- Token limits do not guarantee a USD spending cap. Monitor API usage/billing separately.
 
-### Steam and game data
-- Documentation and benchmark task stubs exist.
-- No live Steamworks or game telemetry adapter exists. Market analysis is secondary and sample-specific.
+### Claude CLI overnight runner
 
-## Integration and acceptance policy
+- Local-only process requiring an authenticated Claude Code CLI and a host that remains powered on.
+- The default per-run budget is USD 2.00 and default run count is 12; nominal maximum is USD 24 per invocation.
+- It has a process lock but no hard global budget or equivalent enforced path scope.
+- Keep it disabled on credential-bearing or unclean workspaces until it is integrated with the shared task contract and independently reviewed.
 
-1. Work in a domain branch; avoid parallel unrelated changes in one branch.
-2. Add a focused regression test and update relevant docs/data provenance.
-3. Require compile, unit tests, config validation and domain-specific checks.
-4. Store generated research and model outputs as artifacts first; promote reviewed snapshots through PR.
-5. Require human approval for merge, publishing, paid compute, credential changes and destructive operations.
-6. Update the master status register only from observable evidence.
+### Roblox, Steam and Computer Vision
+
+- Roblox CI validates/builds the starter scaffold; it does not validate a live Studio session or publish a game.
+- Steam documentation is not evidence of a Steamworks integration.
+- Computer Vision must not claim a baseline until dataset/split, model, preprocessing, runtime/hardware, quality metrics and throughput/latency/memory are recorded.
+
+## Repository hygiene and governance
+
+- PR #31 merged OpenAI runner task-contract and write-scope hardening.
+- PR #32 merged the source-ledger schema repair.
+- PR #33 updated the project history and corrected stale status claims.
+- Stale PR #18 was closed as superseded by #32. Stale PR #19 was closed because its docs are already present on main and its root-level prototype site files are not part of the current `website/` deployment root.
+- No direct-to-main writes should be used. The active ruleset is authoritative; the old statement that main is unprotected is obsolete.
 
 ## Prioritized next steps
 
-P0: exposed key revoked (user-confirmed); protect main with required checks. CI safety PRs #3 and #4 are merged and main quality CI passed.
-P1: collector response-size/Retry-After/URL hardening; source-health report; independent audit of 39 legacy sources.
-P1: hosted OpenAI smoke test with spend monitoring and artifact inspection.
-P2: Roblox security/integration test harness and Steam multiplayer test harness.
-P2: CV baseline dataset/metrics and OBS camera pipeline benchmark.
-P3: unified dashboard and notifications after reliable data contracts exist.
+1. Observe and verify the first scheduled collector run and automatic review bundle; inspect artifact contents, manifest checksums and read-only database behavior.
+2. Merge PR #34 only after the required quality check passes. Then execute one bounded hosted OpenAI coding task and inspect its patch, test output and artifact before describing the runner as operational.
+3. Integrate the Claude CLI runner with the shared TaskSpec and enforce clean-worktree, path-scope, time, retry and budget boundaries.
+4. Establish a Computer Vision baseline with a fixed dataset/split, model and runtime; record quality, FPS, p95 latency, memory and dropped frames.
+5. Expand Roblox/Steam only when isolated test environments and real platform credentials/sandboxes are available.
+6. Add failure-derived evaluations and observability after the data contracts are stable.
 
 ## Verification boundaries
 
-This audit inspects repository files, workflow definitions, branch metadata and recorded workflow statuses. It includes one successful bounded OpenAI API/tool-call smoke and one successful artifact-only research collection; neither proves broader model quality, autonomous task reliability, game security, market forecasts or billing limits. CI jobs observed queued/cancelled are not passing checks.
-
-## Connected service inventory
-
-| Service | Observed state | Operational boundary |
-|---|---|---|
-| GitHub | Connected; repository and branches accessible | Main currently unprotected; no branch rules changed. |
-| Hugging Face | Connected; account is not Pro | Prior HF Jobs attempt returned HTTP 402; no VM/job was created and no compute was consumed. |
-| Dropbox | Connected | No production data sync or archive automation verified. |
-| Notion | Connected; private control-center draft exists | No automatic sync pipeline verified. |
-| Slack | Connected; workspace channels visible | No notification messages or alert routing configured. |
-| Todoist | Connected; AI Optimization Infrastructure project/tasks created | Task tracking exists; no automated task sync verified. |
-| Vercel | Connected; Hobby team, no project | No dashboard or app deployed. |
-| Google Drive | Connector disabled by platform admin | Not available for current integration. |
-| OpenAI API | Runner uses GitHub Actions secret; one GPT-6 Luna Responses API smoke succeeded | Secret value is not readable through the GitHub connector. The previous pasted key was revoked (user-confirmed); the replacement secret was accepted for the smoke test. Never paste it into chat or repository. |
-
-These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
-
-### Collector safety state
-The old scheduled collector run `52835436007` was cancelled. PR #13 was merged as `c6f1e76` and hardens response handling. PR #3 is merged on main. The current collector workflow uses `contents: read` and uploads generated outputs as artifacts; it does not commit or push generated data. The earlier warning is historical and no longer an active cancellation instruction.
-
-
-## Local Claude CLI runner review
-
-`tools/overnight_runner.py` is a separate local runner and is not part of the hosted OpenAI workflow. It permits Claude Code Read/Write/Edit access within its repository context and selected Bash patterns. Unlike the OpenAI runner, it does not enforce a clean working tree, does not impose a hard global budget, and its default `$2.00` budget is per run (up to 12 runs by default, so a nominal maximum of $24 per invocation). It inherits the local process environment. Use only in a disposable/clean clone with secrets removed, review Claude Code permissions and set a strict budget/run cap. Do not run it unattended on a machine containing credentials or uncommitted user work until these controls are hardened.
-
-## Documentation hygiene
-
-The main README had a duplicated OpenAI runner link and a literal escaped newline in the rendered Markdown. This is corrected on the master governance branch. Version/README metadata should be updated together when the package version changes.
+This audit is based on repository files, branch/ruleset metadata, and observed GitHub Actions/Vercel run records. It does not claim local full-suite execution, scheduled collector execution, first automatic review handoff, full hosted coding-task success, measured CV performance, live game integrations, or guaranteed API spend. An artifact existing is not the same as its content being reviewed; a workflow definition is not proof of a completed run; a deployment marked READY is not a browser-level UX audit.
