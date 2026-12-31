@@ -433,3 +433,13 @@ The official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent
 - Important: Codex children inherit the parent session's sandbox, approval mode, provider and MCP servers. Custom agent instructions cannot create an independent sandbox or replace parent permissions. ChatGPT web hosted subagents are a separate surface from local project Codex configuration.
 - Native subagents add model/tool work and may increase total tokens. No token savings or provider-backed research execution is claimed by this configuration alone.
 - PR #44 quality CI passed for commit `a85b47f0adb84595fdb05155ad0e27314a549d2c` before these documentation/configuration updates. The latest commits must pass CI again before merge. Production deployment remains pending until the PR is reviewed and merged under repository governance.
+
+
+### PR #44 verification update — 31 December 2026
+
+- Current PR head at verification: `e5435d4228ff5b0378ccaa8fc7548729b0de3740`.
+- Repository quality CI for the current head: [run 53004864518](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53004864518) — success, including Python tests, JSON configuration, website JavaScript syntax and portal data/internal-link validation.
+- Vercel Preview workflow: [run 53004864382](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53004864382) — success. Preview URL: https://ai-optimization-field-guide-rmcxxr9qw-azman-sadeque.vercel.app.
+- Authenticated preview smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`; the served page/data/scripts contain the new subagent section and portal renderer.
+- Automated Codex review service reported that it could not complete a fresh review. Earlier inline findings on the scout implementation were addressed: collection-date label corrected, iterable and JSON input bounded incrementally, CLI limit validated, Windows runtime variables retained without forwarding secrets, UTF-8 byte protocol used on both streams, and invalid URL ports rejected. Regression tests were added and CI passed. Do not report the failed review service as an approval.
+- PR remains open. No merge or production deployment was performed; production continues to serve the last merged main commit until a human-approved merge and production deployment.
