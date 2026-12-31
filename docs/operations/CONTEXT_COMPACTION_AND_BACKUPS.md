@@ -53,3 +53,8 @@ The main-branch compaction run [53026904989](https://github.com/sadeque-lang/ai-
 ## Latest verified end-to-end run — 1 January 2027
 
 Topic collection run [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) completed successfully and uploaded the filtered discovery snapshot. Research review run [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) downloaded it, generated the review queue/candidate/task/manifest files, and uploaded artifact [18355577145](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777/artifacts/18355577145). The 54 candidates remain unverified; proposed tasks have no allowed tools and require approval.
+
+
+## Generator v3 verification — 1 January 2027
+
+Main push run [53029021222](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53029021222) generated review PR [#75](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/75) using generator version 3. The generated root snapshot records source revision `dd821c3209ff1debce8c60f6e1f3bf839c0e0346`. The backup directory now contains the permanent `original-full-master.md` (28,496 bytes) plus five dated compact snapshots; the prior compact master was added as the newest dated snapshot. Repository quality was explicitly dispatched and passed; a push-triggered quality run is used to satisfy the required PR check.
