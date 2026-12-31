@@ -17,9 +17,9 @@ This directory contains project-scoped custom agent definitions. Codex clients t
 
 ```text
 Review this change using the project subagents.
-Have explorer map the affected code paths, docs_researcher verify any API assumptions, blood_researcher verify Blood-specific version/toolchain claims,
+Have explorer map the affected code paths, blood_researcher verify Blood-specific version/toolchain claims,
 and reviewer independently inspect correctness, security and test gaps.
-Keep all three read-only, assign non-overlapping scopes, wait for all results,
+Keep all three read-only, assign non-overlapping scopes, wait for all results. If docs_researcher is needed, substitute it for one of these roles; never exceed the three-child cap,
 and return concise findings with file/line or URL references, tests not run,
 uncertainty and actual usage if available. Do not edit or merge.
 ```
