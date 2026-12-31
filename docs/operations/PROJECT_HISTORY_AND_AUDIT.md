@@ -571,3 +571,14 @@ This release publishes documentation and portal updates. It does **not** install
 - PR #67 merged: project history and portal status now accurately describe the compact master/backup rollout and the remaining GitHub Actions PR-creation setting.
 - PR #68 merged: the root unified master was refreshed from current source documents; the original full master and two prior compact snapshots are retained in the rolling backup directory. The generated file passed quality CI before merge.
 - Production Vercel deployment after PR #67 succeeded (run [53024018422](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53024018422)). The live portal includes the Blood evaluation track and Roblox/Steam research lane.
+
+
+### 1 January 2027 — operational hardening and cleanup follow-up
+
+- Main at the start of this audit: \`91a01dec9abb97c74a58284ccabb472c5e7580d6\`. The required repository-quality workflow passed on this commit.
+- There were no open pull requests and 76 branch refs. The branch list contains many completed/superseded task branches; safe cleanup must delete only refs whose tip is already an ancestor of main and which are not the head of an open PR. Unmerged work is preserved.
+- The latest Vercel production deployment was READY on commit \`76f6fb1bf81bc2de6849bd1f61ca01111c2189b3\`. Main had advanced to \`91a01dec\`, but the intervening changes did not modify website files, so the live portal was not yet behind on portal content. This follow-up updates portal status and therefore requires a fresh production deployment.
+- Topic research had only a weekly schedule and manual dispatch. A path-filtered main-push trigger is being added for its config, collector, tests and workflow so the first hosted run can be initiated by merging the reviewed change.
+- Blood remains an evaluation-only candidate. Upstream Releases showed v0.0.26 as the latest tagged release during this audit, while the moving dev skill referenced v0.0.28 syntax. Pinning and reconciling exact toolchain/docs is required before running a pilot. Native crypto/TLS remain unaudited and must not be used in production.
+- A conservative branch-cleanup workflow is being added: delete only merged remote refs, never main, never open-PR heads, and keep a dry-run default for manual dispatch. The workflow's main-push/scheduled path will apply that same merged-only rule.
+- Full OpenAI coding execution remains manual because the connected GitHub interface can inspect Actions but cannot dispatch workflow runs. No paid model run is triggered automatically by a source change.
