@@ -364,3 +364,17 @@ The repository already contains several automation assets. The next step is to c
 - Existing collector success is a one-off hosted run, not proof of a successful recurring schedule.
 - No persistent VM, paid GPU, always-on worker, or fully autonomous coding system is claimed.
 - No external account mutation, paid compute, publishing, merge, or destructive action is authorized by this update.
+
+### Research intelligence adapter — first implementation slice
+
+A follow-on branch, `feat/research-intelligence-adapter`, now adds an initial deterministic adapter around the collector's existing SQLite database:
+
+- Opens the collector database in read-only mode.
+- Normalizes source URLs and removes duplicate canonical URLs from the review batch.
+- Routes records using explicit keyword rules to AI research, Computer Vision, Roblox, Steam, or platform engineering.
+- Preserves source title, publisher, URL, collection date, snippet and heuristic discovery metadata.
+- Produces a Markdown review queue, JSON candidate snapshot and JSONL proposed review tasks in a separate output directory.
+- Labels every record `candidate_unverified`; follow-up tasks have no allowed tools and require human approval.
+- Does not generate claims, call a model, access the network, modify the collector database, commit research, publish content or promote source trust.
+
+Added tests cover topic routing, URL normalization, read-only database behavior, provenance preservation, approval flags and artifact creation. The adapter is documented at [RESEARCH_INTELLIGENCE_ADAPTER.md](../automation/RESEARCH_INTELLIGENCE_ADAPTER.md). **These are implementation changes awaiting CI verification; do not mark the adapter operational until the new branch's quality run passes and a representative collector database is exercised.**
