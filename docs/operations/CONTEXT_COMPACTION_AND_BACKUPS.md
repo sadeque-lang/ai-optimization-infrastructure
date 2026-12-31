@@ -43,3 +43,8 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 ## Editing policy
 
 The root unified master file is generated output after the first hosted compaction. Update the detailed source documents (architecture bundle, project history, repository audit, roadmap and domain workstreams) instead of hand-editing the compact file. Each compaction archives the prior full file first. Restore a previous version from backups through a normal PR if needed.
+
+
+## Automatic PR permission fallback
+
+The workflow needs the repository setting **Allow GitHub Actions to create and approve pull requests** enabled under Settings → Actions → General → Workflow permissions to create PRs with GITHUB_TOKEN. If this setting is disabled, the workflow still pushes a review branch and reports a manual compare link in the Actions summary instead of failing. A later run detects an unmerged numeric context branch with no open PR and skips, preventing repeated backup/branch creation. Open or merge the pending PR (or delete the abandoned branch) before the next compaction cycle. The push-triggered quality workflow still validates the branch independently.
