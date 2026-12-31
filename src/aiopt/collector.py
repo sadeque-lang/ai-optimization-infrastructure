@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import email.utils
 import json
 import logging
 import os
@@ -53,21 +54,35 @@ def retry_delay(attempt: int, retry_after: str|None=None) -> int:
         try:
             return max(0, min(int(retry_after.strip()), 30))
         except (ValueError, AttributeError):
-            pass
+            try:
+                retry_at = email.utils.parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=dt.timezone.utc)
+                seconds = int((retry_at - dt.datetime.now(dt.timezone.utc)).total_seconds())
+                return max(0, min(seconds, 30))
+            except (TypeError, ValueError, OverflowError):
+                pass
     return min(2 ** max(0, attempt), 30)
 
 
-def request(url: str, token: str|None=None, timeout: float=10, retries: int=2) -> bytes:
+def request(url: str, token: str|None=None, timeout: float=10, retries: int=2,
+            max_response_bytes: int=5 * 1024 * 1024) -> bytes:
     if timeout <= 0:
         raise ValueError("timeout must be greater than zero")
     if retries < 1:
         raise ValueError("retries must be at least one (total attempts)")
+    if max_response_bytes < 1:
+        raise ValueError("max_response_bytes must be greater than zero")
     headers={"User-Agent":"AI-Optimization-Research-Collector/3.2","Accept":"application/atom+xml, application/rss+xml, application/json"}
     if token: headers["Authorization"]="Bearer "+token
     last=None
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=timeout) as r: return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=timeout) as r:
+                data = r.read(max_response_bytes + 1)
+                if len(data) > max_response_bytes:
+                    raise ValueError(f"Response exceeds configured {max_response_bytes}-byte limit")
+                return data
         except (urllib.error.URLError,TimeoutError,urllib.error.HTTPError) as e:
             last=e
             if isinstance(e,urllib.error.HTTPError) and e.code not in (403,408,429,500,502,503,504): raise
@@ -84,7 +99,13 @@ def parse_feed(data: bytes, name: str, batch: str, limit: int|None=None) -> list
         if not link:
             el=node.find("{http://www.w3.org/2005/Atom}link"); link=el.attrib.get("href","") if el is not None else ""
         summary=(node.findtext("description") or node.findtext("{http://www.w3.org/2005/Atom}summary") or "").strip()
-        if title and link: out.append(dict(batch=batch,format="Article",lane="RSS/Atom",source=name,title=title,url=normalize_url(link),summary=re.sub(r"<[^>]+>"," ",summary)[:1200]))
+        if title and link:
+            try:
+                url = normalize_url(link)
+            except ValueError:
+                logging.warning("Skipping feed item with invalid URL from %s: %r", name, link[:200])
+                continue
+            out.append(dict(batch=batch,format="Article",lane="RSS/Atom",source=name,title=title,url=url,summary=re.sub(r"<[^>]+>"," ",summary)[:1200]))
     return out[:limit] if limit is not None else out
 
 def init_db(conn):
@@ -130,10 +151,11 @@ def collect(cfg, token=None):
     network=cfg.get("network",{})
     timeout=float(network.get("timeout_seconds",10))
     retries=int(network.get("max_retries",2))
+    max_response_bytes=int(network.get("max_response_bytes",5 * 1024 * 1024))
     blogs=cfg.get("blogs",{})
     for feed in blogs.get("feeds",[]) if blogs.get("enabled") else []:
         try:
-            found.extend(parse_feed(request(feed["url"],timeout=timeout,retries=retries),feed["name"],feed.get("batch","Batch 5"),
+            found.extend(parse_feed(request(feed["url"],timeout=timeout,retries=retries,max_response_bytes=max_response_bytes),feed["name"],feed.get("batch","Batch 5"),
                                     blogs.get("max_posts_per_feed")))
         except Exception as e: logging.warning("Feed %s failed: %s",feed.get("name"),e)
     arxiv=cfg.get("arxiv",{})
@@ -141,7 +163,7 @@ def collect(cfg, token=None):
         for batch,queries in arxiv.get("queries_by_batch",{}).items():
             for query in queries:
                 params=urllib.parse.urlencode({"search_query":query,"start":0,"max_results":arxiv.get("max_results_per_query",8)})
-                try: found.extend(parse_feed(request("https://export.arxiv.org/api/query?"+params,timeout=timeout,retries=retries),"arXiv",batch))
+                try: found.extend(parse_feed(request("https://export.arxiv.org/api/query?"+params,timeout=timeout,retries=retries,max_response_bytes=max_response_bytes),"arXiv",batch))
                 except Exception as e: logging.warning("arXiv query failed (%s): %s",batch,e)
                 time.sleep(float(arxiv.get("request_delay_seconds",1)))
     github=cfg.get("github",{})
@@ -150,7 +172,7 @@ def collect(cfg, token=None):
             for query in queries:
                 params=urllib.parse.urlencode({"q":query,"sort":"updated","order":"desc","per_page":github.get("per_query_limit",8)})
                 try:
-                    payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token,timeout=timeout,retries=retries))
+                    payload=json.loads(request("https://api.github.com/search/repositories?"+params,token=token,timeout=timeout,retries=retries,max_response_bytes=max_response_bytes))
                     for repo in payload.get("items",[]):
                         url=normalize_url(repo.get("html_url",""))
                         found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
