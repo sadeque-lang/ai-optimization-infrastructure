@@ -39,7 +39,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # immutable commit
         with:
           name: Roblox-Selene-Standard-Library
-          path: roblox.yml
+          path: templates/roblox/roblox.yml
           if-no-files-found: error
       - name: Test round-state transitions
         run: lune run tests/round_state.spec.luau
