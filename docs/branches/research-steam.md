@@ -1,5 +1,3 @@
-# Branch scope: Steam and multiplayer research
+# Moved
 
-Owner: Steamworks integration, multiplayer networking, playtest, session reliability and market evidence.
-
-Owned paths: Steam research docs, benchmarks, release checklist and Steam-specific workflow proposals. Keep platform capability docs separate from third-party market estimates.
+This document has been reorganized. The canonical location is [research-steam.md](../workstreams/research-steam.md).

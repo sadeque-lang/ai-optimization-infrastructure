@@ -1,0 +1,12 @@
+# Documentation index
+
+- **Architecture:** [Platform reference](architecture/PLATFORM_REFERENCE.md), [Master playbook](architecture/MASTER_PLAYBOOK.md), [Repository audit](architecture/REPOSITORY_AUDIT.md), [Branch strategy](architecture/BRANCH_STRATEGY.md).
+- **Operations:** [Runbook](operations/OPERATIONS_RUNBOOK.md), [Execution log](operations/EXECUTION_LOG_2026-12-31.md).
+- **Research/data:** [Research register](research/RESEARCH_REGISTER.md), [Source audit](research/SOURCE_AUDIT_2026-12-31.md), [Adapter status](research/ADAPTER_STATUS.md), [Data catalog](research/DATA_CATALOG.md), [Ledger](../data/research/source_verification_ledger.csv).
+- **Automation:** [Agent workflow](automation/AGENT_WORKFLOW.md), [OpenAI runner](automation/OPENAI_OVERNIGHT_RUNNER.md), [Claude runner](automation/OVERNIGHT_RUNNER.md), [Hugging Face](automation/HUGGING_FACE_INTEGRATION.md).
+- **Computer Vision:** [CV workflow](computer-vision/COMPUTER_VISION_WORKFLOW.md).
+- **Game development:** [Overview](game-development/GAME_DEVELOPMENT_WORKFLOWS.md), [Roblox audit](game-development/ROBLOX_AUDIT.md), [Steam audit](game-development/STEAM_AUDIT.md), [Playtest metrics](game-development/PLAYTEST_METRICS.md), [Release checklist](game-development/GAME_RELEASE_CHECKLIST.md), [Engine comparison](game-development/ENGINE_AUTOMATION_COMPARISON.md).
+- **References:** [Trusted source register](references/TRUSTED_SOURCES.md).
+- **Workstreams:** branch map files in [workstreams](workstreams/).
+
+GitHub Actions definitions remain under `.github/workflows/`, and Python package metadata/entrypoints remain at the root for tooling compatibility.

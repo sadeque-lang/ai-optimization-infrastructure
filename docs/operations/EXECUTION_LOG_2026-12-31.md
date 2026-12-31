@@ -1,0 +1,38 @@
+# Execution log — 2026-12-31
+
+## Collector live run
+
+- GitHub Actions run: 52877449348
+- Branch: `run/collector-artifact-20261231` (one-off, branch-scoped workflow)
+- Result: success; all 22 then-current tests passed before collection.
+- Collection summary: 236 raw candidates discovered; 140 inserted after URL normalization, relevance filtering, tiering and SQLite deduplication.
+- Output counts: 75 RSS/Atom records and 65 GitHub repository records.
+- Batch counts: Batch 1 = 15; Batch 2 = 35; Batch 3 = 16; Batch 4 = 16; Batch 5 = 30; Batch 6 Computer Vision = 28.
+- Outputs: `data/research.csv`, `data/research.sqlite3`, `reports/nightly_digest.md`, and `collection-run.log`.
+- Artifact: [research-collection-52877449348](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877449348/artifacts/18292808191) (7-day retention).
+- No files were committed to the repository. The workflow had `contents: read` and uploaded an artifact only.
+
+The discovery score is heuristic triage, not independent verification. 236 discovered is not 236 accepted; 140 were inserted after configured filters and deduplication. No YouTube or Instagram collection was attempted because those adapters remain disabled.
+
+## Collector smoke tests
+
+- Run 52876663031: first dry-run discovered 96 raw candidates but surfaced malformed LangChain RSS, a stale vLLM feed URL and GitHub search HTTP 422 errors.
+- PR #15 repaired the feed endpoints, added safe lexical XML sanitization and split GitHub topic queries into single-topic searches.
+- Run 52877250425: second dry-run passed, discovered 236 raw candidates and emitted no feed/GitHub query warnings.
+
+## OpenAI runner smoke test
+
+- GitHub Actions run: 52877372438
+- Model: `gpt-6-luna` (Responses API, function calling).
+- Result: success; GitHub Actions secret authenticated; allowlisted `read_file` tool read `README.md`; model returned a two-bullet summary.
+- Artifact: [openai-runner-smoke-52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438/artifacts/18293401739).
+- Patch was empty; no repository file was changed.
+- The initial `gpt-5-mini` attempt returned `model_not_found`; PR #16 updated the default to `gpt-6-luna`.
+- The official manual workflow remains manual-only and was not directly dispatched through the available GitHub connection. This smoke test validates API authentication and the function-call path, not autonomous coding quality or the full 30-minute task loop.
+
+## Governance and limitations
+
+- Main remains unprotected as of the last confirmed audit; branch protection was not changed.
+- No Hugging Face Jobs, persistent VM, GPU, paid compute or production deployment was started.
+- Generated collection data remains an artifact, not a commit.
+- Source audit is first-pass only: 39 rows have explicit statuses, but unsupported, secondary and pending claims remain.
