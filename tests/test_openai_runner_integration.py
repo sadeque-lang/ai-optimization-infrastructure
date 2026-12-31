@@ -116,6 +116,10 @@ class SafetyTests(unittest.TestCase):
         (root / ".pypirc").write_text("must-not-copy", encoding="utf-8")
         (root / ".env.custom").write_text("must-not-copy", encoding="utf-8")
         (root / "safe.txt").write_text("safe", encoding="utf-8")
+        workflow_dir = root / ".github" / "workflows"
+        workflow_dir.mkdir(parents=True)
+        (workflow_dir / "context-compaction.yml").write_text("name: context fixture", encoding="utf-8")
+        (workflow_dir / "openai-runner.yml").write_text("name: must-not-copy", encoding="utf-8")
         completed = SimpleNamespace(returncode=0, stdout="sandbox ok", stderr="")
         def inspect_copy(command, **kwargs):
             workspace = Path(command[command.index("--bind") + 1])
@@ -125,6 +129,8 @@ class SafetyTests(unittest.TestCase):
             self.assertFalse((workspace / ".pypirc").exists())
             self.assertFalse((workspace / ".env.custom").exists())
             self.assertFalse((workspace / ".git").exists())
+            self.assertTrue((workspace / ".github" / "workflows" / "context-compaction.yml").is_file())
+            self.assertFalse((workspace / ".github" / "workflows" / "openai-runner.yml").exists())
             return completed
         with patch("tools.openai_overnight_runner.shutil.which", return_value="/usr/bin/bwrap"), \
              patch("tools.openai_overnight_runner.subprocess.run", side_effect=inspect_copy):
