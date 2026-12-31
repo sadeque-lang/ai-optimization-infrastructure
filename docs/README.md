@@ -9,6 +9,7 @@ Use this index to find the canonical guide for each workstream. The repository r
 - **Computer Vision:** [CV workflow](computer-vision/COMPUTER_VISION_WORKFLOW.md).
 - **Game development:** [Roblox AI development and release guide](game-development/ROBLOX_AI_DEVELOPMENT_AND_RELEASE_GUIDE.md), [Overview](game-development/GAME_DEVELOPMENT_WORKFLOWS.md), [Roblox audit](game-development/ROBLOX_AUDIT.md), [Steam audit](game-development/STEAM_AUDIT.md), [Playtest metrics](game-development/PLAYTEST_METRICS.md), [Release checklist](game-development/GAME_RELEASE_CHECKLIST.md), [Engine comparison](game-development/ENGINE_AUTOMATION_COMPARISON.md).
 - **References:** [Trusted source register](references/TRUSTED_SOURCES.md).
+- **Contributing:** see the repository [contributor guide](../CONTRIBUTING.md) for local setup, tests and PR expectations.
 - **Public portal:** [Information architecture and local query behavior](site/PORTAL_INFORMATION_ARCHITECTURE.md); public UI lives in `website/`.
 - **Workstreams:** ownership and branch-map files in [workstreams](workstreams/).
 

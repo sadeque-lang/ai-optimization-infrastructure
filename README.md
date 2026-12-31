@@ -40,6 +40,10 @@ The public portal contains a local curated Q&A/search interface, six-layer archi
 | `docs/workstreams/` | Workstream ownership and branch map |
 | `website/` | Static public field guide deployed on Vercel |
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test commands, evidence requirements and the pull-request checklist. Use the [bug report](https://github.com/sadeque-lang/ai-optimization-infrastructure/issues/new?template=bug-report.yml) or [feature request](https://github.com/sadeque-lang/ai-optimization-infrastructure/issues/new?template=feature-request.yml) templates for scoped proposals.
+
 ## Quick start
 
 Requires Python 3.10+.

@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible defect in code, automation, data or the public portal
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include API keys, cookies, access tokens, private datasets or personal information."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Python package / collector
+        - OpenAI runner
+        - Claude runner
+        - Research review pipeline
+        - Website / portal
+        - Roblox workflow
+        - Computer Vision
+        - Steam / co-op
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit SHA / version / workflow run
+      placeholder: "main SHA, PR number, or Actions run ID"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include exact safe commands or UI steps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and error output
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks already run
+      description: Include exact commands and pass/fail outcomes.
+    validations:
+      required: false

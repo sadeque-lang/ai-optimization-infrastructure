@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a scoped improvement to the project or public portal
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Workstream
+      options:
+        - AI optimization / orchestration
+        - Research collection / verification
+        - Coding automation
+        - Computer Vision
+        - Roblox
+        - Steam / co-op
+        - Public portal / documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What is difficult, missing or unreliable today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe observable user value and acceptance criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or references
+      description: Link primary documentation, reproducible examples or relevant project artifacts.
+    validations:
+      required: false
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and constraints
+      description: Mention cost, permissions, data, security, compatibility or rollout concerns.
+    validations:
+      required: false
