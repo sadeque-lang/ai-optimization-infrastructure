@@ -24,4 +24,8 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
       - name: Validate JSON config
-        run: python -m json.tool config.json > /dev/null
+        run: |
+          python -m json.tool config.json > /dev/null
+          python -m json.tool website/vercel.json > /dev/null
+      - name: Check website JavaScript syntax
+        run: node --check website/app.js
