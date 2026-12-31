@@ -33,6 +33,17 @@ class MergedBranchCleanupTests(unittest.TestCase):
             ["release"],
         )
 
+    def test_workflow_keeps_manual_dispatch_dry_run_by_default(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "merged-branch-cleanup.yml").read_text(encoding="utf-8")
+        script = (root / "tools" / "cleanup_merged_branches.py").read_text(encoding="utf-8")
+        self.assertIn("default: false", workflow)
+        self.assertIn('EVENT_NAME' + ' == "push" || "$EVENT_NAME" == "schedule"', workflow)
+        self.assertIn("gh pr list --state open", workflow)
+        self.assertIn('"--merged"', script)
+
     def test_non_remote_refs_are_ignored(self):
         refs = ["refs/heads/local", "upstream/branch", "origin/feature"]
         self.assertEqual(
