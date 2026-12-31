@@ -20,9 +20,19 @@ Last reviewed: 2026-12-31
 - Writes a Markdown review queue, JSON candidate snapshot, and JSONL proposed review tasks to a separate output directory.
 - Proposed tasks have no allowed tools and require human approval.
 - A real collector snapshot validation loaded 140 rows from artifact `18292808191` (workflow run `52877449348`). Topic counts: 106 AI research, 28 Computer Vision, 4 platform, 2 Steam/co-op, 0 Roblox. The SQLite row count and SHA-256 were unchanged. All candidates remain `candidate_unverified`.
-- Four adapter unit-test scenarios passed in the local snapshot validation. The full repository quality workflow is still to be confirmed by PR CI.
+- Four adapter unit-test scenarios passed in the local snapshot validation.
 
-See [RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md](RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md) for the detailed evidence and limits.
+## Collector-to-review automation
+
+- Manual workflow: `.github/workflows/research-review.yml`.
+- CLI: `tools/research_review_adapter.py`.
+- The workflow accepts a collector run ID, downloads its `research-snapshot-<run_id>` artifact, runs the adapter, and uploads a separate `research-review-<review_run_id>` artifact.
+- Permissions are limited to `contents: read` and `actions: read`; no repository writes or model/API calls.
+- Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, and a summary JSON.
+- Unit coverage is in `tests/test_research_review_cli.py`.
+- First hosted workflow execution remains pending; implementation and PR CI do not prove the end-to-end artifact handoff works against every collector run.
+
+See [RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md](RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md) and [RESEARCH_REVIEW_PIPELINE.md](RESEARCH_REVIEW_PIPELINE.md).
 
 ## Evidence and safety
 
@@ -32,7 +42,7 @@ Do not bypass paywalls, logins, robots restrictions, platform controls, or terms
 
 ## Next
 
-1. Add an opt-in workflow that runs the adapter against a downloaded collector artifact and uploads separate review-only outputs.
+1. Run the new workflow against collector run `52877449348` and verify the output artifact contents.
 2. Add a run manifest with artifact/run/adapter commit identifiers and output checksums.
 3. Apply GitHub star/activity lanes and rate-limit-aware pacing.
 4. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
