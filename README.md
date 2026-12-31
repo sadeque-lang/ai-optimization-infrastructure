@@ -17,16 +17,16 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | `tests/` | Automated regression tests |
 | `templates/roblox/` | Roblox/Rojo starter project |
 | `docs/architecture/` | Platform blueprint, master playbook, audit and branch strategy |
-| `docs/operations/` | Runbooks and execution records |
+| `docs/operations/` | Deployment plans, runbooks and execution records |
 | `docs/research/` | Research register, source audit, adapter status and data catalog |
 | `docs/automation/` | Agent, OpenAI, Claude and Hugging Face workflow guides |
 | `docs/computer-vision/` | Computer Vision task and evaluation workflow |
 | `docs/game-development/` | Roblox, Steam, co-op, playtesting and release guidance |
-| `docs/references/` | Curated primary-source library and provenance policy |
+| `docs/references/` | Curated primary-source library and provenance policy |\n| `docs/site/` | Public portal information architecture and query behavior |
 | `docs/workstreams/` | Workstream branch map and ownership notes |
 | `website/` | Static public field guide deployed on Vercel |
 
-Start with the [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md), browse the [documentation index](docs/README.md), or visit the [live field guide](https://ai-optimization-field-guide.vercel.app).
+Start with the [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md), browse the [documentation index](docs/README.md), or visit the [Workflow engineering portal](https://ai-optimization-field-guide.vercel.app). The portal includes a local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, research resources, development logs and a searchable documentation library. Its answers are static reviewed content, not a live LLM service.\n\nSee the consolidated [deployment master plan](docs/operations/DEPLOYMENT_MASTER_PLAN.md), [new resource catalog](docs/research/RESOURCE_CATALOG_2026-12-31.md), and [portal information architecture](docs/site/PORTAL_INFORMATION_ARCHITECTURE.md).
 
 ## Project history and audit
 

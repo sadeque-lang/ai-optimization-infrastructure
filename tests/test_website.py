@@ -60,9 +60,20 @@ class WebsiteStaticTests(unittest.TestCase):
         referenced_ids = set(
             re.findall(r"""getElementById\(["']([^"']+)["']\)""", script)
         )
+        referenced_ids.update(
+            re.findall(r'''(?:\$|\$\$)\(["']#([A-Za-z][\w-]*)''', script)
+        )
         missing = sorted(referenced_ids - set(parser.ids))
         self.assertEqual(missing, [], f"JavaScript references missing HTML ids: {missing}")
 
+
+    def test_portal_data_asset_is_loaded_before_application(self) -> None:
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertTrue((SITE / "portal-data.js").is_file(), "Portal data asset is missing")
+        data_position = html.find('src="/portal-data.js"')
+        app_position = html.find('src="/app.js"')
+        self.assertGreaterEqual(data_position, 0, "Portal data script is not loaded")
+        self.assertGreater(app_position, data_position, "App script must load after portal data")
 
     def test_source_ledger_csv_has_consistent_schema(self) -> None:
         ledger = ROOT / "data" / "research" / "source_verification_ledger.csv"
