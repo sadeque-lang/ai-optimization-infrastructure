@@ -3,7 +3,10 @@ local RoundState = require("../src/shared/RoundState")
 
 local state = RoundState.new(Config)
 assert(state.phase == "Intermission", "round should start in intermission")
-assert(state.remainingSeconds == Config.IntermissionSeconds, "intermission duration should be loaded")
+assert(
+    state.remainingSeconds == Config.IntermissionSeconds,
+    "intermission duration should be loaded"
+)
 assert(state.roundNumber == 0, "round counter should start at zero")
 
 local active = RoundState.advance(state, Config)
@@ -14,7 +17,10 @@ assert(state.phase == "Intermission", "transition must not mutate previous state
 
 local nextIntermission = RoundState.advance(active, Config)
 assert(nextIntermission.phase == "Intermission", "active should advance to intermission")
-assert(nextIntermission.remainingSeconds == Config.IntermissionSeconds, "intermission duration should reset")
+assert(
+    nextIntermission.remainingSeconds == Config.IntermissionSeconds,
+    "intermission duration should reset"
+)
 assert(nextIntermission.roundNumber == 1, "round counter should remain stable at round end")
 
 local ok = pcall(function()
