@@ -78,6 +78,10 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertIn("gh pr create", workflow)
         self.assertNotIn("git push origin main", workflow)
         self.assertNotIn("gh pr merge", workflow)
+        self.assertIn("git ls-remote --heads origin", workflow)
+        self.assertIn("git merge-base --is-ancestor", workflow)
+        self.assertIn("Allow GitHub Actions to create and approve pull requests", workflow)
+        self.assertIn("Manual context PR required", workflow)
 
     def test_missing_source_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
