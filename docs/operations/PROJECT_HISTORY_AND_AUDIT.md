@@ -555,3 +555,12 @@ This release publishes documentation and portal updates. It does **not** install
 - Repository Actions must be configured to allow GitHub Actions to create pull requests for scheduled context compaction to become fully hands-off. Until then, the workflow preserves a generated branch and reports a manual compare link.
 
 - PR #63 fixes a follow-up discovered in hosted execution: stale orphan compaction branches no longer block refreshes after main advances. It skips only an orphan branch whose generated master records the exact current source revision; CI is green and the PR is awaiting final review/merge.
+
+
+### 1 January 2027 — compact master and final workflow reconciliation
+
+- PR #64 merged: compaction excerpts now preserve complete lines, relative Markdown links are rewritten to repository-root paths, copied audit baselines are explicitly historical, and five backups are documented as the default retention.
+- PR #65 merged: the first compact master snapshot was published and the original full master was preserved in `backups/master-context/`.
+- PR #66 merged: corrected compact output and the previous compact snapshot were added to the rolling backup history. The root master now has one Mission heading, complete excerpts, root-relative links and a current source digest.
+- PR #63 merged: stale orphan branches only suppress compaction when their source revision matches the current main commit; branch-list/fetch failures fail closed and fallback branches receive explicit quality dispatch.
+- GitHub Actions still cannot create pull requests under the repository's current Actions setting. Scheduled compaction can generate a branch and dispatch CI, but an operator must create the PR manually until the setting is enabled.
