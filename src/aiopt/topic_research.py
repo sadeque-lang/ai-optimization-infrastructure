@@ -21,7 +21,12 @@ def run(config: dict, token: str | None = None, dry_run: bool = False) -> tuple[
     queries = github.get("queries_by_batch", {})
     if not github.get("enabled") or not queries or not any(queries.values()):
         raise ValueError("Topic research requires enabled GitHub queries")
-    items = collect(config, token=token)
+    query_stats = {}
+    items = collect(config, token=token, stats=query_stats)
+    attempted = query_stats.get("github_queries_attempted", 0)
+    succeeded = query_stats.get("github_queries_succeeded", 0)
+    if attempted and succeeded == 0:
+        raise RuntimeError(f"All {attempted} GitHub repository-search queries failed; refusing to publish a successful empty snapshot")
     if dry_run:
         return len(items), 0
 
