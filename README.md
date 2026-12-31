@@ -19,7 +19,7 @@ A modular workspace for evidence-aware AI optimization, research collection, and
 - [Claude overnight runner](docs/OVERNIGHT_RUNNER.md): bounded Claude CLI task queue, setup, limits and safety.
 - [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.
 - [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md): private evaluation registry and model discovery.
-- [Source verification ledger](data/source_verification_ledger.csv): all 39 inherited source claims marked not independently audited.
+- [Source verification ledger](data/source_verification_ledger.csv): 39 inherited source claims with first-pass row-level statuses; see the audit report for partial, pending and unsupported claims.
 
 ## Quick start (Python collector)
 Requires Python 3.10+.

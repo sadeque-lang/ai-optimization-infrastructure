@@ -10,9 +10,9 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 |---|---|---:|---|
 | Scheduled collector | The previous workflow had `contents: write` and committed generated CSV/SQLite/digests directly to `main`. This bypassed review and mixed generated data with source changes. | High | Merged as PR #3 on main: read-only token and artifact-only output; no generated-data push. |
 | Repository quality CI | `cancel-in-progress: true` cancelled earlier checks during rapid branch commits. | Medium | Merged as PR #4 on main: no cancellation of in-progress checks; 15-minute timeout. Post-merge quality run passed. |
-| Source provenance | All 39 inherited bundle rows are marked `not_independently_audited`; the bundle's "verified" label is not substantiated by the repository ledger. | High | Preserve as unaudited. Verification ledger has its own branch. |
+| Source provenance | All 39 inherited bundle rows now have a first-pass status in `data/source_verification_ledger.csv`; several remain partial, secondary, unsupported or pending. The bundle's blanket "verified" label is not substantiated. | High | Preserve as unaudited. Verification ledger has its own branch. |
 | Collector evidence | Evidence score is keyword/host heuristic; it does not inspect paper methods, reproduce metrics, or verify authorship/claims. | High | Explicitly label as discovery triage only. |
-| Collector resilience | No response-body size ceiling; HTTP-date Retry-After is not parsed; malformed URLs can abort a batch during normalization; source-level health is mostly warning logs. | Medium | Follow-up hardening required. |
+| Collector resilience | PR #13 adds a configurable 5 MiB response ceiling, HTTP-date Retry-After parsing and per-item malformed-URL handling. Source-level health reporting and feed health summaries remain incomplete. | Medium | PR #13 merged; further health instrumentation pending. |
 | Collector coverage | RSS/Atom, arXiv and GitHub are implemented. YouTube and Instagram are deliberately disabled. No Steam sales API, Roblox analytics, Steamworks partner or Studio live adapter is implemented. | Medium | Keep unsupported lanes disabled and state this in dashboards. |
 | OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. API authentication and hosted function-call success remain unverified. | Medium | Keep manual-only until a successful hosted test and artifact review. |
 | API cost | Token ceiling is not a monetary budget. | Medium | Add billing alerts/explicit cost cap outside CI before recurring API work. |
@@ -20,7 +20,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 | Steam | Playtest, networking and release docs are guidance. No App ID, partner integration, live lobby, Steam Playtest or SteamPipe build is configured. | Medium | Treat as design checklist, not integration. |
 | Computer Vision | CV charter and collector query coverage are merged on main (PR #5). No dataset, trained model, GPU run or measured OBS gesture benchmark is committed. | Medium | Benchmark design is present; results pending. |
 | Branch governance | Repository had no branch protection enabled; main is unprotected. | High | Configure required checks, PR review and no force-push in GitHub settings. Connector has not changed protection. |
-| Secrets | Earlier API key was pasted into chat and treated as compromised. Current replacement secret cannot be read/verified through GitHub connector. | High | Rotate/revoke exposed key; use only GitHub Actions secret `OPENAI_API_KEY`. Never paste it into chat or repository. |
+| Secrets | Earlier API key was pasted into chat and treated as compromised. Current replacement secret cannot be read/verified through GitHub connector. User confirmed the previous key is revoked. | High | Keep replacement only in GitHub Actions secret `OPENAI_API_KEY`; verify with a manual bounded run. Never paste it into chat or repository. |
 | Dependency governance | Python core has no runtime deps; OpenAI is optional. No lock file or automated dependency vulnerability/update policy. | Medium | Add lock/pinning only when dependencies are introduced; review transitive dependency risk. |
 | Observability | Artifacts and logs exist, but no unified health dashboard or verified alert route is configured. | Medium | Add health summaries and failure notifications after pipeline reliability is stable. |
 
@@ -36,7 +36,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 ### Repository quality
 - Compile, unit tests and JSON syntax validation are present.
 - Concurrency no longer cancels active jobs on the dedicated branch.
-- Add coverage for malformed URLs, response-size bounds, HTTP-date Retry-After, rate-limit reset, corrupt feed and source-specific failures.
+- PR #13 adds tests for malformed URLs, response-size bounds and HTTP-date Retry-After. Rate-limit reset, corrupt feed and source-specific health summaries remain follow-up work.
 
 ### OpenAI bounded runner
 - Manual dispatch, read-only workflow token, restricted function tools and review artifact.
@@ -92,7 +92,7 @@ This audit inspects repository files, workflow definitions, branch metadata and 
 These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
 
 ### Collector safety state
-The old scheduled collector run `52835436007` was cancelled. PR #3 is merged on main. The current collector workflow uses `contents: read` and uploads generated outputs as artifacts; it does not commit or push generated data. The earlier warning is historical and no longer an active cancellation instruction.
+The old scheduled collector run `52835436007` was cancelled. PR #13 was merged as `c6f1e76` and hardens response handling. PR #3 is merged on main. The current collector workflow uses `contents: read` and uploads generated outputs as artifacts; it does not commit or push generated data. The earlier warning is historical and no longer an active cancellation instruction.
 
 
 ## Local Claude CLI runner review
