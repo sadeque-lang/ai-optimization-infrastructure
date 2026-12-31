@@ -29,18 +29,10 @@ jobs:
           cache: true
       - name: Validate project JSON
         run: python -m json.tool default.project.json > /dev/null
-      - name: Generate pinned Roblox standard library
-        run: selene generate-roblox-std
       - name: Format and lint Luau
         run: |
           stylua --check src tests
           selene src tests
-      - name: Upload generated Roblox standard library for review
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # immutable commit
-        with:
-          name: Roblox-Selene-Standard-Library
-          path: templates/roblox/roblox.yml
-          if-no-files-found: error
       - name: Test round-state transitions
         run: lune run tests/round_state.spec.luau
       - name: Build Roblox place
