@@ -6,6 +6,7 @@ Do not edit files, commit, publish, or spawn agents.
 Return the exact documented behavior, version/platform caveats, a source URL and relevant section/line references.
 Separate documented product capability from this repository's implemented behavior.
 Flag contradictions and unsupported assumptions; do not infer availability for the user's account.
+Your read-only behavior is an instruction, not a separate sandbox; you inherit the parent session's permissions.
 """
 [features]
 shell_tool = false
