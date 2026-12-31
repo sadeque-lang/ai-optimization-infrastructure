@@ -105,8 +105,10 @@ class SafetyTests(unittest.TestCase):
         self.assertNotIn("GITHUB_TOKEN", environment)
 
     def test_sandbox_copy_excludes_all_sensitive_paths(self):
-        temp, root = self._repo()
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "README.md").write_text("safe fixture", encoding="utf-8")
         (root / "config").mkdir()
         (root / "config" / "credentials.json").write_text("must-not-copy", encoding="utf-8")
         (root / "certs").mkdir()
