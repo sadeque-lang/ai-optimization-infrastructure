@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.openai_overnight_runner import apply_patch, check, path, read_file
+from tools.openai_overnight_runner import _successful_test_check, apply_patch, check, path, read_file
 
 
 class SafetyTests(unittest.TestCase):
@@ -59,6 +59,12 @@ class SafetyTests(unittest.TestCase):
     def test_secret_patch_rejected(self):
         with self.assertRaisesRegex(ValueError, "protected"):
             apply_patch(self.r, "--- a/.env\n+++ b/.env\n@@ -1 +1 @@\n-SECRET=old\n+SECRET=new\n")
+
+    def test_successful_test_check_requires_tests_and_true_pass(self):
+        self.assertTrue(_successful_test_check('{"check":"tests","passed":true}'))
+        self.assertFalse(_successful_test_check('{"check":"compile","passed":true}'))
+        self.assertFalse(_successful_test_check('{"check":"tests","passed":false}'))
+        self.assertFalse(_successful_test_check("not-json"))
 
     def test_unknown_check(self):
         with self.assertRaises(ValueError):
