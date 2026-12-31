@@ -26,7 +26,7 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | `docs/workstreams/` | Workstream branch map and ownership notes |
 | `website/` | Static public field guide deployed on Vercel |
 
-Start at [the documentation index](docs/README.md) or visit the [live field guide](https://ai-optimization-field-guide.vercel.app).
+Start with the [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md), browse the [documentation index](docs/README.md), or visit the [live field guide](https://ai-optimization-field-guide.vercel.app).
 
 ## Project history and audit
 

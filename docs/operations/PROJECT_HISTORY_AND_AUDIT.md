@@ -324,3 +324,13 @@ The most important deployment failure was identified precisely and corrected. Th
 - PR #24 merged to `main` as `2f7da29f6193160f52fcf38d48353c191559dfed`.
 - Repository quality CI passed: run [52893440911](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893440911).
 - Vercel production deployment [dpl_FXzQoWKfsZyqQLD96pu2XCGMUx7x](https://vercel.com/azman-sadeque/ai-optimization-field-guide/FXzQoWKfsZyqQLD96pu2XCGMUx7x) reached READY and was assigned the stable alias https://ai-optimization-field-guide.vercel.app.
+
+
+## 11. 31 December 2026 — Master bundle integration and release-state reconciliation
+
+- Added the canonical repository edition of the AI Optimization Master Bundle at `docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md`. It consolidates the six-layer blueprint, operating contract for Claude/GPT, existing implementation map, collector runbook, source-quality caveats, topic workstreams, delivery sequence and release checklist.
+- The original 39 source rows are represented in the repository's claim-level verification ledger, which has since expanded to 49 entries covering Roblox, Steam and Computer Vision. The ledger explicitly qualifies unsupported metrics, moved repositories and unconfirmed videos; the original bundle's “verified” label is not treated as blanket validation.
+- The original collector v2 script was not promoted as production code. Its direct-to-main push conflicts with PR-required governance, its SQLite seen-state can be committed before CSV output succeeds, and its YouTube/Instagram paths are brittle or unofficial. The current tested collector and artifact-only workflow remain authoritative.
+- PR #24 merged as `2f7da29f6193160f52fcf38d48353c191559dfed`; repository quality run [52893440911](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893440911) passed and Vercel deployment `dpl_FXzQoWKfsZyqQLD96pu2XCGMUx7x` reached READY.
+- PR #25 merged as `cf9b361cb1ba45039a6373d799ff9f133690b0e0`; documentation/site status snapshot checks [52893569903](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893569903) and [52893569929](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893569929) passed.
+- The next update is being prepared on a new PR branch to publish the master-bundle landing section and corrected status snapshot. No direct push to main is used.

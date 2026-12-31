@@ -22,7 +22,7 @@
       <span>AI OPTIMIZATION<br><b>INFRASTRUCTURE</b></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#system">System</a><a href="#workflows">Workflows</a><a href="#evidence">Evidence</a><a href="#guardrails">Guardrails</a><a href="#repository-map">Repository</a><a href="#trusted-sources">Sources</a>
+      <a href="#system">System</a><a href="#master-bundle">Blueprint</a><a href="#workflows">Workflows</a><a href="#evidence">Evidence</a><a href="#guardrails">Guardrails</a><a href="#repository-map">Repository</a><a href="#trusted-sources">Sources</a>
     </nav>
     <div class="top-actions">
       <button class="search-trigger" id="searchOpen" type="button"><span>⌕</span> Search <kbd>/</kbd></button>
@@ -105,7 +105,23 @@
       </div>
     </section>
 
-    <section class="section process-section" id="process">
+    
+    <section class="section shell" id="master-bundle">
+      <div class="section-kicker"><span>03 / MASTER BLUEPRINT</span><span class="line"></span><span>THE OPERATING REFERENCE</span></div>
+      <div class="section-heading"><h2>One blueprint.<br><em>Six connected layers.</em></h2><p>The master bundle turns the original research blueprint into an implementation-aware guide for Claude, GPT/Codex, contributors and scheduled workflows. It separates design options from what this repository has actually proven.</p></div>
+      <div class="source-grid">
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>01 · INFERENCE</small><b>Routing & serving</b><span>Profile latency, throughput, cache, memory and cost ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>02 · CONTEXT</small><b>Retrieval & provenance</b><span>Hybrid search, reranking and claim citations ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>03 · ORCHESTRATION</small><b>State & context hygiene</b><span>Bounded tools, checkpoints and approval gates ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>04 · CODING</small><b>Tested delivery</b><span>Small patches, independent checks and CI ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>05 · OPTIMIZATION</small><b>Prompt & model tuning</b><span>Eval first; adapt models only with evidence ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md"><small>06 · EVALUATION</small><b>Quality & observability</b><span>Outcome tests, traces and regression gates ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/data/research/source_verification_ledger.csv"><small>49 · CLAIM RECORDS</small><b>Source verification ledger</b><span>Original 39 plus CV, Roblox and Steam sources ↗</span></a>
+        <a class="source-card" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/.github/workflows/nightly-collector.yml"><small>DAILY · 20:00 UTC</small><b>Research collector</b><span>Public feeds, arXiv, GitHub and review artifacts ↗</span></a>
+      </div>
+      <p class="source-caveat">The current collector is the production reference; the supplied v2 script is not promoted because of direct-to-main writes, failure-prone deduplication state and unofficial/brittle social adapters. A configured schedule is not proof of a scheduled run. Read the <a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md">complete master bundle ↗</a>, <a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/research/SOURCE_AUDIT_2026-12-31.md">source audit ↗</a> and <a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/research/ADAPTER_STATUS.md">adapter status ↗</a>.</p>
+    </section>
+<section class="section process-section" id="process">
       <div class="shell">
         <div class="section-kicker"><span>04 / THE OPERATING LOOP</span><span class="line"></span><span>FROM QUESTION TO EVIDENCE</span></div>
         <div class="section-heading"><h2>Every useful change<br><em>leaves a trail.</em></h2><p>Work moves through a repeatable sequence. The checkpoints make failures visible and make it possible to stop before a risky action.</p></div>
@@ -126,8 +142,8 @@
         <div class="evidence-panel">
           <div class="panel-head"><span>IMPLEMENTATION SNAPSHOT</span><span class="snapshot-date">31 DEC 2026</span></div>
           <div class="evidence-row"><span class="dot green"></span><div><b>Public-source collector</b><small>Hosted one-off collection succeeded; scheduled trigger still needs a confirmed schedule event.</small></div><span class="evidence-state">RUN VERIFIED</span></div>
-          <div class="evidence-row"><span class="dot green"></span><div><b>Repository quality CI</b><small>PR #22 head 116f5b3 passed the required repository quality workflow (run 52892170816).</small></div><span class="evidence-state">PASS</span></div>
-          <div class="evidence-row"><span class="dot green"></span><div><b>Shared automation control plane</b><small>Typed task contract, deterministic routing, state transitions and checkpoint persistence are implemented in the proposed PR stack.</small></div><span class="evidence-state">CODE + CI</span></div>
+          <div class="evidence-row"><span class="dot green"></span><div><b>Repository quality CI</b><small>PR #24's repository quality run 52893440911 passed; PR #25 documentation checks 52893569903 and 52893569929 also passed.</small></div><span class="evidence-state">PASS</span></div>
+          <div class="evidence-row"><span class="dot green"></span><div><b>Shared automation control plane</b><small>Typed task contract, deterministic routing, state transitions and checkpoint persistence are merged into main.</small></div><span class="evidence-state">CODE + CI</span></div>
           <div class="evidence-row"><span class="dot amber"></span><div><b>Research intelligence adapter</b><small>Read-only SQLite adapter and review artifacts implemented; representative collector database execution pending.</small></div><span class="evidence-state">REVIEW-ONLY</span></div>
           <div class="evidence-row"><span class="dot amber"></span><div><b>OpenAI runner</b><small>API and allowlisted read-file smoke passed; full coding task pending.</small></div><span class="evidence-state">PARTIAL</span></div>
           <div class="evidence-row"><span class="dot amber"></span><div><b>Computer Vision</b><small>Research coverage documented; no measured baseline benchmark yet.</small></div><span class="evidence-state">RESEARCH</span></div>
@@ -185,7 +201,7 @@
       <div class="shell cta-inner"><div><span class="eyebrow">GO DEEPER / READ THE SOURCE</span><h2>Understand the idea.<br><em>Inspect the implementation.</em></h2><p>The documentation explains the architecture; the repository shows the code, checks, evidence and current work.</p></div><div class="cta-actions"><a class="button primary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">Open GitHub ↗</a><a class="button secondary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/repository-organization/docs/operations/OPERATIONS_RUNBOOK.md" target="_blank" rel="noreferrer">Read the runbook ↗</a></div></div>
     </section>
   </main>
-  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-mark">A<span>↗</span></span><span>AI OPTIMIZATION<br><b>INFRASTRUCTURE</b></span></a><p>Built for clarity, evidence, and controlled iteration.</p><div><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">SOURCE ↗</a><span>·</span><a href="#top">BACK TO TOP ↑</a></div><small>Documentation snapshot · 31 December 2026 · Status reflects repository evidence merged in PR #24 (commit 2f7da29); verify newer changes in GitHub.</small></footer>
+  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-mark">A<span>↗</span></span><span>AI OPTIMIZATION<br><b>INFRASTRUCTURE</b></span></a><p>Built for clarity, evidence, and controlled iteration.</p><div><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noreferrer">SOURCE ↗</a><span>·</span><a href="#top">BACK TO TOP ↑</a></div><small>Documentation snapshot · 31 December 2026 · Master bundle and source-ledger status; see the repository history for exact commit and CI evidence.</small></footer>
 
   <div class="search-modal" id="searchModal" aria-hidden="true"><div class="search-box" role="dialog" aria-modal="true" aria-label="Search this guide"><div class="search-input-row"><span>⌕</span><input id="siteSearch" type="search" placeholder="Search workflows, concepts, status…" autocomplete="off"><kbd>ESC</kbd></div><div id="searchResults" class="search-results"><p class="search-hint">Try “collector”, “Computer Vision”, “security”, or “Steam”.</p></div></div></div>
 </body>
