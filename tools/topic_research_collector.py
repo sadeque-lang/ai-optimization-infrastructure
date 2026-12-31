@@ -28,7 +28,7 @@ def run(config: dict, token: str | None = None, dry_run: bool = False) -> tuple[
     output = config.get("output", {})
     db_path = Path(output.get("sqlite_path", "data/research.sqlite3"))
     csv_path = Path(output.get("csv_path", "data/research.csv"))
-    digest_path = Path(output.get("nightly_digest_path", "reports/nightly_digest.md"))
+    digest_path = Path(output.get("weekly_digest_path", "reports/weekly_digest.md"))
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(db_path) as conn:
         init_db(conn)
