@@ -6,6 +6,8 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 
 ## Site sections
 
+0. **Guided start:** four entry paths for architecture, workflows, research and documentation.
+
 1. **Status:** implementation and verification labels, with limitations.
 2. **Ask the field guide:** local, curated question/answer search linking to canonical documents.
 3. **Architecture:** six-layer blueprint with interactive layer detail and verification gates.
@@ -37,6 +39,8 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 ## Accessibility and performance requirements
 
 - Responsive layout at narrow mobile and desktop widths.
+- Guided start cards expose the main paths without requiring users to scan the full page.
+- Mobile navigation closes on Escape and active sections are indicated in navigation.
 - Semantic headings, landmarks, buttons and labels.
 - Keyboard-visible focus and skip link.
 - Search result announcements via `aria-live`.
