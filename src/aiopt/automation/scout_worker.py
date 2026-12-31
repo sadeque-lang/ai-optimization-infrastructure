@@ -32,7 +32,7 @@ def main() -> int:
             "https_url": parsed.scheme == "https" and bool(parsed.hostname),
             "title_present": isinstance(item.get("title"), str) and bool(item["title"].strip()),
             "publisher_present": isinstance(item.get("source_name"), str) and bool(item["source_name"].strip()),
-            "publication_date_present": bool(item.get("collected_date")),
+            "collection_date_present": bool(item.get("collected_date")),
         }
         results.append({
             "candidate_id": item.get("candidate_id", ""),
