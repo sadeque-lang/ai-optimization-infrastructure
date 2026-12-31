@@ -54,7 +54,7 @@ Practical implications:
 Use agents for scoped code patches, test scaffolds, placeholder assets, issue drafts and playtest synthesis. CI gates every code change. Human review remains required for fun, accessibility, originality, asset licensing, store claims and release decisions.
 
 ## Backlog
-P0: pinned toolchain, repo template, lint/type/test/build CI, secret scanning.
+P0: pinned Rojo/Wally/Lune/StyLua/Selene toolchain, template, Luau formatting/lint, pure round-state transition test and Rojo build are now in the PR validation path; Luau type analysis and secret scanning remain outstanding.
 P1: smoke tests, save/load, deterministic replay, multiplayer disconnect/reconnect, playtest feedback intake.
 P2: asset validation, performance budgets, release candidate packaging.
 Never auto-publish production builds.
