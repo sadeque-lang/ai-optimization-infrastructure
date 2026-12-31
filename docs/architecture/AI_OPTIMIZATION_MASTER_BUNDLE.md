@@ -182,3 +182,12 @@ Measure baseline versus delegated runs for task quality, total/cached tokens, co
 ## Subagent integration options
 
 See [Subagent integration options and source review](../automation/SUBAGENT_INTEGRATION_OPTIONS.md) for the three reviewed references, routing decision, security gates and cost-measurement plan. Native ChatGPT/Codex subagents are distinct from the deterministic Python scout and from optional Claude-Code-to-OpenAI MCP bridges. Do not claim token savings without a measured baseline.
+
+
+## Current execution evidence update — 31 December 2026
+
+Scheduled collector run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007), attempt 2, completed validation (18 tests), package installation, collection and artifact upload. It discovered 80 candidates and inserted 43. Artifact [18347442127](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007/artifacts/18347442127) contains CSV, SQLite and Markdown digest. The CSV has 43 RSS/Atom rows (36 arXiv, 3 Hugging Face Blog, 3 PyTorch Blog, 1 Simon Willison Weblog). LangChain feed parsing failed, vLLM returned 404, and four GitHub search batches returned 422.
+
+The job's final legacy commit/push step failed because the run used older workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` and `main` had advanced to `84b19953e6a6e0fccaa7a24b8c607ffee1d7ea31`; GitHub rejected the non-fast-forward push. Current `main` workflow is artifact-only with read-only contents permission. Do not add a force-push workaround. This is one successful collection/artifact attempt but not a clean job success or proof of recurring reliability.
+
+OpenAI evidence: hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` tool call. A full coding task, reviewed patch, and acceptance evidence remain outstanding.
