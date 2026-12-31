@@ -33,6 +33,8 @@ def transition(
     """Return a legal state transition; completion requires explicit evidence."""
     if next_status not in _ALLOWED[task.status]:
         raise ValueError(f"invalid task transition: {task.status.value} -> {next_status.value}")
+    if next_status is TaskStatus.AWAITING_REVIEW and not verification_passed:
+        raise ValueError("verification must pass before human review")
     if next_status is TaskStatus.COMPLETED:
         if task.status is TaskStatus.VERIFYING and not verification_passed:
             raise ValueError("verification must pass before completion")
@@ -50,7 +52,7 @@ class TaskStateStore:
         self.path = Path(path)
 
     def save(self, task: TaskSpec) -> None:
-        task.validate() if task.status is TaskStatus.QUEUED else None
+        task.validate()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         fd, temp_name = tempfile.mkstemp(prefix=f".{self.path.name}.", suffix=".tmp", dir=self.path.parent)
         try:
