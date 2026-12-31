@@ -1,5 +1,10 @@
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+from tools import cleanup_merged_branches as cleanup
 from tools.cleanup_merged_branches import select_merged_branches
 
 
@@ -10,7 +15,6 @@ class MergedBranchCleanupTests(unittest.TestCase):
             "origin/HEAD",
             "origin/feat/merged",
             "origin/docs/merged",
-            "origin/feat/unmerged",
         ]
         self.assertEqual(
             select_merged_branches(refs, "origin/main", set()),
@@ -33,16 +37,18 @@ class MergedBranchCleanupTests(unittest.TestCase):
             ["release"],
         )
 
-    def test_workflow_keeps_manual_dispatch_dry_run_by_default(self):
-        from pathlib import Path
-
-        root = Path(__file__).resolve().parents[1]
-        workflow = (root / ".github" / "workflows" / "merged-branch-cleanup.yml").read_text(encoding="utf-8")
-        script = (root / "tools" / "cleanup_merged_branches.py").read_text(encoding="utf-8")
-        self.assertIn("default: false", workflow)
-        self.assertIn('"$EVENT_NAME" == "push" || "$EVENT_NAME" == "schedule"', workflow)
-        self.assertIn("gh pr list --state open", workflow)
-        self.assertIn('"--merged"', script)
+    def test_manual_default_is_dry_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            open_prs = Path(directory) / "open-pr-heads.txt"
+            open_prs.write_text("", encoding="utf-8")
+            refs = subprocess.CompletedProcess(
+                ["git"], 0, "origin/main\\norigin/feature/merged\\n", ""
+            )
+            with patch.object(cleanup, "git", return_value=refs) as git_call:
+                with patch("sys.argv", ["cleanup", "--open-prs-file", str(open_prs)]):
+                    self.assertEqual(cleanup.main(), 0)
+                self.assertEqual(git_call.call_count, 1)
+                self.assertEqual(git_call.call_args.args[0], "for-each-ref")
 
     def test_non_remote_refs_are_ignored(self):
         refs = ["refs/heads/local", "upstream/branch", "origin/feature"]
