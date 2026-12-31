@@ -139,7 +139,7 @@ Solarsuit Analytics' Oct 28, 2026 report uses its own Steam market database snap
 ### Research collector scope
 The repository collector now has three implemented public-source adapters: RSS/Atom feeds, arXiv Atom API queries, and GitHub repository search. It supports feed-specific batch labels and item caps, URL canonicalization, domain blocks, heuristic relevance/evidence triage, SQLite deduplication, and atomic CSV export. GitHub token use is optional and supplied only through the workflow runtime. YouTube and Instagram are explicitly disabled/not implemented; do not imply they are being collected. See docs/ADAPTER_STATUS.md.
 
-The original 39-source catalogue is preserved in data/source_verification_ledger.csv with the source bundle's "verified" label retained as a historical claim, while independent audit status is set to not_independently_audited. A source is promoted only after checking the live URL, exact claim, metric, methodology, version/date and access.
+The original 39-source catalogue is preserved in data/research/source_verification_ledger.csv with the source bundle's "verified" label retained as a historical claim, while independent audit status is set to not_independently_audited. A source is promoted only after checking the live URL, exact claim, metric, methodology, version/date and access.
 
 ### Reusable Roblox starter and CI
 A minimal Rojo-first Luau scaffold is in templates/roblox. Tool versions are pinned in rokit.toml (Rojo 7.7.1, Wally 0.3.2, Lune 0.10.4). A dedicated workflow installs the pinned toolchain, validates the project JSON, builds an .rbxl artifact and uploads it. It does not publish to Roblox. The tool versions reflect the current Creator Hub example and should be upgraded deliberately after testing.
@@ -166,7 +166,7 @@ Use separate architect, researcher, implementer, test engineer, reviewer and int
 - Dry-run, URL normalization, feed item caps and explicit heuristic-evidence labelling covered by unit tests.
 - Roblox template: pinned toolchain, Rojo project map, minimal server/client/shared Luau structure and build-artifact workflow.
 - GitHub workflows are configured and active: repository quality, Roblox template build and scheduled research collection. A hosted artifact-only collection run succeeded on 2026-12-31 (run 52877449348): 236 discovered, 140 inserted, with CSV/SQLite/nightly digest uploaded as an artifact. A separate read-only smoke run passed with 236 discovered candidates and no feed/GitHub query warnings.
-- The 39 inherited sources are listed in data/source_verification_ledger.csv. All have first-pass row-level statuses; three video sources remain unconfirmed and one video title is confirmed but content remains inaccessible. Quantitative claims remain subject to primary-source and methodology checks.
+- The 39 inherited sources are listed in data/research/source_verification_ledger.csv. All have first-pass row-level statuses; three video sources remain unconfirmed and one video title is confirmed but content remains inaccessible. Quantitative claims remain subject to primary-source and methodology checks.
 
 
 
@@ -203,11 +203,11 @@ The benchmark protocol requires identical task inputs and tool budgets, clean wo
 Result records must include model revision, quantization, runtime, tool versions, elapsed time, tokens where available, cost, retries, human repair time, test artifacts and review outcome. Unknown cost must remain unknown, not be recorded as zero.
 
 Repository entry points:
-- `benchmarks/README.md`
-- `benchmarks/tasks/python-collector-bug.md`
-- `benchmarks/tasks/roblox-round-loop.md`
-- `benchmarks/tasks/steam-session-reconnect.md`
-- `benchmarks/RESULTS_TEMPLATE.md`
+- `evaluation/benchmarks/README.md`
+- `evaluation/benchmarks/tasks/python-collector-bug.md`
+- `evaluation/benchmarks/tasks/roblox-round-loop.md`
+- `evaluation/benchmarks/tasks/steam-session-reconnect.md`
+- `evaluation/benchmarks/RESULTS_TEMPLATE.md`
 - Private Hugging Face evaluation registry: https://huggingface.co/datasets/sadeque-lang/aiopt-evaluations
 
 ### Collector retry hardening
