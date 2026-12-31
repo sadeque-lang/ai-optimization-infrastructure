@@ -14,7 +14,7 @@ For Codex desktop/CLI/IDE clients, the repository includes:
 - `.codex/agents/docs-researcher.toml`: read-only primary-documentation verification.
 - `.codex/agents/worker.toml`: one scoped implementation task.
 
-No model is hard-coded; child agents inherit the parent model and reasoning settings unless the supervisor explicitly selects a supported configuration. Read-only role instructions and feature reductions are defense-in-depth only. All agents inherit parent sandbox, approval, provider and MCP settings; custom agent files cannot create a separate sandbox or elevate/replace permissions.
+No model is hard-coded; child agents inherit the parent model and reasoning settings unless the supervisor explicitly selects a supported configuration. Read-only role instructions are not a security boundary. Keep inspection tools available, but set the parent session to read-only sandbox/approval mode before spawning explorer, scout, reviewer or docs researcher. For the implementation worker, use a separate parent session with only the required scoped write permissions. All agents inherit parent sandbox, approval, provider and MCP settings; custom agent files cannot create a separate sandbox or elevate/replace permissions.
 
 Native subagents add model/tool work and may increase total token use. Parallelize only independent tasks, ask the supervisor to wait for and reconcile all requested handoffs, and compare total usage and quality with a single-agent baseline.
 
