@@ -472,8 +472,8 @@ This release publishes documentation and portal updates. It does **not** install
 ### Context compaction and master backup automation — 31 December 2026
 
 - Added root canonical file `AI_Optimization_Infrastructure_Unified_Master.md`, seeded from the user's supplied unified master record and extended with this automation contract.
-- Added `tools/compact_project_context.py`: deterministic, network-free compaction from eight versioned project sources; source SHA-256 makes it idempotent. The root master is replaced by the compact generated snapshot; the previous full file is preserved in the dated backup and Git history, not inline in the compact root.
-- Added `.github/workflows/context-compaction.yml`: scheduled every 15 minutes (best-effort), manual dispatch, and push-triggered on relevant documentation changes. It generates a review branch and PR; it does not write directly to protected `main`, auto-merge, or deploy.
+- Added `tools/compact_project_context.py`: deterministic, network-free compaction from eight versioned project sources; source SHA-256 makes it idempotent. The root master is replaced by the compact generated snapshot; the previous full file is preserved in the dated backup and Git history, not inline in the compact root. No-op runs also enforce requested backup retention.
+- Added `.github/workflows/context-compaction.yml`: scheduled every 15 minutes (best-effort), manual dispatch, and push-triggered on relevant documentation changes. It skips while an open compaction PR exists to prevent duplicates, then creates a review PR and explicitly dispatches repository quality CI on that branch; it does not write directly to protected `main`, auto-merge, or deploy.
 - Added rolling dated backups under `backups/master-context/`, retaining five by default. Git history remains the longer-term audit trail.
 - Added tests for idempotency, preserving manual content, missing-source fail-closed behavior, and backup rotation.
 - Added a portal workflow entry and docs index links. The portal only links to GitHub Actions; no GitHub write token is exposed in client-side JavaScript.
