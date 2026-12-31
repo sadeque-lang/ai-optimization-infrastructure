@@ -1,11 +1,13 @@
-"""Regression tests for isolated research scout execution."""
+"""Regression tests for isolated research scout execution and resource bounds."""
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from aiopt.automation.research import ResearchCandidate
-from aiopt.automation.scout import run_research_scout
+from aiopt.automation.scout import (
+    MAX_BATCH_BYTES, _child_environment, run_research_scout,
+)
 
 
 class ResearchScoutTests(unittest.TestCase):
@@ -30,17 +32,55 @@ class ResearchScoutTests(unittest.TestCase):
             self.assertEqual(artifact["usage"]["process_invocations"], 1)
             self.assertIsNone(artifact["usage"]["provider_input_tokens"])
 
-    def test_incomplete_metadata_is_reported_not_promoted(self):
+    def test_unicode_round_trips_over_utf8_protocol(self):
         with tempfile.TemporaryDirectory() as tmp:
-            result = run_research_scout([self.candidate(source_name="")], tmp)
+            result = run_research_scout([self.candidate(title="研究システム")], tmp)
             artifact = json.loads(Path(result["artifact"]).read_text(encoding="utf-8"))
-            self.assertEqual(artifact["results"][0]["metadata_status"], "metadata_incomplete")
-            self.assertEqual(artifact["review_status"], "candidate_unverified")
+            self.assertEqual(artifact["results"][0]["metadata_status"], "metadata_complete")
 
-    def test_rejects_oversized_batch_before_spawn(self):
+    def test_invalid_or_out_of_range_url_port_is_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_research_scout([self.candidate(source_url="https://example.org:99999/paper")], tmp)
+            artifact = json.loads(Path(result["artifact"]).read_text(encoding="utf-8"))
+            self.assertFalse(artifact["results"][0]["checks"]["https_url"])
+            self.assertEqual(artifact["results"][0]["metadata_status"], "metadata_incomplete")
+
+    def test_collection_date_is_not_mislabeled_as_publication_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_research_scout([self.candidate()], tmp)
+            artifact = json.loads(Path(result["artifact"]).read_text(encoding="utf-8"))
+            checks = artifact["results"][0]["checks"]
+            self.assertIn("collection_date_present", checks)
+            self.assertNotIn("publication_date_present", checks)
+
+    def test_rejects_infinite_or_oversized_iterable_without_consuming_all(self):
+        consumed = []
+        def endless():
+            n = 0
+            while True:
+                consumed.append(n)
+                yield self.candidate(candidate_id=str(n))
+                n += 1
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, "candidate count"):
-                run_research_scout([self.candidate()] * 501, tmp)
+                run_research_scout(endless(), tmp)
+        self.assertEqual(len(consumed), 501)
+
+    def test_rejects_oversized_serialized_input_before_full_batch_build(self):
+        oversized = self.candidate(summary="x" * (MAX_BATCH_BYTES + 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "size limit"):
+                run_research_scout([oversized], tmp)
+
+    def test_windows_environment_retains_required_runtime_variables_only(self):
+        env = _child_environment({
+            "PATH": "C:\\Python", "SYSTEMROOT": "C:\\Windows",
+            "WINDIR": "C:\\Windows", "OPENAI_API_KEY": "do-not-forward",
+            "HOME": "do-not-forward",
+        }, platform="nt")
+        self.assertEqual(env["SYSTEMROOT"], "C:\\Windows")
+        self.assertNotIn("OPENAI_API_KEY", env)
+        self.assertNotIn("HOME", env)
 
     def test_rejects_invalid_timeout(self):
         with tempfile.TemporaryDirectory() as tmp:
