@@ -382,3 +382,15 @@ PR #30 merged the `feat/automatic-research-review-trigger` follow-up as `956e72a
 - Production Vercel run [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) succeeded. Deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` reported READY for the merged commit and the stable alias `https://ai-optimization-field-guide.vercel.app` was attached.
 - Browser-level verification remains incomplete: the public web reader returned an internal retrieval error, and the preview uses Vercel Deployment Protection. Do not claim a full visual, accessibility or interactive browser audit until an authenticated browser check is completed.
 - Remaining system gaps are unchanged: first scheduled collector-to-review end-to-end execution, full hosted OpenAI coding task, Claude shared-contract integration, measured Computer Vision baseline, live Roblox production publishing and Steamworks integration.
+
+
+## 14. 31 December 2026 — Portal research refresh and production release
+
+- PR #39 merged as `b29425dd5eb7dc4d9cde87bb0dc0adaaed05b19b`. It adds 11 deduplicated research records (IDs 72–82): four videos, four articles/official documentation pages and three repositories. All 11 preserve source-bundle-claimed-verified = No.
+- The source ledger now contains 82 unique records, IDs 1–82, with seven columns on every row. Metadata and license checks are not treated as verification of tutorial correctness, vendor benchmarks or implementation claims.
+- The portal now serves 16 curated local Q&A answers and 33 searchable resources, with four new query shortcuts. It remains a static local matcher, not a live LLM chatbot.
+- Roblox guidance now covers the December Headless Studio MCP EAP and its Windows/macOS-only, no-undo, and unsupported Studio testing/teleport limitations. Computer Vision guidance now covers complete edge pipeline profiling and flags unresolved profiler CLI license metadata.
+- Required PR quality [52904108202](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904108202) passed; Vercel Preview [52904106997](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904106997) passed and deployment `dpl_8DcaSfTuUdyG5ycGaMwBAEvvK2pS` reported READY.
+- Post-merge main quality [52904278729](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278729) passed. Production deployment [52904278776](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278776) passed; deployment `dpl_iLwjAtHZBfV2zupcDrXZQqWutDsD` is READY for main commit `b29425dd5eb7dc4d9cde87bb0dc0adaaed05b19b`, with stable alias https://ai-optimization-field-guide.vercel.app.
+- Authenticated HTTP smoke checks returned 200 for the production page and `portal-data.js`, `app.js`, `styles.css`; served data contains 16 Q&A items and 33 resources. No full visual, keyboard, screen-reader or real-user interaction audit is claimed.
+- Remaining work: first scheduled collector-to-review handoff, full hosted OpenAI coding task, Claude TaskSpec integration, measured CV baseline, live Roblox production publishing and Steamworks integration.
