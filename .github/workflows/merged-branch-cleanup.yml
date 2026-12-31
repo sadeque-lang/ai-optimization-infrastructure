@@ -41,6 +41,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh pr list --state open --limit 1000 --json headRefName --jq '.[].headRefName' > open-pr-heads.txt
+      - name: Capture merged pull request heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state merged --limit 1000 --json headRefName,headRefOid > merged-pr-heads.json
       - name: Capture protected branches
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,9 +55,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           if [[ "$EVENT_NAME" == "push" || "$EVENT_NAME" == "schedule" ]]; then
-            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --protected-branches-file protected-branches.txt --apply
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt --apply
           elif [[ "$APPLY" == "true" ]]; then
-            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --protected-branches-file protected-branches.txt --apply
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt --apply
           else
-            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --protected-branches-file protected-branches.txt
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt
           fi
