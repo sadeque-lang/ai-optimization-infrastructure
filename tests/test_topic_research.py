@@ -21,6 +21,53 @@ class TopicResearchTests(unittest.TestCase):
         self.assertFalse(config["blogs"]["enabled"])
         self.assertFalse(config["arxiv"]["enabled"])
 
+
+    def test_topic_filter_excludes_executor_job_and_account_automation_noise(self):
+        items = [
+            {"title": "Roblox Luau script executor", "summary": "keyless executor for Roblox"},
+            {"title": "2027 internship board", "summary": "student jobs and internships"},
+            {"title": "Steam game idler", "summary": "trading card farming and playtime sync"},
+            {"title": "Godot co-op starter", "summary": "Steam multiplayer lobby template"},
+            {"title": "Roblox Studio two-way sync", "summary": "Rojo workflow and automated playtests"},
+        ]
+        accepted, rejected = topic.filter_topic_candidates(items)
+        self.assertEqual(
+            [item["title"] for item in accepted],
+            ["Godot co-op starter", "Roblox Studio two-way sync"],
+        )
+        self.assertEqual(len(rejected), 3)
+
+    def test_run_stores_only_filtered_topic_candidates(self):
+        good = {
+            "batch": "Steam and co-op", "format": "Repo", "lane": "GitHub Search",
+            "source": "example/godot-coop", "title": "example/godot-coop",
+            "url": "https://github.com/example/godot-coop",
+            "summary": "Godot co-op game with Steam multiplayer",
+        }
+        bad = {
+            "batch": "Roblox and Luau", "format": "Repo", "lane": "GitHub Search",
+            "source": "example/roblox-executor", "title": "Roblox Luau executor",
+            "url": "https://github.com/example/roblox-executor",
+            "summary": "Keyless script executor for Roblox",
+        }
+        config = {
+            "github": {"enabled": True, "queries_by_batch": {"Roblox": ["topic:roblox"]}},
+            "filters": {"min_evidence_tier": 3},
+            "output": {},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            config["output"] = {
+                "sqlite_path": str(Path(tmp) / "research.sqlite3"),
+                "csv_path": str(Path(tmp) / "research.csv"),
+                "weekly_digest_path": str(Path(tmp) / "digest.md"),
+            }
+            with patch.object(topic, "collect", return_value=[good, bad]):
+                discovered, inserted = topic.run(config)
+            self.assertEqual((discovered, inserted), (2, 1))
+            csv_text = (Path(tmp) / "research.csv").read_text(encoding="utf-8")
+            self.assertIn("example/godot-coop", csv_text)
+            self.assertNotIn("example/roblox-executor", csv_text)
+
     def test_topic_lane_does_not_require_ai_keyword(self):
         item = {
             "batch": "Roblox and Luau",
