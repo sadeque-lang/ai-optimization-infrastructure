@@ -316,4 +316,11 @@ The most important deployment failure was identified precisely and corrected. Th
 - PR #22 was retargeted from its stacked base to `main`; GitHub then reported it non-mergeable. No force merge or branch-rule bypass was attempted. Its research adapter changes are being reapplied on a clean branch based on the updated main.
 - PR #23's site refresh was also stacked on PR #22 and is being superseded by a clean, directly based refresh branch.
 - Added a source-curated Roblox AI development and release guide covering official Creator Hub docs, Studio MCP, Luau, Rojo, tests, security, persistence, and Open Cloud publishing. Third-party videos and repositories are discovery leads, not endorsements; review license, maintenance, permissions and security before adopting code.
-- Production website deployment is pending successful CI and merge of the clean replacement PR.
+- PR #24 merged to main as `2f7da29f6193160f52fcf38d48353c191559dfed`; repository quality CI passed (run `52893440911`) and Vercel production deployment `dpl_FXzQoWKfsZyqQLD96pu2XCGMUx7x` reached READY on the stable field-guide domain.
+
+
+### Production release confirmation
+
+- PR #24 merged to `main` as `2f7da29f6193160f52fcf38d48353c191559dfed`.
+- Repository quality CI passed: run [52893440911](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52893440911).
+- Vercel production deployment [dpl_FXzQoWKfsZyqQLD96pu2XCGMUx7x](https://vercel.com/azman-sadeque/ai-optimization-field-guide/FXzQoWKfsZyqQLD96pu2XCGMUx7x) reached READY and was assigned the stable alias https://ai-optimization-field-guide.vercel.app.
