@@ -1,7 +1,7 @@
 name: Topic research collection
 on:
   schedule:
-    - cron: "30 20 * * 1" # Weekly Monday, 02:30 Asia/Dhaka
+    - cron: "30 20 * * 0" # Sunday 20:30 UTC = Monday 02:30 Asia/Dhaka
   workflow_dispatch:
 permissions:
   contents: read
