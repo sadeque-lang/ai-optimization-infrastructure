@@ -1,0 +1,63 @@
+name: Merged branch cleanup
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/merged-branch-cleanup.yml"
+      - "tools/cleanup_merged_branches.py"
+      - "tests/test_cleanup_merged_branches.py"
+  push:
+    branches: [main]
+  schedule:
+    - cron: "45 20 * * 6" # Saturday 20:45 UTC = Sunday 02:45 Asia/Dhaka
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Actually delete merged branches (manual runs default to dry-run)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: merged-branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          fetch-depth: 0
+      - name: Refresh remote refs
+        run: git fetch origin '+refs/heads/*:refs/remotes/origin/*' --prune
+      - name: Capture open pull request heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state open --limit 1000 --json headRefName --jq '.[].headRefName' > open-pr-heads.txt
+      - name: Capture merged pull request heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state merged --limit 1000 --json headRefName,headRefOid > merged-pr-heads.json
+      - name: Capture protected branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[] | select(.protected) | .name' > protected-branches.txt
+      - name: Clean merged branches
+        env:
+          APPLY: ${{ inputs.apply || 'false' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" == "push" || "$EVENT_NAME" == "schedule" ]]; then
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt --apply
+          elif [[ "$APPLY" == "true" ]]; then
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt --apply
+          else
+            python tools/cleanup_merged_branches.py --base origin/main --open-prs-file open-pr-heads.txt --merged-prs-file merged-pr-heads.json --protected-branches-file protected-branches.txt
+          fi

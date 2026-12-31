@@ -3,6 +3,14 @@ on:
   schedule:
     - cron: "30 20 * * 0" # Sunday 20:30 UTC = Monday 02:30 Asia/Dhaka
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config.topic_research.json"
+      - "src/aiopt/topic_research.py"
+      - "tools/topic_research_collector.py"
+      - "tests/test_topic_research.py"
+      - ".github/workflows/topic-research.yml"
 permissions:
   contents: read
 concurrency:

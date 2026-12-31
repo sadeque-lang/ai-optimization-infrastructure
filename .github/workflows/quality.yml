@@ -18,7 +18,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile Python
-        run: python -m compileall -q src run_collector.py
+        run: python -m compileall -q src run_collector.py tools
+      - name: Validate GitHub Actions workflow YAML
+        run: ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.{yml,yaml}").sort.each { |path| YAML.parse_file(path) }; puts "Workflow YAML syntax validated."'
       - name: Install bubblewrap sandbox
         run: |
           if ! command -v bwrap >/dev/null 2>&1; then
