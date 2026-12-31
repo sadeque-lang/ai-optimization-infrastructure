@@ -1,0 +1,42 @@
+name: One-off OpenAI runner smoke test
+on:
+  push:
+    branches:
+      - run/openai-runner-smoke-20261231
+permissions:
+  contents: read
+concurrency:
+  group: openai-smoke-20261231
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        with:
+          python-version: "3.12"
+      - name: Install bounded runner
+        run: python -m pip install '.[openai]'
+      - name: Test Responses API and allowlisted read tool
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-5-mini
+          TASK: "Use the read_file tool to inspect README.md. Return exactly two concise bullets: the collector's implemented adapters and the latest documented execution status. Do not edit any files, do not run checks, and do not inspect environment variables or credentials."
+        run: python tools/openai_overnight_runner.py --task "$TASK" > openai-runner-output.txt
+      - name: Save review artifacts
+        if: always()
+        run: |
+          git diff --no-ext-diff > openai-runner.patch
+          git status --short > openai-runner-status.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: openai-runner-smoke-${{ github.run_id }}
+          path: |
+            openai-runner-output.txt
+            openai-runner.patch
+            openai-runner-status.txt
+          retention-days: 7
+          if-no-files-found: warn
