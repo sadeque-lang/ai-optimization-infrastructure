@@ -1,0 +1,1 @@
+One-off trigger for the read-only collector smoke workflow. This file can be removed after the run.
