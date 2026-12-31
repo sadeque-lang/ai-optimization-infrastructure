@@ -385,3 +385,8 @@ Append or revise this record after each material change:
 ## 18. Computer Vision dataset candidates — 31 December 2026
 
 HaGRID/HaGRIDv2 is the preferred static-gesture candidate pending review of its specific license PDF and storage approval. The official repository reports 1,086,158 FullHD images, 33 classes, 1.5 TB and a 76/9/15 subject-ID split; the 512px variant is 119.4 GB. Qualcomm Jester has 148,092 12-FPS video clips and is stated to be for research purposes. EgoHands can support hand localization, not gesture classification. No dataset download or real model benchmark has occurred. See [Computer Vision evaluation protocol](docs/research/COMPUTER_VISION_EVALUATION.md).
+
+
+### Topic-routing correction — 31 December 2026
+
+PR #50 preserves GitHub search-query provenance and explicitly routes `topic:coop` and `friendslop` results to Steam/co-op, with regression coverage. It remains stacked on PR #48; no latest-head hosted CI or collector/review run is claimed.
