@@ -2,6 +2,8 @@ import sqlite3
 import tempfile
 import unittest
 import json
+import datetime as dt
+import email.utils
 import sys
 from unittest.mock import patch
 from pathlib import Path
@@ -36,6 +38,37 @@ class CollectorTests(unittest.TestCase):
             request("https://example.com", retries=-1)
         with self.assertRaises(ValueError):
             request("https://example.com", timeout=0)
+
+    def test_retry_delay_accepts_http_date(self):
+        future = email.utils.format_datetime(
+            dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=12), usegmt=True
+        )
+        delay = retry_delay(0, future)
+        self.assertGreaterEqual(delay, 0)
+        self.assertLessEqual(delay, 30)
+        self.assertGreater(delay, 0)
+
+    def test_request_rejects_oversized_response(self):
+        class FakeResponse:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1):
+                self.asserted_size = size
+                return b"12345"
+        fake = FakeResponse()
+        with patch("urllib.request.urlopen", return_value=fake):
+            with self.assertRaisesRegex(ValueError, "exceeds configured"):
+                request("https://example.com", max_response_bytes=4)
+        self.assertEqual(fake.asserted_size, 5)
+
+    def test_feed_skips_invalid_url_without_aborting_valid_items(self):
+        xml = b'''<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+        <entry><title>Bad URL LLM benchmark</title><link href="javascript:alert(1)"/></entry>
+        <entry><title>Valid LLM benchmark</title><link href="https://example.com/good"/></entry>
+        </feed>'''
+        rows = parse_feed(xml, "Example", "Batch X")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], "https://example.com/good")
 
     def test_domain_boundary(self):
         self.assertTrue(domain_blocked("https://news.example.com/a",["example.com"]))
