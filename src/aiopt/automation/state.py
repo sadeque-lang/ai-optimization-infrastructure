@@ -23,12 +23,23 @@ _ALLOWED: dict[TaskStatus, set[TaskStatus]] = {
 }
 
 
-def transition(task: TaskSpec, next_status: TaskStatus) -> TaskSpec:
-    """Return a new task with a legal state transition, otherwise fail closed."""
+def transition(
+    task: TaskSpec,
+    next_status: TaskStatus,
+    *,
+    verification_passed: bool = False,
+    approval_granted: bool = False,
+) -> TaskSpec:
+    """Return a legal state transition; completion requires explicit evidence."""
     if next_status not in _ALLOWED[task.status]:
         raise ValueError(f"invalid task transition: {task.status.value} -> {next_status.value}")
-    if next_status is TaskStatus.COMPLETED and task.approval_required and task.status is not TaskStatus.AWAITING_REVIEW:
-        raise ValueError("task requires human review before completion")
+    if next_status is TaskStatus.COMPLETED:
+        if task.status is TaskStatus.VERIFYING and not verification_passed:
+            raise ValueError("verification must pass before completion")
+        if task.status is TaskStatus.AWAITING_REVIEW and not approval_granted:
+            raise ValueError("human approval is required before completion")
+        if task.approval_required and task.status is not TaskStatus.AWAITING_REVIEW:
+            raise ValueError("task requires human review before completion")
     return replace(task, status=next_status)
 
 
