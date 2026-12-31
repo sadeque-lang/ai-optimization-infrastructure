@@ -30,9 +30,6 @@ jobs:
       VERCEL_ORG_ID: team_9rqi3oB8vixPh1QaD12wWkGX
       VERCEL_PROJECT_ID: prj_zWdVfuQPj19SBvALbkDcojNeygjn
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    defaults:
-      run:
-        working-directory: website
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -44,6 +41,11 @@ jobs:
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
+
+      # Link from the repository root so Vercel applies its configured
+      # website/ Root Directory exactly once, rather than resolving website/website.
+      - name: Link Vercel project
+        run: vercel link --yes --project=ai-optimization-field-guide --scope=azman-sadeque --token="$VERCEL_TOKEN"
 
       - name: Pull Vercel settings
         run: |
