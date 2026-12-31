@@ -54,7 +54,7 @@ jobs:
           git fetch --no-tags origin main
           main_sha="$(git rev-parse FETCH_HEAD)"
           pending_branch=""
-          while IFS=$'\\t' read -r remote_sha remote_ref; do
+          while IFS=$'\t' read -r remote_sha remote_ref; do
             candidate="${remote_ref#refs/heads/}"
             [[ "$candidate" =~ ^automation/context-compaction-[0-9]+$ ]] || continue
             git fetch --no-tags origin "$candidate" || continue
@@ -101,8 +101,8 @@ jobs:
           git add AI_Optimization_Infrastructure_Unified_Master.md backups/master-context/
           git commit -m "docs: compact project context and rotate backups"
           git push --set-upstream origin "$branch"
-          if ! pr_url="$(gh pr create --base main --head "$branch" \\
-            --title "docs: refresh compact project context" \\
+          if ! pr_url="$(gh pr create --base main --head "$branch" \
+            --title "docs: refresh compact project context" \
             --body "Automated, deterministic context refresh from versioned project sources. The previous full master file is preserved in the rolling backup set (retention: $KEEP_BACKUPS); the root file is replaced by the compact generated snapshot. No source code, secrets, production settings, or protected-branch rules are changed. Review the generated context and backup diff before merging." 2>&1)"; then
             echo "::warning::GitHub Actions cannot create pull requests in this repository. The branch is pushed and the repository quality push check runs independently."
             {
