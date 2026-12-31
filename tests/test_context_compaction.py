@@ -85,6 +85,7 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertIn("GITHUB_STEP_SUMMARY", workflow)
         self.assertIn("branch_listing=", workflow)
         self.assertIn("failing closed to avoid duplicate proposals", workflow)
+        self.assertIn("Unable to inspect existing compaction branch", workflow)
         self.assertIn('gh workflow run quality.yml --ref "$branch"', workflow)
         self.assertNotIn("git push origin main", workflow)
         self.assertNotIn("gh pr merge", workflow)
