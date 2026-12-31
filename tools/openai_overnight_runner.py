@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Restricted OpenAI Responses API repository runner."""
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 MAX_FILE = 200_000
@@ -106,16 +106,72 @@ def apply_patch(root, diff, write_scope=None):
     return "Patch applied; run checks and inspect git_diff."
 
 
+def _sandboxed_test_run(root):
+    """Run repository tests from a credential-free copy in a network-isolated bubblewrap sandbox."""
+    bwrap = shutil.which("bwrap")
+    if not bwrap:
+        raise RuntimeError("bubblewrap is required; refusing to execute untrusted repository tests")
+    python_exe = Path(sys.executable).resolve()
+    python_root = python_exe.parents[1]
+    with tempfile.TemporaryDirectory(prefix="aiopt-openai-tests-") as temporary:
+        sandbox_root = Path(temporary) / "workspace"
+        shutil.copytree(
+            root,
+            sandbox_root,
+            ignore=shutil.ignore_patterns(
+                ".git", ".github", ".venv", "venv", "node_modules", "build", "dist",
+                "__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", ".cache",
+                ".env", ".env.*", ".netrc", ".ssh", ".aws", ".kube",
+            ),
+        )
+        command = [
+            bwrap,
+            "--unshare-net",
+            "--unshare-pid",
+            "--die-with-parent",
+            "--new-session",
+            "--ro-bind", "/usr", "/usr",
+            "--ro-bind", "/bin", "/bin",
+            "--ro-bind", "/lib", "/lib",
+            "--ro-bind", "/lib64", "/lib64",
+            "--ro-bind", "/etc", "/etc",
+            "--ro-bind", str(python_root), str(python_root),
+            "--proc", "/proc",
+            "--dev", "/dev",
+            "--tmpfs", "/tmp",
+            "--dir", "/home",
+            "--dir", "/home/runner",
+            "--bind", str(sandbox_root), "/workspace",
+            "--chdir", "/workspace",
+            "--setenv", "HOME", "/home/runner",
+            "--setenv", "TMPDIR", "/tmp",
+            "--setenv", "PATH", str(python_root / "bin") + ":/usr/bin:/bin",
+            "--setenv", "PYTHONPATH", os.pathsep.join(["/workspace", "/workspace/src"]),
+            "--setenv", "PYTHONDONTWRITEBYTECODE", "1",
+            str(python_exe), "-m", "unittest", "discover", "-s", "tests", "-v",
+        ]
+        sandbox_env = {
+            "PATH": os.environ.get("PATH", ""),
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
+        return subprocess.run(
+            command, cwd=root, env=sandbox_env, text=True,
+            capture_output=True, timeout=180,
+        )
+
+
 def check(root, name):
-    cmds = {
-        "compile": [sys.executable, "-m", "compileall", "-q", "src", "run_collector.py", "tools/openai_overnight_runner.py"],
-        "tests": [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
-        "json-config": [sys.executable, "-m", "json.tool", "config.json"],
-    }
-    if name not in cmds:
-        raise ValueError("unknown check")
-    env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": os.pathsep.join([".", "src"]), "PYTHONDONTWRITEBYTECODE": "1"}
-    result = subprocess.run(cmds[name], cwd=root, env=env, text=True, capture_output=True, timeout=180)
+    if name == "tests":
+        result = _sandboxed_test_run(root)
+    else:
+        cmds = {
+            "compile": [sys.executable, "-m", "compileall", "-q", "src", "run_collector.py", "tools/openai_overnight_runner.py"],
+            "json-config": [sys.executable, "-m", "json.tool", "config.json"],
+        }
+        if name not in cmds:
+            raise ValueError("unknown check")
+        env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": os.pathsep.join([".", "src"]), "PYTHONDONTWRITEBYTECODE": "1"}
+        result = subprocess.run(cmds[name], cwd=root, env=env, text=True, capture_output=True, timeout=180)
     return json.dumps({"check": name, "exit_code": result.returncode, "passed": result.returncode == 0, "output": (result.stdout + result.stderr)[-12000:]})
 
 
@@ -170,7 +226,7 @@ def run(root, task, model):
     ledger = UsageLedger(budget_tokens=30000)
     calls = 0
     tests_passed = False
-    for _ in range(6):
+    for turn_index in range(6):
         usage = getattr(response, "usage", None)
         function_calls = [item for item in response.output if getattr(item, "type", None) == "function_call"]
         input_tokens, output_tokens, cached_tokens = _usage_counts(usage)
@@ -201,6 +257,8 @@ def run(root, task, model):
             except Exception as exc:
                 result = json.dumps({"error": str(exc)})
             outputs.append({"type": "function_call_output", "call_id": item.call_id, "output": result[:12000]})
+        if turn_index == 5:
+            raise RuntimeError("model-turn ceiling reached; no additional API request was issued")
         response = client.responses.create(model=model, instructions=INSTRUCTIONS, previous_response_id=response.id, input=outputs, tools=TOOLS, max_output_tokens=1500)
     raise RuntimeError("model-turn ceiling reached")
 
