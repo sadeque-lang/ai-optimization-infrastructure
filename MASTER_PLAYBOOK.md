@@ -1,7 +1,7 @@
 # AI Optimization Master Playbook
 Version: 2026-12-31. Status: active blueprint; implementation status is tracked in README and CI.
 
-This playbook extends the user's original AI Optimization Master Bundle. The original 39-source catalogue and collector v2 remain historical inputs, not automatically verified truth. Quantitative claims must be rechecked against primary sources and reproducible benchmarks before adoption. Collector evidence tiers are heuristic discovery priorities, not verification grades.
+This playbook extends the user's original AI Optimization Master Bundle. The original 39-source catalogue and collector v2 remain historical inputs, not automatically verified truth. All 39 rows now have first-pass statuses; partial, secondary, unsupported and pending items remain clearly marked. Quantitative claims must be rechecked against primary sources and reproducible benchmarks before adoption. Collector evidence tiers are heuristic discovery priorities, not verification grades.
 
 ## Operating principles
 1. Evidence before hype: record source type, date, methodology, reproducibility and confidence.
@@ -165,8 +165,8 @@ Use separate architect, researcher, implementer, test engineer, reviewer and int
 - SQLite deduplication, atomic CSV export, nightly Markdown digest and optional rolling seven-day digest.
 - Dry-run, URL normalization, feed item caps and explicit heuristic-evidence labelling covered by unit tests.
 - Roblox template: pinned toolchain, Rojo project map, minimal server/client/shared Luau structure and build-artifact workflow.
-- GitHub workflows are configured and active: repository quality, Roblox template build and scheduled research collection. A successful hosted Actions run has not yet been confirmed in this session.
-- The 39 inherited sources are listed in data/source_verification_ledger.csv. All remain marked not independently audited until their live claims and methods are checked.
+- GitHub workflows are configured and active: repository quality, Roblox template build and scheduled research collection. A hosted artifact-only collection run succeeded on 2026-12-31 (run 52877449348): 236 discovered, 140 inserted, with CSV/SQLite/nightly digest uploaded as an artifact. A separate read-only smoke run passed with 236 discovered candidates and no feed/GitHub query warnings.
+- The 39 inherited sources are listed in data/source_verification_ledger.csv. All have first-pass row-level statuses; three video sources remain unconfirmed and one video title is confirmed but content remains inaccessible. Quantitative claims remain subject to primary-source and methodology checks.
 
 
 
@@ -242,10 +242,10 @@ Official references:
 10. Keep secrets in environment variables or a secret manager. Never write API keys into prompts, logs, repository files or model-visible tool output.
 
 ### Current execution status (truthful)
-The committed `tools/overnight_runner.py` is Claude Code CLI-only. It is not an OpenAI runner. The OpenAI SDK package is installed in the current execution environment, but `OPENAI_API_KEY` is not present; therefore no OpenAI API request can be authenticated or run here. No OpenAI spend has occurred. Do not label the OpenAI path operational until a real authenticated run completes a task and its tests.
+The committed `tools/overnight_runner.py` is Claude Code CLI-only. It is not an OpenAI runner. The local execution environment still has no `OPENAI_API_KEY`. The hosted GitHub Actions secret was accepted in a bounded GPT-6 Luna Responses API smoke test; the allowlisted read_file call succeeded and produced no repository diff. No long-running coding task has yet been evaluated.
 
 ### Next implementation gate
-Build a separate `tools/openai_overnight_runner.py` using Responses API function calling, not by silently changing the existing Claude runner. Add mocked unit tests for tool-call validation, path traversal rejection, task-progress invariants, timeouts and budget stops. Keep the two providers' adapters separate while sharing queue parsing, verification and reporting. A live smoke test requires a user-supplied API key in the local environment; never request or store the key in GitHub.
+Build a separate `tools/openai_overnight_runner.py` using Responses API function calling, not by silently changing the existing Claude runner. Add mocked unit tests for tool-call validation, path traversal rejection, task-progress invariants, timeouts and budget stops. Keep the two providers' adapters separate while sharing queue parsing, verification and reporting. A hosted smoke test used the user-configured GitHub Actions secret without exposing its value; do not request or store the key in repository files or logs.
 
 
 ## 2026-12-31 free compute execution plan
@@ -263,7 +263,7 @@ GitHub-hosted runners are ephemeral: each job receives a fresh VM and the machin
 
 ### Security and budget controls
 - Do not place OpenAI or Hugging Face tokens in workflow YAML, commits, artifacts or logs. Use repository Actions secrets only after explicit configuration by the owner.
-- The OpenAI agent runner remains blocked until a replacement API key is configured as a GitHub Actions secret or in a controlled runtime. Never reuse the key previously exposed in chat.
+- The OpenAI runner's GitHub Actions secret has passed a bounded GPT-6 Luna smoke test. Never reuse the key previously exposed in chat.
 - Use `permissions: contents: read` by default; grant write access only to a job that needs to commit verified outputs.
 - Pin third-party Actions to immutable commit SHAs, cap job duration and concurrency, and upload only non-sensitive artifacts.
 - Free compute does not mean free model inference: any external API calls remain separately billable and must have a hard spend cap.
@@ -275,7 +275,7 @@ The repository already has a public-repo quality workflow on `ubuntu-latest`, a 
 
 ## 2026-12-31 implementation update: first OpenAI runner
 
-A first bounded Responses API runner has been prepared on branch `feat/openai-overnight-runner`.
+The bounded Responses API runner is merged on main (PR #1); its model default is GPT-6 Luna and a one-off hosted smoke test succeeded.
 
 - Uses the OpenAI Python SDK and Responses API function-call loop.
 - Tool allowlist: bounded repository file reads, validated text-only patch application, three fixed checks, and bounded git diff inspection.
@@ -283,7 +283,7 @@ A first bounded Responses API runner has been prepared on branch `feat/openai-ov
 - Requires a clean checkout; does not expose arbitrary shell, network access, package installation, credential reads, deploy, publish, commit, or merge.
 - Manual GitHub Actions workflow reads `OPENAI_API_KEY` from repository Actions secrets and uploads proposed patch/status artifacts for review.
 - Limits: six turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, 30-minute job timeout. Token ceilings are not a USD spend cap.
-- Seven focused safety tests are included; live API authentication and tool-calling remain unverified until the workflow is merged and manually dispatched.
+- Seven focused safety tests are included; a one-off hosted API authentication and tool-call smoke succeeded; the official manual workflow itself remains undispatched.
 
 Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
 
