@@ -262,8 +262,8 @@ No workflow can be guaranteed never to fail. The practical target is to make fai
 
 ### P0 — finish deployment verification
 
-1. <span>Completed:</span> repository quality and Vercel deployment both passed after the pinned-CLI and Node 24 action changes on commit `0641e81164fe5cfa6de134cebbfa830cb1a87920` (runs `52889650564` and `52889650531`).
-2. <span>Completed:</span> Vercel production deployment `dpl_5UtwtvQBcKaCfiw4iCWBnDP4W8jg` is **READY** and its commit SHA matches `0641e81`.
+1. **Completed:** repository quality and Vercel deployment both passed after the pinned-CLI and Node 24 action changes on commit `0641e81164fe5cfa6de134cebbfa830cb1a87920` (runs `52889650564` and `52889650531`).
+2. **Completed:** Vercel production deployment `dpl_5UtwtvQBcKaCfiw4iCWBnDP4W8jg` is **READY** and its commit SHA matches `0641e81`.
 3. Open the stable production URL in a signed-out/incognito browser and test the main navigation, layer selector, filters, search, responsive mobile layout, and all documentation/source links.
 4. If SSO blocks the intended public URL, adjust Vercel deployment protection only after confirming the desired public/private access policy.
 
