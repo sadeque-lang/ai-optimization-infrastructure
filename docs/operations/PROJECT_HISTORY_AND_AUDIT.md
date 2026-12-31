@@ -308,3 +308,12 @@ No workflow can be guaranteed never to fail. The practical target is to make fai
 The project has moved from a source blueprint and partially working scripts to a structured repository with CI, research collection artifacts, bounded automation experiments, extensive documentation, a public field-guide site, and a verified GitHub Actions → Vercel production deployment path.
 
 The most important deployment failure was identified precisely and corrected. The next hardening step is to verify the pinned-CLI workflow run, test the production site as an anonymous visitor, and protect main with approved branch rules. The broader AI automation work is not yet fully autonomous or production-complete: scheduled collection, full coding tasks, CV benchmarks, persistent compute, and live game-platform integrations remain explicit follow-up work.
+
+
+## 10. 31 December 2026 — Shared automation and Roblox AI workflow research
+
+- PR #21 (shared topic automation foundation) was merged to `main` as `f21be6d298f4010323145ce977519e35f62aaf96`.
+- PR #22 was retargeted from its stacked base to `main`; GitHub then reported it non-mergeable. No force merge or branch-rule bypass was attempted. Its research adapter changes are being reapplied on a clean branch based on the updated main.
+- PR #23's site refresh was also stacked on PR #22 and is being superseded by a clean, directly based refresh branch.
+- Added a source-curated Roblox AI development and release guide covering official Creator Hub docs, Studio MCP, Luau, Rojo, tests, security, persistence, and Open Cloud publishing. Third-party videos and repositories are discovery leads, not endorsements; review license, maintenance, permissions and security before adopting code.
+- Production website deployment is pending successful CI and merge of the clean replacement PR.
