@@ -2,49 +2,63 @@
 
 **Version:** 3.2.0
 
-A modular workspace for evidence-aware AI optimization, research collection, and automated game-development workflows.
+A modular workspace for evidence-aware AI optimization, research collection, Computer Vision experimentation, and automated game-development workflows.
 
-## Repository contents
-- [Master playbook](MASTER_PLAYBOOK.md): six-layer AI architecture, Roblox and Steam co-op/friendslop strategy.
-- [Game development workflows](docs/GAME_DEVELOPMENT_WORKFLOWS.md): production and QA workflows.
-- [Playtest metrics](docs/PLAYTEST_METRICS.md): minimal telemetry schema, metrics and feedback loop.
-- [Release checklist](docs/GAME_RELEASE_CHECKLIST.md): gated Roblox and Steam release checks.
-- [Engine automation comparison](docs/ENGINE_AUTOMATION_COMPARISON.md): Roblox vs Godot vs Unity trade-offs.
-- [Collector adapter status](docs/ADAPTER_STATUS.md): implemented and planned research adapters.
-- [Research register](docs/RESEARCH_REGISTER.md): official platform docs separated from secondary market data.
-- [Roblox starter template](templates/roblox/README.md): pinned Rojo/Wally/Lune scaffold.
-- [Agent instructions](AGENTS.md): safe, reviewable repository operating rules.
-- [Multi-agent workflow](docs/AGENT_WORKFLOW.md): cost-aware role splitting and isolated implementation/review.
-- [Benchmark suite](benchmarks/README.md): repeatable model and agent evaluations with Python, Roblox and Steam task contracts.
-- [Claude overnight runner](docs/OVERNIGHT_RUNNER.md): bounded Claude CLI task queue, setup, limits and safety.
-- [OpenAI overnight runner](docs/OPENAI_OVERNIGHT_RUNNER.md): bounded Responses API tool bridge and manual GitHub Actions workflow.
-- [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md): private evaluation registry and model discovery.
-- [Source verification ledger](data/source_verification_ledger.csv): 39 inherited source claims with first-pass row-level statuses; see the audit report for partial, pending and unsupported claims.
+## Start here
 
-## Quick start (Python collector)
+- [Complete platform reference](docs/PLATFORM_REFERENCE.md) — architecture, all workstreams, implementation boundaries, data paths and governance.
+- [Operations runbook](docs/OPERATIONS_RUNBOOK.md) — local/hosted execution, safe operating steps, troubleshooting and rollback.
+- [Data catalog](docs/DATA_CATALOG.md) — collector schemas, verification ledger, benchmark records and artifact handling.
+- [Master playbook](MASTER_PLAYBOOK.md) — six-layer AI architecture and game-development strategy.
+- [Repository audit](docs/REPOSITORY_AUDIT.md) — current risks, completed controls and remaining work.
+
+## Workflows and research
+
+- [Research collector adapter status](docs/ADAPTER_STATUS.md) — implemented RSS/Atom, arXiv and GitHub adapters; disabled/not-implemented adapters.
+- [Research register](docs/RESEARCH_REGISTER.md) and [source verification ledger](data/source_verification_ledger.csv) — sources and claim-level caveats.
+- [Computer Vision workflow](docs/COMPUTER_VISION_WORKFLOW.md) — task roster, candidate stack and evaluation contract.
+- [OpenAI bounded runner](docs/OPENAI_OVERNIGHT_RUNNER.md) — manual-only hosted runner and safety limits.
+- [Claude CLI overnight runner](docs/OVERNIGHT_RUNNER.md) — local task queue and budget limits.
+- [Hugging Face integration](docs/HUGGING_FACE_INTEGRATION.md) — private evaluation registry and compute caveats.
+- [Agent workflow](docs/AGENT_WORKFLOW.md) — cost-aware role splitting and independent verification.
+- [Branch strategy](docs/BRANCH_STRATEGY.md) — workstream isolation and PR flow.
+
+## Game-development workstreams
+
+- [Game development workflows](docs/GAME_DEVELOPMENT_WORKFLOWS.md) — Roblox and Steam/co-op production guidance.
+- [Roblox audit](docs/ROBLOX_AUDIT.md) and [Roblox starter template](templates/roblox/README.md).
+- [Steam audit](docs/STEAM_AUDIT.md).
+- [Playtest metrics](docs/PLAYTEST_METRICS.md) and [game release checklist](docs/GAME_RELEASE_CHECKLIST.md).
+- [Engine automation comparison](docs/ENGINE_AUTOMATION_COMPARISON.md).
+
+## Quick start — Python collector
+
 Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests -v
-aiopt-collect --config config.json --dry-run
+aiopt-collect --config config.json --dry-run --verbose
 ```
 
-The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication, atomic CSV export and Markdown digests. GitHub authentication is optional via GITHUB_TOKEN. YouTube and Instagram adapters are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
+The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication, atomic CSV export and Markdown digests. GitHub authentication is optional via `GITHUB_TOKEN`. YouTube and Instagram are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
 
-A one-off artifact-only hosted collection succeeded (run 52877449348): 236 candidates discovered and 140 inserted. CSV, SQLite and the nightly digest were uploaded as a review artifact. The recurring 20:00 UTC schedule remains configured; this one-off run does not prove the scheduled trigger.
+The hosted collector is scheduled for 20:00 UTC (02:00 Asia/Dhaka) and uploads collection snapshots as review artifacts. A successful one-off run does not prove that the scheduled trigger has fired. See the [runbook](docs/OPERATIONS_RUNBOOK.md) for verification.
 
-## Game development
-- Roblox: Studio MCP + partially managed Rojo/Git workflow. See the starter template and game workflow docs.
-- Steam co-op: prototype the social loop before committing to a full production scope. Compare Godot and Unity using the engine automation spike.
-- Steam lobbies provide grouping and invites; choose a separate gameplay transport where online multiplayer is required.
+## Current implementation boundaries
+
+- OpenAI runner: manual-only; one-off API/tool-call smoke passed, but a full coding task through the official workflow remains pending.
+- Hugging Face: registry/discovery documentation exists; no persistent VM or paid job is running.
+- Computer Vision: research coverage and evaluation requirements exist; no benchmark baseline is claimed.
+- Roblox: template build CI exists; it does not publish or validate a live game.
+- Steam: platform/playtest/networking guidance exists; no live Steamworks/SteamPipe integration is configured.
+- Generated research and runner outputs are artifacts, not auto-committed changes.
 
 ## Security and release policy
-Never commit API keys, Roblox cookies, Steamworks credentials or signing keys. Production publishing, SteamPipe uploads, account permission changes, destructive operations and paid cloud spend require explicit approval. CI does not publish games.
 
+Never commit API keys, Roblox cookies, Steamworks credentials or signing keys. Use repository Actions secrets for hosted credentials. Production publishing, SteamPipe uploads, account permission changes, destructive operations, branch-protection changes and paid cloud spend require explicit approval. CI does not publish games.
 
-## Workstream branches
-See [branch strategy](docs/BRANCH_STRATEGY.md) and [repository audit](docs/REPOSITORY_AUDIT.md). Workflows, data, Computer Vision, Roblox, Steam and master governance have separate branches. `main` remains the integration branch.
+See [AGENTS.md](AGENTS.md) for repository operating rules.
