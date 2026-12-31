@@ -56,10 +56,12 @@ class TaskSpec:
             raise ValueError("timeout_seconds must be positive")
         if self.max_attempts < 1:
             raise ValueError("max_attempts must be positive")
+        if not isinstance(self.risk_level, RiskLevel):
+            raise ValueError("risk_level must be a RiskLevel")
+        if not isinstance(self.status, TaskStatus):
+            raise ValueError("status must be a TaskStatus")
         if self.risk_level is RiskLevel.HIGH and not self.approval_required:
             raise ValueError("high-risk tasks must require human approval")
-        if self.status in {TaskStatus.COMPLETED, TaskStatus.RUNNING, TaskStatus.VERIFYING}:
-            raise ValueError("new task specifications must start before execution")
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
