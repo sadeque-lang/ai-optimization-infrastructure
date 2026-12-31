@@ -17,12 +17,12 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | `tests/` | Automated regression tests |
 | `templates/roblox/` | Roblox/Rojo starter project |
 | `docs/architecture/` | Platform blueprint, master playbook, audit and branch strategy |
-| `docs/operations/` | Runbooks and execution records |
+| `docs/operations/` | Deployment plans, runbooks and execution records |
 | `docs/research/` | Research register, source audit, adapter status and data catalog |
 | `docs/automation/` | Agent, OpenAI, Claude and Hugging Face workflow guides |
 | `docs/computer-vision/` | Computer Vision task and evaluation workflow |
 | `docs/game-development/` | Roblox, Steam, co-op, playtesting and release guidance |
-| `docs/references/` | Curated primary-source library and provenance policy |
+| `docs/references/` | Curated primary-source library and provenance policy |\n| `docs/site/` | Public portal information architecture and query behavior |
 | `docs/workstreams/` | Workstream branch map and ownership notes |
 | `website/` | Static public field guide deployed on Vercel |
 
