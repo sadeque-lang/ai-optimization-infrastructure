@@ -64,7 +64,7 @@ The collector creates a URL deduplication table and stores canonical URL hash, U
 
 Path: `data/source_verification_ledger.csv`.
 
-Declared schema:
+Declared target schema:
 `id,title,url,source_bundle_claimed_verified,verification_status,last_checked_utc,verification_notes`
 
 - `source_bundle_claimed_verified` records the label from the supplied bundle; it does not endorse the label.
@@ -72,7 +72,7 @@ Declared schema:
 - `last_checked_utc` records the date/time of the most recent review (current snapshot uses date values).
 - `verification_notes` should identify what was checked, what was not checked, and the scope/caveat.
 
-The audit snapshot contains 49 data rows: 39 inherited sources and 10 additional platform, market and CV references. CSV parsers must read exactly seven columns per data row. Keep commas and quotes inside notes correctly escaped.
+The audit snapshot contains 49 data rows: 39 inherited sources and 10 additional platform, market and CV references. **The seven-column schema is the intended contract.** The current `main` snapshot has a malformed suffix in the first 39 rows; [PR #18](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/18) proposes normalizing all 49 rows to exactly seven columns. Until that repair is merged and rechecked, downstream parsers should treat the main-branch ledger as needing repair rather than assume conformance.
 
 Suggested review states (do not silently rewrite existing statuses): verified source, claim partially supported, secondary claim, not independently reproduced, unsupported, pending, and stale/canonical URL corrected.
 
@@ -121,7 +121,7 @@ Separate public market research, private Steamworks data and playtest telemetry.
 - [ ] Every row parses to the same number of columns as the header.
 - [ ] URLs are canonical and source provenance is retained.
 - [ ] Heuristic tier is not described as independent verification.
-- [ ] Ledger rows parse to exactly seven columns.
+- [ ] Ledger rows parse to exactly seven columns after PR #18 is merged and revalidated.
 - [ ] Dataset licenses and split provenance are documented.
 - [ ] Benchmark includes hardware, versions, workload and trial count.
 - [ ] Artifacts contain no secrets or private raw media.
