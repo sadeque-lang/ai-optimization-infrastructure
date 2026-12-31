@@ -60,7 +60,7 @@
     const best=ranked[0];
     if(best && best.score>=3){
       const item=best.item;
-      answerArea.innerHTML='<article class="answer-card"><span class="answer-label">CURATED PROJECT ANSWER · '+Math.min(99,Math.round(best.score*3))+'% TOPIC MATCH</span><h3>'+esc(item.q)+'</h3><p>'+esc(item.answer)+'</p><div class="answer-links">'+item.links.map(p=>'<a href="'+esc(hrefFor(p))+'" '+externalAttrs+'>'+esc(p.trim().split("/").pop())+' ↗</a>').join("")+'</div></article><p class="answer-suggestions">For exact current status, open the linked GitHub run or commit. This is a static, reviewed answer set — not a live LLM response.</p>';
+      answerArea.innerHTML='<article class="answer-card"><span class="answer-label">CURATED PROJECT ANSWER · MATCHED TOPIC</span><h3>'+esc(item.q)+'</h3><p>'+esc(item.answer)+'</p><div class="answer-links">'+item.links.map(p=>'<a href="'+esc(hrefFor(p))+'" '+externalAttrs+'>'+esc(p.trim().split("/").pop())+' ↗</a>').join("")+'</div></article><p class="answer-suggestions">For exact current status, open the linked GitHub run or commit. This is a static, reviewed answer set — not a live LLM response.</p>';
     } else {
       const resourceHits=D.resources.map(r=>({r,score:terms.reduce((n,t)=>n+((r.title+" "+r.topic+" "+r.summary).toLowerCase().includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
       const docHits=D.docs.flatMap(g=>g.items.map(([name,path])=>({name,path,score:terms.reduce((n,t)=>n+((name+" "+path).toLowerCase().includes(t)?1:0),0)}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
