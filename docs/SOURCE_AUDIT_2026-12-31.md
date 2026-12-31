@@ -29,7 +29,7 @@ This is **not** a claim that all 39 sources have been fully peer-reviewed or ind
 6. **Axolotl row 22:** the project release notes report Async GRPO up to 58% faster steps. Keep this as a project-reported, workload-specific figure, pending benchmark setup.
 7. **Ragas row 34:** the project has moved to `vibrantlabsai/ragas`; the old `explodinggradients/ragas` path is stale. The current repository supports RAG/LLM evaluation. Cite the EACL 2024 paper separately for peer-review and metric definitions.
 8. **Langfuse row 37:** OpenTelemetry observability, Topics (beta), prompt/skill management, evaluations and AI Gateway are confirmed. “Zero-latency” should be removed or changed to “caching designed to minimize added latency.”
-9. **Video rows 9, 18, 29 and 38:** the exact supplied IDs/titles were not confirmed during this first-pass indexed review. Keep them pending; do not count them as verified until the video pages are opened and reviewed.
+9. **Video rows 9, 18 and 29:** the exact supplied IDs/titles were not confirmed in the indexed review; keep pending. **Row 38:** the direct watch page confirms the title, but the content was not accessible for review, so tutorial details remain unverified.
 10. **Row 20 implementation link:** use `https://github.com/Dao-AILab/flash-attention` for the FlashAttention codebase rather than the bundle's “togethercomputer/flash-attention-3” attribution.
 
 ## Status accounting
