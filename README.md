@@ -10,7 +10,8 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 |---|---|
 | Understand the overall system | [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md) |
 | Run or audit automation | [Operations runbook](docs/operations/OPERATIONS_RUNBOOK.md) |
-| Understand the shared task and subagent controls | [Bounded delegation runtime](docs/automation/BOUNDED_SUBAGENT_RUNTIME.md) |
+| Configure and use Codex project subagents | [Codex agent guide](.codex/README.md) and [agent roles](.codex/agents/) |
+| Understand shared task and subagent controls | [Bounded delegation runtime](docs/automation/BOUNDED_SUBAGENT_RUNTIME.md) |
 | Find a topic-specific guide | [Documentation index](docs/README.md) |
 | See the public explanation | [Workflow engineering portal](https://ai-optimization-field-guide.vercel.app) |
 | Review the complete history | [Project history and audit](docs/operations/PROJECT_HISTORY_AND_AUDIT.md) |
@@ -21,6 +22,7 @@ The public portal contains a local curated Q&A/search interface, six-layer archi
 
 | Path | Purpose |
 |---|---|
+| `.codex/` | Project-scoped Codex subagent defaults and specialist role definitions |
 | `.github/workflows/` | CI, collector and deployment automation |
 | `src/aiopt/` | Python package, shared automation contracts and collector |
 | `tools/` | Provider runners and deterministic review utilities |
@@ -62,7 +64,7 @@ The collector supports RSS/Atom, the public arXiv API and GitHub repository sear
 - **Collector:** hosted one-off collection succeeded; confirm a successful scheduled event before claiming recurring operation.
 - **OpenAI runner:** API/tool-call smoke passed; a complete provider-backed coding task remains unverified.
 - **Claude runner:** local queue runner, not a persistent hosted worker.
-- **Subagents:** shared delegation contracts and token-budget accounting are implemented; provider-backed child execution is a separate next step.
+- **Subagents:** native Codex project roles and bounded defaults are configured; eligible ChatGPT web sessions can be asked to delegate. Children inherit parent permissions/sandbox. The deterministic Python research worker is not a native model-backed child; provider-backed child execution and measured token/cost comparisons remain separate next steps.
 - **Hugging Face:** no persistent VM or paid Job is running.
 - **Computer Vision:** research and evaluation contract documented; no benchmark baseline claimed.
 - **Roblox:** template build CI exists; no live game publish or runtime integration claimed.
