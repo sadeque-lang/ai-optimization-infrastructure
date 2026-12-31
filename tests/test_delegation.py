@@ -32,6 +32,10 @@ class DelegationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "parent_task_id"):
             DelegationPlan.create(parent(), [child(parent_task_id="other")])
 
+    def test_supervisor_token_budget_is_explicit_and_enforced(self):
+        with self.assertRaisesRegex(ValueError, "supervisor allocation"):
+            DelegationPlan.create(parent(), [child()], supervisor_budget_tokens=3999)
+
     def test_rejects_more_than_three_children(self):
         with self.assertRaisesRegex(ValueError, "maximum concurrent"):
             DelegationPlan.create(parent(), [child("a"), child("b"), child("c"), child("d")])
