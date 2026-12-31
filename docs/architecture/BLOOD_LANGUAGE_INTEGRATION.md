@@ -10,7 +10,7 @@ Add Blood to the system as an **experimental systems-language and verification t
 
 The upstream project describes Blood as a general-purpose language compiling to native code and WebAssembly. Its documented strengths include incremental checks/tests, service-injected tests, property-based testing, finite-state model checking, structured concurrency and compile-time generation.
 
-Important maturity caveats: the upstream README labels Blood **early pre-alpha**, warns of known ownership-checker gaps and says there is no backward compatibility before 1.0. The upstream repository also states that it is not accepting outside pull requests. These facts make a read-only evaluation and isolated pilot the correct adoption level.
+Important maturity caveats: the upstream README labels Blood **early pre-alpha** and warns of no backward compatibility before 1.0; the ownership checker has known gaps. The latest tagged release visible in the upstream Releases page is **v0.0.26**, while the moving `dev` coding-agent skill describes a v0.0.28 syntax snapshot. Do not assume those are interchangeable: pin and verify the exact release/toolchain before compiling. The upstream project is MIT licensed, but dependencies and optional backends still require separate provenance checks. These facts make a read-only evaluation and isolated pilot the correct adoption level.
 
 ## What to evaluate
 
@@ -29,7 +29,7 @@ Important maturity caveats: the upstream README labels Blood **early pre-alpha**
 
 **Potential first pilot:** one isolated, deterministic utility with a clear oracle, such as a task-state transition model, bounded retry policy or artifact-manifest parser/checksum verifier. Keep it independent from production credentials, network writes and game publishing.
 
-**Do not start with:** replacing the collector, implementing a production agent runtime, cryptography/TLS, credential handling, Roblox/Steam integrations or a long-lived service. The upstream docs distinguish external cryptographic backends from in-progress unaudited native implementations; no current project need justifies entering that surface.
+**Do not start with:** replacing the collector, implementing a production agent runtime, cryptography/TLS, credential handling, Roblox/Steam integrations or a long-lived service. The upstream documentation explicitly warns that native Blood cryptography and TLS are unaudited and not for production. External AWS-LC-backed wrappers are presented upstream as the production-oriented option, but the thin wrappers themselves are new and have not been audited separately. No current project need justifies entering that surface.
 
 ## Pilot gates
 
@@ -65,6 +65,6 @@ Before writing Blood, follow the upstream agent instructions and coding-agent sk
 
 ## Current status and next action
 
-- Source and agent instructions reviewed; upstream repository is public and MIT licensed.
+- Source and agent instructions reviewed; upstream repository is MIT licensed. The latest tagged release visible during this audit was v0.0.26; the moving `dev` skill referenced v0.0.28 syntax, so the version mismatch must be reconciled before a pilot.
 - No Blood compiler installed, dependency added, source copied or Blood code executed in this project.
 - Next action is a separate benchmark proposal for one pure deterministic utility, not a production migration.
