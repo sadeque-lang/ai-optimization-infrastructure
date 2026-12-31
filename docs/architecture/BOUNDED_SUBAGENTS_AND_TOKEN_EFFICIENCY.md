@@ -147,7 +147,7 @@ Important cost rule: every child performs additional model/tool work, so paralle
 - `.codex/config.toml` enables agents and caps this repository at three concurrent child threads.
 - `.codex/agents/explorer.toml`, `research-scout.toml`, `reviewer.toml`, `docs-researcher.toml` and `worker.toml` define narrow specialist roles.
 - The project intentionally does not hard-code a model. Children inherit the parent model/reasoning settings unless the supervisor explicitly chooses a supported model and effort for the task.
-- Read-only roles disable supported shell/app/plugin/memory/permission-request capabilities where the client honors those feature flags, and also carry explicit no-edit instructions.
+- Read-only roles retain inspection tools and carry explicit no-edit instructions. Before spawning them, set the parent session to a read-only sandbox/approval mode; the custom agent cannot create a separate per-child sandbox. Use a narrowly scoped write-enabled parent only for the single implementation worker.
 - Custom agent files cannot set a new sandbox, approval policy, provider or MCP server. Children inherit the parent session's permissions and sandbox. Read-only instructions and disabled feature flags do not replace OS/container isolation or repository permission controls.
 - ChatGPT web subagents and Codex project agents are related but distinct surfaces. A local `.codex` configuration is not a control plane for hosted ChatGPT web agents.
 
