@@ -10,11 +10,11 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 |---|---|---:|---|
 | Scheduled collector | The previous workflow had `contents: write` and committed generated CSV/SQLite/digests directly to `main`. This bypassed review and mixed generated data with source changes. | High | Merged as PR #3 on main: read-only token and artifact-only output; no generated-data push. |
 | Repository quality CI | `cancel-in-progress: true` cancelled earlier checks during rapid branch commits. | Medium | Merged as PR #4 on main: no cancellation of in-progress checks; 15-minute timeout. Post-merge quality run passed. |
-| Source provenance | All 39 inherited bundle rows now have a first-pass status in `data/source_verification_ledger.csv`; several remain partial, secondary, unsupported or pending. The bundle's blanket "verified" label is not substantiated. | High | Preserve as unaudited. Verification ledger has its own branch. |
+| Source provenance | All 39 inherited bundle rows have first-pass statuses in `data/source_verification_ledger.csv`; several remain partial, secondary, unsupported or pending. The bundle's blanket "verified" label is not substantiated. | High | Preserve the distinctions and continue claim-level review. The ledger is present on main. |
 | Collector evidence | Evidence score is keyword/host heuristic; it does not inspect paper methods, reproduce metrics, or verify authorship/claims. | High | Explicitly label as discovery triage only. |
 | Collector resilience | PR #13 adds a configurable 5 MiB response ceiling, HTTP-date Retry-After parsing and per-item malformed-URL handling. Source-level health reporting and feed health summaries remain incomplete. | Medium | PR #13 merged; further health instrumentation pending. |
 | Collector coverage | RSS/Atom, arXiv and GitHub are implemented. YouTube and Instagram are deliberately disabled. No Steam sales API, Roblox analytics, Steamworks partner or Studio live adapter is implemented. | Medium | Keep unsupported lanes disabled and state this in dashboards. |
-| OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. A one-off hosted smoke passed with GPT-6 Luna: API authentication and the allowlisted read_file function call succeeded; no patch was produced. The main manual workflow was not directly dispatched. | Medium | Keep manual-only; the bounded API smoke passed and its artifact was reviewed. The official workflow remains manual-only. |
+| OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. A one-off hosted smoke passed with GPT-6 Luna: API authentication and the allowlisted read_file function call succeeded; no patch was produced. The official manual workflow was not directly dispatched; a separate one-off hosted smoke validated authentication and the read_file function-call path. | Medium | Keep manual-only; the bounded API smoke passed. A full coding-task execution through the official workflow remains pending. The official workflow remains manual-only. |
 | API cost | Token ceiling is not a monetary budget. | Medium | Add billing alerts/explicit cost cap outside CI before recurring API work. |
 | Roblox | Platform/security workflow audit is merged on main (PR #6). It does not test a live Studio session, DataStore or real multiplayer behavior. | Medium | Treat as documented workflow guidance only, not a game-specific security audit. |
 | Steam | Playtest, networking and release docs are guidance. No App ID, partner integration, live lobby, Steam Playtest or SteamPipe build is configured. | Medium | Treat as design checklist, not integration. |
@@ -66,7 +66,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 
 P0: exposed key revoked (user-confirmed); protect main with required checks. CI safety PRs #3 and #4 are merged and main quality CI passed.
 P1: collector response-size/Retry-After/URL hardening; source-health report; independent audit of 39 legacy sources.
-P1: hosted OpenAI smoke test with spend monitoring and artifact inspection.
+P1: run a bounded real coding task through the official manual workflow; add external spend monitoring and inspect the resulting patch/check artifacts.
 P2: Roblox security/integration test harness and Steam multiplayer test harness.
 P2: CV baseline dataset/metrics and OBS camera pipeline benchmark.
 P3: unified dashboard and notifications after reliable data contracts exist.
