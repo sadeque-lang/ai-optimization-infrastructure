@@ -31,14 +31,22 @@ class CodexAgentConfigTests(unittest.TestCase):
             self.assertTrue(agent["developer_instructions"].strip())
 
     @unittest.skipIf(tomllib is None, "tomllib is available in Python 3.11+")
-    def test_read_only_roles_disable_optional_write_surfaces(self):
+    def test_read_only_roles_explicitly_defer_security_to_parent_sandbox(self):
         for name in ("explorer", "research-scout", "reviewer", "docs-researcher"):
             with self.subTest(agent=name):
                 agent = tomllib.loads((ROOT / ".codex/agents" / f"{name}.toml").read_text(encoding="utf-8"))
-                features = agent["features"]
-                for key in ("shell_tool", "apps", "plugins", "memories", "request_permissions_tool"):
-                    self.assertFalse(features[key], f"{name} unexpectedly enables {key}")
-                self.assertIn("inherit", agent["developer_instructions"].lower())
+                instructions = agent["developer_instructions"].lower()
+                self.assertIn("do not edit", instructions)
+                self.assertIn("inherit", instructions)
+                self.assertNotIn("features", agent)  # Preserve tools needed for read-only inspection.
+
+    @unittest.skipIf(tomllib is None, "tomllib is available in Python 3.11+")
+    def test_worker_is_scoped_and_does_not_claim_its_own_sandbox(self):
+        worker = tomllib.loads((ROOT / ".codex/agents/worker.toml").read_text(encoding="utf-8"))
+        instructions = worker["developer_instructions"].lower()
+        self.assertIn("allowed paths", instructions)
+        self.assertIn("do not broaden scope", instructions)
+        self.assertNotIn("sandbox_mode", worker)
 
 
 if __name__ == "__main__":
