@@ -36,3 +36,13 @@ The discovery score is heuristic triage, not independent verification. 236 disco
 - No Hugging Face Jobs, persistent VM, GPU, paid compute or production deployment was started.
 - Generated collection data remains an artifact, not a commit.
 - Source audit is first-pass only: 39 rows have explicit statuses, but unsupported, secondary and pending claims remain.
+
+
+## Workflow portal redesign — PR #37
+
+- Replaced the previous field-guide UI with a full engineering portal: local Q&A search, architecture layers, workflow and deployment plans, research library, development timeline and documentation index.
+- Added 19 new source records (ledger IDs 50–68), 15 trust-registry entries, and deployment/resource/portal architecture docs.
+- PR #37 merged at `6a10fb01adeab88743b1d7e078c39dc8402ab153`.
+- PR quality: [52902741110](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741110) passed. Main quality: [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) passed.
+- Vercel preview: [52902741122](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741122) succeeded. Production: [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) succeeded; deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` READY and stable alias attached.
+- Browser-level visual and accessibility checks remain pending; do not infer them from deployment readiness.
