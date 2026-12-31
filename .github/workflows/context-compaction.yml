@@ -21,6 +21,7 @@ on:
       - "tools/compact_project_context.py"
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
