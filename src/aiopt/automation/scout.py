@@ -19,6 +19,8 @@ from typing import Iterable, Mapping
 
 MAX_BATCH_BYTES = 2_000_000
 MAX_CANDIDATES = 500
+# JSON escaping can expand a character to six bytes (e.g. \\u0000).
+MAX_STRING_CHARS = MAX_BATCH_BYTES // 6
 WORKER = Path(__file__).with_name("scout_worker.py")
 _JSON_ENCODER = json.JSONEncoder(ensure_ascii=False, separators=(",", ":"))
 
@@ -35,6 +37,30 @@ def _record_mapping(item: object) -> Mapping:
     raise TypeError("each scout candidate must be a mapping or dataclass instance")
 
 
+def _validate_string_bounds(value: object) -> None:
+    """Reject huge strings before JSONEncoder allocates an escaped copy."""
+    pending = [value]
+    seen: set[int] = set()
+    while pending:
+        current = pending.pop()
+        if isinstance(current, str):
+            if len(current) > MAX_STRING_CHARS:
+                raise ValueError("scout input exceeds size limit")
+        elif isinstance(current, Mapping):
+            identity = id(current)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            pending.extend(current.keys())
+            pending.extend(current.values())
+        elif isinstance(current, (list, tuple)):
+            identity = id(current)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            pending.extend(current)
+
+
 def _encode_bounded_batch(candidates: Iterable[object]) -> tuple[bytes, int]:
     """Encode incrementally and stop at the item/byte cap before building a full payload."""
     iterator = iter(candidates)
@@ -49,7 +75,9 @@ def _encode_bounded_batch(candidates: Iterable[object]) -> tuple[bytes, int]:
             raise ValueError("scout input exceeds size limit")
         chunks.append(prefix)
         size += len(prefix)
-        for piece in _JSON_ENCODER.iterencode(_record_mapping(item)):
+        record = _record_mapping(item)
+        _validate_string_bounds(record)
+        for piece in _JSON_ENCODER.iterencode(record):
             encoded_piece = piece.encode("utf-8")
             if size + len(encoded_piece) + 2 > MAX_BATCH_BYTES:
                 raise ValueError("scout input exceeds size limit")
