@@ -28,7 +28,7 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 ## Content governance
 
 - Status statements must distinguish implemented, CI-passed, deployment-ready, runtime-verified and pending.
-- Every research item must carry source class and limitations. The library is searchable by type (video/article/repository), topic and text; 30 resources are currently curated, including 11 additions in the 31 December 2026 refresh.
+- Every research item must carry source class and limitations. The library is searchable by type (video/article/repository), topic and text; 33 resources are currently curated, including 11 additions in the 31 December 2026 refresh.
 - Vendor performance claims must identify publisher and test scope.
 - Community resources must be marked as community material and checked for license/security.
 - New resources must be deduplicated against the source ledger before adding.
