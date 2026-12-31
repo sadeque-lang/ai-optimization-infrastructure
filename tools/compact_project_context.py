@@ -65,8 +65,8 @@ def section(text: str, heading: str, limit: int = 2600) -> str:
 
 def section_body(text: str, heading: str, limit: int) -> str:
     value = section(text, heading, limit)
-    if value.startswith(heading + "\\n"):
-        return value.split("\\n", 1)[1].strip()
+    if value.startswith(heading + "\n"):
+        return value.split("\n", 1)[1].strip()
     return value
 
 
