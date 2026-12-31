@@ -321,3 +321,16 @@ The old scheduled collector run `52835436007` was cancelled. PR #3 is merged: th
 ## Local runner boundary
 
 The local Claude CLI queue runner is not equivalent to the restricted OpenAI GitHub runner. It permits broad repository Read/Write/Edit operations, inherits local environment variables, has no enforced clean-tree guard and applies its USD budget per run rather than globally. Keep it opt-in and run only in a clean disposable clone with secrets removed until hardened. See the local-runner audit in [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
+
+
+## 2026-12-31 native ChatGPT/Codex subagent integration
+
+The current official ChatGPT Learn subagent guide is the product behavior reference: https://learn.chatgpt.com/docs/agent-configuration/subagents
+
+- ChatGPT web can delegate explicitly requested independent work to hosted subagents for eligible accounts; proactive delegation availability varies by intelligence level/account. Codex desktop, CLI and IDE clients support native subagent threads and project-scoped custom agents.
+- Prefer parallel read-heavy work (exploration, research, test triage, independent review) and keep write-heavy work serialized. The supervisor owns decomposition, budget, shared state, acceptance and final decisions.
+- Each child performs extra model/tool work. Parallelism can increase total token use; measure quality, latency and total provider-reported usage before claiming efficiency.
+- Project Codex configuration is in `.codex/config.toml` and narrow role files in `.codex/agents/`. The project cap is three concurrent children, with no recursive spawning and at most one retry.
+- Custom agent instructions and feature reductions do not create a sandbox. Child agents inherit parent permissions, sandbox, approval mode, provider and MCP servers. ChatGPT web hosted-agent controls are separate from this local Codex configuration.
+- No model is hard-coded. The supervisor routes supported model/reasoning settings by task complexity and current client availability.
+- See [bounded subagent architecture](BOUNDED_SUBAGENTS_AND_TOKEN_EFFICIENCY.md) and [runtime contract](../automation/BOUNDED_SUBAGENT_RUNTIME.md).
