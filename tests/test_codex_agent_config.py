@@ -22,7 +22,7 @@ class CodexAgentConfigTests(unittest.TestCase):
 
     @unittest.skipIf(tomllib is None, "tomllib is available in Python 3.11+")
     def test_custom_agent_files_have_required_fields(self):
-        expected = {"explorer", "research_scout", "reviewer", "docs_researcher", "worker"}
+        expected = {"explorer", "research_scout", "reviewer", "docs_researcher", "blood_researcher", "worker"}
         files = sorted((ROOT / ".codex/agents").glob("*.toml"))
         self.assertEqual({tomllib.loads(p.read_text(encoding="utf-8"))["name"] for p in files}, expected)
         for path in files:
@@ -32,7 +32,7 @@ class CodexAgentConfigTests(unittest.TestCase):
 
     @unittest.skipIf(tomllib is None, "tomllib is available in Python 3.11+")
     def test_read_only_roles_explicitly_defer_security_to_parent_sandbox(self):
-        for name in ("explorer", "research-scout", "reviewer", "docs-researcher"):
+        for name in ("explorer", "research-scout", "reviewer", "docs-researcher", "blood-researcher"):
             with self.subTest(agent=name):
                 agent = tomllib.loads((ROOT / ".codex/agents" / f"{name}.toml").read_text(encoding="utf-8"))
                 instructions = agent["developer_instructions"].lower()
