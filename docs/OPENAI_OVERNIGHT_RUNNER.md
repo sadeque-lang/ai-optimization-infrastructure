@@ -1,6 +1,6 @@
 # OpenAI overnight runner
 
-Status: first implementation prepared on branch `feat/openai-overnight-runner`; awaiting review/merge and its first live GitHub Actions run.
+Status: merged. The first bounded hosted Responses API smoke succeeded on GPT-6 Luna using the GitHub Actions secret.
 
 ## GitHub Actions setup
 
@@ -38,7 +38,7 @@ The workflow caps each response at 1,500 output tokens, six model turns, 12 tool
 
 ## Verification and status
 
-Seven focused safety tests are included for path handling, patch validation and fixed-check allowlisting. The latest GitHub quality workflow is pending; no live OpenAI request has been made yet. The first live workflow run must be inspected for API authentication, model access, tool-call behavior, verification results and artifact output before the runner is considered operational.
+Seven focused safety tests pass for path handling, patch validation and fixed-check allowlisting. One hosted smoke run successfully authenticated with GPT-6 Luna, invoked the allowlisted read_file tool, returned a two-bullet summary and uploaded an artifact with an empty patch. The test made no repository edits. The official manual workflow remains manual-only and has not been directly dispatched; the smoke validates the runner code and key/model/tool-call path, not long-running coding-task quality.
 
 ## References
 

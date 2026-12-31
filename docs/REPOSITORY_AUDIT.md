@@ -14,7 +14,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 | Collector evidence | Evidence score is keyword/host heuristic; it does not inspect paper methods, reproduce metrics, or verify authorship/claims. | High | Explicitly label as discovery triage only. |
 | Collector resilience | PR #13 adds a configurable 5 MiB response ceiling, HTTP-date Retry-After parsing and per-item malformed-URL handling. Source-level health reporting and feed health summaries remain incomplete. | Medium | PR #13 merged; further health instrumentation pending. |
 | Collector coverage | RSS/Atom, arXiv and GitHub are implemented. YouTube and Instagram are deliberately disabled. No Steam sales API, Roblox analytics, Steamworks partner or Studio live adapter is implemented. | Medium | Keep unsupported lanes disabled and state this in dashboards. |
-| OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. API authentication and hosted function-call success remain unverified. | Medium | Keep manual-only until a successful hosted test and artifact review. |
+| OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. A one-off hosted smoke passed with GPT-6 Luna: API authentication and the allowlisted read_file function call succeeded; no patch was produced. The main manual workflow was not directly dispatched. | Medium | Keep manual-only; the bounded API smoke passed and its artifact was reviewed. The official workflow remains manual-only. |
 | API cost | Token ceiling is not a monetary budget. | Medium | Add billing alerts/explicit cost cap outside CI before recurring API work. |
 | Roblox | Platform/security workflow audit is merged on main (PR #6). It does not test a live Studio session, DataStore or real multiplayer behavior. | Medium | Treat as documented workflow guidance only, not a game-specific security audit. |
 | Steam | Playtest, networking and release docs are guidance. No App ID, partner integration, live lobby, Steam Playtest or SteamPipe build is configured. | Medium | Treat as design checklist, not integration. |
@@ -41,7 +41,7 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 ### OpenAI bounded runner
 - Manual dispatch, read-only workflow token, restricted function tools and review artifact.
 - No arbitrary shell, package installation, deployment, publishing, secret reads or commits.
-- Hosted API run is not yet verified; no claim of live success.
+- One-off hosted API smoke on GPT-6 Luna passed: authentication and the allowlisted read_file tool worked; no file patch was produced. The official manual workflow has not yet been directly dispatched.
 - Usage token ceiling is not a dollar cap.
 
 ### Roblox template build
@@ -73,7 +73,7 @@ P3: unified dashboard and notifications after reliable data contracts exist.
 
 ## Verification boundaries
 
-This audit inspects repository files, workflow definitions, branch metadata and recorded workflow statuses. It does not prove external service availability, model quality, game security, market forecasts, billing limits or successful hosted API execution. CI jobs observed queued/cancelled are not passing checks.
+This audit inspects repository files, workflow definitions, branch metadata and recorded workflow statuses. It includes one successful bounded OpenAI API/tool-call smoke and one successful artifact-only research collection; neither proves broader model quality, autonomous task reliability, game security, market forecasts or billing limits. CI jobs observed queued/cancelled are not passing checks.
 
 ## Connected service inventory
 
@@ -87,7 +87,7 @@ This audit inspects repository files, workflow definitions, branch metadata and 
 | Todoist | Connected; AI Optimization Infrastructure project/tasks created | Task tracking exists; no automated task sync verified. |
 | Vercel | Connected; Hobby team, no project | No dashboard or app deployed. |
 | Google Drive | Connector disabled by platform admin | Not available for current integration. |
-| OpenAI API | Not directly connected as a chat app; runner expects GitHub Actions secret | User reported secret creation, but secret value is not readable/verified. Previous pasted key was revoked (user-confirmed). Replacement-secret presence/value cannot be inspected through the GitHub connector; never paste it into chat or repository. |
+| OpenAI API | Runner uses GitHub Actions secret; one GPT-6 Luna Responses API smoke succeeded | Secret value is not readable through the GitHub connector. The previous pasted key was revoked (user-confirmed); the replacement secret was accepted for the smoke test. Never paste it into chat or repository. |
 
 These are connection/setup observations, not proof of a working end-to-end integration. No paid GPU, Vercel deployment, public Slack alert, or external data sync has been started.
 

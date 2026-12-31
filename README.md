@@ -35,7 +35,7 @@ aiopt-collect --config config.json --dry-run
 
 The collector supports RSS/Atom, arXiv public API and GitHub repository search, with SQLite deduplication, atomic CSV export and Markdown digests. GitHub authentication is optional via GITHUB_TOKEN. YouTube and Instagram adapters are explicitly disabled/not implemented. Evidence tiers are heuristic discovery triage, not independent verification.
 
-The scheduled GitHub Actions collector is configured for 20:00 UTC (02:00 Bangladesh time). Its first hosted run has not yet been confirmed.
+A one-off artifact-only hosted collection succeeded (run 52877449348): 236 candidates discovered and 140 inserted. CSV, SQLite and the nightly digest were uploaded as a review artifact. The recurring 20:00 UTC schedule remains configured; this one-off run does not prove the scheduled trigger.
 
 ## Game development
 - Roblox: Studio MCP + partially managed Rojo/Git workflow. See the starter template and game workflow docs.
