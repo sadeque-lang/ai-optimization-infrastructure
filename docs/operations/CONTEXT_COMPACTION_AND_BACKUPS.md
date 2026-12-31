@@ -15,8 +15,8 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 
 ## Safety and idempotency
 
-- The compactor uses deterministic extraction and bounded excerpts. It makes no model or network calls.
-- A SHA-256 digest of all source documents determines whether the master file needs an update.
+- The compactor uses deterministic extraction, complete-line excerpts and repository-root-relative Markdown links. It makes no model or network calls.
+- A SHA-256 digest of all source documents plus the compactor implementation/version determines whether the master file needs an update.
 - If the source digest is unchanged and backup retention is already satisfied, no file, backup, commit, or PR is created. If the requested retention is lower, stale backups are pruned and the deletion is proposed in a PR.
 - Before a changed master file is compacted and replaced, the previous full version is copied into the backup directory. The root file is then regenerated as a shorter navigation/handoff snapshot from detailed versioned source documents. The previous full content is preserved only in the dated backup and Git history; it is not retained in the compact root file. Keep durable operator notes in the detailed source documents, not in generated root output.
 - Only the five newest backups are retained by default. A no-op run still enforces a lower requested retention count and can therefore create a review PR containing backup deletions. Git history remains the long-term audit trail.
