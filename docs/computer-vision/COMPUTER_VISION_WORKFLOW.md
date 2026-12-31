@@ -72,3 +72,12 @@ The Windows OBS gesture-image application is a concrete CV workload. Its evaluat
 ## Guardrails
 
 No dataset scraping that violates terms, no face/identity recognition by default, no collection of sensitive biometric data, and no training on private camera footage without explicit consent. Keep raw video local by default, minimize retention, and store pseudonymous aggregate metrics rather than identifiable frames.
+
+
+## Edge profiling tools reviewed — 31 December 2026
+
+[EdgeFirst Profiler](https://doc.edgefirst.ai/latest/profiler/) is a candidate for measuring the complete pipeline on target hardware. Its documentation describes capture, preprocessing, inference, postprocessing/NMS, accuracy scoring, per-stage timing and Perfetto traces; offline validation can write local metrics and predictions without publishing to its hosted Studio. The related [EdgeFirst HAL](https://github.com/EdgeFirstAI/hal) is Apache-2.0 and provides hardware abstraction/tensor/image-processing components.
+
+This is a research candidate, not an adopted dependency. Before selecting it, confirm support for the target device, runtime and model format; inspect the profiler CLI distribution license separately (the GitHub API returned NOASSERTION for that repository); and compare its measurements with an independently instrumented baseline. For the first Workflow baseline, retain raw frames/labels, dataset split, model/preprocessing versions, accuracy metrics, end-to-end p50/p95, FPS, memory, power and dropped-frame measurements. A vendor demo is not a substitute for measurements on our own hardware.
+
+Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube.com/watch?v=NRIDIJes-4o), [Raspberry Pi + OpenVINO guide](https://www.raspberrypi.com/news/run-ultralytics-yolo-on-raspberry-pi-with-openvino/).
