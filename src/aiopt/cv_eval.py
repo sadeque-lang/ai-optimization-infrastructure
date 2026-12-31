@@ -131,6 +131,14 @@ def evaluate(ground_truth: dict, predictions: dict) -> dict:
     wall_time = predictions.get("wall_time_seconds")
     if wall_time is not None and (isinstance(wall_time, bool) or not isinstance(wall_time, (int, float)) or not math.isfinite(wall_time) or wall_time <= 0):
         raise ValueError("predictions.wall_time_seconds must be a finite positive number")
+    throughput = None
+    if wall_time:
+        try:
+            throughput = len(truth) / float(wall_time)
+        except OverflowError as exc:
+            raise ValueError("derived throughput must be a finite number") from exc
+        if not math.isfinite(throughput):
+            raise ValueError("derived throughput must be a finite number")
     peak_memory = predictions.get("peak_memory_mb")
     if peak_memory is not None and (isinstance(peak_memory, bool) or not isinstance(peak_memory, (int, float)) or not math.isfinite(peak_memory) or peak_memory < 0):
         raise ValueError("predictions.peak_memory_mb must be a finite non-negative number")
@@ -145,7 +153,7 @@ def evaluate(ground_truth: dict, predictions: dict) -> dict:
             "per_class": per_class,
             "exact_match_accuracy": round(exact / len(truth), 6),
             "latency_ms": {"p50": _percentile(latencies, 0.50), "p95": _percentile(latencies, 0.95)},
-            "throughput_images_per_second": round(len(truth) / wall_time, 6) if wall_time else None,
+            "throughput_images_per_second": round(throughput, 6) if throughput is not None else None,
             "wall_time_seconds": round(float(wall_time), 6) if wall_time else None,
             "peak_memory_mb": round(float(peak_memory), 4) if peak_memory is not None else None,
         },
