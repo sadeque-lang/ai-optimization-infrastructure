@@ -1,7 +1,3 @@
-# Branch scope: master playbook and governance
+# Moved
 
-Owner: system architecture, branch map, status register, audit findings, decision records and integration policy.
-
-Owned paths: `MASTER_PLAYBOOK.md`, `README.md`, `AGENTS.md`, `docs/REPOSITORY_AUDIT.md`, `docs/BRANCH_STRATEGY.md`.
-
-Contract: accurately distinguish implemented, planned, tested, pending and blocked capabilities. Do not claim external benchmarks, live integrations or hosted runs succeeded without evidence.
+This document has been reorganized. The canonical location is [docs-master-playbook-audit.md](../docs-master-playbook-audit.md).

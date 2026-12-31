@@ -1,0 +1,15 @@
+domain,source_title,url,trust_class,claim_scope,last_checked,limitations
+OpenAI,API docs,https://developers.openai.com/api/docs,P1,API behavior,2026-12-31,Does not prove account model access
+OpenAI,Python SDK,https://github.com/openai/openai-python,P1,SDK usage,2026-12-31,Does not prove runner correctness
+GitHub Actions,Secure use,https://docs.github.com/en/actions/reference/security/secure-use,P1,Workflow security,2026-12-31,Repository-specific controls need inspection
+GitHub Actions,Dependency lockfiles,https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles,P1,Dependency integrity,2026-12-31,Does not prove lockfile adoption
+Hugging Face,Jobs guide,https://huggingface.co/docs/huggingface_hub/guides/jobs,P1,Job lifecycle and billing,2026-12-31,Does not prove running job
+vLLM,Security guide,https://docs.vllm.ai/en/latest/usage/security/,P1,Serving security,2026-12-31,Does not establish performance
+Roblox,Client-server runtime,https://create.roblox.com/docs/projects/client-server,P1,Replication model,2026-12-31,Not a game audit
+Roblox,Security tactics,https://create.roblox.com/docs/scripting/security/security-tactics,P1,Server-side validation,2026-12-31,Not proof of implementation
+Roblox,Data stores,https://create.roblox.com/docs/cloud-services/data-stores,P1,Persistent storage,2026-12-31,Live configuration needs review
+Steamworks,Multiplayer,https://partner.steamgames.com/doc/features/multiplayer,P1,Multiplayer architecture,2026-12-31,No proof of partner integration
+Steamworks,Lobbies,https://partner.steamgames.com/doc/features/multiplayer/matchmaking,P1,Lobby discovery,2026-12-31,Does not implement transport
+Steamworks,Networking,https://partner.steamgames.com/doc/features/multiplayer/networking,P1,Networking APIs,2026-12-31,No target network test
+Computer Vision,COCO dataset,https://cocodataset.org/#home,P2,Dataset scope,2026-12-31,Not all deployment domains
+Computer Vision,COCO detection evaluation,https://cocodataset.org/#detection-eval,P2,AP AR and IoU metrics,2026-12-31,Comparable scores need aligned protocol
