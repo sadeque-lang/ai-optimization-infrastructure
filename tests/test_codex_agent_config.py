@@ -39,6 +39,11 @@ class CodexAgentConfigTests(unittest.TestCase):
                 self.assertIn("do not edit", instructions)
                 self.assertIn("inherit", instructions)
                 self.assertNotIn("features", agent)  # Preserve tools needed for read-only inspection.
+        blood = tomllib.loads((ROOT / ".codex/agents/blood-researcher.toml").read_text(encoding="utf-8"))
+        blood_instructions = blood["developer_instructions"].lower()
+        self.assertIn("do not edit any files in the current project repository", blood_instructions)
+        self.assertIn("do not create branches, commits", blood_instructions)
+        self.assertIn("do not use write-capable tools", blood_instructions)
 
     @unittest.skipIf(tomllib is None, "tomllib is available in Python 3.11+")
     def test_worker_is_scoped_and_does_not_claim_its_own_sandbox(self):
