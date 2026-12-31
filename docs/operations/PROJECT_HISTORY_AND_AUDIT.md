@@ -564,3 +564,10 @@ This release publishes documentation and portal updates. It does **not** install
 - PR #66 merged: corrected compact output and the previous compact snapshot were added to the rolling backup history. The root master now has one Mission heading, complete excerpts, root-relative links and a current source digest.
 - PR #63 merged: stale orphan branches only suppress compaction when their source revision matches the current main commit; branch-list/fetch failures fail closed and fallback branches receive explicit quality dispatch.
 - GitHub Actions still cannot create pull requests under the repository's current Actions setting. Scheduled compaction can generate a branch and dispatch CI, but an operator must create the PR manually until the setting is enabled.
+
+
+### 1 January 2027 — final portal and master publication
+
+- PR #67 merged: project history and portal status now accurately describe the compact master/backup rollout and the remaining GitHub Actions PR-creation setting.
+- PR #68 merged: the root unified master was refreshed from current source documents; the original full master and two prior compact snapshots are retained in the rolling backup directory. The generated file passed quality CI before merge.
+- Production Vercel deployment after PR #67 succeeded (run [53024018422](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53024018422)). The live portal includes the Blood evaluation track and Roblox/Steam research lane.
