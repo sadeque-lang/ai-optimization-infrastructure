@@ -1,0 +1,80 @@
+"""Static regression checks for the public field-guide site.
+
+These checks intentionally use only the Python standard library so they run
+in the repository's existing CI without extra dependencies.
+"""
+from __future__ import annotations
+
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "website"
+
+
+class _DocumentParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: list[str] = []
+        self.local_assets: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        element_id = values.get("id")
+        if element_id:
+            self.ids.append(element_id)
+
+        asset = values.get("src") if tag == "script" else None
+        if tag == "link" and values.get("rel") == "stylesheet":
+            asset = values.get("href")
+        if asset and not asset.startswith(("https://", "http://", "//", "data:")):
+            self.local_assets.append(asset)
+
+
+class WebsiteStaticTests(unittest.TestCase):
+    def test_site_entrypoint_and_local_assets_exist(self) -> None:
+        html_path = SITE / "index.html"
+        self.assertTrue(html_path.is_file(), "website/index.html is missing")
+
+        parser = _DocumentParser()
+        parser.feed(html_path.read_text(encoding="utf-8"))
+        for asset in parser.local_assets:
+            asset_path = (SITE / asset.lstrip("/")).resolve()
+            self.assertTrue(
+                asset_path.is_relative_to(SITE.resolve()) and asset_path.is_file(),
+                f"Missing or unsafe local website asset: {asset}",
+            )
+
+    def test_javascript_dom_references_exist_and_ids_are_unique(self) -> None:
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        script = (SITE / "app.js").read_text(encoding="utf-8")
+        parser = _DocumentParser()
+        parser.feed(html)
+
+        duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
+        self.assertEqual(duplicates, [], f"Duplicate HTML ids: {duplicates}")
+
+        referenced_ids = set(
+            re.findall(r"""getElementById\(["']([^"']+)["']\)""", script)
+        )
+        missing = sorted(referenced_ids - set(parser.ids))
+        self.assertEqual(missing, [], f"JavaScript references missing HTML ids: {missing}")
+
+    def test_vercel_security_headers_are_present(self) -> None:
+        import json
+
+        config = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
+        headers = {
+            item["key"].lower(): item["value"]
+            for group in config.get("headers", [])
+            for item in group.get("headers", [])
+        }
+        self.assertEqual(headers.get("x-content-type-options"), "nosniff")
+        self.assertEqual(headers.get("referrer-policy"), "strict-origin-when-cross-origin")
+        self.assertIn("camera=()", headers.get("permissions-policy", ""))
+
+
+if __name__ == "__main__":
+    unittest.main()
