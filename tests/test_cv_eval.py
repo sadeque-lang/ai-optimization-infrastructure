@@ -42,7 +42,7 @@ class ComputerVisionEvaluationTests(unittest.TestCase):
         self.assertEqual(result["dataset"]["sample_count"], 3)
         self.assertEqual(result["metrics"]["per_class"]["open_palm"]["f1"], 0.8)
         self.assertEqual(result["metrics"]["per_class"]["fist"]["recall"], 0.0)
-        self.assertEqual(result["metrics"]["exact_match_accuracy"], 2 / 3)
+        self.assertAlmostEqual(result["metrics"]["exact_match_accuracy"], 2 / 3, places=6)
         self.assertEqual(result["metrics"]["latency_ms"]["p50"], 20.0)
         self.assertEqual(result["metrics"]["throughput_images_per_second"], 10.0)
         self.assertIn("Limitations", render_markdown(result))
