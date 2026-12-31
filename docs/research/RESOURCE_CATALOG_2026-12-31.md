@@ -49,3 +49,12 @@
 ## Ledger update
 
 Records 50–68 were appended to `data/research/source_verification_ledger.csv`; source records remain marked as not verified against any stronger technical claim. The trusted source registry was also extended with trust class, claim scope and limitations. These additions do not change candidate trust or imply implementation.
+
+
+## Additional OpenAI documentation — records 69–71
+
+- [Agents SDK guide](https://developers.openai.com/api/docs/guides/agents/sdk): current code-first SDK documentation; does not imply repository adoption.
+- [Agents API tracing guide](https://developers.openai.com/api/docs/guides/agents-api/tracing): session and trace structure for model/tool execution; not proof of project deployment.
+- [AgentKit lifecycle notice](https://openai.com/index/introducing-agentkit/): the official page's 2026-06-03 update states Agent Builder and Evals wind down from 2026-11-30, recommending the Agents SDK for workflows continuing as code. Avoid starting new code-first work on retired Agent Builder/Evals.
+
+These official documentation/lifecycle records are added to the source ledger as IDs 69–71 and are not implementation claims.
