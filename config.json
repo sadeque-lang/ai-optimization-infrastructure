@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "3.2.0",
-    "description": "Evidence-aware research collector; heuristic scores are triage, not verification."
+    "description": "Evidence-aware AI research collector covering LLM systems, Computer Vision, and game-development tooling; heuristic scores are triage, not verification."
   },
   "output": {
     "csv_path": "data/research.csv",
@@ -82,6 +82,10 @@
       ],
       "Batch 5: RAG, Evals & LLMOps": [
         "(\"retrieval-augmented generation\" OR \"LLM evaluation\" OR \"reranking\") AND (benchmark OR faithfulness)"
+      ],
+      "Batch 6: Computer Vision": [
+        "(\"computer vision\" OR \"object detection\" OR \"instance segmentation\") AND (benchmark OR latency OR robustness)",
+        "(\"visual tracking\" OR \"pose estimation\" OR OCR OR \"vision-language model\") AND (evaluation OR benchmark OR efficiency)"
       ]
     }
   },
@@ -104,6 +108,10 @@
       ],
       "Batch 5: RAG, Evals & LLMOps": [
         "topic:llm-evaluation OR topic:rag-evaluation OR topic:promptfoo"
+      ],
+      "Batch 6: Computer Vision": [
+        "topic:computer-vision OR topic:object-detection OR topic:image-segmentation",
+        "topic:pose-estimation OR topic:visual-tracking OR topic:ocr"
       ]
     }
   },

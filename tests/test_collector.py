@@ -12,6 +12,13 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(normalize_url("https://EXAMPLE.com/a/?utm_source=x&si=abc&ref=legal#frag"),"https://example.com/a?ref=legal&si=abc")
     def test_reject_non_http(self):
         with self.assertRaises(ValueError): normalize_url("javascript:alert(1)")
+    def test_computer_vision_research_passes_relevance_filter(self):
+        item={"batch":"Batch 6: Computer Vision","format":"Repo","lane":"GitHub","source":"test","title":"Object detection and instance segmentation","url":"https://github.com/example/cv","summary":"Computer vision model benchmark"}
+        with tempfile.TemporaryDirectory() as d:
+            with sqlite3.connect(Path(d)/"db.sqlite") as conn:
+                init_db(conn)
+                self.assertEqual(store_items(conn,[item],3,{"require_ai_relevance":True,"blocked_domains":[]}),1)
+
     def test_evidence_is_heuristic(self):
         tier,score,signals=evidence("LLM benchmark","TTFT 120ms","https://arxiv.org/abs/1234")
         self.assertLessEqual(tier,2); self.assertGreater(score,0); self.assertIn("metric/benchmark phrase",signals)
