@@ -134,6 +134,29 @@ Adopt delegation only if it improves quality or latency enough to justify added 
 5. Observability/evals: persist redacted traces and compare baseline versus delegated execution.
 6. Expand cautiously: add workstream specialists only where measured gains justify them.
 
-## 9. Current project boundaries
+## 9. Native ChatGPT and Codex subagent integration
+
+The current ChatGPT/Codex subagent guide documents native orchestration in eligible ChatGPT web experiences and current Codex desktop/CLI/IDE clients. Availability and proactive delegation differ by client and account. In ChatGPT web, explicitly request delegation at most intelligence levels; the hosted environment runs children with the tools available to the parent. In Codex clients, direct requests and applicable project/skill instructions can trigger delegation.
+
+Native orchestration handles spawning, follow-up instructions, waiting for results, and collecting summaries. Prefer independent read-heavy tasks such as codebase exploration, research, test triage, security review and documentation/API research. Avoid parallel write-heavy tasks and shared mutable files. Ask for distinct scopes, whether to wait for all agents, and a concise evidence-linked handoff.
+
+Important cost rule: every child performs additional model/tool work, so parallel execution can consume more tokens than a comparable single-agent run. Optimize verified outcome per total token/cost, not number of agents or wall-clock time alone. Record provider-reported input/output/cached tokens, tool calls, latency and cost where available; if telemetry is unavailable, label it unavailable rather than zero.
+
+### Project-scoped Codex configuration
+
+- `.codex/config.toml` enables agents and caps this repository at three concurrent child threads.
+- `.codex/agents/explorer.toml`, `research-scout.toml`, `reviewer.toml`, `docs-researcher.toml` and `worker.toml` define narrow specialist roles.
+- The project intentionally does not hard-code a model. Children inherit the parent model/reasoning settings unless the supervisor explicitly chooses a supported model and effort for the task.
+- Read-only roles disable supported shell/app/plugin/memory/permission-request capabilities where the client honors those feature flags, and also carry explicit no-edit instructions.
+- Custom agent files cannot set a new sandbox, approval policy, provider or MCP server. Children inherit the parent session's permissions and sandbox. Read-only instructions and disabled feature flags do not replace OS/container isolation or repository permission controls.
+- ChatGPT web subagents and Codex project agents are related but distinct surfaces. A local `.codex` configuration is not a control plane for hosted ChatGPT web agents.
+
+### Supervisor prompt contract
+
+For every delegated task, specify: independent work split; one role and objective per child; allowed/forbidden actions; whether children may edit (default no); budget and deadline; whether to wait for all children; expected evidence, artifact and concise handoff. Keep task context small and share paths/hashes rather than full chat history. The supervisor checks evidence and acceptance criteria and owns all decisions.
+
+Example request: "Use the project explorer, research scout and reviewer in parallel. Keep all three read-only, assign non-overlapping scopes, wait for all results, and return a concise comparison with file/line or source references, tests not run, uncertainty and actual usage if available. Do not edit or merge."
+
+## 10. Current project boundaries
 
 This is an architecture and rollout specification, not proof that subagent execution is already integrated, hosted, or tested. The collector-to-review automatic handoff also remains unverified until a successful scheduled collector run produces a review artifact and the source database hash is confirmed unchanged. Subagents must not bypass GitHub rulesets, required checks, or human approvals.
