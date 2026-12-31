@@ -74,7 +74,7 @@ Current verified evidence is a one-off authentication and `read_file` tool-call 
 
 ## 5. Claude local queue runner
 
-Follow [Overnight runner](OVERNIGHT_RUNNER.md). It requires a powered-on machine with Claude CLI installed/authenticated. First run `--dry-run`. Check the configured run count, per-run budget and timeout. Do not assume it persists in GitHub or after a local process is stopped.
+Follow [Overnight runner](../automation/OVERNIGHT_RUNNER.md). It requires a powered-on machine with Claude CLI installed/authenticated. First run `--dry-run`. Check the configured run count, per-run budget and timeout. Do not assume it persists in GitHub or after a local process is stopped.
 
 ## 6. Roblox template CI
 
