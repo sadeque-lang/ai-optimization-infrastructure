@@ -40,7 +40,7 @@ class MergedBranchCleanupTests(unittest.TestCase):
         workflow = (root / ".github" / "workflows" / "merged-branch-cleanup.yml").read_text(encoding="utf-8")
         script = (root / "tools" / "cleanup_merged_branches.py").read_text(encoding="utf-8")
         self.assertIn("default: false", workflow)
-        self.assertIn('EVENT_NAME' + ' == "push" || "$EVENT_NAME" == "schedule"', workflow)
+        self.assertIn('"$EVENT_NAME" == "push" || "$EVENT_NAME" == "schedule"', workflow)
         self.assertIn("gh pr list --state open", workflow)
         self.assertIn('"--merged"', script)
 
