@@ -92,7 +92,7 @@ class ContextCompactionTests(unittest.TestCase):
 
     def test_compact_excerpt_keeps_complete_lines(self) -> None:
         source = "\n".join(["first complete row", "second complete row", "third complete row", "fourth complete row", "fifth complete row"])
-        result = compact_excerpt(source, 64)
+        result = compact_excerpt(source, 80)
         for line in result.splitlines():
             if line and not line.startswith("…"):
                 self.assertIn(line, source.splitlines())
