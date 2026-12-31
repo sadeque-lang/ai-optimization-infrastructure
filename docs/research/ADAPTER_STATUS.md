@@ -1,12 +1,13 @@
 # Research Collector Adapter Status
 
-Last reviewed: 2026-12-31
+Last reviewed: 2027-01-01
 
 | Adapter | Status | Notes |
 |---|---|---|
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 | GitHub repository search | Implemented; Batch 1 query corrected in PR | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. Historical 422 cause confirmed: old workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` used qualifier-only OR expressions in batches 2–5; replaying all four exact queries returned HTTP 422. Current main already splits those four batches. The exact Batch 1 outcome in the historical run is not verifiable from retained request logs; replay of the configured mixed OR form returns HTTP 422. This PR splits it into three independent queries and tests that no configured query uses qualifier-only OR syntax. |
+| Roblox / Steam topic discovery | Implemented; first hosted run passed | Dedicated path-filtered GitHub search completed on main run 53026904893: 68 raw candidates (30 Roblox/Luau, 38 Steam/co-op). Artifact 18355561960 uploaded successfully. PR #73 adds explicit filters for executor/cheating tools, employment listings, and Steam account/achievement automation; remaining rows are still unverified discovery candidates. |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
 | Instagram | Disabled / not implemented | No scraping or login automation. |
 | Google News RSS | Not implemented | Candidate future adapter; aggregator results require canonical-source resolution. |
@@ -30,7 +31,7 @@ Last reviewed: 2026-12-31
 - Permissions are limited to `contents: read` and `actions: read`; no repository writes or model/API calls.
 - Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, a summary JSON, and a provenance manifest with source/output SHA-256 checksums.
 - Unit coverage is in `tests/test_research_review_cli.py`.
-- First hosted workflow execution remains pending; implementation and PR CI do not prove the end-to-end artifact handoff works against every collector run.
+- First hosted handoff attempt 53026996834 downloaded the topic snapshot and installed the project, then failed because tee opened reports/research-review/summary.json before the output directory existed. PR #73 adds mkdir -p reports/research-review before the adapter/tee pipeline. A successful review artifact is still pending a fresh collector run.
 
 See [RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md](RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md) and [RESEARCH_REVIEW_PIPELINE.md](RESEARCH_REVIEW_PIPELINE.md).
 
@@ -42,7 +43,7 @@ Do not bypass paywalls, logins, robots restrictions, platform controls, or terms
 
 ## Next
 
-1. Run the new workflow against collector run `52877449348` and verify the output artifact contents.
+1. Re-run topic collection after PR #73 merges and verify both the filtered research snapshot and the review-bundle artifact.
 2. Add a run manifest with artifact/run/adapter commit identifiers and output checksums.
 3. Apply GitHub star/activity lanes and rate-limit-aware pacing.
 4. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
