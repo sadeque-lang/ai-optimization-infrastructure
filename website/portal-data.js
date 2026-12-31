@@ -2,7 +2,6 @@ window.PORTAL_DATA = {
   updated: "31 December 2026",
   repository: "https://github.com/sadeque-lang/ai-optimization-infrastructure",
   production: "https://ai-optimization-field-guide.vercel.app",
-  mainCommit: "b2ffbb4096937a7997ca4222803771c0d7a9e7cd",
   statuses: [
     {label:"Main quality CI",value:"Passed",tone:"good",detail:"Latest inspected main run 52900935330 succeeded."},
     {label:"Website delivery",value:"Vercel CI/CD configured",tone:"info",detail:"PR previews and main-branch production deploys are configured; verify READY, commit SHA and alias after release."},
