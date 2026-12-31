@@ -80,6 +80,12 @@ class ComputerVisionEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate image_id"):
             evaluate(truth, predictions)
 
+    def test_derived_throughput_overflow_is_rejected(self):
+        truth, predictions = sample()
+        predictions["wall_time_seconds"] = 1e-320
+        with self.assertRaisesRegex(ValueError, "derived throughput must be a finite number"):
+            evaluate(truth, predictions)
+
     def test_invalid_runtime_measurements_are_rejected(self):
         truth, predictions = sample()
         predictions["records"][0]["latency_ms"] = -1
