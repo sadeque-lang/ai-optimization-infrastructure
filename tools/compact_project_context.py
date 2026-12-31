@@ -148,6 +148,18 @@ def previous_digest(current: str) -> str | None:
     return match.group(1) if match else None
 
 
+def rotate_backups(backup_dir: Path, keep: int) -> bool:
+    """Prune dated backups even when the source digest has not changed."""
+    if not backup_dir.exists():
+        return False
+    backups = sorted(backup_dir.glob("master-context-*.md"), key=lambda p: p.name, reverse=True)
+    removed = False
+    for stale in backups[keep:]:
+        stale.unlink()
+        removed = True
+    return removed
+
+
 def update(root: Path, keep: int = 5, now: datetime | None = None, commit_sha: str = "") -> bool:
     if keep < 1:
         raise ValueError("Backup retention must be at least one")
@@ -155,26 +167,24 @@ def update(root: Path, keep: int = 5, now: datetime | None = None, commit_sha: s
     if not master_path.is_file():
         raise FileNotFoundError(f"Master context file is missing: {MASTER_NAME}")
     digest = digest_sources(root)
+    backup_dir = root / "backups" / "master-context"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    retention_changed = rotate_backups(backup_dir, keep)
     current = master_path.read_text(encoding="utf-8")
     if previous_digest(current) == digest:
-        return False
+        return retention_changed
     instant = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     updated = build_document(root, digest, instant.strftime("%Y-%m-%d %H:%M:%S"), commit_sha)
     if updated == current:
-        return False
-    backup_dir = root / "backups" / "master-context"
-    backup_dir.mkdir(parents=True, exist_ok=True)
+        return retention_changed
     stamp = instant.strftime("%Y%m%dT%H%M%SZ")
     backup = backup_dir / f"master-context-{stamp}.md"
     if backup.exists():
         backup = backup_dir / f"master-context-{stamp}-{hashlib.sha256(current.encode()).hexdigest()[:8]}.md"
     backup.write_text(current, encoding="utf-8")
     master_path.write_text(updated, encoding="utf-8")
-    backups = sorted(backup_dir.glob("master-context-*.md"), key=lambda p: p.name, reverse=True)
-    for stale in backups[keep:]:
-        stale.unlink()
+    rotate_backups(backup_dir, keep)
     return True
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
