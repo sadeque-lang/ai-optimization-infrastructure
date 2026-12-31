@@ -14,7 +14,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 MASTER_NAME = "AI_Optimization_Infrastructure_Unified_Master.md"
-GENERATOR_VERSION = "2"
+ORIGINAL_BACKUP_NAME = "original-full-master.md"
+LEGACY_ORIGINAL_BACKUP_NAME = "master-context-20261231T191233Z.md"
+GENERATOR_VERSION = "3"
 SOURCE_FILES = (
     "docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md",
     "docs/operations/PROJECT_HISTORY_AND_AUDIT.md",
@@ -202,7 +204,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "## Backup and update policy",
         "- GitHub Actions checks the source digest every 15 minutes (best-effort), on relevant main-branch documentation pushes, and on manual dispatch.",
         "- When sources change, the previous full master file is backed up before this compact file is regenerated.",
-        "- Five dated backups are retained by default under `backups/master-context/`; manual dispatch can override retention. Git history is the longer-term audit trail.",
+        "- The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.",
         "- The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.",
         "- To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.",
         "",
@@ -219,7 +221,11 @@ def rotate_backups(backup_dir: Path, keep: int) -> bool:
     """Prune dated backups even when the source digest has not changed."""
     if not backup_dir.exists():
         return False
-    backups = sorted(backup_dir.glob("master-context-*.md"), key=lambda p: p.name, reverse=True)
+    backups = sorted(
+        (path for path in backup_dir.glob("master-context-*.md") if path.name != ORIGINAL_BACKUP_NAME),
+        key=lambda p: p.name,
+        reverse=True,
+    )
     removed = False
     for stale in backups[keep:]:
         stale.unlink()
@@ -236,8 +242,20 @@ def update(root: Path, keep: int = 5, now: datetime | None = None, commit_sha: s
     digest = digest_sources(root)
     backup_dir = root / "backups" / "master-context"
     backup_dir.mkdir(parents=True, exist_ok=True)
-    retention_changed = rotate_backups(backup_dir, keep)
     current = master_path.read_text(encoding="utf-8")
+    original_backup = backup_dir / ORIGINAL_BACKUP_NAME
+    if not original_backup.exists():
+        legacy_original = backup_dir / LEGACY_ORIGINAL_BACKUP_NAME
+        existing_dated = list(backup_dir.glob("master-context-*.md"))
+        if legacy_original.is_file():
+            original_backup.write_bytes(legacy_original.read_bytes())
+        elif existing_dated:
+            raise FileNotFoundError(
+                "Permanent original master backup is missing and the legacy original is unavailable; refusing to rotate backups"
+            )
+        else:
+            original_backup.write_text(current, encoding="utf-8")
+    retention_changed = rotate_backups(backup_dir, keep)
     if previous_digest(current) == digest:
         return retention_changed
     instant = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
