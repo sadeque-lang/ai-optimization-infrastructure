@@ -380,3 +380,8 @@ Append or revise this record after each material change:
 - PR #52 adds mocked OpenAI runner integration tests for the read/patch/test/awaiting-review loop and the final-test invalidation rule. CI run [53012911302](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53012911302) passed all visible steps; run status had not yet transitioned from in-progress at the last inspection. No live API coding task is claimed.
 - PRs #46–#52 remain unmerged unless separately updated. Production site and main are unchanged by these proposed changes. Human approval is required before merge/release.
 - Manual hosted Actions dispatch remains outstanding; the connected GitHub controls available in this session expose run inspection but not workflow dispatch.
+
+
+## 18. Computer Vision dataset candidates — 31 December 2026
+
+HaGRID/HaGRIDv2 is the preferred static-gesture candidate pending review of its specific license PDF and storage approval. The official repository reports 1,086,158 FullHD images, 33 classes, 1.5 TB and a 76/9/15 subject-ID split; the 512px variant is 119.4 GB. Qualcomm Jester has 148,092 12-FPS video clips and is stated to be for research purposes. EgoHands can support hand localization, not gesture classification. No dataset download or real model benchmark has occurred. See [Computer Vision evaluation protocol](docs/research/COMPUTER_VISION_EVALUATION.md).
