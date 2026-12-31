@@ -177,3 +177,8 @@ Token efficiency is achieved through deterministic preprocessing, selective file
 Every child task must specify acceptance criteria, allowed paths/tools, forbidden actions, budget, deadline, and required artifacts. Children cannot expand their own scope or budget. Use isolated branches/worktrees for code, separate implementation from verification, and retain human approval for merge, production publishing, destructive actions, paid compute, and permission changes.
 
 Measure baseline versus delegated runs for task quality, total/cached tokens, cost, latency, tool calls, retries, duplicate work, and escaped defects. Delegation is retained only when quality does not regress and measured savings justify coordination overhead. This policy is a documented rollout target; it does not claim subagent runtime integration is already deployed.
+
+
+## Subagent integration options
+
+See [Subagent integration options and source review](../automation/SUBAGENT_INTEGRATION_OPTIONS.md) for the three reviewed references, routing decision, security gates and cost-measurement plan. Native ChatGPT/Codex subagents are distinct from the deterministic Python scout and from optional Claude-Code-to-OpenAI MCP bridges. Do not claim token savings without a measured baseline.
