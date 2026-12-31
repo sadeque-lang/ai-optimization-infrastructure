@@ -53,6 +53,21 @@ class ContextCompactionTests(unittest.TestCase):
             backups = sorted(backup_dir.glob("master-context-*.md"))
             self.assertEqual(len(backups), 5)
 
+    def test_noop_run_still_applies_lower_backup_retention(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_repo(root)
+            fixed = datetime(2026, 12, 31, 18, 0, tzinfo=timezone.utc)
+            self.assertTrue(update(root, now=fixed, commit_sha="abc123"))
+            backup_dir = root / "backups" / "master-context"
+            for index in range(3):
+                (backup_dir / f"master-context-20200101T00000{index}Z.md").write_text(
+                    f"old backup {index}", encoding="utf-8"
+                )
+            self.assertTrue(update(root, keep=2, now=fixed, commit_sha="abc123"))
+            self.assertEqual(len(list(backup_dir.glob("master-context-*.md"))), 2)
+            self.assertFalse(update(root, keep=2, now=fixed, commit_sha="abc123"))
+
     def test_missing_source_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
