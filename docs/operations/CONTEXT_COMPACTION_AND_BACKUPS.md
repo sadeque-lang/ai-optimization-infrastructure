@@ -48,3 +48,8 @@ The root unified master file is generated output after the first hosted compacti
 ## Current hosted verification — 1 January 2027
 
 The main-branch compaction run [53026904989](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904989) successfully created review PR [#72](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/72) and explicitly dispatched repository quality CI. This confirms the repository Actions setting currently permits PR creation with `GITHUB_TOKEN`. Keep the fallback path for future permission changes, but do not describe PR creation as currently blocked.
+
+
+## Latest verified end-to-end run — 1 January 2027
+
+Topic collection run [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) completed successfully and uploaded the filtered discovery snapshot. Research review run [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) downloaded it, generated the review queue/candidate/task/manifest files, and uploaded artifact [18355577145](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777/artifacts/18355577145). The 54 candidates remain unverified; proposed tasks have no allowed tools and require approval.
