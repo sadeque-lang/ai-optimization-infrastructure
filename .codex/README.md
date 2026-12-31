@@ -9,16 +9,16 @@ This directory contains project-scoped custom agent definitions. Codex clients t
 | `explorer` | Map code paths, symbols, tests and evidence | No; instructed read-only (run the parent session with read-only permissions) |
 | `research_scout` | Discover sources and extract claim-level provenance | No; instructed read-only (run the parent session with read-only permissions) |
 | `reviewer` | Independent correctness, security and regression review | No; instructed read-only (run the parent session with read-only permissions) |
-| `docs_researcher` | Verify current product/API documentation | No; instructed read-only (run the parent session with read-only permissions) |
+| `docs_researcher` | Verify current product/API documentation | No; instructed read-only (run the parent session with read-only permissions) |\n| `blood_researcher` | Verify Blood language versions, toolchain requirements, maturity and pilot fit | No; instructed read-only (run the parent session with read-only permissions) |
 | `worker` | One scoped implementation after exploration | Only the parent-approved task scope |
 
 ## Example Codex request
 
 ```text
 Review this change using the project subagents.
-Have explorer map the affected code paths, docs_researcher verify any API assumptions,
+Have explorer map the affected code paths, blood_researcher verify Blood-specific version/toolchain claims,
 and reviewer independently inspect correctness, security and test gaps.
-Keep all three read-only, assign non-overlapping scopes, wait for all results,
+Keep all three read-only, assign non-overlapping scopes, wait for all results. If docs_researcher is needed, substitute it for one of these roles; never exceed the three-child cap,
 and return concise findings with file/line or URL references, tests not run,
 uncertainty and actual usage if available. Do not edit or merge.
 ```
