@@ -8,7 +8,7 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 
 | If you want to… | Start with |
 |---|---|
-| Understand the overall system | [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md) |
+| Understand the overall system | [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md) |\n| Evaluate the Blood systems language | [Blood integration assessment](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md) |
 | Run or audit automation | [Operations runbook](docs/operations/OPERATIONS_RUNBOOK.md) |
 | Configure and use Codex project subagents | [Codex agent guide](.codex/README.md) and [agent roles](.codex/agents/) |
 | Understand shared task and subagent controls | [Bounded delegation runtime](docs/automation/BOUNDED_SUBAGENT_RUNTIME.md) |
@@ -66,7 +66,7 @@ The collector supports RSS/Atom, the public arXiv API and GitHub repository sear
 - **Claude runner:** local queue runner, not a persistent hosted worker.
 - **Subagents:** native Codex project roles and bounded defaults are configured; eligible ChatGPT web sessions can be asked to delegate. Children inherit parent permissions/sandbox. The deterministic Python research worker is not a native model-backed child; provider-backed child execution and measured token/cost comparisons remain separate next steps.
 - **Hugging Face:** no persistent VM or paid Job is running.
-- **Computer Vision:** research and evaluation contract documented; no benchmark baseline claimed.
+- **Computer Vision:** research and evaluation contract documented; no benchmark baseline claimed.\n- **Blood:** experimental systems-language candidate only; no compiler/toolchain, dependency or project runtime adopted. See the [version-pinned pilot gates](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md).
 - **Roblox:** template build CI exists; no live game publish or runtime integration claimed.
 - **Steam:** documentation exists; no live Steamworks/SteamPipe integration claimed.
 
