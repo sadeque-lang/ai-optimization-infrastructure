@@ -44,7 +44,7 @@ class ContextCompactionTests(unittest.TestCase):
             root = Path(directory)
             self.make_repo(root)
             backup_dir = root / "backups" / "master-context"
-            backup_dir.mkdir(parents=True)
+            backup_dir.mkdir(parents=True, exist_ok=True)
             for index in range(7):
                 (backup_dir / f"master-context-20270101T00000{index}Z.md").write_text(
                     f"backup {index}", encoding="utf-8"
