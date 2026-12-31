@@ -477,3 +477,60 @@ This release publishes documentation and portal updates. It does **not** install
 - Reconciliation: one scheduled retry now proves a real collection and artifact-upload attempt, but not a clean full-job success, multiple scheduled cycles, or successful collector-to-review handoff. Do not describe nightly operation as reliable yet.
 - Corrected the OpenAI runner evidence boundary: hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call; full coding-task execution and reviewed patch acceptance remain pending.
 - Next: fix GitHub search query 422s and stale feeds in a scoped PR; run the current artifact-only workflow; inspect the review-bundle handoff and its manifest; observe multiple schedule cycles; then run one bounded full OpenAI coding task and inspect its artifact.
+
+
+### Context compaction and master backup automation — 31 December 2026
+
+- Added root canonical file `AI_Optimization_Infrastructure_Unified_Master.md`, seeded from the user's supplied unified master record and extended with this automation contract.
+- Added `tools/compact_project_context.py`: deterministic, network-free compaction from eight versioned project sources; source SHA-256 makes it idempotent. The root master is replaced by the compact generated snapshot; the previous full file is preserved in the dated backup and Git history, not inline in the compact root. No-op runs also enforce requested backup retention.
+- Added `.github/workflows/context-compaction.yml`: scheduled every 15 minutes (best-effort), manual dispatch, and push-triggered on relevant documentation changes. It skips while an open compaction PR exists to prevent duplicates, then creates a review PR and explicitly dispatches repository quality CI on that branch; it does not write directly to protected `main`, auto-merge, or deploy.
+- Added rolling dated backups under `backups/master-context/`, retaining five by default. Git history remains the longer-term audit trail.
+- Added tests for idempotency, preserving manual content, missing-source fail-closed behavior, and backup rotation.
+- Added a portal workflow entry and docs index links. The portal only links to GitHub Actions; no GitHub write token is exposed in client-side JavaScript.
+- Acceptance still pending: PR CI, first hosted compaction PR/backup, unchanged-source no-op run, and production portal verification after merge. Scheduled execution is not yet claimed as operational.
+
+
+### GitHub collector query diagnosis — 31 December 2026
+
+- The scheduled collector's older workflow revision (`3887525bd54485c77ff5b449b0c6517d5514b0c6`) used qualifier-only OR expressions in GitHub search batches 2–5.
+- Replayed all four exact queries against GitHub search; each returned HTTP 422 because GitHub logical operators apply to text terms, not topic qualifiers. These match the four batch names in the scheduled run logs.
+- Current main already has batches 2–5 split into individual queries. The remaining Batch 1 mixed query returned zero results; PR #48 splits it into `topic:ai-agents`, `topic:langgraph`, and `"context engineering"` and adds a regression test.
+- A fresh full collector run is still required to verify current-main collection and the review handoff end to end.
+
+
+### Roblox template quality foundation — PR #49 (pending human review)
+
+- Added pinned StyLua 2.7.0 and Selene 0.33.0 to the existing Rokit toolchain.
+- Added Luau format/lint configuration and CI steps, plus a pure immutable round-state module and Lune transition tests.
+- Roblox workflow run [53011574390](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011574390) passed toolchain installation, JSON validation, formatting, lint, round-state tests, Rojo build and artifact upload. Artifact [RobloxStarter-place](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011574390/artifacts/18348499347) is 1,708 bytes (SHA-256 `086adecf7d9762c9baebed938740e11a1289fdc5b34c621851698040eeba711e`).
+- Repository quality CI [53011577112](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011577112) passed.
+- PR [#49](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/49) remains open. This proves a template CI/build slice only, not a live Studio playtest, multiplayer or DataStore integration, exploit testing, or public publishing. Luau type analysis and secret scanning remain follow-up work.
+
+
+### Domain research, Computer Vision and runner validation — 31 December 2026
+
+- [PR #53](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/53) supersedes the earlier PR #50 branch and is stacked on PR #48. It adds separate weekly Roblox/Luau and Steam/co-op public GitHub discovery. It bypasses the AI-only relevance gate only in its isolated config, preserves the originating GitHub query in source snippets for deterministic topic routing, and feeds the existing read-only review artifact pipeline. Initial CI caught an import-path defect; the module was moved into `src/aiopt/topic_research.py` with a thin CLI wrapper. The replacement PR #55 received a fresh successful repository-quality run [53013497727](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53013497727). No hosted collector/review handoff is yet verified. PR #50 was closed as superseded, not merged.
+- Opened [PR #51](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/51) for a dependency-free Computer Vision classification evaluator, real-time gesture-recognition benchmark contract, dataset candidate review and three proposed source-ledger entries. Latest repository quality run [53018196999](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53018196999) passed after the derived-throughput overflow guard. Synthetic fixtures validate evaluator behavior only; no dataset has been downloaded and no real model benchmark has been run.
+- Opened [PR #52](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/52) for mocked OpenAI Responses API integration tests. The tests exercise bounded read/patch/test/review flow and prove a patch after tests invalidates the test pass. Repository quality run [53016770413](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53016770413) passed with the test suite executed in a network-isolated bubblewrap sandbox, including sensitive-file exclusion and the exact six-request ceiling. This is mocked integration evidence, not a live API coding task.
+- PR #46 and PR #48 have merged. PR #47, #49, #51, #52 and #55 remain open and unmerged; PR #50 and #53 were closed as superseded. PR #54 is under review and not merged. No new changes are live on the production site. Human approval remains required for all merges/releases.
+- The connected GitHub controls available during this work did not expose a manual workflow-dispatch action. The first real hosted OpenAI coding task and first hosted topic-research collection/review handoff remain outstanding.
+
+
+### Computer Vision dataset review — 31 December 2026
+
+- Added public dataset candidates to the CV evaluation guide: HaGRID/HaGRIDv2 for static gestures, Qualcomm Jester for dynamic video gestures, and an EgoHands derivative for hand localization only.
+- HaGRIDv2's official repository reports 1,086,158 FullHD images, 33 gesture classes, 1.5 TB, and a 76/9/15 split by subject `user_id`; a 512px variant is listed at 119.4 GB. The repository describes its license as a variant of CC BY-SA 4.0 and links a specific license PDF. Exact terms remain to be reviewed before download or commercial use.
+- Qualcomm states Jester is for research use; it is not selected as the default for a potentially commercial app. EgoHands is not a gesture-classification dataset.
+- No dataset has been downloaded, no compute/storage has been purchased, and no model benchmark has been run. HaGRID is only the preferred candidate pending license review, class selection and storage approval.
+
+
+### Topic-routing follow-up — 31 December 2026
+
+- PR #55 preserves the originating GitHub search query in each repository snippet and updates the deterministic topic classifier to recognize `topic:coop` and `friendslop` provenance as Steam/co-op. Regression tests cover both forms. The replacement PR is stacked on PR #48 and has successful repository-quality CI; hosted collection/review remains unverified.
+
+
+### Live query syntax smoke test — 31 December 2026
+
+- Queried all nine configured GitHub search forms through the connected GitHub integration: Roblox, Luau, Rojo, Roblox Studio, Steamworks, multiplayer, co-op, friendslop and Steam multiplayer. All nine were accepted and each returned up to the requested eight repository candidates.
+- Additional narrower queries (`topic:roblox language:Luau`, `topic:rojo language:Luau`, `topic:steamworks language:C#`, `topic:steamworks language:C++`) also returned candidates. Broad multiplayer/co-op tags are noisy; the pipeline remains discovery-only and the human review adapter is still required.
+- No repositories were cloned or executed. Search acceptance is not a relevance/quality verification and does not prove the scheduled collector or review artifact workflow has run.
