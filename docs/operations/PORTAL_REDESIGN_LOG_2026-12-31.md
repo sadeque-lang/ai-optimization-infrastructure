@@ -67,7 +67,7 @@
 - New topics include Roblox Headless Studio MCP early access, the official Roblox coding-harness guide, OpenAI Agents SDK learning/reference material, Google Cloud Agents CLI production walkthrough, edge vision profiling and Raspberry Pi/OpenVINO deployment.
 - Added source-class and limitation notes. Roblox Headless Studio is marked experimental (Windows/macOS only; Linux, undo and selected Studio test APIs unavailable). Vendor benchmark and creator monetization claims are not treated as independent evidence.
 - Verified repository metadata through GitHub: OpenAI Agents SDK Python (MIT), Roblox Creator Docs (CC BY 4.0 prose / MIT code), and EdgeFirst HAL (Apache-2.0). EdgeFirst Profiler CLI returned NOASSERTION for license metadata and is not recommended for adoption until its license is checked separately.
-- Updated the public portal with 16 curated local Q&A responses, four new question shortcuts, 30 searchable research cards, and source links/caveats. The Q&A remains local/static and is not a live AI chatbot.
+- Updated the public portal with 16 curated local Q&A responses, four new question shortcuts, 33 searchable research cards, and source links/caveats. The Q&A remains local/static and is not a live AI chatbot.
 - Expanded Roblox guidance with Headless Studio EAP prerequisites and limitations; expanded Computer Vision guidance with full-pipeline edge profiling and adoption caveats.
 - Updated the trusted source registry, resource catalog and portal information architecture.
 - Source ledger now contains 82 records (IDs 1–82); the 11 new rows remain marked source-bundle-claimed-verified = No.
