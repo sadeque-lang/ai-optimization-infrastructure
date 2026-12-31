@@ -18,7 +18,7 @@
 
 | System | Target | Current status | Release gate |
 |---|---|---|---|
-| Workflow field guide | Vercel static site, website/ root | Existing production project; redesigned portal in this PR | PR Preview, quality CI, production READY, alias/commit match, browser/mobile/accessibility smoke test |
+| Workflow field guide | Vercel static site, website/ root | Redesigned portal live; PR #37 production deployment reported READY. Future releases use this gate. | PR Preview, quality CI, production READY, alias/commit match, browser/mobile/accessibility smoke test |
 | Research collector | GitHub Actions scheduled runner | Workflow configured; first scheduled event not yet verified in last audit | Successful `schedule` event, valid snapshot artifact, unchanged source DB during review |
 | Research review bundle | GitHub Actions artifact | Automatic workflow_run trigger and deterministic adapter implemented; first scheduled E2E pending | Review artifact exists, checksums validate, records remain candidate_unverified |
 | OpenAI coding runner | Manual GitHub Actions workflow | Bounded prototype | Full hosted task, test-after-final-patch, scope audit, artifact review and human PR |
@@ -30,7 +30,7 @@
 ## 3. Website: Vercel deployment
 
 ### Existing infrastructure
-- Source directory: `website/`.
+- Source directory: `website/`.\n- Latest verified redesigned release: PR #37, commit `6a10fb01adeab88743b1d7e078c39dc8402ab153`, deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu`, stable alias `https://ai-optimization-field-guide.vercel.app`.
 - Vercel project: `ai-optimization-field-guide`.
 - GitHub Actions workflow: `.github/workflows/vercel-deploy.yml`.
 - Existing Vercel project is deployed by CLI from GitHub Actions; it is not Git-connected.

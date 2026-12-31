@@ -28,3 +28,6 @@ Community,BloxForge toolkit,https://github.com/princeofscale/bloxforge,P3,Commun
 Community,Roblox AI tutorial by SyphoDev,https://www.youtube.com/watch?v=afuKhenJldY,P3,Community end-to-end workflow tutorial,2026-12-31,Not an official workflow or security review
 Community,Roblox AI course by fwjelaa,https://www.youtube.com/watch?v=z6HJrng9Zr4,P3,Community multi-part development course,2026-12-31,Contains third-party tools and sponsored content
 Community,StackdAI Roblox AI tutorial,https://www.youtube.com/watch?v=ljxjPBWo71U,P3,Community beginner tutorial,2026-12-31,Review publishing and monetization steps against official policy
+OpenAI Developers,Agents SDK guide,https://developers.openai.com/api/docs/guides/agents/sdk,P1,Current code-first agent SDK behavior,2026-12-31,Does not prove project adoption or account entitlements
+OpenAI Developers,Agents API tracing guide,https://developers.openai.com/api/docs/guides/agents-api/tracing,P1,Tracing concepts and documented API behavior,2026-12-31,Does not prove project deployment or trace coverage
+OpenAI,AgentKit lifecycle notice,https://openai.com/index/introducing-agentkit/,P1,Product lifecycle and migration notice,2026-12-31,Check latest notice before migration; do not build new workflows on retired Agent Builder/Evals products

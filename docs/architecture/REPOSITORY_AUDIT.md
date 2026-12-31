@@ -4,15 +4,15 @@
 
 The repository is a governed, staged AI-automation foundation, not a fully autonomous production platform. Main has required CI and an active ruleset. The collector and collector-to-review artifact pipeline are implemented, the OpenAI runner has bounded tool and patch controls, and the public field guide has a production deployment. Important end-to-end behavior remains unverified: the first scheduled collector-to-review handoff, a complete hosted OpenAI coding task, measured Computer Vision baselines, and live Roblox/Steam integrations.
 
-**Current main snapshot after PR #34:** `53998798cfdca3e4e421bd114f0328a5a3182cbb`.
+**Current main snapshot after PR #37:** `6a10fb01adeab88743b1d7e078c39dc8402ab153`.
 
 ## Current verified state
 
 | Area | Current evidence | Boundary / remaining work |
 |---|---|---|
 | Main governance | Active repository ruleset #30948594 targets the default branch. It requires PRs, successful `python-tests`, resolved review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. | Required approving reviews are set to zero. Continue merging only after required checks pass. |
-| Repository quality | Main quality runs after PR #31 and #32 passed: [52900182918](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900182918) and [52900240292](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900240292). PR #33's required check [52900357501](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900357501) passed. | CI success validates configured checks, not external service behavior or model quality. |
-| Source verification ledger | PR #32 repaired `data/source_verification_ledger.csv`. It has 49 data rows and every row now parses as exactly seven columns. | Schema repair does not independently verify the 49 claims; existing review statuses were preserved. |
+| Repository quality | PR #37 required check [52902741110](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741110) and post-merge main quality [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) passed. Earlier PR #31–#36 checks are recorded in project history. | CI success validates configured checks, not external service behavior or model quality. |
+| Source verification ledger | PR #32 repaired the seven-column schema; PR #37 added source IDs 50–68. The current ledger has 68 data rows, each with exactly seven columns. | Schema validity and source existence do not independently verify every underlying technical claim. New records preserve source/claim limitations. |
 | Research collector | RSS/Atom, arXiv and GitHub repository search are implemented. A real artifact-only run (52877449348) produced a SQLite snapshot with 140 rows. | Discovery scores are heuristics, not verification. YouTube/Instagram are not implemented. No recurring scheduled execution has been observed in the inspected Actions history. |
 | Collector → review handoff | PR #29 added the deterministic adapter and review artifact; PR #30 added automatic `workflow_run` triggering after successful main-branch nightly collection. Manual replay remains available. | No scheduled collector run or automatic review workflow run was found in the current Actions history. The first hosted end-to-end handoff remains unverified. |
 | OpenAI runner | PR #31 integrates the shared `TaskSpec`, explicit tool allowlist, write scope limited to `src/`, `tests/`, and `docs/`, sensitive-file read/patch rejection, and regression tests. It still writes review artifacts only. | A one-off API/tool-call smoke passed, but the official workflow has not completed a full coding task. PR #34 merged the mandatory successful full-test check after the final patch. The TaskSpec budget field is metadata, not a USD cap. |
@@ -20,7 +20,7 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 | Computer Vision | Research coverage and evaluation guidance exist. | No committed dataset/split, measured model baseline, FPS/p95 latency, memory or dropped-frame result is claimed. |
 | Roblox | Starter template and CI build path exist; security and release guidance is documented. | No live Studio, multiplayer, DataStore or production publishing integration is verified. |
 | Steam/co-op | Networking, playtest and release guidance exists. | No live Steamworks partner integration, App ID, SteamPipe or public release automation is configured. |
-| Production field guide | Vercel production deployment for main commit `956e72a53dd0c41fa93f0e3b0d40c4fe2625253e` reached READY and was assigned the stable alias https://ai-optimization-field-guide.vercel.app. | Subsequent main commits are repository/docs-only; no later website content change is claimed. A READY deployment record is not a browser-level accessibility or UX audit. |
+| Production field guide | PR #37 production deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` reached READY for main commit `6a10fb01adeab88743b1d7e078c39dc8402ab153` and stable alias https://ai-optimization-field-guide.vercel.app. | Portal includes local curated Q&A, architecture, workflow/deployment plans, research, development logs and searchable docs. READY metadata does not replace browser-level UX/accessibility verification. |
 
 ## Workflow-by-workflow audit
 
@@ -75,7 +75,7 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 ## Prioritized next steps
 
 1. Observe and verify the first scheduled collector run and automatic review bundle; inspect artifact contents, manifest checksums and read-only database behavior.
-2. Merge PR #34 only after the required quality check passes. Then execute one bounded hosted OpenAI coding task and inspect its patch, test output and artifact before describing the runner as operational.
+2. Execute one bounded hosted OpenAI coding task and inspect its patch, test output and artifact before describing the runner as operational.
 3. Integrate the Claude CLI runner with the shared TaskSpec and enforce clean-worktree, path-scope, time, retry and budget boundaries.
 4. Establish a Computer Vision baseline with a fixed dataset/split, model and runtime; record quality, FPS, p95 latency, memory and dropped frames.
 5. Expand Roblox/Steam only when isolated test environments and real platform credentials/sandboxes are available.
@@ -84,3 +84,8 @@ The repository is a governed, staged AI-automation foundation, not a fully auton
 ## Verification boundaries
 
 This audit is based on repository files, branch/ruleset metadata, and observed GitHub Actions/Vercel run records. It does not claim local full-suite execution, scheduled collector execution, first automatic review handoff, full hosted coding-task success, measured CV performance, live game integrations, or guaranteed API spend. An artifact existing is not the same as its content being reviewed; a workflow definition is not proof of a completed run; a deployment marked READY is not a browser-level UX audit.
+
+
+## Portal release update — 31 December 2026
+
+PR #37 redesigned and deployed the public site as a full Workflow engineering portal. Its static Q&A and search are local curated matching, not a live LLM service. The resource catalog adds 19 entries, ledger IDs 50–68. Main quality run [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) and production deployment run [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) passed; deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` is READY. Browser-level accessibility and interaction testing is still pending because the preview is protected and the available public web reader could not retrieve the production page.
