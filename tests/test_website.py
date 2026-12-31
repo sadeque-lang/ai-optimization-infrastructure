@@ -60,7 +60,10 @@ class WebsiteStaticTests(unittest.TestCase):
         referenced_ids = set(
             re.findall(r"""getElementById\(["']([^"']+)["']\)""", script)
         )
-        referenced_ids.update(re.findall(r'''(?:\\$|\\$\\$)\\([\"']#([A-Za-z][\\w-]*)''', script))\n        missing = sorted(referenced_ids - set(parser.ids))
+        referenced_ids.update(
+            re.findall(r'''(?:\$|\$\$)\(["']#([A-Za-z][\w-]*)''', script)
+        )
+        missing = sorted(referenced_ids - set(parser.ids))
         self.assertEqual(missing, [], f"JavaScript references missing HTML ids: {missing}")
 
 
