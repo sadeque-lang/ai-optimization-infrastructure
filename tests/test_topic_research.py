@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from aiopt import topic_research_collector as topic
+from aiopt import topic_research as topic
 from aiopt.automation.research import classify_topic
 
 
