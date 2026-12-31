@@ -122,7 +122,7 @@ No baseline or live CV deployment is claimed until the results template contains
 7. Publish to a private test place; review logs and playtest metrics.
 8. Production publishing through Open Cloud/Studio requires explicit human approval and a tested rollback version.
 
-Never place Roblox cookies or API keys in prompts. Do not trust client-side currency, inventory, rewards or purchase receipts.
+Never place Roblox cookies or API keys in prompts. Do not trust client-side currency, inventory, rewards or purchase receipts. Headless Studio MCP is an optional experimental development path only: Roblox's December 2026 EAP is Windows/macOS-only, disables ChangeHistoryService undo, and lacks TeleportService, StudioTestService and DeviceEmulators. Keep the existing desktop Studio + MCP workflow as the default until the EAP is independently tested; use separate places/processes, Git checkpoints and place versioning. It is not a Linux CI runner or production publish service.
 
 ## 8. Steam/co-op release plan
 
