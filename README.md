@@ -28,6 +28,10 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 
 Start at [the documentation index](docs/README.md) or visit the [live field guide](https://ai-optimization-field-guide.vercel.app).
 
+## Project history and audit
+
+- [Complete project history, audit findings, failures, and next steps](docs/operations/PROJECT_HISTORY_AND_AUDIT.md).
+
 ## Quick start
 
 Requires Python 3.10+.
