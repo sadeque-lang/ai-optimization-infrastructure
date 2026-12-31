@@ -137,6 +137,19 @@ class SafetyTests(unittest.TestCase):
             result = _sandboxed_test_run(root)
         self.assertEqual(result.returncode, 0)
 
+    def test_sandbox_rejects_symlinked_workflow_fixture(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        workflow_dir = root / ".github" / "workflows"
+        workflow_dir.mkdir(parents=True)
+        secret = root / "private.pem"
+        secret.write_text("must-not-copy", encoding="utf-8")
+        (workflow_dir / "context-compaction.yml").symlink_to(secret)
+        with patch("tools.openai_overnight_runner.shutil.which", return_value="/usr/bin/bwrap"):
+            with self.assertRaisesRegex(ValueError, "must not be a symlink"):
+                _sandboxed_test_run(root)
+
     def test_unknown_check(self):
         with self.assertRaises(ValueError):
             check(self.r, "shell")
