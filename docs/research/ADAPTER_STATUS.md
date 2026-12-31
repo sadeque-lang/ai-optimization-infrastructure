@@ -28,7 +28,7 @@ Last reviewed: 2026-12-31
 - CLI: `tools/research_review_adapter.py`.
 - The workflow accepts a collector run ID, downloads its `research-snapshot-<run_id>` artifact, runs the adapter, and uploads a separate `research-review-<review_run_id>` artifact.
 - Permissions are limited to `contents: read` and `actions: read`; no repository writes or model/API calls.
-- Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, and a summary JSON.
+- Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, a summary JSON, and a provenance manifest with source/output SHA-256 checksums.
 - Unit coverage is in `tests/test_research_review_cli.py`.
 - First hosted workflow execution remains pending; implementation and PR CI do not prove the end-to-end artifact handoff works against every collector run.
 
