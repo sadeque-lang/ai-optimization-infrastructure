@@ -59,3 +59,8 @@ The query `topic:ai-agents OR topic:langgraph OR "context engineering"` was reje
 ### Confirmed historical GitHub 422 root cause
 
 The scheduled run's four warnings were Batch 2 (Inference & Local Serving), Batch 3 (Training, Kernels & RL), Batch 4 (AI Coding & MCP), and Batch 5 (RAG, Evals & LLMOps). The exact config at the run's older commit used OR between topic qualifiers in each batch. Replaying all four exact queries returns HTTP 422 with GitHub's validation message that logical operators apply to text, not qualifiers. Current main already separates those queries. The retained historical logs do not establish Batch 1's actual response. A replay of the configured mixed OR form returns HTTP 422, so this PR splits it into three individual queries. A new collector run remains necessary to validate the full current workflow.
+
+
+## Initial Roblox / Steam source verification — 1 January 2027
+
+Ten discovery candidates received a metadata/README/license/release check. The [shortlist report](ROBLOX_STEAM_VERIFIED_CANDIDATES_2027-01-01.md) records the evidence and adoption gates. Priority evaluation leads are RoDev Architect (MIT Codex skill), Friendslop Template (MIT/Godot ENet), How to Zombie (MIT/GodotSteam) and steamship (MIT OR Apache-2.0/SteamCMD deployment). Renium is technically relevant but AGPL-3.0 requires a licensing gate. StudioForge and ZeroDev are proprietary products; Alien: Isolation Co-op has no detected license and is early alpha. MERIDIAN and Roblox Project Foundation also have no license detected. No candidate was installed, cloned, executed, benchmarked or adopted.
