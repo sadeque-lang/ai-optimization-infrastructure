@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from aiopt.automation.research import load_candidates
-from aiopt.automation.scout import run_research_scout
+from aiopt.automation.scout import MAX_CANDIDATES, run_research_scout
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,6 +17,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=500)
     parser.add_argument("--timeout-seconds", type=int, default=30)
     args = parser.parse_args(argv)
+    if args.limit < 1 or args.limit > MAX_CANDIDATES:
+        parser.error(f"--limit must be between 1 and {MAX_CANDIDATES}")
     candidates = load_candidates(args.database, limit=args.limit)
     print(json.dumps(run_research_scout(candidates, args.output_dir,
                                        timeout_seconds=args.timeout_seconds), indent=2))
