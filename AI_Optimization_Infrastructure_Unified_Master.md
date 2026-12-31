@@ -3,7 +3,7 @@
 **Project:** Workflow  
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure  
 **Live portal:** https://ai-optimization-field-guide.vercel.app  
-**Last consolidated:** 2026-12-31  
+**Last consolidated:** 2027-01-01  
 **Purpose:** This is the single source of truth for the project’s purpose, decisions, current state, lessons, execution rules, and roadmap. Update this file whenever a material project decision, implementation, test, failure, or release occurs.
 
 ---
