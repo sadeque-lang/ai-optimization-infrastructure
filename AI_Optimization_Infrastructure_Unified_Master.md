@@ -1,397 +1,279 @@
-# AI Optimization Infrastructure — Unified Master File
+# AI Optimization Infrastructure — Unified Master Context
 
-**Project:** Workflow  
-**Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure  
-**Live portal:** https://ai-optimization-field-guide.vercel.app  
-**Last consolidated:** 2027-01-01  
-**Purpose:** This is the single source of truth for the project’s purpose, decisions, current state, lessons, execution rules, and roadmap. Update this file whenever a material project decision, implementation, test, failure, or release occurs.
+**Purpose:** compact, evidence-led handoff for the Workflow project.
+**Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
+**Live portal:** https://ai-optimization-field-guide.vercel.app
+**Generated (UTC):** 2026-12-31 19:12:33
+**Source revision:** `d8cbc2b40090edf8500a424e2efd94dc80a427ed`
+**Input SHA-256:** `c19546eab3ea822088b7535bc2e966187b1d557a59afcee8168df06f84112b87`
 
----
+> This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
-## 1. Executive summary
+## Mission
 
-Build a dependable, low-maintenance AI automation infrastructure that researches, evaluates, and helps execute workflows across the project’s target topics—especially Roblox game development/deployment and Steam “friendslop” game discovery/development—while also improving the AI systems used to do that work.
+Build a modular, low-friction, evidence-backed AI engineering and automation workspace that improves speed, accuracy, reliability and cost across research, coding, Computer Vision, Roblox, Steam/co-op and platform operations. Prefer deterministic workflows, least privilege, reproducible artifacts and independent verification over broad autonomous loops.
 
-The project is not simply a collection of prompts or agents. It is intended to become a governed system that:
-- discovers useful tools, repositories, articles, videos, techniques, and opportunities;
-- filters and verifies findings before adoption;
-- converts validated findings into reusable workflows and implementation tasks;
-- uses deterministic automation wherever possible and AI agents only where they add measurable value;
-- tests outputs and changes continuously;
-- records evidence, decisions, costs, failures, and results;
-- publishes understandable documentation through GitHub and the live portal.
+## Architecture
+## Six-layer optimization blueprint
 
-**Current reality:** The GitHub repository, documentation, subagent configuration/scout architecture, CI checks, and Vercel portal have been implemented and released in stages. The latest release evidence available in this project context confirms successful main-branch quality checks, successful Vercel production deployment, and HTTP 200 smoke checks for the portal and its key assets. This does **not** prove that every planned collector, game-development automation, external integration, or autonomous overnight process is running in production.
+### 1. Inference and routing
+Profile prompt/output length, concurrency, prefix reuse, TTFT, tokens/sec, p95 latency, GPU memory and cost. Evaluate SGLang, vLLM and llama.cpp against the actual workload. Use batching and quantization only after quality and throughput are measured. Keep hardware-specific results labelled with exact setup.
 
----
+### 2. Context and retrieval
+Ingest versioned documents with provenance. Use hybrid lexical (BM25) and dense retrieval where justified; rerank candidates; preserve citations and source versions. Evaluate retrieval separately from generation using recall, precision, faithfulness and answer correctness. Do not blindly copy generic top-k values or benchmark percentages.
 
-## 2. End goal and success criteria
+### 3. Orchestration and context hygiene
+Use deterministic state graphs, typed task contracts, bounded tool schemas, checkpointing, retries, idempotency and human interrupts. Offload bulky outputs to files, keep concise handoffs, summarize recoverably and isolate noisy sub-tasks. Do not use a model to approve its own high-impact action.
 
-### End goal
+### 4. Coding and delivery pipeline
+Use repository instructions (`AGENTS.md` / `CLAUDE.md`), Git branches, small patches, tests-first where practical, independent verification and CI. Keep workflow permissions minimal and dependencies pinned. Produce reviewable artifacts and PRs; do not auto-merge.
 
-A practical AI-powered automation system that can continuously research and improve workflows, then reliably assist with real work in the selected domains:
+### 5. Prompt optimization and model adaptation
+Establish a fixed eval set first. Improve prompts and typed program structure before fine-tuning. Consider DSPy/GEPA, Unsloth or Axolotl only when the task, data rights, compute, evaluation and rollback plan justify it. Candidate tool names are not proof of integration.
 
-1. **Roblox:** research, prototype planning, scripting assistance, testing, asset/workflow discovery, and deployment/release support.
-2. **Steam / friendslop:** identify promising games and patterns, analyze mechanics and market signals, support ideation and production workflows, and help automate repeatable development tasks.
-3. **AI infrastructure:** improve agent routing, context handling, retrieval, coding, evaluation, observability, and deployment so the above workflows become more reliable and economical.
+### 6. Evaluation and observability
+Build 20–50 initial outcome-graded cases from real failures, then grow the suite. Use Promptfoo, Ragas, DeepEval, lm-evaluation-harness and Langfuse where they fit. Track correctness, trajectory completion, retrieval quality, latency, cost, regressions and release versions. Vendor benchmarks must remain vendor-attributed.
 
-### Success criteria
+## Implemented systems and boundaries
+## Existing implementation map
 
-- Reproducible workflows with clear inputs, outputs, owners, and failure handling.
-- Verified sources, with claims separated from hypotheses and unverified candidates.
-- Automated tests and CI gates before merge or deployment.
-- Measured quality, latency, token use, and cost—not assumed improvements.
-- Safe credential handling and least-privilege permissions.
-- Human approval for merges, production releases, destructive actions, and sensitive permission changes.
-- A readable portal and one maintained master record.
-- Demonstrable end-to-end automation for at least one Roblox workflow and one Steam/game-research workflow.
-
----
-
-## 3. Architecture: the six optimization layers
-
-1. **Inference routing:** choose hosted or local models based on task quality, latency, cost, context length, and privacy. Candidate technologies include SGLang, vLLM, and llama.cpp. Do not deploy a serving stack until hardware and workload justify it.
-2. **Retrieval / RAG:** combine keyword retrieval (BM25) and embeddings, then rerank. Keep source URLs, timestamps, provenance, and evidence status with every finding.
-3. **Orchestration and context hygiene:** prefer deterministic routing, chaining, bounded parallel work, checkpointing, and compact handoffs. Use autonomous loops only for tasks that genuinely need exploration.
-4. **Coding pipeline:** use repository instructions, small scoped changes, tests-first where practical, isolated branches/worktrees, independent review, and CI.
-5. **Prompt/model optimization:** evaluate prompt compilation or fine-tuning only after a stable baseline and sufficient task data exist.
-6. **Evaluation and observability:** record traces, model/provider usage, cost, latency, tool calls, task outcomes, and regressions. Turn real failures into a growing evaluation suite.
-
-The six layers are a design blueprint, not a claim that every component is currently deployed. Adopt tools only after a project-specific evaluation.
-
----
-
-## 4. What has been done
-
-### Repository and governance
-- Established the GitHub project repository: `sadeque-lang/ai-optimization-infrastructure`.
-- Organized project work around a maintained master record, documentation, workflows, and a user-facing portal.
-- Main-branch protection and PR-based changes were requested and used. Direct updates to protected main were rejected, so changes were routed through pull requests.
-- Safety-related work and CI checks have been incorporated into the project workflow.
-
-### Subagents and bounded research
-- **PR #41:** bounded subagent architecture merged.
-- **PR #42:** delegation contracts, usage ledger, and portal UX merged.
-- **PR #43:** onboarding/history updates merged.
-- **PR #44:** specialist Codex roles, deterministic research scout/worker, tests, and documentation merged.
-- The deterministic Python scout is metadata triage. It does not call an LLM, spawn provider subagents, or consume provider tokens.
-- Native ChatGPT/Codex subagents are distinct product capabilities. Repository `.codex` configuration applies to supported Codex clients, not automatically to ChatGPT web.
-- A community Claude-Code-to-OpenAI bridge was reviewed and documented as an optional candidate, not installed or activated.
-
-### Sources reviewed for subagents
-- Official ChatGPT Learn subagent guide: https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app
-- Community bridge: https://github.com/Wally-Ahmed/gpt-subagents-api
-- Secondary Codex guide: https://www.codex-docs.com/en/docs/agent-configuration/subagents
-
-**Decision:** prefer native ChatGPT/Codex subagents where available; retain deterministic scout for cheap, predictable triage; do not adopt the community bridge without a security and cost pilot. Subagents can increase total tokens and cost. No token savings are assumed.
-
-### Documentation and portal
-- Added `docs/automation/SUBAGENT_INTEGRATION_OPTIONS.md`.
-- Updated the repository master bundle, project history/audit, docs index, and portal content.
-- Added portal Q&A and source links for subagent options.
-- **PR #45:** added release evidence to project history and corrected the portal’s quality-check link; merged.
-- Stable production portal: https://ai-optimization-field-guide.vercel.app
-
-### Latest verified release evidence
-- PR #44 merged as `8e8d0b1f315e1ae6b497ded4c1b54ebb3acd3fdd`.
-- PR #45 merged as `84b19953e6a6e0fccaa7a24b8c607ffee1d7ea31`.
-- PR #44 quality run `53006568971`: success.
-- PR #45 quality run `53006876682`: success.
-- Main quality run `53006980844`: success.
-- Production Vercel run `53006980852`: success.
-- Portal smoke checks returned HTTP 200 for `/`, `/portal-data.js`, and `/app.js`.
-- Portal data was checked for the new source references and documentation link.
-- Production deployment URL recorded at release time: https://ai-optimization-field-guide-5zebs8e4h-azman-sadeque.vercel.app; stable alias remains the portal URL above.
-
----
-
-## 5. What worked, how, and why
-
-| What worked | How it was done | Why it worked / lesson |
+| System | Current evidence | Boundary / next proof |
 |---|---|---|
-| Protected-main workflow | Use feature branches and pull requests | Governance prevented unreviewed direct changes. |
-| CI-backed changes | Run quality checks on PRs and main | Failures are caught before production. |
-| Staged release evidence | Record merge SHAs, run IDs, deployment, and smoke checks | The project can distinguish a successful build from a verified release. |
-| Bounded specialist roles | Define narrow agent responsibilities and output contracts | Smaller tasks are easier to review and reconcile. |
-| Deterministic scout | Use Python metadata triage instead of an LLM for first-pass filtering | Predictable, inexpensive triage without provider token usage. |
-| Portal data separation | Load portal content from its data asset | Content can be checked independently from the page shell. |
-| Explicit subagent decision rules | Separate ChatGPT, Codex, bridge, and deterministic scout | Avoids confusing product capabilities with repository automation. |
-
----
-
-## 6. What did not work / risks / why
-
-This section records known constraints and design risks. It does not imply that every risk caused a production outage.
-
-1. **Direct push to protected main did not work.** The branch protection rule rejected it. The correct route was a feature branch, PR, CI, review, and merge.
-2. **A reviewer found a large-string allocation risk in the scout’s JSON serialization.** It was fixed by validating nested strings/keys before encoding and adding a regression test. Lesson: validate untrusted input before expensive serialization.
-3. **Subagents do not automatically save tokens.** Parallel agents make additional model/tool calls and add coordination overhead. Keep them only when measured quality or elapsed-time gains justify total cost.
-4. **The Python scout is not an autonomous research agent.** It is deterministic metadata triage and does not verify source claims, browse the web as an LLM, or execute game-development tasks.
-5. **The community `gpt-subagents-api` bridge is not production-approved.** It requires Node and an OpenAI API key; repository claims about secret sanitization are best-effort. No independent security audit or benchmark was established. It remains uninstalled and untrusted pending review.
-6. **Codex project roles do not configure ChatGPT web.** Client capabilities and availability differ. Child agents inherit parent permissions; role instructions do not create a separate OS sandbox.
-7. **Collector configuration/code in the original bundle is not proof of a running collector.** A GitHub Actions workflow, source file, and schedule must be present in the live repository and its run history must show successful executions before calling it operational.
-8. **A passing website deployment does not prove domain workflows are automated.** Portal availability, collector execution, Roblox automation, Steam research, and game publishing are separate acceptance tests.
-9. **The original bundle’s “verified sources” and quantitative claims need ongoing revalidation.** Treat them as recorded source entries, not universal guarantees. Recheck publication dates, methods, workload fit, licensing, and reproducibility before adoption.
-10. **Credential exposure is a critical risk.** A previous OpenAI API key was revoked. Never reuse it, paste secrets into chat, or commit keys. Use repository/environment secret stores and rotate any credential that may have been exposed.
-
----
-
-## 7. How the system should execute
-
-### Standard workflow
-
-1. **Define the task:** objective, domain, acceptance criteria, constraints, risk level, and budget.
-2. **Research:** collect official documentation, repositories, papers, videos, and practical reports. Preserve source URLs and dates.
-3. **Triage:** deterministic filters remove duplicates and irrelevant items; assign provisional evidence status.
-4. **Verify:** inspect primary sources, reproduce claims where feasible, check license/security/maintenance, and label findings:
-   - `candidate_unverified`
-   - `source_verified`
-   - `tested`
-   - `adopted`
-   - `rejected`
-5. **Plan:** split independent work into bounded tasks. Give each worker a single deliverable and explicit file/area ownership.
-6. **Implement:** make small branch-scoped changes; do not let multiple agents edit the same file concurrently.
-7. **Test:** run unit, integration, security, and task-outcome evaluations relevant to the change.
-8. **Review:** independent reviewer checks correctness, scope, security, evidence, and documentation.
-9. **Merge/deploy:** PR, required checks, approval, merge, production deploy.
-10. **Verify:** check workflow run status, deployed endpoints, and real task behavior.
-11. **Record:** update this file with what changed, what failed, evidence, costs, and next actions.
-
-### Agent roles
-- **Planner / coordinator:** decomposes work, sets acceptance criteria, reconciles outputs.
-- **Research scout:** discovers and triages candidate sources; does not certify truth.
-- **Research verifier:** checks claims against primary sources and records evidence.
-- **Implementer:** owns a narrow code or documentation change.
-- **Reviewer / tester:** independently checks tests, security, regressions, and acceptance criteria.
-- **Publisher:** prepares approved documentation/site changes and verifies deployment.
-
-Keep one editor per file where possible. Use compact handoffs, references instead of copying long context, strict step/search limits, and a shared usage ledger. Parent session retains responsibility for reconciliation and final decisions.
-
-### Cost and token controls
-- Start with deterministic scripts, cached results, and narrow retrieval.
-- Send only relevant excerpts to each agent.
-- Set explicit limits for agent count, steps, searches, retries, time, and spend.
-- Avoid duplicate research and repeated full-repository context.
-- Log input/output/cached tokens, provider cost, latency, tool calls, and outcome when available.
-- Compare against a single-agent baseline. Do not report savings without measurement.
-
-### Safety gates
-- Never put API keys, passwords, cookies, or private tokens in prompts, source files, logs, or commits.
-- Use least-privilege, dedicated credentials stored as GitHub/Vercel secrets or the relevant secure provider store.
-- Pin third-party dependencies/commits and inspect code, license, permissions, and data egress.
-- Use synthetic secret canaries to test redaction.
-- Keep external execution in a disposable/isolated environment; process isolation is not automatically an OS sandbox.
-- Require human approval for merges, production deploys, destructive actions, and permission changes.
-
----
-
-## 8. What still needs to be done
-
-### Priority 0 — establish an accurate operational baseline
-- Audit current main branch, workflows, secrets references, branch rules, Vercel project settings, and recent run history.
-- Confirm which collector scripts/configs actually exist in the repository and whether scheduled runs succeed.
-- Create a clear status matrix: implemented, tested, deployed, scheduled, monitored, or not started.
-- Confirm no revoked or exposed credentials remain in active configuration or history; rotate as needed.
-
-### Priority 1 — reliable research pipeline
-- Build/verify collectors for GitHub, arXiv, official blogs/RSS, and YouTube/public sources.
-- Add rate limits, retries/backoff, timeout handling, cache/state, deduplication, provenance, and structured logs.
-- Do not promise reliable Instagram collection; public indexing/mirrors are fragile and may be unavailable.
-- Add evidence verification and human review before candidates enter the trusted knowledge base.
-- Run a dry-run, then controlled scheduled runs; inspect actual artifacts and workflow logs.
-
-### Priority 2 — domain workflows
-**Roblox**
-- Define one initial end-to-end use case (for example, research-to-prototype or issue-to-tested-script).
-- Add source discovery, project templates, Luau lint/test checks, Studio/manual validation requirements, and deployment/release checklist.
-- Do not claim full Roblox publishing automation until authenticated publishing and rollback are tested.
-
-**Steam / friendslop**
-- Define measurable discovery criteria (co-op mechanics, player signals, update cadence, reviews, pricing, genre tags).
-- Collect public metadata from permitted sources, preserve timestamps, and separate observations from interpretation.
-- Build a research-to-game-design brief workflow, then a prototype backlog and test loop.
-- Do not infer market success from one metric or a single source.
-
-### Priority 3 — evaluations and observability
-- Add 20–50 representative tasks based on real failures and target-domain workflows.
-- Grade outcomes, not just generated text.
-- Track task success, regression rate, source accuracy, latency, tokens, cost, and human correction rate.
-- Gate changes on relevant tests and documented thresholds.
-
-### Priority 4 — production automation
-- Add schedules only after manual/dry-run success.
-- Use bounded intervals and concurrency; avoid unnecessary always-on compute.
-- Add failure notifications, run summaries, retry limits, and recovery procedures.
-- Ensure site content is generated from or synchronized with the repository source of truth.
-
----
-
-## 9. Next execution sequence
-
-1. **Audit first:** inspect current repo and workflow state; do not assume the earlier collector blueprint is already active.
-2. **Reconcile docs:** make this file the canonical project record and link to it from the docs index and portal.
-3. **Verify collector:** run tests and dry-run; fix failures; verify output artifacts and deduplication.
-4. **Schedule cautiously:** enable one controlled nightly run; monitor at least several successful cycles before expanding sources.
-5. **Choose one Roblox workflow and one Steam research workflow:** define inputs, outputs, acceptance tests, and manual approval boundaries.
-6. **Implement one vertical slice at a time:** research → verify → plan → execute → test → report.
-7. **Measure agent value:** compare bounded subagent execution with a single-agent baseline before increasing delegation.
-8. **Publish:** update docs/portal through PR; require CI; merge; verify production endpoints and actual content.
-9. **Review weekly:** prune stale sources, check failures/costs, update roadmap, and record decisions here.
-
----
-
-## 10. Deployment and operator runbook
-
-### GitHub change path
-- Create a focused feature branch.
-- Make one logical change with tests and documentation.
-- Run local checks and inspect the diff.
-- Open a PR with purpose, risk, test evidence, and rollback note.
-- Resolve review threads and wait for required CI.
-- Merge only after approval and green checks.
-- Confirm main-branch workflow and deployment results.
-
-### Vercel release path
-- Confirm the intended project and production branch.
-- Let the repository’s configured integration build the PR preview.
-- Inspect the preview and key assets.
-- Merge approved changes.
-- Confirm production deployment success.
-- Smoke-test `/`, `/portal-data.js`, and `/app.js` (plus any changed routes/assets).
-- Check that the stable alias points to the new deployment.
-
-### Collector path (only if present and verified in repo)
-- Run tests.
-- Run `python overnight_collector-v2.py --config collector_config-v2.json --dry-run --verbose`.
-- Inspect scanned/accepted counts and logs.
-- Run a non-dry controlled collection.
-- Confirm CSV/database/digest outputs and deduplication.
-- Only then enable scheduled GitHub Actions execution.
-- Verify each scheduled run and commit; do not treat a configured cron as proof of successful operation.
-
-### Rollback
-- Stop or disable the failing schedule/workflow.
-- Revert the offending PR or deploy the last known-good commit using the approved repository process.
-- Preserve logs and failed artifacts for diagnosis.
-- Record root cause and add a regression test before re-enabling.
-
----
-
-## 11. Research library and tool-selection policy
-
-The original master bundle contains a 39-entry open-access source catalogue across agent workflows/context, inference/local serving, training/kernels/RL, AI coding/MCP, and RAG/evaluation/LLMOps. Preserve the catalogue in repository research data if it remains useful, but this unified file is the operational summary.
-
-Candidate tools mentioned in the project blueprint include:
-- Orchestration: LangGraph.
-- Inference: SGLang, vLLM, llama.cpp.
-- Retrieval: embeddings, BM25, rerankers.
-- Prompt optimization: DSPy / GEPA.
-- Fine-tuning: Unsloth, Axolotl, related kernels.
-- Evaluation: Promptfoo, Ragas, DeepEval, lm-evaluation-harness.
-- Observability: Langfuse / OpenTelemetry.
-- Agent execution: native ChatGPT/Codex subagents where available; deterministic Python workers for predictable tasks.
-
-These are candidates, not blanket endorsements. Select based on reproducible benchmarks, workload fit, maintenance, security, licensing, infrastructure requirements, and total cost.
+| Public research collector | Python collector, RSS/Atom, arXiv and GitHub adapters; tests; scheduled GitHub Actions workflow; successful one-off collection previously recorded | A configured schedule is not proof of a scheduled run. Verify run history and inspect artifact outputs. |
+| Research intelligence adapter | Read-only SQLite ingestion, deterministic routing, provenance-preserving candidates and review artifacts; tests in CI | Representative execution against a fresh collector artifact is still required. Candidates remain unverified. |
+| Shared automation core | Typed task contract, deterministic topic router, state transitions and JSON checkpoint persistence | Integrate real topic adapters incrementally; retain tool and approval gates. |
+| OpenAI runner | Hosted allowlisted read-file smoke test succeeded | Full bounded coding task, patch artifact and independent verification remain outstanding. |
+| Claude runner | Local CLI task-queue runner and documentation | Requires an authenticated local CLI and a running host; not a persistent hosted worker. |
+| Computer Vision | Research/evaluation plan for detection, segmentation, OCR, tracking, gesture and real-time perception | No measured baseline or production model integration claimed. |
+| Roblox | Starter template, CI build path, quality guidance and full Claude/GPT development/release guide | No live Studio, multiplayer, DataStore or public publishing integration claimed. |
+| Steam/co-op | Architecture, lobby/networking, playtest and release documentation | No live Steamworks partner, App ID, SteamPipe or public release integration claimed. |
+| Website | Static field guide deployed to Vercel through GitHub Actions | READY means deployment succeeded; still perform browser-level accessibility, navigation and link checks. |
+| Persistent hosted compute | No persistent VM/job currently claimed; previous Hugging Face Jobs attempt returned HTTP 402 | Do not schedule paid or external compute without approval. |
 
----
+## Current repository audit
+# Repository-wide audit — 31 December 2026
 
-## 12. Decision log
+## Executive status
 
-- **Use GitHub as the implementation source of truth.** Keep code, workflows, docs, tests, and release evidence versioned.
-- **Use PRs for protected main.** Do not bypass branch protection.
-- **Prefer deterministic automation first.** Use agents for ambiguity, synthesis, or parallel independent work.
-- **Keep Python scout model-free.** It is cheap triage, not a substitute for source verification.
-- **Treat native subagents and third-party bridges separately.** Do not assume configuration or permissions transfer across clients.
-- **Do not adopt `gpt-subagents-api` yet.** Require a security, dependency, data-egress, and cost pilot.
-- **Do not claim token savings without telemetry.**
-- **Do not call a workflow operational until real successful runs and outputs are verified.**
-- **Keep human approval at high-impact boundaries.**
+The repository is a governed, staged AI-automation foundation, not a fully autonomous production platform. Main has required CI and an active ruleset. The collector and collector-to-review artifact pipeline are implemented, the OpenAI runner has bounded tool and patch controls, and the public field guide has a production deployment. Important end-to-end behavior remains unverified: the first scheduled collector-to-review handoff, a complete hosted OpenAI coding task, measured Computer Vision baselines, and live Roblox/Steam integrations.
 
----
+**Historical main snapshot at audit time:** `84b19953e6a6e0fccaa7a24b8c607ffee1d7ea31`.
 
-## 13. Current status snapshot
+## Current verified state
 
-| Area | Status supported by available evidence |
-|---|---|
-| GitHub repository and PR workflow | Implemented and used |
-| Main protection | Previously confirmed active; recheck during future audit |
-| Bounded subagent architecture | Merged |
-| Codex specialist role files | Merged |
-| Deterministic research scout/worker | Merged; model-free behavior documented |
-| Subagent integration research | Documented |
-| Third-party OpenAI bridge | Reviewed as candidate only; not installed |
-| CI quality checks | Latest recorded main checks passed |
-| Vercel production portal | Latest recorded deployment passed; smoke checks HTTP 200 |
-| Master documentation / history | Updated through PR #45; this file consolidates it |
-| Nightly collector | Not established as operational by the available release evidence; verify repo and run history |
-| Roblox end-to-end automation | Roadmap / not yet evidenced as complete |
-| Steam/friendslop end-to-end automation | Roadmap / not yet evidenced as complete |
-| Measured token/cost savings | Not established; telemetry and baseline required |
+| Area | Current evidence | Boundary / remaining work |
+|---|---|---|
+| Main governance | Active repository ruleset #30948594 targets the default branch. It requires PRs, successful `python-tests`, resolved review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. | Required approving reviews are set to zero. Continue merging only after required checks pass. |
+| Repository quality | PR #39 required check [52904108202](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904108202) and post-merge main quality [52904278729](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278729) passed. Earlier PR #31–#38 checks are recorded in project history. | CI success validates configured checks, not external service behavior or model quality. |
+| Source verification ledger | PR #32 repaired the seven-column schema; PR #37 added IDs 50–68 and PR #39 added IDs 72–82. The current ledger has 82 data rows, each with exactly seven columns. | Schema validity and source existence do not independently verify every underlying technical claim. New records preserve source/claim limitations. |
 
----
+… middle omitted; full source remains versioned …
 
-## 14. Update template
 
-Append or revise this record after each material change:
+Run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007), attempt 2, ran commit `3887525bd54485c77ff5b449b0c6517d5514b0c6`. Validation and all 18 unit tests passed. Collection completed with 80 discovered candidates and 43 inserted records; the artifact [research-snapshot-52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007/artifacts/18347442127) was uploaded (CSV, SQLite and Markdown digest; 49,231 bytes; SHA-256 `721c5f3cdb2f27606e316a9436d2c043aa9d6b52b8863ad2017e08ce39b4e1e2`). The CSV contains 43 RSS/Atom rows: 36 arXiv, 3 Hugging Face Blog, 3 PyTorch Blog, 1 Simon Willison Weblog. The collector logged a malformed LangChain feed, a vLLM feed 404, and four GitHub search batches returning HTTP 422. The final `git push` failed with non-fast-forward because `main` had advanced after this older run checked out its SHA. This is not evidence of a current-main write-back defect: current `main` workflow is artifact-only with `contents: read`. The scheduled collection and artifact path worked for this attempt, but the full job concluded failure and recurring reliability / review handoff remain unproven.
 
-- **Date / PR / commit:**
-- **Goal:**
-- **Changes made:**
-- **Files/workflows affected:**
-- **Tests and evidence:**
-- **Deployment and smoke-check evidence:**
-- **What worked:**
-- **What failed and root cause:**
-- **Security/cost impact:**
-- **Decision (adopt / defer / reject):**
-- **Next action / owner:**
+## OpenAI runner evidence correction
 
-**Rule:** state only what the evidence supports. Distinguish planned, implemented, tested, deployed, and operational. This document is the canonical summary; detailed source code and specialist guides remain in their relevant repository files.
+The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call, as recorded in `docs/operations/EXECUTION_LOG_2026-12-31.md`. The correct boundary is: API authentication and a single read-only tool-call smoke are proven; a full coding task through the official workflow, with a reviewed patch and acceptance evidence, remains unproven.
 
----
+## Latest project history
+### PR #44 merge and production release — 31 December 2026
 
-## 16. Automated context compaction, history and backups
+PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44) was squash-merged to `main` as `8e8d0b1f315e1ae6b497ded4c1b54ebb3acd3fdd` after repository quality CI and the Vercel Preview both passed for the final PR head `35ad054b8ac8bb10b4bd7ed527007ad3eeef2eda`. All seven inline review threads were resolved; the final review finding on oversized string allocation was fixed with pre-encoding string bounds and a regression test.
 
-**Execution location:** GitHub Actions (not browser-side JavaScript). The live portal links to the workflow; it never receives a GitHub write token.
+- PR quality: [run 53006568971](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568971) — success.
+- PR preview: [run 53006568964](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568964) — success; preview URL [ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app](https://ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app).
+- Main quality: [run 53006702925](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702925) — success.
+- Production Vercel workflow: [run 53006702951](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702951) — success; deployment READY at [deployment URL](https://ai-optimization-field-guide-bo2en7xoo-azman-sadeque.vercel.app), aliased to [https://ai-optimization-field-guide.vercel.app](https://ai-optimization-field-guide.vercel.app).
+- Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
 
-**Schedule:** every 15 minutes, plus manual dispatch and relevant pushes to `main`. The run is idempotent: unchanged source documents produce no commit and no PR.
+This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
 
-**What it does:**
-1. Reads the canonical architecture bundle, project history, repository audit, topic roadmap, adapter status, and Roblox/Steam/Computer Vision workstream documents.
-2. Builds a compact, deterministic snapshot with source digest, repository revision, implementation boundaries, latest history, and next actions. This is source-preserving compaction, not an AI-generated rewrite or a claim verifier.
-3. Updates this unified master file only when source inputs change.
-4. Saves the previous version before replacement and retains the five newest backups under `backups/master-context/`.
-5. Opens a focused pull request for review. It never writes directly to protected `main`, auto-merges, changes secrets, or deploys production.
 
-**Operator entry:** GitHub → Actions → “Context compaction and master backup” → Run workflow. The portal will link to this page. A PR must pass the repository quality checks and receive the required human approval before the updated master file becomes the default-branch version.
+## 17. 31 December 2026 — Scheduled collector retry and audit reconciliation
 
-**Recovery:** restore any dated file from `backups/master-context/` in a normal PR. Backups are versioned with the rest of the repository. The rolling five-file retention applies to this backup folder only; Git history remains the longer-term audit trail.
+- Retried scheduled collector run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007), attempt 2. Python validation, all 18 unit tests, package installation, collection and artifact upload passed. Collection discovered 80 candidates and inserted 43. Artifact [18347442127](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007/artifacts/18347442127) contains `data/research.csv`, `data/research.sqlite3` and `reports/nightly_digest.md` (49,231 bytes; SHA-256 `721c5f3cdb2f27606e316a9436d2c043aa9d6b52b8863ad2017e08ce39b4e1e2`).
+- The CSV contains 43 RSS/Atom records: 36 arXiv, 3 Hugging Face Blog, 3 PyTorch Blog and 1 Simon Willison Weblog. The run logged a malformed LangChain feed, a vLLM feed HTTP 404, and four GitHub search batches with HTTP 422. These source failures need investigation; the 43 records are discovery candidates, not verified claims.
 
-**Limitations:** GitHub scheduled runs can be delayed or skipped during service load. A 15-minute schedule is a target cadence, not a real-time guarantee. If the GitHub Actions setting that permits workflows to create pull requests is disabled, the run will report that failure and leave the generated branch available for manual PR creation.
+… middle omitted; full source remains versioned …
 
-<!-- AUTO-CONTEXT:BEGIN -->
-<!-- AUTO-CONTEXT:END -->
+- PR #54 was closed as stale; PR #62 merged the Blood experimental evaluation track and duplicate-file cleanup. Blood remains uninstalled and unadopted.
 
 
-## 17. Domain intake, Computer Vision and OpenAI runner validation — 31 December 2026
+### 1 January 2027 — release and research intake reconciliation
 
-- PR #53 (superseding closed PR #50) adds separate Roblox/Luau and Steam/co-op public GitHub discovery, isolated from the AI-only collector relevance filter. It preserves query provenance, routes `topic:coop` and `friendslop` to Steam/co-op, and sends snapshots to the review-only adapter. It is stacked on PR #48. Repository quality CI [53013497727](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53013497727) passed; no hosted collector/review handoff is yet verified.
-- PR #51 adds a deterministic multi-label classification evaluator and a real-time gesture-recognition benchmark contract. CI run [53013302884](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53013302884) passed. The fixtures are synthetic; no real dataset/model baseline is claimed.
-- PR #52 adds mocked OpenAI runner integration tests for the read/patch/test/awaiting-review loop and the final-test invalidation rule. CI run [53012911302](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53012911302) completed successfully, including Python tests, JSON, website JavaScript and portal validation. No live API coding task is claimed.
-- PRs #46–#49, #51–#53 remain open and unmerged; PR #50 was closed as superseded. No new changes are live on the production site; main and production remain unchanged. Human approval is required before merge/release.
-- Manual hosted Actions dispatch remains outstanding; the connected GitHub controls available in this session expose run inspection but not workflow dispatch.
+- PR #60 merged: context compaction rejects symlinked/external/sensitive workflow fixtures, includes generator code/version in its freshness digest, detects orphaned compaction branches, and reports the required repository setting when workflow PR creation is blocked. The independent Codex review service failed during setup; deterministic CI passed.
+- PR #61 merged after its initial test failures were corrected. GitHub query provenance now lives in the source field rather than the evidence summary, so query qualifiers cannot inflate the standard AI-relevance gate or evidence score. The research-review guide now documents both nightly and topic collector triggers.
+- PR #62 is the current-main Blood integration and repository-cleanup proposal. It adds a read-only Blood research specialist and records upstream pre-alpha maturity, known ownership-checker gaps, MIT license, version pinning and a no-production-adoption gate. It removes five root benchmark duplicates only after verifying byte-identical copies under `evaluation/benchmarks/`, and removes the superseded root ledger in favor of the 83-row canonical research ledger.
+- The Vercel production deployment after PR #62 succeeded (run [53022387637](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53022387637)); the portal now contains the Roblox/Steam intake and Blood evaluation links/status.
+- Repository Actions must be configured to allow GitHub Actions to create pull requests for scheduled context compaction to become fully hands-off. Until then, the workflow preserves a generated branch and reports a manual compare link.
 
+- PR #63 fixes a follow-up discovered in hosted execution: stale orphan compaction branches no longer block refreshes after main advances. It skips only an orphan branch whose generated master records the exact current source revision; CI is green and the PR is awaiting final review/merge.
 
-## 18. Computer Vision dataset candidates — 31 December 2026
+## Delivery roadmap
+# Topic-Specific AI Automation Systems — Delivery Roadmap
 
-HaGRID/HaGRIDv2 is the preferred static-gesture candidate pending review of its specific license PDF and storage approval. The official repository reports 1,086,158 FullHD images, 33 classes, 1.5 TB and a 76/9/15 subject-ID split; the 512px variant is 119.4 GB. Qualcomm Jester has 148,092 12-FPS video clips and is stated to be for research purposes. EgoHands can support hand localization, not gesture classification. No dataset download or real model benchmark has occurred. See [Computer Vision evaluation protocol](docs/research/COMPUTER_VISION_EVALUATION.md).
+**Status:** implementation roadmap; not a claim that the systems below are already operational.  
+**Branch:** `feat/topic-automation-foundation`  
+**Baseline:** `main` at `22ec07180f9dd7b4bd8f656a1bab04e76d090be2`
 
+## 1. End goal
 
-### Topic-routing correction — 31 December 2026
+Build a portfolio of viable, measurable AI automation systems for the project's actual workstreams:
 
-PR #53 preserves GitHub search-query provenance and explicitly routes `topic:coop` and `friendslop` results to Steam/co-op, with regression coverage. Its repository-quality CI passed; it remains stacked on PR #48 and no hosted collector/review run is claimed.
+1. AI/ML research and AI infrastructure optimization.
+2. Computer Vision and real-time perception workflows.
+3. Roblox game development and QA.
+4. Steam/co-op game development, playtesting and release preparation.
+5. Shared platform engineering: coding, documentation, data quality, evaluation and operations.
 
+A system is viable only when it repeatedly completes a defined task, produces inspectable evidence and artifacts, passes deterministic checks, stays within explicit time/cost/permission limits, and can recover safely from failure. A chat prompt or a successful API ping is not a viable automation system.
 
-### GitHub search query smoke test — 31 December 2026
+## 2. Target architecture
 
-All nine configured Roblox/Steam GitHub search forms were accepted and returned up to eight candidate repositories each. Narrower Luau/Rojo and Steamworks C#/C++ queries also returned candidates. Broad multiplayer/co-op tags are noisy; candidates remain unverified and no repositories were cloned or executed. This does not prove the scheduled collector-to-review workflow is operational.
+Use one shared orchestration core with isolated topic workflows. Avoid building four unrelated agent frameworks.
+
+| Layer | Responsibility | Required behavior |
+|---|---|---|
+| 1. Intake | Scheduled/manual triggers, issues, research feeds, task queue | Validate inputs, assign stable task IDs and reject malformed requests |
+| 2. Topic routing | Map task to AI research, CV, Roblox, Steam or platform engineering | Use explicit rules first; model classification is advisory and logged |
+
+… middle omitted; full source remains versioned …
+
+- Current adapters do not provide live YouTube, Instagram, Steam partner or Roblox analytics integrations.
+- The local Claude queue runner requires a local authenticated CLI and does not run after the local process ends.
+- Secrets, billing, datasets, external account permissions and live publishing need separate controls and explicit approval.
+
+## 8. Immediate next steps
+
+1. Complete branch protection in GitHub repository settings and verify it is active.
+2. Merge this roadmap only after repository quality CI passes.
+3. Implement Phase 1 task contract, router, state machine and offline tests.
+4. Use the existing research collector as the first adapter; verify a scheduled run.
+5. Run the OpenAI bounded runner on one harmless benchmark task and inspect its patch and artifacts.
+6. Add CV, Roblox and Steam adapters only after the shared runner is reliable.
+
+## 9. Definition of done
+
+A topic automation is ready for controlled recurring use only when it has a written scope, stable inputs, deterministic acceptance tests, source/artifact provenance, bounded permissions and cost, reproducible run logs, tested failure recovery, a rollback path, and a human approval policy for external side effects.
+
+## Domain workstreams
+### Research collector and adapter
+# Research Collector Adapter Status
+
+Last reviewed: 2026-12-31
+
+| Adapter | Status | Notes |
+|---|---|---|
+| RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
+| arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
+
+… middle omitted; full source remains versioned …
+
+
+The scheduled run's four warnings were Batch 2 (Inference & Local Serving), Batch 3 (Training, Kernels & RL), Batch 4 (AI Coding & MCP), and Batch 5 (RAG, Evals & LLMOps). The exact config at the run's older commit used OR between topic qualifiers in each batch. Replaying all four exact queries returns HTTP 422 with GitHub's validation message that logical operators apply to text, not qualifiers. Current main already separates those queries. The retained historical logs do not establish Batch 1's actual response. A replay of the configured mixed OR form returns HTTP 422, so this PR splits it into three individual queries. A new collector run remains necessary to validate the full current workflow.
+### Roblox
+# Roblox workflow audit
+
+## Platform and tooling
+- Roblox Studio + Luau are the runtime/editor baseline.
+- Rojo is the source sync/build option; choose partially managed mode first unless the asset pipeline is deliberately fully managed.
+- Pin Rojo/Rokit/Wally/Lune and formatting/lint/type tooling. Keep the source repository as the recovery point.
+- Studio MCP is an interactive development bridge, not a CI substitute. Use development places, trusted clients and reviewed diffs.
+
+## Security and reliability gates
+- Server-authoritative economy, inventory, progression, rewards, damage and matchmaking state.
+- Validate every client-originated remote: type, range, ownership, cooldown, state transition and distance where applicable.
+- Make persistence idempotent and explicitly handle retries/failures.
+- Test DataStore, reconnects, character lifecycle, physics, mobile UI, 2+ clients and low-end devices.
+- Build `.rbxl` artifacts in CI; production publishing remains manual and protected.
+
+
+… middle omitted; full source remains versioned …
+
+
+
+## CI foundation added in PR
+
+The Roblox template quality workflow now pins StyLua 2.7.0 and Selene 0.33.0 alongside the existing Rokit toolchain, checks formatting and lint, runs a Lune test for deterministic server-owned round-state transitions, and builds the `.rbxl` artifact. This is a CI foundation only: no live Studio playtest, multiplayer, DataStore, exploit test or production publishing is claimed. Luau type analysis and secret scanning remain follow-up items until separately integrated and verified.
+### Steam / co-op
+# Steam and multiplayer workflow audit
+
+## Platform architecture
+- Steam lobbies provide discovery, grouping and invite flows; choose gameplay packet transport separately.
+- Evaluate SteamNetworkingSockets/Messages and Steam Datagram Relay against engine networking or dedicated servers using party size, latency, NAT, reconnect, persistence and cheat-resistance requirements.
+- Steam Playtest uses a separate child App ID for gated external testing.
+- Remote Play Together is host-streamed local/shared-screen multiplayer; it is not a replacement for online networking.
+
+## Release and test gates
+- Test join/invite, host loss, disconnect/reconnect, NAT traversal, packet loss, latency, controller and Steam Deck support as relevant.
+- Capture crash-free sessions, reconnect success, session completion, rematch intent and first-session usability.
+- Keep App IDs and Steamworks credentials out of source. Build/prepare artifacts in CI; SteamPipe upload and public release require human approval.
+
+## Market data handling
+Treat third-party sales/revenue estimates as secondary evidence. Record cohort, geography, date window, classification method and survivorship/hit-concentration bias. Never infer a new game's sales from a hit-heavy basket.
+
+## Recheck scope (2026-12-31)
+Official docs reviewed: https://partner.steamgames.com/doc/features/playtest ; https://partner.steamgames.com/doc/features/multiplayer/networking ; https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay ; https://partner.steamgames.com/doc/features/remoteplay .
+
+## Not yet verified
+No Steamworks partner account, App ID, live lobby, multiplayer session, Steam Playtest app, SteamPipe release or commercial market dataset was audited. This is a platform workflow review, not release certification.
+### Computer Vision
+# Computer Vision Workflow
+
+Status: roster addition and research/collector coverage. No model training, GPU allocation or production vision service is enabled by this document.
+
+## Scope
+
+Computer Vision is a first-class track alongside LLM inference, RAG, orchestration, training, coding automation and evaluation.
+
+Workstreams:
+- Image classification and visual recognition.
+- Object detection and instance/semantic segmentation.
+- Pose and keypoint estimation; gesture recognition.
+- Multi-object tracking, video analytics and optical flow.
+- OCR and document/image understanding.
+- Depth estimation, visual localization and vision-language models.
+- Edge/mobile inference, camera pipelines and real-time streaming.
+
+## Baseline stack
+
+| Layer | Candidate tools | Selection rule |
+|---|---|---|
+| Core tensors/training | PyTorch, torchvision | Default research/training foundation; pin versions and record hardware. |
+
+… middle omitted; full source remains versioned …
+
+
+Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube.com/watch?v=NRIDIJes-4o), [Raspberry Pi + OpenVINO guide](https://www.raspberrypi.com/news/run-ultralytics-yolo-on-raspberry-pi-with-openvino/).
+
+## Non-negotiable operating rules
+- Evidence first: distinguish discovery candidates, source-verified claims, tested integrations, and adopted systems.
+- Deterministic automation first; use agents only where measured value justifies extra cost and complexity.
+- Keep generated research as reviewable artifacts; do not bypass protected-main PR governance.
+- Require human approval for merges, production publishing, destructive actions, paid compute, and permission changes.
+- Never expose credentials in source, prompts, logs, or artifacts; use least-privilege secret stores.
+- Measure task quality, latency, tokens and cost. Do not claim token savings or end-to-end automation without evidence.
+- Keep Roblox, Steam and Computer Vision workflows explicitly separated from documentation-only or CI-only progress.
+
+## Source of truth and detailed references
+- `docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md`
+- `docs/operations/PROJECT_HISTORY_AND_AUDIT.md`
+- `docs/architecture/REPOSITORY_AUDIT.md`
+- `docs/architecture/TOPIC_AUTOMATION_ROADMAP.md`
+- `docs/research/ADAPTER_STATUS.md`
+- `docs/game-development/ROBLOX_AUDIT.md`
+- `docs/game-development/STEAM_AUDIT.md`
+- `docs/computer-vision/COMPUTER_VISION_WORKFLOW.md`
+- [Documentation index](docs/README.md)
+- [Context compaction and backup runbook](docs/operations/CONTEXT_COMPACTION_AND_BACKUPS.md)
+- [GitHub Actions compaction workflow](.github/workflows/context-compaction.yml)
+- [Project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md)
+- [Live portal](https://ai-optimization-field-guide.vercel.app)
+
+## Backup and update policy
+- GitHub Actions checks the source digest every 15 minutes (best-effort), on relevant main-branch documentation pushes, and on manual dispatch.
+- When sources change, the previous full master file is backed up before this compact file is regenerated.
+- Five dated backups are retained by default under `backups/master-context/`; manual dispatch can override retention. Git history is the longer-term audit trail.
+- The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.
+- To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.
