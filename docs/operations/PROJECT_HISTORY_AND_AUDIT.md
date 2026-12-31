@@ -308,3 +308,59 @@ No workflow can be guaranteed never to fail. The practical target is to make fai
 The project has moved from a source blueprint and partially working scripts to a structured repository with CI, research collection artifacts, bounded automation experiments, extensive documentation, a public field-guide site, and a verified GitHub Actions → Vercel production deployment path.
 
 The most important deployment failure was identified precisely and corrected. The next hardening step is to verify the pinned-CLI workflow run, test the production site as an anonymous visitor, and protect main with approved branch rules. The broader AI automation work is not yet fully autonomous or production-complete: scheduled collection, full coding tasks, CV benchmarks, persistent compute, and live game-platform integrations remain explicit follow-up work.
+
+---
+
+## 10. Update — governance and automation foundation (31 December 2026)
+
+This section supersedes older status statements in this document where they conflict with the evidence below.
+
+### Main-branch governance
+
+**Verified active:** GitHub repository ruleset `main` (ID `30948594`) is active and targets the default branch. Its current configuration requires pull requests, requires the `python-tests` status check, requires review-thread resolution, blocks branch deletion and non-fast-forward updates, and has zero required approvals. No bypass actors are configured.
+
+The branch endpoint reports `protected: true`; its legacy branch-protection sub-object still reports `enabled: false`. The active ruleset is the operative protection mechanism. Do not describe main as unprotected based solely on the legacy field.
+
+### Shared automation control plane — implemented, not yet a running agent
+
+PR [#21](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/21) adds the first shared automation foundation:
+
+- Typed task contract with topic, objective, acceptance criteria, allowlisted tools, write scope, budget, timeout, retry limit, risk and approval policy.
+- Deterministic topic router for AI research, Computer Vision, Roblox, Steam and platform engineering.
+- Strict task state transitions and atomic JSON checkpoint persistence.
+- Verification and human-review gates before completion.
+- Offline tests for contract validation, routing, transitions and persistence.
+
+The latest recorded quality run for PR #21 is [52890604885](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52890604885), completed successfully. It ran Python compilation, the test suite, JSON configuration validation and website JavaScript syntax validation.
+
+**Boundary:** this foundation does not yet call an LLM, execute arbitrary tools, run a background worker, or perform external side effects. PR #21 remains a proposed change until merged.
+
+### Automated systems inventory and integration direction
+
+The repository already contains several automation assets. The next step is to connect them through the shared task contract rather than replace working components:
+
+| System | Existing asset / evidence | Integration status |
+|---|---|---|
+| Research collection | `src/aiopt/collector.py`, scheduled collector workflow, CSV/SQLite/digest outputs; one hosted artifact run succeeded | Existing collector is the first adapter candidate. Scheduled recurrence still needs a verified schedule-event run. |
+| OpenAI task runner | `tools/openai_overnight_runner.py`; hosted allowlisted `read_file` smoke succeeded | Not yet proven as an end-to-end coding agent; integrate only behind bounded task/tool contracts. |
+| Claude/local runner | `tools/overnight_runner.py` and queue example | Local authenticated CLI workflow; not a persistent hosted service. |
+| Computer Vision | Research/evaluation documentation and benchmark planning | No measured baseline or live model execution integration yet. |
+| Roblox | Rojo starter scaffold and quality guidance | No verified Studio, live DataStore, multiplayer or publishing integration. |
+| Steam/co-op | Benchmark task and release/playtest documentation | No verified Steamworks partner, SteamPipe or public release integration. |
+| Platform/website | Repository quality CI and Vercel deployment workflow | CI and deployment path have successful runs; browser-level public UX checks remain outstanding. |
+
+### Active implementation sequence
+
+1. Keep PR-based changes under the active main ruleset.
+2. Build a source-aware research adapter around the existing collector's stored records. Validate source URLs and required fields, classify candidates into the declared topic taxonomy, and emit source-linked review artifacts.
+3. Keep machine-generated summaries/claims explicitly marked as candidates. Do not call deterministic keyword classification “AI understanding,” and do not promote trust labels automatically.
+4. Connect the OpenAI and local Claude runners only after tool allowlists, timeouts, retry limits, budget checks, redacted logs and artifact verification are enforced by the shared control plane.
+5. Add Computer Vision, Roblox and Steam adapters incrementally, each with a reproducible acceptance test and a permission boundary.
+6. Verify a scheduled collector run and a complete bounded model-assisted task before describing either system as operational.
+
+### Current evidence limits
+
+- CI passing proves the tested repository checks passed; it does not prove model quality or unattended production readiness.
+- Existing collector success is a one-off hosted run, not proof of a successful recurring schedule.
+- No persistent VM, paid GPU, always-on worker, or fully autonomous coding system is claimed.
+- No external account mutation, paid compute, publishing, merge, or destructive action is authorized by this update.
