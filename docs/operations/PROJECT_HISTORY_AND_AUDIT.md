@@ -478,3 +478,11 @@ This release publishes documentation and portal updates. It does **not** install
 - Added tests for idempotency, preserving manual content, missing-source fail-closed behavior, and backup rotation.
 - Added a portal workflow entry and docs index links. The portal only links to GitHub Actions; no GitHub write token is exposed in client-side JavaScript.
 - Acceptance still pending: PR CI, first hosted compaction PR/backup, unchanged-source no-op run, and production portal verification after merge. Scheduled execution is not yet claimed as operational.
+
+
+### GitHub collector query diagnosis — 31 December 2026
+
+- The scheduled collector's older workflow revision (`3887525bd54485c77ff5b449b0c6517d5514b0c6`) used qualifier-only OR expressions in GitHub search batches 2–5.
+- Replayed all four exact queries against GitHub search; each returned HTTP 422 because GitHub logical operators apply to text terms, not topic qualifiers. These match the four batch names in the scheduled run logs.
+- Current main already has batches 2–5 split into individual queries. The remaining Batch 1 mixed query returned zero results; PR #48 splits it into `topic:ai-agents`, `topic:langgraph`, and `"context engineering"` and adds a regression test.
+- A fresh full collector run is still required to verify current-main collection and the review handoff end to end.
