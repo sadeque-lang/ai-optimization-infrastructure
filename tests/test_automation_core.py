@@ -66,7 +66,7 @@ class StateTests(unittest.TestCase):
         current = task()
         for status in (TaskStatus.VALIDATED, TaskStatus.PLANNED, TaskStatus.RUNNING,
                        TaskStatus.VERIFYING, TaskStatus.AWAITING_REVIEW, TaskStatus.COMPLETED):
-            current = transition(current, status)
+            current = transition(current, status, approval_granted=(status is TaskStatus.COMPLETED))
         self.assertEqual(current.status, TaskStatus.COMPLETED)
 
     def test_invalid_transition_is_rejected(self):
@@ -79,7 +79,7 @@ class StateTests(unittest.TestCase):
         current = transition(current, TaskStatus.PLANNED)
         current = transition(current, TaskStatus.RUNNING)
         current = transition(current, TaskStatus.VERIFYING)
-        with self.assertRaisesRegex(ValueError, "invalid task transition"):
+        with self.assertRaisesRegex(ValueError, "verification must pass"):
             transition(current, TaskStatus.COMPLETED)
 
     def test_state_checkpoint_round_trip(self):
