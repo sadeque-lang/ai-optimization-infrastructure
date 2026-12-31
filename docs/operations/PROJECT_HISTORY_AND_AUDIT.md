@@ -454,3 +454,16 @@ Reviewed and integrated the three requested references into [Subagent integratio
 - Secondary [Codex subagents guide](https://www.codex-docs.com/en/docs/agent-configuration/subagents): incorporated its operational patterns—independent tasks, one editor per file, scoped outputs and parent reconciliation—while preferring official product docs for availability and permission behavior.
 
 **Decision:** native ChatGPT/Codex paths remain the default; the Python scout remains deterministic and model-free; no community MCP bridge, dependency, API key or provider execution was added. Token savings are not assumed. Any pilot must record provider usage, cost, quality and latency against a single-agent baseline. No merge/production claim is implied by this documentation update.
+
+
+### PR #44 merge and production release — 31 December 2026
+
+PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44) was squash-merged to `main` as `8e8d0b1f315e1ae6b497ded4c1b54ebb3acd3fdd` after repository quality CI and the Vercel Preview both passed for the final PR head `35ad054b8ac8bb10b4bd7ed527007ad3eeef2eda`. All seven inline review threads were resolved; the final review finding on oversized string allocation was fixed with pre-encoding string bounds and a regression test.
+
+- PR quality: [run 53006568971](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568971) — success.
+- PR preview: [run 53006568964](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006568964) — success; preview URL [ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app](https://ai-optimization-field-guide-imwwjx5kx-azman-sadeque.vercel.app).
+- Main quality: [run 53006702925](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702925) — success.
+- Production Vercel workflow: [run 53006702951](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53006702951) — success; deployment READY at [deployment URL](https://ai-optimization-field-guide-bo2en7xoo-azman-sadeque.vercel.app), aliased to [https://ai-optimization-field-guide.vercel.app](https://ai-optimization-field-guide.vercel.app).
+- Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
+
+This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
