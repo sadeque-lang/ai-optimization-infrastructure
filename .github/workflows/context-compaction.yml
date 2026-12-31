@@ -45,7 +45,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          existing_branch="$(gh pr list --state open --base main --json headRefName --jq '.[] | select(.headRefName | startswith("automation/context-compaction-")) | .headRefName' | head -n 1)"
+          existing_branch="$(gh pr list --state open --base main --limit 1000 --json headRefName --jq '.[] | select(.headRefName | startswith("automation/context-compaction-")) | .headRefName' | head -n 1)"
+          if [[ -z "$existing_branch" ]]; then
+            existing_branch="$(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*' | head -n 1 | awk '{sub("refs/heads/","",$2); print $2}')"
+          fi
           if [[ -n "$existing_branch" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Open context proposal exists on $existing_branch; waiting for review before creating another."
@@ -78,8 +81,13 @@ jobs:
           git add AI_Optimization_Infrastructure_Unified_Master.md backups/master-context/
           git commit -m "docs: compact project context and rotate backups"
           git push --set-upstream origin "$branch"
-          gh pr create --base main --head "$branch" \
+          if ! gh pr create --base main --head "$branch" \
             --title "docs: refresh compact project context" \
-            --body "Automated, deterministic context refresh from versioned project sources. The previous full master file is preserved in the rolling backup set (retention: $KEEP_BACKUPS); the root file is replaced by the compact generated snapshot. No source code, secrets, production settings, or protected-branch rules are changed. Review the generated context and backup diff before merging."
+            --body "Automated, deterministic context refresh from versioned project sources. The previous full master file is preserved in the rolling backup set (retention: $KEEP_BACKUPS); the root file is replaced by the compact generated snapshot. No source code, secrets, production settings, or protected-branch rules are changed. Review the generated context and backup diff before merging."; then
+            echo "::warning::GitHub Actions is not permitted to create pull requests in repository settings. The branch is preserved for manual PR creation: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+            echo "## Context compaction needs repository setting" >> "$GITHUB_STEP_SUMMARY"
+            echo "The compacted master and backup are committed to [$branch](https://github.com/${GITHUB_REPOSITORY}/tree/${branch}), but Actions cannot create a PR. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, or open the compare link manually." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           gh workflow run quality.yml --ref "$branch"
           echo "Dispatched repository quality checks for $branch."

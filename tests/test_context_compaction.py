@@ -76,6 +76,10 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertIn('cron: "*/15 * * * *"', workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("gh pr create", workflow)
+        self.assertIn("--limit 1000", workflow)
+        self.assertIn("git ls-remote --heads origin", workflow)
+        self.assertIn("GitHub Actions is not permitted to create pull requests", workflow)
+        self.assertIn("GITHUB_STEP_SUMMARY", workflow)
         self.assertNotIn("git push origin main", workflow)
         self.assertNotIn("gh pr merge", workflow)
 
