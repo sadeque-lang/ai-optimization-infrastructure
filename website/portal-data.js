@@ -5,7 +5,7 @@ window.PORTAL_DATA = {
   mainCommit: "b2ffbb4096937a7997ca4222803771c0d7a9e7cd",
   statuses: [
     {label:"Main quality CI",value:"Passed",tone:"good",detail:"Latest inspected main run 52900935330 succeeded."},
-    {label:"Production site",value:"Previous release live",tone:"warn",detail:"This redesign will deploy after PR merge; the previous production version is still the live site."},
+    {label:"Website delivery",value:"Vercel CI/CD configured",tone:"info",detail:"PR previews and main-branch production deploys are configured; verify READY, commit SHA and alias after release."},
     {label:"Collector schedule",value:"Not yet verified",tone:"warn",detail:"A schedule is configured; no completed scheduled event was found in the last audit."},
     {label:"Research handoff",value:"Implemented · E2E pending",tone:"warn",detail:"workflow_run trigger and review artifact adapter exist; first scheduled handoff remains unverified."},
     {label:"OpenAI runner",value:"Bounded prototype",tone:"info",detail:"Shared TaskSpec, scoped patching and post-patch test gate; full hosted coding task pending."},
