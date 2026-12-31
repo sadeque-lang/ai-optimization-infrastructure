@@ -104,6 +104,21 @@
   // Responsive navigation
   const toggle=$("#mobileToggle"),nav=$("#mobileNav");
   toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close menu":"Open menu");toggle.textContent=open?"×":"☰"});
-  $$("a",nav).forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"}));
+  function closeMobileNav(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open menu");toggle.textContent="☰";}
+  $("a",nav).forEach(a=>a.addEventListener("click",closeMobileNav));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileNav();});
+  const sectionLinks=$(".nav a, .mobile-nav a");
+  const observedSections=sectionLinks.map(link=>$(link.getAttribute("href"))).filter(Boolean);
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(!visible)return;
+      sectionLinks.forEach(link=>{
+        if(link.getAttribute("href")==="#"+visible.target.id)link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+    },{rootMargin:"-18% 0px -68% 0px",threshold:[0,.2,.5]});
+    [...new Set(observedSections)].forEach(section=>observer.observe(section));
+  }
   $("#queryCount").textContent=D.questions.length+" CURATED ANSWERS";
 })();
