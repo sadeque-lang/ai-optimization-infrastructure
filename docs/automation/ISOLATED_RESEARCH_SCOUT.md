@@ -29,3 +29,15 @@ Persisted metrics include candidate count, input/output bytes, wall time, proces
 PYTHONPATH=src python -c "from aiopt.automation.research import load_candidates; from aiopt.automation.scout import run_research_scout; print(run_research_scout(load_candidates('data/research/research.sqlite3'), 'reports/scout'))"
 python -m unittest discover -s tests -v
 ```
+
+
+## Relationship to native ChatGPT/Codex research scouts
+
+This Python worker is a deterministic metadata-triage process, not a model-backed native subagent. The project also defines a native Codex `research_scout` role in `.codex/agents/research-scout.toml`, and the supervisor may request a native ChatGPT web subagent when that feature is available in the current client/account.
+
+These are separate execution paths:
+- **Deterministic Python worker:** fixed metadata checks, no model/network calls, process telemetry, no provider tokens or cost.
+- **Native ChatGPT/Codex research scout:** model/tool-based source discovery and claim-level evidence extraction; additional token/tool usage; actual availability and telemetry depend on the client/provider.
+- **Supervisor:** reconciles both kinds of outputs, validates source claims independently, and retains `candidate_unverified` until the evidence review is complete.
+
+The Python adapter does not spawn ChatGPT or Codex agents and does not provide a control plane for their threads. Do not merge the two usage ledgers or describe the deterministic worker's zero model calls as token savings from native subagents.
