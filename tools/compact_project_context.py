@@ -118,7 +118,7 @@ def rewrite_root_relative_links(text: str, source_path: str) -> str:
 def historical_audit_excerpt(text: str, limit: int = 4200) -> str:
     excerpt = compact_excerpt(text, limit)
     return re.sub(
-        r"\*\*Current main snapshot after PR #[^*]*\*\*:",
+        r"\*\*Current main snapshot after PR #[^*]*:\*\*",
         "**Historical main snapshot at audit time:**",
         excerpt,
         flags=re.I,
