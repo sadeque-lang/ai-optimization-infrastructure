@@ -19,10 +19,18 @@ jobs:
           python-version: '3.12'
       - name: Compile Python
         run: python -m compileall -q src run_collector.py
-      - name: Run tests
+      - name: Install bubblewrap sandbox
+        run: |
+          if ! command -v bwrap >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          bwrap --version
+      - name: Run tests in network-isolated sandbox
         env:
           PYTHONPATH: src
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -c 'from pathlib import Path; from tools.openai_overnight_runner import _sandboxed_test_run; result = _sandboxed_test_run(Path.cwd()); print(result.stdout); print(result.stderr); raise SystemExit(result.returncode)'
       - name: Validate JSON config
         run: |
           python -m json.tool config.json > /dev/null
