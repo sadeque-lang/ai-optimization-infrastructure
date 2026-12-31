@@ -58,3 +58,43 @@ Records 50–68 were appended to `data/research/source_verification_ledger.csv`;
 - [AgentKit lifecycle notice](https://openai.com/index/introducing-agentkit/): the official page's 2026-06-03 update states Agent Builder and Evals wind down from 2026-11-30, recommending the Agents SDK for workflows continuing as code. Avoid starting new code-first work on retired Agent Builder/Evals.
 
 These official documentation/lifecycle records are added to the source ledger as IDs 69–71 and are not implementation claims.
+
+
+## December 2026 research refresh — records 72–82
+
+**Checked:** 31 December 2026. These additions are deduplicated against the existing 71 records. Source existence/metadata and license metadata are checked separately from technical claims and benchmark reproducibility.
+
+### Videos
+
+| Resource | Publisher / date | Source class | What it helps with | Limitations |
+|---|---|---|---|---|
+| [Real-World Edge AI: Profiling Vision Models Directly on Target Hardware](https://www.youtube.com/watch?v=NRIDIJes-4o) | The IoT Show · 1 Dec 2026 | Industry interview / partner demo | EdgeFirst Profiler, end-to-end capture/preprocess/inference/postprocess timing, Perfetto and Parquet traces. | Demonstration uses a named Raspberry Pi 5 + Hailo-8L setup; do not transfer its power/FPS claims to other hardware. |
+| [Why AI agent prototypes fail in production (and how Agents CLI fixes it)](https://www.youtube.com/watch?v=sxV65DC2gdY) | Google Cloud Tech · 15 Dec 2026 | Vendor tutorial | Production deployment, identity, traces, framework extensions, pre-deploy security and regression evals. | Google Cloud-specific workflow; reported internal benchmark improvements are not independently reproduced. |
+| [OpenAI Agents SDK Course for Beginners](https://www.youtube.com/watch?v=fEnS1GQYaXM) | Yash Jain · 18 Oct 2026 | Community tutorial | Python Agents SDK, tools, handoffs, guardrails, sessions, MCP, tracing and tests. | Community content; use official versioned docs for exact API behavior. |
+| [Build a Roblox pet collector simulator with Claude and Higgsfield](https://www.youtube.com/watch?v=fDZ8GX4aGzc) | Sanji Nai-Chien · 10 Dec 2026 | Community build | A creator's end-to-end collector-simulator build using Claude and Studio MCP. | Creator-reported results, including monetization, are not independently verified; audit generated assets and publishing permissions. |
+
+### Articles and official documentation
+
+| Resource | Publisher / date | Source class | What it helps with | Limitations |
+|---|---|---|---|---|
+| [Headless Roblox Studio MCP — Early Access announcement](https://devforum.roblox.com/t/early-access-program-headless-roblox-studio-mcp/5038555) | Roblox Developer Forum · 18 Dec 2026; update 25 Dec | Official early access | Headless Studio processes, MCP automation and parallel isolated Studio instances. | Experimental EAP, Windows/macOS only; Linux, undo, TeleportService, StudioTestService and DeviceEmulators are unsupported. Not a production CI guarantee. |
+| [Build with a coding harness: Script Sync + MCP](https://create.roblox.com/docs/ai/coding-harness) | Roblox Creator Hub · checked 31 Dec 2026 | Official | Connect an AI-enabled editor, Git, Script Sync and Studio MCP for agent-assisted editing and playtesting. | Studio MCP can edit places accessible to the signed-in account; use private places and least privilege. |
+| [Run Ultralytics YOLO on Raspberry Pi with OpenVINO](https://www.raspberrypi.com/news/run-ultralytics-yolo-on-raspberry-pi-with-openvino/) | Raspberry Pi with Intel/Ultralytics contributors · 15 Jul 2026 | Engineering tutorial | OpenVINO setup, model export, target compilation, caching and repeatable edge packaging. | Raspberry Pi and OpenVINO-specific; benchmark claims need reproduction on the actual target and Ultralytics licensing needs review. |
+| [EdgeFirst Profiler documentation](https://doc.edgefirst.ai/latest/profiler/) | EdgeFirst Studio · checked 31 Dec 2026 | Official product documentation | On-target validation of capture, preprocessing, inference and postprocessing; accuracy metrics, per-stage timing, traces and offline runs. | Confirm target/runtime support; offline measurement and optional Studio publishing are separate. |
+
+### Repositories
+
+| Repository | Publisher / license | Scope | Adoption notes |
+|---|---|---|---|
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | OpenAI · MIT | Python agents, tools, handoffs, guardrails, tracing and sandbox-agent examples. | Useful reference for a future runner architecture; not adopted by this repository. Audit dependency versions and security advisories before integration. |
+| [Roblox/creator-docs](https://github.com/Roblox/creator-docs) | Roblox · CC BY 4.0 prose / MIT code samples | Source for Creator Hub guides, tutorials and read-only Engine API reference. | Preserve attribution for prose; use the correct license for code samples. |
+| [EdgeFirstAI/hal](https://github.com/EdgeFirstAI/hal) | EdgeFirstAI · Apache-2.0 | Rust hardware abstraction, tensor/image processing, model-output decoding and tracking with Python/C bindings. | A library, not a turnkey CV model or hosted inference service; validate supported devices/backends. |
+
+## Engineering implications for Workflow
+
+1. **Roblox:** evaluate Headless Studio only as an opt-in development experiment. Keep the current Studio MCP + Git/Rojo path as the documented baseline until EAP gaps close. Never run multiple agents against the same place file concurrently.
+2. **Computer Vision:** add complete pipeline timing to the benchmark contract. Record capture, decode, preprocessing, inference, postprocessing, output/render, accuracy, p50/p95, memory, power and dropped frames on the target device. EdgeFirst Profiler is a candidate tool, not an adopted dependency.
+3. **Coding agents:** use the Agents SDK material as a comparison/reference, not an automatic migration mandate. The existing bounded Responses API runner remains the current implementation.
+4. **Licensing:** OpenAI Agents SDK is MIT; Roblox Creator Docs prose is CC BY 4.0 and its code samples MIT; EdgeFirst HAL is Apache-2.0. These licenses are not interchangeable.
+5. **Evidence:** all 11 new ledger entries remain source-bundle-claimed-verified = No. Metadata checks do not independently validate vendor performance claims, tutorial correctness or this repository's implementation.
+
