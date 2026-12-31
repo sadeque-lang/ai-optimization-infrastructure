@@ -68,6 +68,12 @@ class ContextCompactionTests(unittest.TestCase):
             self.assertEqual(len(list(backup_dir.glob("master-context-*.md"))), 2)
             self.assertFalse(update(root, keep=2, now=fixed, commit_sha="abc123"))
 
+    def test_workflow_skips_open_proposals_and_dispatches_quality(self) -> None:
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "context-compaction.yml").read_text(encoding="utf-8")
+        self.assertIn("Skip if a compaction proposal is already open", workflow)
+        self.assertIn("actions: write", workflow)
+        self.assertIn("gh workflow run quality.yml --ref", workflow)
+
     def test_missing_source_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
