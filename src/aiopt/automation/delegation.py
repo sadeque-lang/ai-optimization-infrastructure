@@ -72,8 +72,10 @@ class DelegationPlan:
     total_token_budget: int
 
     @classmethod
-    def create(cls, parent: TaskSpec, children: Iterable[ChildTask]) -> "DelegationPlan":
+    def create(cls, parent: TaskSpec, children: Iterable[ChildTask], *, supervisor_budget_tokens: int = 30_000) -> "DelegationPlan":
         parent.validate()
+        if supervisor_budget_tokens < 1:
+            raise ValueError("supervisor token budget must be positive")
         selected = tuple(children)
         if len(selected) > MAX_CHILDREN:
             raise ValueError("maximum concurrent child count exceeded")
@@ -82,16 +84,10 @@ class DelegationPlan:
         for child in selected:
             child.validate(parent)
         total = sum(item.budget_tokens for item in selected)
-        if total > parent_token_budget(parent):
+        if total > supervisor_budget_tokens:
             raise ValueError("child token budgets exceed supervisor allocation")
         return cls(parent_task_id=parent.task_id, children=selected, total_token_budget=total)
 
-
-def parent_token_budget(parent: TaskSpec) -> int:
-    """Return a conservative default allocation when no token field is present."""
-    # USD budgets are deliberately not converted into tokens: provider pricing
-    # and cached-token treatment differ. Adapters should pass explicit budgets.
-    return 30_000
 
 
 @dataclass(slots=True)
