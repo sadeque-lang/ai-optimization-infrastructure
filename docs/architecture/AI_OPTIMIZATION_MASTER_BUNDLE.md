@@ -1,6 +1,6 @@
 # AI Optimization Master Bundle — Repository Edition
 
-**Canonical operating guide** for Claude, GPT/Codex, human contributors and scheduled workflows. Snapshot: 31 December 2026.
+**Canonical operating guide** for Claude, GPT/Codex, human contributors and scheduled workflows. Snapshot: 1 January 2027.
 
 ## Mission
 
