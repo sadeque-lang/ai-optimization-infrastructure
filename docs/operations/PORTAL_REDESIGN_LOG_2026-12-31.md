@@ -13,7 +13,7 @@
 - Added six workflow cards with triggers, steps, outputs, acceptance gates and source-file links.
 - Added seven deployment plans with ordered stages and rollback/recovery guidance.
 - Added searchable and filterable research cards for 19 new videos, articles and repositories.
-- Added a development timeline linking PRs #31–#36 and their CI runs.
+- Added a development timeline linking PRs #31–#37 and their CI runs.
 - Added a searchable documentation library with canonical GitHub main links.
 - Added responsive layout, visible keyboard focus, semantic headings/landmarks, skip link and live answer region.
 
@@ -43,13 +43,11 @@
 - Portal data includes six architecture layers, 12 Q&A answers and 19 new resources.
 - No direct-to-main writes were made.
 
-## Still required
+## Remaining verification
 
-- Repository quality CI must pass on the PR, including Node syntax and portal-data path validation.
-- Inspect the Vercel Preview deployment at desktop and mobile sizes; exercise the Ask panel, filters, expandable workflows and documentation links.
-- Merge only after required checks and preview review.
-- Verify production Vercel deployment READY state, commit SHA and stable alias after merge.
-- Browser-level accessibility and link checks remain pending until the preview is available.
+- Repository quality CI, PR Preview deployment, merge, post-merge quality and production deployment are complete and recorded below.
+- Production deployment is READY and the stable alias is attached.
+- Browser-level visual, keyboard, accessibility and interactive smoke checks remain outstanding because the preview is protected and the available public web reader could not retrieve the production page.
 
 
 ## PR #37 merge and production release
