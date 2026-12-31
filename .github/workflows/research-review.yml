@@ -54,6 +54,7 @@ jobs:
           COLLECTOR_RUN_ID: ${{ github.event.workflow_run.id || inputs.collector_run_id }}
         run: |
           test -s incoming/data/research.sqlite3
+          mkdir -p reports/research-review
           python tools/research_review_adapter.py --database incoming/data/research.sqlite3 --output-dir reports/research-review --limit "$LIMIT" --collector-run-id "$COLLECTOR_RUN_ID" --adapter-commit "${{ github.sha }}" | tee reports/research-review/summary.json
           test -s reports/research-review/research_review_queue.md
           test -s reports/research-review/research_candidates.json
