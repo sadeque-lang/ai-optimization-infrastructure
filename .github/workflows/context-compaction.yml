@@ -49,6 +49,74 @@ jobs:
           if [[ -n "$existing_branch" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "Open context proposal exists on $existing_branch; waiting for review before creating another."
+            exit 0
+          fi
+
+          git fetch --no-tags origin main
+          main_sha="$(git rev-parse FETCH_HEAD)"
+          pending_branch=""
+          while IFS=
+      - name: Validate and compact context
+        if: steps.proposal.outputs.skip != 'true'
+        env:
+          KEEP_BACKUPS: ${{ inputs.keep_backups || '5' }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$KEEP_BACKUPS" =~ ^[1-9][0-9]?$ ]] || { echo "keep_backups must be 1-99"; exit 1; }
+          python -m compileall -q tools/compact_project_context.py
+          python tools/compact_project_context.py --repo-root . --keep "$KEEP_BACKUPS" --commit-sha "$SOURCE_SHA"
+      - name: Create review branch and pull request
+        if: steps.proposal.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_BACKUPS: ${{ inputs.keep_backups || '5' }}
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No source changes; master context is already current."
+            exit 0
+          fi
+          branch="automation/context-compaction-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add AI_Optimization_Infrastructure_Unified_Master.md backups/master-context/
+          git commit -m "docs: compact project context and rotate backups"
+          git push --set-upstream origin "$branch"
+          if ! pr_url="$(gh pr create --base main --head "$branch" \
+            --title "docs: refresh compact project context" \
+            --body "Automated, deterministic context refresh from versioned project sources. The previous full master file is preserved in the rolling backup set (retention: $KEEP_BACKUPS); the root file is replaced by the compact generated snapshot. No source code, secrets, production settings, or protected-branch rules are changed. Review the generated context and backup diff before merging." 2>&1)"; then
+            echo "::warning::GitHub Actions cannot create pull requests in this repository. The branch is pushed and the repository quality push check runs independently."
+            {
+              echo "### Manual context PR required"
+              echo "GitHub blocked automatic PR creation. Enable Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests, or open this branch manually:"
+              echo "https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+              echo ""
+              echo "The workflow will skip this pending branch on later runs, preventing duplicate backups."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Created $pr_url"
+          gh workflow run quality.yml --ref "$branch"
+          echo "Dispatched repository quality checks for $branch."
+\t' read -r remote_sha remote_ref; do
+            candidate="${remote_ref#refs/heads/}"
+            [[ "$candidate" =~ ^automation/context-compaction-[0-9]+$ ]] || continue
+            git fetch --no-tags origin "$candidate"
+            candidate_sha="$(git rev-parse FETCH_HEAD)"
+            if ! git merge-base --is-ancestor "$candidate_sha" "$main_sha"; then
+              pending_branch="$candidate"
+              break
+            fi
+          done < <(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*')
+
+          if [[ -n "$pending_branch" ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Pending context branch $pending_branch has no open PR and is not merged; waiting for manual PR creation or branch cleanup."
+            {
+              echo "### Manual context PR required"
+              echo "The previous run pushed a branch but could not open a PR. Review it or delete it before another snapshot is generated:"
+              echo "https://github.com/$GITHUB_REPOSITORY/compare/main...$pending_branch?expand=1"
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
