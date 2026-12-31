@@ -188,7 +188,7 @@ def collect(cfg, token=None):
                     for repo in payload.get("items",[]):
                         url=normalize_url(repo.get("html_url",""))
                         found.append({"batch":batch,"format":"Repo","lane":"GitHub Search","source":repo.get("full_name","GitHub"),
-                                      "title":repo.get("full_name",""),"url":url,"summary":(repo.get("description") or "")[:1200]})
+                                      "title":repo.get("full_name",""),"url":url,"summary":(f"GitHub query: {query}; " + (repo.get("description") or ""))[:1200]})
                 except Exception as e: logging.warning("GitHub query failed (%s): %s",batch,e)
                 time.sleep(float(github.get("request_delay_seconds",2)))
     return found
