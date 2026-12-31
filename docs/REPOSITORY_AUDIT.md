@@ -2,7 +2,7 @@
 
 ## Executive status
 
-The repository is a useful staged foundation, not a fully deployed autonomous optimization platform. Core Python collection, basic tests, a Roblox starter template and a bounded OpenAI runner are present. Computer Vision is being added as a first-class track. No production game publishing, Steamworks integration, live Studio integration, GPU training, persistent VM or autonomous production deployment is verified.
+The repository is a useful staged foundation, not a fully deployed autonomous optimization platform. Core Python collection, basic tests, a Roblox starter template and a bounded OpenAI runner are present. Computer Vision is a first-class track (PR #5 merged); its models and benchmark metrics remain candidates until measured. No production game publishing, Steamworks integration, live Studio integration, GPU training, persistent VM or autonomous production deployment is verified.
 
 ## Findings
 
@@ -16,9 +16,9 @@ The repository is a useful staged foundation, not a fully deployed autonomous op
 | Collector coverage | RSS/Atom, arXiv and GitHub are implemented. YouTube and Instagram are deliberately disabled. No Steam sales API, Roblox analytics, Steamworks partner or Studio live adapter is implemented. | Medium | Keep unsupported lanes disabled and state this in dashboards. |
 | OpenAI runner | Manual-only, allowlisted tools and artifact output; no arbitrary shell/network/credential reads or auto-commit. API authentication and hosted function-call success remain unverified. | Medium | Keep manual-only until a successful hosted test and artifact review. |
 | API cost | Token ceiling is not a monetary budget. | Medium | Add billing alerts/explicit cost cap outside CI before recurring API work. |
-| Roblox CI | Template build workflow is present and pinned; it validates JSON and builds a Rojo artifact. It does not test a live Studio session, DataStore or real multiplayer behavior. | Medium | Treat as template build only. |
+| Roblox | Platform/security workflow audit is merged on main (PR #6). It does not test a live Studio session, DataStore or real multiplayer behavior. | Medium | Treat as documented workflow guidance only, not a game-specific security audit. |
 | Steam | Playtest, networking and release docs are guidance. No App ID, partner integration, live lobby, Steam Playtest or SteamPipe build is configured. | Medium | Treat as design checklist, not integration. |
-| Computer Vision | CV charter and collector query work are in dedicated branch. No dataset, trained model, GPU run or measured OBS gesture benchmark is committed. | Medium | Benchmark design is present; results pending. |
+| Computer Vision | CV charter and collector query coverage are merged on main (PR #5). No dataset, trained model, GPU run or measured OBS gesture benchmark is committed. | Medium | Benchmark design is present; results pending. |
 | Branch governance | Repository had no branch protection enabled; main is unprotected. | High | Configure required checks, PR review and no force-push in GitHub settings. Connector has not changed protection. |
 | Secrets | Earlier API key was pasted into chat and treated as compromised. Current replacement secret cannot be read/verified through GitHub connector. | High | Rotate/revoke exposed key; use only GitHub Actions secret `OPENAI_API_KEY`. Never paste it into chat or repository. |
 | Dependency governance | Python core has no runtime deps; OpenAI is optional. No lock file or automated dependency vulnerability/update policy. | Medium | Add lock/pinning only when dependencies are introduced; review transitive dependency risk. |
