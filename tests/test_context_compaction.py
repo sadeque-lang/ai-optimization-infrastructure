@@ -46,7 +46,7 @@ class ContextCompactionTests(unittest.TestCase):
             backup_dir = root / "backups" / "master-context"
             backup_dir.mkdir(parents=True)
             for index in range(7):
-                (backup_dir / f"master-context-20261231T00000{index}Z.md").write_text(
+                (backup_dir / f"master-context-20270101T00000{index}Z.md").write_text(
                     f"backup {index}", encoding="utf-8"
                 )
             (root / SOURCE_FILES[0]).write_text("changed source", encoding="utf-8")
@@ -83,7 +83,7 @@ class ContextCompactionTests(unittest.TestCase):
             legacy = backup_dir / LEGACY_ORIGINAL_BACKUP_NAME
             legacy.write_text("original full master", encoding="utf-8")
             for index in range(6):
-                (backup_dir / f"master-context-20261231T00000{index}Z.md").write_text(
+                (backup_dir / f"master-context-20270101T00000{index}Z.md").write_text(
                     f"compact backup {index}", encoding="utf-8"
                 )
             (root / SOURCE_FILES[0]).write_text("changed source for migration", encoding="utf-8")
