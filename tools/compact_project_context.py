@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 MASTER_NAME = "AI_Optimization_Infrastructure_Unified_Master.md"
+GENERATOR_VERSION = "2"
 SOURCE_FILES = (
     "docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md",
     "docs/operations/PROJECT_HISTORY_AND_AUDIT.md",
@@ -27,6 +28,11 @@ SOURCE_FILES = (
 
 def digest_sources(root: Path) -> str:
     digest = hashlib.sha256()
+    digest.update(f"generator-version:{GENERATOR_VERSION}".encode("utf-8"))
+    digest.update(b"\\0")
+    generator_path = Path(__file__).resolve()
+    digest.update(generator_path.read_bytes())
+    digest.update(b"\\0")
     for relative in SOURCE_FILES:
         path = root / relative
         if not path.is_file():
