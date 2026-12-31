@@ -270,7 +270,7 @@ GitHub-hosted runners are ephemeral: each job receives a fresh VM and the machin
 - No persistent background process is assumed. Scheduled workflows are discrete jobs and must checkpoint all durable state.
 
 ### Current execution boundary
-The repository already has a public-repo quality workflow on `ubuntu-latest`, a scheduled collector workflow and a Roblox build workflow. A push to the default branch triggers the quality workflow. A successful run must be observed before reporting the hosted checks as passing. The GitHub Actions VM can execute deterministic project work now; it cannot make authenticated OpenAI calls until the owner configures a valid secret.
+The repository already has a public-repo quality workflow on `ubuntu-latest`, a scheduled collector workflow and a Roblox build workflow. A push to the default branch triggers the quality workflow. A successful run must be observed before reporting the hosted checks as passing. The GitHub Actions VM can execute deterministic project work. A replacement `OPENAI_API_KEY` secret has authenticated a one-off GPT-6 Luna smoke test; the secret value is not readable through the connector.
 
 
 ## 2026-12-31 implementation update: first OpenAI runner
@@ -283,9 +283,9 @@ The bounded Responses API runner is merged on main (PR #1); its model default is
 - Requires a clean checkout; does not expose arbitrary shell, network access, package installation, credential reads, deploy, publish, commit, or merge.
 - Manual GitHub Actions workflow reads `OPENAI_API_KEY` from repository Actions secrets and uploads proposed patch/status artifacts for review.
 - Limits: six turns, 12 tool calls, 1,500 output tokens per response, 30,000 reported total tokens, 30-minute job timeout. Token ceilings are not a USD spend cap.
-- Seven focused safety tests are included; a one-off hosted API authentication and tool-call smoke succeeded; the official manual workflow itself remains undispatched.
+- Seven focused safety tests are included; a one-off hosted API authentication and tool-call smoke succeeded; the official manual workflow itself remains undispatched and a full coding-task run remains pending.
 
-Do not describe the runner as operational until the first hosted run succeeds and its artifact and verification results have been reviewed.
+The one-off API smoke succeeded and its artifact was reviewed. Do not describe the full autonomous coding workflow as operational until a bounded coding task completes with tests and its patch/artifact is reviewed.
 
 
 # PART 7: Repository-wide audit and branch governance (2026-12-31)
@@ -297,8 +297,8 @@ The canonical current audit is [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.
 - Collector and repository-quality safety fixes (PRs #3 and #4) are merged on main. The collector is read-only and artifact-first; quality CI no longer cancels in-progress runs.
 - Computer Vision has a dedicated track; its models and benchmark metrics remain candidates until measured.
 - Roblox/Steam are documented research and workflow tracks, not live platform integrations.
-- 39 original bundle sources remain unaudited at claim level; the word "verified" in the source bundle is not accepted as evidence.
-- OpenAI runner is manual-only; hosted API success is unverified; token ceiling is not a USD cap.
+- The 39 original bundle sources have first-pass statuses in `data/source_verification_ledger.csv`; partial, secondary, unsupported and pending claims remain clearly marked. The word "verified" in the source bundle is not accepted as evidence without claim-level support.
+- OpenAI runner is manual-only; a one-off GPT-6 Luna API/tool-call smoke succeeded, but a full bounded coding task through the official manual workflow remains unverified; token ceiling is not a USD cap.
 - No production publishing, paid compute, account permission changes or automatic merging without approval.
 
 ## Governance requirements
