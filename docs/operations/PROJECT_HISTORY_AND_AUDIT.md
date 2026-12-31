@@ -420,3 +420,16 @@ Validation evidence:
 Important boundary: the shared orchestration contracts and OpenAI usage accounting are implemented, but provider-backed child agents are not yet spawning. The next implementation stage is a read-only research-scout adapter with isolated context, scoped tools, persisted artifacts and independently checked telemetry. No token savings are claimed until baseline and delegated runs are measured.
 
 The documentation tree contains legacy path stubs that point to canonical files under domain folders. They are compatibility pointers, not duplicate full documents; preserve them unless references are migrated and link checks prove removal safe.
+
+
+## 15. 31 December 2026 — Native ChatGPT/Codex subagent alignment
+
+The official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents) was reviewed and translated into repository configuration and operating rules.
+
+- Added project-scoped Codex defaults at `.codex/config.toml`: agents enabled, three concurrent child threads, interruption messages retained. Model selection remains inherited from the parent unless the supervisor explicitly routes a supported model/reasoning configuration.
+- Added custom roles: explorer, research scout, reviewer, docs researcher and scoped implementation worker. Read-only roles include no-edit instructions and disable supported optional capabilities where the client honors those flags.
+- Updated `AGENTS.md`, bounded-subagent architecture/runtime docs, master playbook and docs index.
+- Updated the public portal with role descriptions, workflow, limits, parent-permission inheritance, and the token-cost caveat.
+- Important: Codex children inherit the parent session's sandbox, approval mode, provider and MCP servers. Custom agent instructions cannot create an independent sandbox or replace parent permissions. ChatGPT web hosted subagents are a separate surface from local project Codex configuration.
+- Native subagents add model/tool work and may increase total tokens. No token savings or provider-backed research execution is claimed by this configuration alone.
+- PR #44 quality CI passed for commit `a85b47f0adb84595fdb05155ad0e27314a549d2c` before these documentation/configuration updates. The latest commits must pass CI again before merge. Production deployment remains pending until the PR is reviewed and merged under repository governance.
