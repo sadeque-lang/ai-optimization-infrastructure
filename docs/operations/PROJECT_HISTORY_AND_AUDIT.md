@@ -517,3 +517,10 @@ This release publishes documentation and portal updates. It does **not** install
 ### Topic-routing follow-up — 31 December 2026
 
 - PR #53 preserves the originating GitHub search query in each repository snippet and updates the deterministic topic classifier to recognize `topic:coop` and `friendslop` provenance as Steam/co-op. Regression tests cover both forms. The replacement PR is stacked on PR #48 and has successful repository-quality CI; hosted collection/review remains unverified.
+
+
+### Live query syntax smoke test — 31 December 2026
+
+- Queried all nine configured GitHub search forms through the connected GitHub integration: Roblox, Luau, Rojo, Roblox Studio, Steamworks, multiplayer, co-op, friendslop and Steam multiplayer. All nine were accepted and each returned up to the requested eight repository candidates.
+- Additional narrower queries (`topic:roblox language:Luau`, `topic:rojo language:Luau`, `topic:steamworks language:C#`, `topic:steamworks language:C++`) also returned candidates. Broad multiplayer/co-op tags are noisy; the pipeline remains discovery-only and the human review adapter is still required.
+- No repositories were cloned or executed. Search acceptance is not a relevance/quality verification and does not prove the scheduled collector or review artifact workflow has run.
