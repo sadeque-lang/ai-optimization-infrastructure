@@ -7,7 +7,7 @@ Last reviewed: 2027-01-01
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 | GitHub repository search | Implemented; Batch 1 query corrected in PR | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. Historical 422 cause confirmed: old workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` used qualifier-only OR expressions in batches 2–5; replaying all four exact queries returned HTTP 422. Current main already splits those four batches. The exact Batch 1 outcome in the historical run is not verifiable from retained request logs; replay of the configured mixed OR form returns HTTP 422. This PR splits it into three independent queries and tests that no configured query uses qualifier-only OR syntax. |
-| Roblox / Steam topic discovery | Implemented; first hosted run passed | Dedicated path-filtered GitHub search completed on main run 53026904893: 68 raw candidates (30 Roblox/Luau, 38 Steam/co-op). Artifact 18355561960 uploaded successfully. PR #73 adds explicit filters for executor/cheating tools, employment listings, and Steam account/achievement automation; remaining rows are still unverified discovery candidates. |
+| Roblox / Steam topic discovery | Filtered hosted run passed | Main run 53027876263 discovered 72 raw candidates, excluded 15 obvious noise records (7 exploit/executor/cheating, 6 employment listings, 2 Steam account/achievement automation), and inserted 54 records. Artifact 18354334191 uploaded; remaining rows are unverified candidates (23 Roblox, 31 Steam). |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
 | Instagram | Disabled / not implemented | No scraping or login automation. |
 | Google News RSS | Not implemented | Candidate future adapter; aggregator results require canonical-source resolution. |
@@ -31,7 +31,7 @@ Last reviewed: 2027-01-01
 - Permissions are limited to `contents: read` and `actions: read`; no repository writes or model/API calls.
 - Output includes Markdown review queue, JSON candidates, JSONL proposed review tasks, a summary JSON, and a provenance manifest with source/output SHA-256 checksums.
 - Unit coverage is in `tests/test_research_review_cli.py`.
-- First hosted handoff attempt 53026996834 downloaded the topic snapshot and installed the project, then failed because tee opened reports/research-review/summary.json before the output directory existed. PR #73 adds mkdir -p reports/research-review before the adapter/tee pipeline. A successful review artifact is still pending a fresh collector run.
+- First hosted handoff attempt 53026996834 exposed the missing output-directory issue. After PR #73 added mkdir -p reports/research-review, run 53027986777 completed successfully and uploaded review artifact 18355577145 (15,305 bytes; SHA-256 86a661b6185f5eae6e2de16e07236e27ad303e15cc2c50937cbda305fa10f343). The manifest records 54 candidate_unverified rows: 23 Roblox and 31 Steam; the SQLite source is read-only. All 54 proposed review tasks have no allowed tools and require approval.
 
 See [RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md](RESEARCH_ADAPTER_SNAPSHOT_VALIDATION_2026-12-31.md) and [RESEARCH_REVIEW_PIPELINE.md](RESEARCH_REVIEW_PIPELINE.md).
 
