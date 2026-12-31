@@ -6,7 +6,7 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 
 ## Site sections
 
-0. **Guided start:** four entry paths for architecture, workflows, research and documentation.
+**Guided start:** four entry paths for architecture, workflows, research and documentation.
 
 1. **Status:** implementation and verification labels, with limitations.
 2. **Ask the field guide:** local, curated question/answer search linking to canonical documents.
