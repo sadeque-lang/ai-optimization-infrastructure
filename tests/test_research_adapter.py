@@ -20,6 +20,8 @@ class ResearchAdapterTests(unittest.TestCase):
         self.assertEqual(classify_topic("Object detection with transformers"), "computer_vision")
         self.assertEqual(classify_topic("Roblox Luau round loop"), "roblox")
         self.assertEqual(classify_topic("Steamworks co-op session"), "steam")
+        self.assertEqual(classify_topic("example/repo", "GitHub query: topic:coop"), "steam")
+        self.assertEqual(classify_topic("example/repo", \"GitHub query: \\\"friendslop\\\"\"), "steam")
         self.assertEqual(classify_topic("GitHub Actions deployment workflow"), "platform")
         self.assertEqual(classify_topic("Efficient retrieval for language models"), "ai_research")
 
