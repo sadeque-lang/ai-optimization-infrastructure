@@ -3,14 +3,13 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2026-12-31 19:12:33
-**Source revision:** `d8cbc2b40090edf8500a424e2efd94dc80a427ed`
-**Input SHA-256:** `c19546eab3ea822088b7535bc2e966187b1d557a59afcee8168df06f84112b87`
+**Generated (UTC):** 2026-12-31 19:15:43
+**Source revision:** `81a16bc2075cd0f3ecb613686a8296638d3f79b5`
+**Input SHA-256:** `9294f293bcdc20403042a307dd8d45a753a94fecb71fdad6fe93e1f82280bef9`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
 ## Mission
-
 Build a modular, low-friction, evidence-backed AI engineering and automation workspace that improves speed, accuracy, reliability and cost across research, coding, Computer Vision, Roblox, Steam/co-op and platform operations. Prefer deterministic workflows, least privilege, reproducible artifacts and independent verification over broad autonomous loops.
 
 ## Architecture
