@@ -48,10 +48,11 @@ jobs:
           LIMIT: ${{ inputs.candidate_limit }}
         run: |
           test -s incoming/data/research.sqlite3
-          python tools/research_review_adapter.py --database incoming/data/research.sqlite3 --output-dir reports/research-review --limit "$LIMIT" | tee reports/research-review/summary.json
+          python tools/research_review_adapter.py --database incoming/data/research.sqlite3 --output-dir reports/research-review --limit "$LIMIT" --collector-run-id "${{ inputs.collector_run_id }}" --adapter-commit "${{ github.sha }}" | tee reports/research-review/summary.json
           test -s reports/research-review/research_review_queue.md
           test -s reports/research-review/research_candidates.json
           test -s reports/research-review/proposed_review_tasks.jsonl
+          test -s reports/research-review/run_manifest.json
       - name: Upload review-only artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
