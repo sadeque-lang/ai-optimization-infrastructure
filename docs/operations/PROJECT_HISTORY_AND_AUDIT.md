@@ -427,7 +427,7 @@ The documentation tree contains legacy path stubs that point to canonical files 
 The official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents) was reviewed and translated into repository configuration and operating rules.
 
 - Added project-scoped Codex defaults at `.codex/config.toml`: agents enabled, three concurrent child threads, interruption messages retained. Model selection remains inherited from the parent unless the supervisor explicitly routes a supported model/reasoning configuration.
-- Added custom roles: explorer, research scout, reviewer, docs researcher and scoped implementation worker. Read-only roles include no-edit instructions and disable supported optional capabilities where the client honors those flags.
+- Added custom roles: explorer, research scout, reviewer, docs researcher and scoped implementation worker. Read-only roles include no-edit instructions and retain inspection tools; the parent session must supply the read-only sandbox/approval mode because custom agent files cannot create per-child sandboxes.
 - Updated `AGENTS.md`, bounded-subagent architecture/runtime docs, master playbook and docs index.
 - Updated the public portal with role descriptions, workflow, limits, parent-permission inheritance, and the token-cost caveat.
 - Important: Codex children inherit the parent session's sandbox, approval mode, provider and MCP servers. Custom agent instructions cannot create an independent sandbox or replace parent permissions. ChatGPT web hosted subagents are a separate surface from local project Codex configuration.
