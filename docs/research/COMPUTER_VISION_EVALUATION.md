@@ -8,7 +8,7 @@ The project roster includes Computer Vision, but no measured baseline is establi
 
 - Code: `src/aiopt/cv_eval.py`
 - Tests: `tests/test_cv_eval.py`
-- Task contract: [gesture classification baseline](../../benchmarks/tasks/computer-vision-gesture-recognition.md)
+- Task contract: [gesture classification baseline](../../evaluation/benchmarks/tasks/computer-vision-gesture-recognition.md)
 - Harness guide: [evaluation/computer-vision/README.md](../../evaluation/computer-vision/README.md)
 
 The standard-library evaluator validates dataset identity, split, classes and exact prediction coverage. It reports per-class/macro/micro precision, recall and F1, exact-match accuracy, p50/p95 latency, measured throughput and peak memory when supplied. It consumes metadata only and never loads images or executes a model.
