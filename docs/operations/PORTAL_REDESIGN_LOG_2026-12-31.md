@@ -50,3 +50,14 @@
 - Merge only after required checks and preview review.
 - Verify production Vercel deployment READY state, commit SHA and stable alias after merge.
 - Browser-level accessibility and link checks remain pending until the preview is available.
+
+
+## PR #37 merge and production release
+
+- PR: [#37](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/37), merged as `6a10fb01adeab88743b1d7e078c39dc8402ab153`.
+- PR repository quality: [52902741110](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741110) passed.
+- PR Vercel Preview: [52902741122](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902741122) succeeded; preview deployment `dpl_BN8JGkUhrosfr1XuMkoxtdwtqWkj` reported READY.
+- Post-merge main quality: [52902879107](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879107) passed.
+- Production Vercel workflow: [52902879117](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52902879117) succeeded.
+- Production deployment `dpl_6KJoKgAGa7K5K2AX7n9xh3LvLDpu` reported READY for commit `6a10fb01adeab88743b1d7e078c39dc8402ab153`; stable alias `https://ai-optimization-field-guide.vercel.app` was attached.
+- The deployment is verified from Vercel metadata and workflow logs. Public page retrieval through the available web reader failed, and the preview is behind Deployment Protection; visual, keyboard and accessibility browser testing therefore remains outstanding.
