@@ -44,3 +44,18 @@
 | Newzoo friendslop 2026 | https://newzoo.com/articles/games-market-2026-trends | Secondary market data | Dec 2026; 24-title basket, six-market digital revenue, 37-market MAU; hit concentration explicit. |
 | Solarsuit friendslop | https://analytics.solarsuit.games/posts/friendslop-virality-to-sales | Secondary market data | Oct 28 2026; self-collected Steam database, tagged/manual cohort, analyst caveats disclosed. |
 | Roblox platform usage | https://newzoo.com/articles/games-market-2026-trends | Secondary market data | Dec 2026: 7.38B PC/console play hours Jan–Oct 2026 (+7.1% YoY) in 37 tracked markets, excluding China and India; not global first-party Roblox analytics. |
+
+
+## New resource batch — 31 December 2026
+
+The portal redesign adds 19 newly checked resource records (ledger IDs 50–68):
+- Official Roblox Creators videos for AI-assisted game development and Studio MCP setup.
+- Community Roblox full-workflow tutorials (SyphoDev, fwjelaa, StackdAI), classified as community learning material.
+- Official Roblox Studio MCP Open Cloud guide and official MIT Studio Agent Plugin repository.
+- Community MIT Roblox Hub and BloxForge repositories; audit code, tool permissions and dependencies before use.
+- OpenAI agent evaluation guide and Anthropic Claude Code hooks reference.
+- Langfuse and Google Cloud evaluation walkthrough videos.
+- vLLM Mooncake engineering report and LangChain agent-stack comparison.
+- Ultralytics YOLO26 deployment articles/videos and repository (AGPL-3.0; review commercial terms).
+
+See [full resource catalog](RESOURCE_CATALOG_2026-12-31.md) for source dates, descriptions and caveats. These are source/metadata checks, not endorsements or evidence that any integration has been implemented. Vendor benchmark claims remain vendor-reported until reproduced on the target workload and hardware.
