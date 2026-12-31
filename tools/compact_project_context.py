@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import posixpath
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -63,12 +64,65 @@ def section(text: str, heading: str, limit: int = 2600) -> str:
 
 
 def compact_excerpt(text: str, limit: int) -> str:
+    """Keep complete source lines when trimming long excerpts."""
     text = text.strip()
     if len(text) <= limit:
         return text
-    first = int(limit * 0.58)
-    last = limit - first
-    return text[:first].rstrip() + "\n\n[… middle omitted; full source remains versioned …]\n\n" + text[-last:].lstrip()
+    lines = text.splitlines()
+    marker = "… middle omitted; full source remains versioned …"
+    first_budget = int((limit - len(marker) - 4) * 0.58)
+    last_budget = max(0, limit - first_budget - len(marker) - 4)
+    first_lines: list[str] = []
+    used = 0
+    for line in lines:
+        extra = len(line) + (1 if first_lines else 0)
+        if used + extra > first_budget:
+            break
+        first_lines.append(line)
+        used += extra
+    last_lines: list[str] = []
+    used = 0
+    for line in reversed(lines[len(first_lines):]):
+        extra = len(line) + (1 if last_lines else 0)
+        if used + extra > last_budget:
+            break
+        last_lines.append(line)
+        used += extra
+    last_lines.reverse()
+    parts = ["\n".join(first_lines), marker, "\n".join(last_lines)]
+    return "\n\n".join(part for part in parts if part).strip()
+
+
+def rewrite_root_relative_links(text: str, source_path: str) -> str:
+    """Rewrite relative Markdown links from a source document to repo-root paths."""
+    pattern = re.compile(r"(\]\()([^\s)]+)([^)]*\))")
+
+    def replace(match: re.Match[str]) -> str:
+        target = match.group(2)
+        if target.startswith(("#", "/", "//")) or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+            return match.group(0)
+        path, separator, suffix = target.partition("#")
+        if "?" in path:
+            path, query = path.split("?", 1)
+            suffix = "?" + query + (separator + suffix if separator else "")
+        else:
+            suffix = separator + suffix if separator else ""
+        normalized = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), path))
+        if normalized == ".." or normalized.startswith("../"):
+            return match.group(0)
+        return match.group(1) + normalized + suffix + match.group(3)
+
+    return pattern.sub(replace, text)
+
+
+def historical_audit_excerpt(text: str, limit: int = 4200) -> str:
+    excerpt = compact_excerpt(text, limit)
+    return re.sub(
+        r"\*\*Current main snapshot after PR #[^*]*:\*\*",
+        "**Historical main snapshot at audit time:**",
+        excerpt,
+        flags=re.I,
+    )
 
 
 def build_document(root: Path, source_digest: str, generated_at: str, commit_sha: str) -> str:
@@ -94,32 +148,32 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "> This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.",
         "",
         "## Mission",
-        section(master, "## Mission", 2200),
+        rewrite_root_relative_links(section(master, "## Mission", 2200), SOURCE_FILES[0]),
         "",
         "## Architecture",
-        section(master, "## Six-layer optimization blueprint", 3600),
+        rewrite_root_relative_links(section(master, "## Six-layer optimization blueprint", 3600), SOURCE_FILES[0]),
         "",
         "## Implemented systems and boundaries",
-        section(master, "## Existing implementation map", 4200),
+        rewrite_root_relative_links(section(master, "## Existing implementation map", 4200), SOURCE_FILES[0]),
         "",
         "## Current repository audit",
-        compact_excerpt(audit, 4200),
+        rewrite_root_relative_links(historical_audit_excerpt(audit, 4200), SOURCE_FILES[2]),
         "",
         "## Latest project history",
-        compact_excerpt(latest_history, 5600),
+        rewrite_root_relative_links(compact_excerpt(latest_history, 5600), SOURCE_FILES[1]),
         "",
         "## Delivery roadmap",
-        compact_excerpt(roadmap, 3000),
+        rewrite_root_relative_links(compact_excerpt(roadmap, 3000), SOURCE_FILES[3]),
         "",
         "## Domain workstreams",
         "### Research collector and adapter",
-        compact_excerpt(adapter, 1800),
+        rewrite_root_relative_links(compact_excerpt(adapter, 1800), SOURCE_FILES[4]),
         "### Roblox",
-        compact_excerpt(roblox, 1800),
+        rewrite_root_relative_links(compact_excerpt(roblox, 1800), SOURCE_FILES[5]),
         "### Steam / co-op",
-        compact_excerpt(steam, 1800),
+        rewrite_root_relative_links(compact_excerpt(steam, 1800), SOURCE_FILES[6]),
         "### Computer Vision",
-        compact_excerpt(cv, 1800),
+        rewrite_root_relative_links(compact_excerpt(cv, 1800), SOURCE_FILES[7]),
         "",
         "## Non-negotiable operating rules",
         "- Evidence first: distinguish discovery candidates, source-verified claims, tested integrations, and adopted systems.",
@@ -141,7 +195,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "## Backup and update policy",
         "- GitHub Actions checks the source digest every 15 minutes (best-effort), on relevant main-branch documentation pushes, and on manual dispatch.",
         "- When sources change, the previous full master file is backed up before this compact file is regenerated.",
-        "- Five newest dated backups are retained under `backups/master-context/`; Git history is the longer-term audit trail.",
+        "- Five dated backups are retained by default under `backups/master-context/`; manual dispatch can override retention. Git history is the longer-term audit trail.",
         "- The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.",
         "- To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.",
         "",

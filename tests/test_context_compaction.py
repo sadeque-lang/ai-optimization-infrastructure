@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.compact_project_context import MASTER_NAME, SOURCE_FILES, update
+from tools.compact_project_context import (MASTER_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
 
 
 class ContextCompactionTests(unittest.TestCase):
@@ -83,8 +83,34 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertIn("$GITHUB_SHA", workflow)
         self.assertIn("GitHub Actions is not permitted to create pull requests", workflow)
         self.assertIn("GITHUB_STEP_SUMMARY", workflow)
+        self.assertIn("branch_listing=", workflow)
+        self.assertIn("failing closed to avoid duplicate proposals", workflow)
+        self.assertIn("Unable to inspect existing compaction branch", workflow)
+        self.assertIn('gh workflow run quality.yml --ref "$branch"', workflow)
         self.assertNotIn("git push origin main", workflow)
         self.assertNotIn("gh pr merge", workflow)
+
+
+    def test_compact_excerpt_keeps_complete_lines(self) -> None:
+        source = "\n".join(["first complete row", "second complete row", "third complete row", "fourth complete row", "fifth complete row"])
+        result = compact_excerpt(source, 80)
+        for line in result.splitlines():
+            if line and not line.startswith("…"):
+                self.assertIn(line, source.splitlines())
+        self.assertNotIn("first complete r", result)
+
+    def test_root_relative_links_are_rewritten_from_source_document(self) -> None:
+        source = "[agent](../automation/SUBAGENT_INTEGRATION_OPTIONS.md) [ledger](../../data/research/source_verification_ledger.csv) [external](https://example.com/docs)"
+        result = rewrite_root_relative_links(source, "docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md")
+        self.assertIn("(docs/automation/SUBAGENT_INTEGRATION_OPTIONS.md)", result)
+        self.assertIn("(data/research/source_verification_ledger.csv)", result)
+        self.assertIn("(https://example.com/docs)", result)
+
+    def test_audit_snapshot_is_labelled_historical(self) -> None:
+        source = "**Current main snapshot after PR #45:** abc123"
+        result = historical_audit_excerpt(source)
+        self.assertIn("Historical main snapshot at audit time", result)
+        self.assertNotIn("Current main snapshot", result)
 
     def test_missing_source_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

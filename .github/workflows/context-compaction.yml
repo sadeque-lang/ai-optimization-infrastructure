@@ -51,16 +51,23 @@ jobs:
             echo "Open context proposal exists on $existing_branch; waiting for review before creating another."
             exit 0
           fi
+          branch_listing="$(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*')" || {
+            echo "::error::Unable to inspect existing compaction branches; failing closed to avoid duplicate proposals."
+            exit 1
+          }
           matching_branch=""
           while IFS= read -r candidate; do
             [[ -n "$candidate" ]] || continue
-            if git fetch --no-tags --depth=1 origin "refs/heads/$candidate" >/dev/null 2>&1 && \
-              git show FETCH_HEAD:AI_Optimization_Infrastructure_Unified_Master.md 2>/dev/null | \
+            if ! git fetch --no-tags --depth=1 origin "refs/heads/$candidate" >/dev/null 2>&1; then
+              echo "::error::Unable to inspect existing compaction branch $candidate; failing closed."
+              exit 1
+            fi
+            if git show FETCH_HEAD:AI_Optimization_Infrastructure_Unified_Master.md 2>/dev/null | \
               grep -Fq "**Source revision:** \`$GITHUB_SHA\`"; then
               matching_branch="$candidate"
               break
             fi
-          done < <(git ls-remote --heads origin 'refs/heads/automation/context-compaction-*' | awk '{sub("refs/heads/","",$2); print $2}')
+          done < <(printf '%s\n' "$branch_listing" | awk '{sub("refs/heads/","",$2); print $2}')
           if [[ -n "$matching_branch" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "A compaction branch already exists for source revision $GITHUB_SHA: $matching_branch"
@@ -99,6 +106,8 @@ jobs:
             echo "::warning::GitHub Actions is not permitted to create pull requests in repository settings. The branch is preserved for manual PR creation: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
             echo "## Context compaction needs repository setting" >> "$GITHUB_STEP_SUMMARY"
             echo "The compacted master and backup are committed to [$branch](https://github.com/${GITHUB_REPOSITORY}/tree/${branch}), but Actions cannot create a PR. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, or open the compare link manually." >> "$GITHUB_STEP_SUMMARY"
+            gh workflow run quality.yml --ref "$branch"
+            echo "Dispatched repository quality checks for fallback branch $branch."
             exit 0
           fi
           gh workflow run quality.yml --ref "$branch"
