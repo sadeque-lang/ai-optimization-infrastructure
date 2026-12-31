@@ -28,4 +28,27 @@ jobs:
           python -m json.tool config.json > /dev/null
           python -m json.tool website/vercel.json > /dev/null
       - name: Check website JavaScript syntax
-        run: node --check website/app.js
+        run: |
+          node --check website/portal-data.js
+          node --check website/app.js
+      - name: Validate portal data and internal links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const context = { window: {} };
+          vm.runInNewContext(fs.readFileSync('website/portal-data.js', 'utf8'), context);
+          const data = context.window.PORTAL_DATA;
+          if (!data || data.layers?.length !== 6 || !data.questions?.length || !data.resources?.length || !data.docs?.length) {
+            throw new Error('Portal data is missing required collections');
+          }
+          const checkPath = (path) => {
+            if (!fs.existsSync(path.trim())) throw new Error('Missing portal path: ' + path);
+          };
+          for (const group of data.docs) for (const [, path] of group.items) checkPath(path);
+          for (const workflow of data.workflows) for (const path of workflow.links) if (!/^https:\/\//.test(path.trim())) checkPath(path);
+          for (const deployment of data.deployments) checkPath(deployment.link);
+          for (const question of data.questions) for (const path of question.links) if (!/^https:\/\//.test(path)) checkPath(path);
+          for (const resource of data.resources) if (!/^https:\/\//.test(resource.url)) throw new Error('Invalid resource URL: ' + resource.url);
+          console.log('Portal data validated: ' + data.resources.length + ' resources, ' + data.questions.length + ' Q&A entries, ' + data.docs.reduce((n, g) => n + g.items.length, 0) + ' documents.');
+          NODE
