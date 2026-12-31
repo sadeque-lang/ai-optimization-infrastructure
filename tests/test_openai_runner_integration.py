@@ -85,6 +85,25 @@ class SafetyTests(unittest.TestCase):
         self.assertFalse(_successful_test_check('{"check":"tests","passed":false}'))
         self.assertFalse(_successful_test_check("not-json"))
 
+    def test_tests_fail_closed_without_bubblewrap(self):
+        with patch("tools.openai_overnight_runner.shutil.which", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "bubblewrap is required"):
+                check(self.r, "tests")
+
+    def test_tests_run_in_network_isolated_credential_free_sandbox(self):
+        completed = SimpleNamespace(returncode=0, stdout="sandbox ok", stderr="")
+        with patch("tools.openai_overnight_runner.shutil.which", return_value="/usr/bin/bwrap"), \
+             patch("tools.openai_overnight_runner.subprocess.run", return_value=completed) as run_process:
+            result = json.loads(check(self.r, "tests"))
+        command = run_process.call_args.args[0]
+        environment = run_process.call_args.kwargs["env"]
+        self.assertTrue(result["passed"])
+        self.assertIn("--unshare-net", command)
+        self.assertIn("--unshare-pid", command)
+        self.assertIn("unittest", command)
+        self.assertNotIn("OPENAI_API_KEY", environment)
+        self.assertNotIn("GITHUB_TOKEN", environment)
+
     def test_unknown_check(self):
         with self.assertRaises(ValueError):
             check(self.r, "shell")
@@ -155,6 +174,30 @@ class RunnerIntegrationTests(unittest.TestCase):
             result = run(root, "Make a bounded documentation fix.", "gpt-6-luna")
         self.assertIn("Task status: awaiting_review", result)
         self.assertIn('"tool_calls": 3', result)
+
+    def test_sixth_tool_response_does_not_issue_seventh_api_request(self):
+        temp, root = self._repo()
+        self.addCleanup(temp.cleanup)
+        responses = [
+            self._response(self._call("read_file", {"path": "README.md"}, f"c{i}"))
+            for i in range(1, 7)
+        ]
+        class FakeResponses:
+            def __init__(self):
+                self.index = 0
+            def create(self, **kwargs):
+                if self.index >= len(responses):
+                    raise AssertionError("unexpected seventh Responses API request")
+                item = responses[self.index]
+                self.index += 1
+                return item
+        fake_responses = FakeResponses()
+        fake_openai = SimpleNamespace(OpenAI=lambda **kwargs: SimpleNamespace(responses=fake_responses))
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-only"}), \
+             patch.dict("sys.modules", {"openai": fake_openai}):
+            with self.assertRaisesRegex(RuntimeError, "no additional API request was issued"):
+                run(root, "Inspect one small repository issue.", "gpt-6-luna")
+        self.assertEqual(fake_responses.index, 6)
 
     def test_any_patch_after_tests_invalidates_test_success(self):
         temp, root = self._repo()
