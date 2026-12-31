@@ -164,7 +164,17 @@ A follow-up workflow hardening commit `e7eb25f49adde0b64474816119c378017b3463f3`
 - Pins the Vercel CLI to the exact version that succeeded (`69.12.0`) instead of floating `latest`.
 - Adds a 15-minute job timeout to prevent a stuck deploy from running indefinitely.
 
-**Important:** This hardening commit itself still needs its own green workflow run. The successful run above used the same root-directory correction but was before the CLI pin/timeout change.
+### Pinned-CLI deployment verification
+
+The hardening commit was also verified:
+
+- Vercel workflow run: [52889509913](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52889509913) — **success**.
+- Repository quality run: [52889509830](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52889509830) — **success**.
+- The pinned Vercel CLI install, root-level project link, settings pull, production build, and production deployment all completed successfully.
+- Latest confirmed production deployment: `dpl_Af6GagGZfho7tTShv3P8859MKaR6`, state **READY**, deployed commit `e7eb25f49adde0b64474816119c378017b3463f3`.
+- Production alias remains `https://ai-optimization-field-guide.vercel.app`.
+
+This closes the specific root-directory and floating-CLI deployment failures for the tested path. The later documentation/README commits do not change website source or deployment workflow, so they do not trigger a new Vercel deployment.
 
 ---
 
@@ -172,9 +182,9 @@ A follow-up workflow hardening commit `e7eb25f49adde0b64474816119c378017b3463f3`
 
 | Area | Evidence-backed status | Remaining risk / qualification |
 |---|---|---|
-| Main branch | Latest confirmed main commit before the final hardening sequence was `1dfc872`; follow-up commits are recorded above. | Re-fetch main and check the workflow run after `e7eb25f`. |
-| Repository quality CI | Python compile, tests, and JSON config validation passed on run 52888969157. | This does not test every external integration or site interaction. |
-| Vercel deploy | Corrected production workflow and deployment succeeded on run 52888969073. | Verify the follow-up pinned-CLI run and test the public site anonymously. |
+| Main branch | Latest confirmed main commit at this audit update is `02e34b7e8c52cd50d3b87e11d8fa77a2d1e57b4d`. | Main remains unprotected; review branch governance. |
+| Repository quality CI | Python compile, tests, and JSON config validation passed on runs 52888969157 and 52889509830. | This does not test every external integration or site interaction. |
+| Vercel deploy | Corrected and pinned-CLI production workflows succeeded on runs 52888969073 and 52889509913; latest deployment is READY. | Test the public site anonymously and exercise every page/interaction. |
 | Vercel credential | Deployment workflow successfully linked, pulled settings, and deployed. | Secret value was not read or exposed; rotate if it was ever shared outside GitHub. |
 | Website source | Static HTML/CSS/JS and Vercel headers config are present in `website/`. | No full browser-based responsive/accessibility/link smoke test was evidenced here. |
 | Collector | One-off collection and artifact upload passed. | Scheduled trigger still needs a real schedule-event run. |
