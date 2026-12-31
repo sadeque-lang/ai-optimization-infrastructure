@@ -54,7 +54,9 @@ The discovery score is heuristic triage, not independent verification. 236 disco
 - Added 11 unique videos, articles and repositories after checking the existing resource cards and ledger IDs 1–71.
 - Added ledger records 72–82 and extended the trusted source registry.
 - Portal Q&A expanded from 12 to 16 curated local answers. New shortcuts cover Headless Studio, Roblox coding harness, edge CV profiling and Agents SDK references.
-- Research library expanded from 19 to 30 items. Q&A is static local matching; no user query is sent to an external LLM or backend.
+- Research library expanded from 22 to 33 items (11 new cards). Q&A is static local matching; no user query is sent to an external LLM or backend.
 - Roblox guide now documents Headless Studio MCP EAP boundaries. CV guide adds end-to-end target-hardware profiling and warns that EdgeFirst Profiler CLI license metadata is unresolved.
 - All new sources remain metadata-checked only; no inherited verified status or implementation claim was promoted.
-- CI, preview and production deployment evidence to be recorded after the PR lifecycle completes.
+- PR #39 merged as `b29425dd5eb7dc4d9cde87bb0dc0adaaed05b19b`. PR quality [52904108202](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904108202) and Preview [52904106997](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904106997) passed; Preview deployment `dpl_8DcaSfTuUdyG5ycGaMwBAEvvK2pS` READY.
+- Main quality [52904278729](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278729) and production deployment [52904278776](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52904278776) passed. Production deployment `dpl_iLwjAtHZBfV2zupcDrXZQqWutDsD` READY for commit `b29425dd5eb7dc4d9cde87bb0dc0adaaed05b19b`; stable alias attached.
+- Authenticated HTTP smoke check returned 200 for production HTML and all three assets; the served portal data has 16 curated questions and 33 resource cards. Browser-level visual/keyboard/screen-reader testing remains outstanding.
