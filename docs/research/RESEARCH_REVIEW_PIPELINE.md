@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The research review workflow turns a completed collector snapshot into a separate, source-preserving review artifact. It runs automatically after a successful main-branch **Nightly research collection** workflow. It can also be run manually to reprocess a selected collector run ID.
+The research review workflow turns a completed collector snapshot into a separate, source-preserving review artifact. It runs automatically after a successful main-branch **Nightly research collection** or **Topic research collection** workflow. It can also be run manually to reprocess a selected collector run ID.
 
 ## Run
 
-**Automatic path:** a successful main-branch collector run triggers the review workflow and uploads `research-review-<review_run_id>`. Failed or cancelled collector runs do not trigger processing.
+**Automatic path:** a successful main-branch nightly or topic collector run triggers the review workflow and uploads `research-review-<review_run_id>`. Failed or cancelled collector runs do not trigger processing.
 
 **Manual replay:** open **Actions → Research review bundle → Run workflow**, enter a successful collector run ID, and choose a candidate limit (default 500). Inspect the resulting review artifact.
 
@@ -20,7 +20,7 @@ The collector run must have an unexpired `research-snapshot-<collector_run_id>` 
 - `summary.json`: count and topic distribution for the batch.
 - `run_manifest.json`: collector run ID, adapter commit, source database SHA-256, candidate/topic counts, and SHA-256 checksums for each generated review file.
 
-All records remain `candidate_unverified`. Collector discovery tiers and scores are lexical heuristics, not source-quality grades. Reviewers must inspect the primary source and record claim-level evidence before changing a candidate's review state.
+GitHub search-query provenance is retained in the source field separately from repository descriptions, so a query term cannot satisfy the standard AI-relevance gate or inflate evidence scoring. All records remain `candidate_unverified`. Collector discovery tiers and scores are lexical heuristics, not source-quality grades. Reviewers must inspect the primary source and record claim-level evidence before changing a candidate's review state.
 
 ## Security and failure boundaries
 
