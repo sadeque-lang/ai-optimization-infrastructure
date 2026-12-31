@@ -159,10 +159,10 @@ This verifies the GitHub Actions-to-Vercel production deployment path for that c
 
 ### Deployment hardening now applied
 
-A follow-up workflow hardening commit `e7eb25f49adde0b64474816119c378017b3463f3`:
+Follow-up workflow hardening commits:
 
-- Pins the Vercel CLI to the exact version that succeeded (`69.12.0`) instead of floating `latest`.
-- Adds a 15-minute job timeout to prevent a stuck deploy from running indefinitely.
+- `e7eb25f49adde0b64474816119c378017b3463f3` pins the Vercel CLI to the exact version that succeeded (`69.12.0`) instead of floating `latest`, and adds a 15-minute job timeout.
+- `0641e81164fe5cfa6de134cebbfa830cb1a87920` pins `actions/checkout@v5.0.0` and `actions/setup-node@v5.0.0` to their immutable commit SHAs. These versions use the Node 24 action runtime; the runner in the successful run supports it. Node setup for the site remains Node 22. Package-manager auto-caching is disabled because the static site has no dependency install step.
 
 ### Pinned-CLI deployment verification
 
@@ -174,7 +174,7 @@ The hardening commit was also verified:
 - Latest confirmed production deployment: `dpl_Af6GagGZfho7tTShv3P8859MKaR6`, state **READY**, deployed commit `e7eb25f49adde0b64474816119c378017b3463f3`.
 - Production alias remains `https://ai-optimization-field-guide.vercel.app`.
 
-This closes the specific root-directory and floating-CLI deployment failures for the tested path. The later documentation/README commits do not change website source or deployment workflow, so they do not trigger a new Vercel deployment.
+This closes the specific root-directory, floating-CLI, and Node 20 action-runtime warnings for the tested path. The action runtime warning disappeared after the v5 SHA pins; the remaining `punycode` deprecation messages originate from the Vercel CLI dependency chain and did not fail deployment. The later documentation/README/test commits do not change website source or deployment workflow, so they do not trigger a new Vercel deployment.
 
 ---
 
@@ -182,11 +182,11 @@ This closes the specific root-directory and floating-CLI deployment failures for
 
 | Area | Evidence-backed status | Remaining risk / qualification |
 |---|---|---|
-| Main branch | Latest confirmed main commit at this audit update is `02e34b7e8c52cd50d3b87e11d8fa77a2d1e57b4d`. | Main remains unprotected; review branch governance. |
-| Repository quality CI | Python compile, tests, and JSON config validation passed on runs 52888969157 and 52889509830. | This does not test every external integration or site interaction. |
-| Vercel deploy | Corrected and pinned-CLI production workflows succeeded on runs 52888969073 and 52889509913; latest deployment is READY. | Test the public site anonymously and exercise every page/interaction. |
+| Main branch | Latest confirmed main commit at this audit update is `6fa27a87d5af4fc9b877e59041737ba9e13aae68`. | Main remains unprotected; review branch governance. |
+| Repository quality CI | Python compile, tests, JSON validation, website JS syntax, and website/data static tests passed on runs 52889718600, 52889823253, and 52889865093. The latest run executed 27 tests. | This does not test every external integration or browser interaction. |
+| Vercel deploy | Corrected and pinned-CLI/Node24-action production workflows succeeded on runs 52888969073, 52889509913, and 52889650531; latest deployment is READY at commit `0641e81`. | Test the public site anonymously and exercise every page/interaction. |
 | Vercel credential | Deployment workflow successfully linked, pulled settings, and deployed. | Secret value was not read or exposed; rotate if it was ever shared outside GitHub. |
-| Website source | Static HTML/CSS/JS and Vercel headers config are present in `website/`. | No full browser-based responsive/accessibility/link smoke test was evidenced here. |
+| Website source | Static HTML/CSS/JS and Vercel headers config are present in `website/`; static regression checks now validate local assets, unique/matching DOM IDs, security headers, JavaScript syntax, and Vercel JSON. | No full browser-based responsive/accessibility/link smoke test was evidenced here. |
 | Collector | One-off collection and artifact upload passed. | Scheduled trigger still needs a real schedule-event run. |
 | OpenAI runner | One-off API/tool-call smoke passed. | Full coding task, patch creation, independent review, and budget enforcement still need end-to-end proof. |
 | Hugging Face | Documentation and discovery workflow exist. | No VM/GPU/Job is running; free attempt returned HTTP 402. |
@@ -197,9 +197,27 @@ This closes the specific root-directory and floating-CLI deployment failures for
 
 ### Additional warnings seen in logs
 
-- GitHub runner warned that `actions/checkout@v4` and `actions/setup-node@v4` target Node 20 and were being forced onto Node 24. This did not fail the run, but the action versions should be reviewed and upgraded to supported Node 24-compatible releases.
+- Earlier GitHub runner logs warned that `actions/checkout@v4` and `actions/setup-node@v4` targeted Node 20. The Vercel workflow now pins v5.0.0 of both actions to immutable SHAs; the Node 20 runtime warning no longer appears in the verified run.
 - Vercel CLI emitted a warning that a local `vercel build` is not running on Vercel and system environment variables are not available. The current website is static and the build succeeded; if server-side functions or build-time secrets are introduced, validate this behavior explicitly.
 - The project settings response showed SSO protection enabled for deployments except custom domains. Confirm that the intended public production hostname is accessible without signing in; the web inspection tool could not independently load the page, so public anonymous access is not claimed as tested.
+
+### Source-ledger integrity defect found and fixed
+
+The 49-row main-branch ledger was not rectangular: 39 records parsed as 10 columns even though the header had 7, because a repeated review-gate phrase had been placed outside the quoted notes field. Ten records already had the correct width. The normalized 49-row, seven-column ledger from the existing ledger-fix branch was applied to `data/research/source_verification_ledger.csv` without merging the stale PR wholesale. The normalized ledger passed quality CI on run [52889823253](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52889823253).
+
+A regression test was added so every row must match the seven-column header and IDs must be unique. It passed as part of the latest 27-test run [52889865093](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52889865093).
+
+### Website static regression coverage
+
+Added `tests/test_website.py` and extended `.github/workflows/quality.yml` to validate:
+
+- Local HTML/CSS/JS entrypoint assets exist and remain inside the website folder.
+- JavaScript `getElementById` references all exist in the HTML, and IDs are unique.
+- Vercel security headers remain present.
+- The source-verification CSV remains rectangular and IDs remain unique.
+- `website/app.js` parses with Node, and `website/vercel.json` is valid JSON.
+
+Latest quality run [52889865093](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52889865093) passed all 27 tests and the Node syntax check.
 
 ### What “make sure it doesn't break again” can realistically mean
 
@@ -253,7 +271,7 @@ No workflow can be guaranteed never to fail. The practical target is to make fai
 
 5. Review PR #18 and #19 against current main. Rebase only unique, still-needed changes; close duplicates only after confirming no unique commits or files would be lost.
 6. Obtain explicit approval to enable branch protection/rules on main. Recommended minimum: require the repository quality check, require PR review, block force pushes, and disallow direct pushes where practical.
-7. Upgrade `actions/checkout` and `actions/setup-node` to supported Node 24-compatible major versions, then rerun CI.
+7. Keep the v5 action SHA pins under review for security updates; only upgrade them after checking the release and rerunning CI.
 
 ### P2 — close the automation evidence gaps
 
