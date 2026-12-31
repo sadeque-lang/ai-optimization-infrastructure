@@ -467,3 +467,12 @@ PR [#44](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/44)
 - Authenticated production smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`. Served portal data includes the new source links and subagent integration guide reference.
 
 This release publishes documentation and portal updates. It does **not** install or execute `gpt-subagents-api`, create a new OpenAI key, or claim provider-backed child execution/token savings. The Python research scout remains deterministic metadata triage; native ChatGPT/Codex availability depends on the supported client/account.
+
+
+## 17. 1 January 2027 — Blood language added as an experimental systems track
+
+Reviewed the public [anomalyco/blood](https://github.com/anomalyco/blood) repository, its AGENTS.md, skills/blood/SKILL.md, package guide, target matrix and MIT license. The upstream project documents native/WebAssembly compilation, incremental checks, service-injected tests, property-based testing, finite-state model checking and structured concurrency. It also warns that Blood is early pre-alpha, has known ownership-checker gaps, and is not accepting outside pull requests.
+
+**Decision:** track Blood as an experimental systems-language candidate. Do not replace the existing Python collector/runner, JavaScript portal or Luau game templates. No toolchain, dependency or upstream code was installed/copied, and no Blood program was executed. An isolated, version-pinned benchmark of a pure deterministic utility is the next possible step, gated by correctness, property/model tests, toolchain/platform reproducibility, license review, independent security review and performance/maintenance comparison. See [Blood integration assessment](../architecture/BLOOD_LANGUAGE_INTEGRATION.md).
+
+**Repository cleanup findings:** the canonical benchmark tree is evaluation/benchmarks/, which is linked from README, docs index and portal. The duplicate root benchmarks/ tree contains byte-identical copies and is not the documented canonical path. The stale data/source_verification_ledger.csv has 49 records while the canonical data/research/source_verification_ledger.csv has 82 records and is the path linked by the README and portal. The cleanup PR removes these duplicates; dated history remains in Git.
