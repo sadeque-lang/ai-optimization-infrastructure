@@ -150,7 +150,7 @@ The repository currently has numerous long-lived feature, research, workflow, an
 | Collector adapters and configuration | Implemented; one earlier artifact-only run succeeded |
 | Current nightly collector | Enabled/scheduled; latest inspected scheduled run cancelled |
 | Collector-to-review scheduled handoff | Configured; not yet proven by inspected scheduled evidence |
-| OpenAI runner | Implemented and enabled for manual dispatch; hosted execution not established |
+| OpenAI runner | Implemented and enabled for manual dispatch; hosted API authentication and one allowlisted read-only tool-call smoke passed; full coding task and reviewed patch remain unproven |
 | Roblox template CI | Implemented; publishing not included |
 | Roblox end-to-end development automation | Not established |
 | Steam/friendslop end-to-end automation | Not established |
