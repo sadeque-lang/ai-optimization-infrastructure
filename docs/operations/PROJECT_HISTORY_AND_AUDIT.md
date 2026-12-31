@@ -297,8 +297,8 @@ No workflow can be guaranteed never to fail. The practical target is to make fai
 - [Vercel deployment workflow](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/workflows/vercel-deploy.yml)
 - [Vercel project](https://vercel.com/azman-sadeque/ai-optimization-field-guide)
 - [Production field guide](https://ai-optimization-field-guide.vercel.app)
-- [PR #18 — source ledger](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/18)
-- [PR #19 — platform documentation](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/19)
+- [PR #31 — OpenAI runner hardening](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/31) (merged)
+- [PR #32 — source ledger schema repair](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/32) (merged)
 - [PR #20 — repository/site integration](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/20)
 
 ---
@@ -358,4 +358,13 @@ The current execution environment could not clone the public repository because 
 
 ### Automatic collector-to-review trigger follow-up
 
-The follow-on branch `feat/automatic-research-review-trigger` extends the manual review handoff with a `workflow_run` trigger. A successful **Nightly research collection** run on `main` automatically launches the review bundle workflow; failed/cancelled collector runs are gated out. Manual dispatch remains available for replay. The workflow still downloads data as an inert SQLite artifact and uses read-only permissions. This follow-up is not yet merged or live until its PR checks and production deployment succeed.
+PR #30 merged the `feat/automatic-research-review-trigger` follow-up as `956e72a53dd0c41fa93f0e3b0d40c4fe2625253e`. A successful **Nightly research collection** run on `main` automatically launches the review bundle workflow; failed/cancelled collector runs are gated out. Manual dispatch remains available for replay. The workflow downloads data as an inert SQLite artifact and uses read-only permissions. As of this audit, no scheduled collector run or automatic `workflow_run` handoff has yet appeared in the inspected Actions history, so the first hosted end-to-end execution remains unverified.
+
+
+## 12. 31 December 2026 — Runner hardening and source-ledger repair
+
+- PR #31 merged as `71a9582bc8b78b09f34763aaf8e649405c41ff62`. It integrates the existing `aiopt.automation.TaskSpec` into the OpenAI runner, declares explicit acceptance criteria/tool permissions/write scope, restricts patches to `src/`, `tests/`, and `docs/`, blocks common credential-file reads and patches, and adds regression tests. Required PR quality run [52900104550](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900104550) passed; the post-merge main quality run [52900182918](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900182918) passed.
+- PR #32 merged as `661608babc12d91aa8f8a04271c27ecb85f82439`. It repairs `data/source_verification_ledger.csv` to the declared seven-column schema while preserving 49 source records and their existing review statuses. The repaired file was parsed before merge: 49 data rows, seven header columns, and seven columns on every data row. Required PR quality run [52900155581](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52900155581) passed.
+- Stale PR #18 was closed as superseded by #32. Stale PR #19 was closed because its platform-reference/runbook/catalog docs are already on `main`; its root-level prototype site files are not part of the current `website/` deployment root.
+- The OpenAI runner remains a bounded prototype, not a proven autonomous coding system. A complete hosted coding-task run and independent review of its generated patch/test artifact remain pending. Its TaskSpec budget field is metadata, not an enforced USD cap.
+- Next priorities: verify the first scheduled collector → automatic review artifact handoff; run one explicitly scoped hosted OpenAI coding task and inspect its artifact; then bring the Claude CLI runner under the shared task contract and establish measurable Computer Vision baselines.
