@@ -78,7 +78,7 @@ def run(root,task,model):
   r=client.responses.create(model=model,instructions=INSTRUCTIONS,previous_response_id=r.id,input=outputs,tools=TOOLS,max_output_tokens=1500)
  raise RuntimeError("model-turn ceiling reached")
 def main():
- a=argparse.ArgumentParser(); a.add_argument("--task",required=True); a.add_argument("--model",default=os.getenv("OPENAI_MODEL","gpt-5-mini")); x=a.parse_args()
+ a=argparse.ArgumentParser(); a.add_argument("--task",required=True); a.add_argument("--model",default=os.getenv("OPENAI_MODEL","gpt-6-luna")); x=a.parse_args()
  root=Path(__file__).resolve().parents[1]
  try:
   print(run(root,x.task,x.model))
