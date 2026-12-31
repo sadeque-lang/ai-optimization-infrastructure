@@ -420,3 +420,37 @@ Validation evidence:
 Important boundary: the shared orchestration contracts and OpenAI usage accounting are implemented, but provider-backed child agents are not yet spawning. The next implementation stage is a read-only research-scout adapter with isolated context, scoped tools, persisted artifacts and independently checked telemetry. No token savings are claimed until baseline and delegated runs are measured.
 
 The documentation tree contains legacy path stubs that point to canonical files under domain folders. They are compatibility pointers, not duplicate full documents; preserve them unless references are migrated and link checks prove removal safe.
+
+
+## 15. 31 December 2026 — Native ChatGPT/Codex subagent alignment
+
+The official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents) was reviewed and translated into repository configuration and operating rules.
+
+- Added project-scoped Codex defaults at `.codex/config.toml`: agents enabled, three concurrent child threads, interruption messages retained. Model selection remains inherited from the parent unless the supervisor explicitly routes a supported model/reasoning configuration.
+- Added custom roles: explorer, research scout, reviewer, docs researcher and scoped implementation worker. Read-only roles include no-edit instructions and retain inspection tools; the parent session must supply the read-only sandbox/approval mode because custom agent files cannot create per-child sandboxes.
+- Updated `AGENTS.md`, bounded-subagent architecture/runtime docs, master playbook and docs index.
+- Updated the public portal with role descriptions, workflow, limits, parent-permission inheritance, and the token-cost caveat.
+- Important: Codex children inherit the parent session's sandbox, approval mode, provider and MCP servers. Custom agent instructions cannot create an independent sandbox or replace parent permissions. ChatGPT web hosted subagents are a separate surface from local project Codex configuration.
+- Native subagents add model/tool work and may increase total tokens. No token savings or provider-backed research execution is claimed by this configuration alone.
+- PR #44 quality CI passed for commit `a85b47f0adb84595fdb05155ad0e27314a549d2c` before these documentation/configuration updates. The latest commits must pass CI again before merge. Production deployment remains pending until the PR is reviewed and merged under repository governance.
+
+
+### PR #44 verification update — 31 December 2026
+
+- Current PR head at verification: `e5435d4228ff5b0378ccaa8fc7548729b0de3740`.
+- Repository quality CI for the current head: [run 53004864518](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53004864518) — success, including Python tests, JSON configuration, website JavaScript syntax and portal data/internal-link validation.
+- Vercel Preview workflow: [run 53004864382](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53004864382) — success. Preview URL: https://ai-optimization-field-guide-rmcxxr9qw-azman-sadeque.vercel.app.
+- Authenticated preview smoke checks returned HTTP 200 for `/`, `/portal-data.js` and `/app.js`; the served page/data/scripts contain the new subagent section and portal renderer.
+- Automated Codex review service reported that it could not complete a fresh review. Earlier inline findings on the scout implementation were addressed: collection-date label corrected, iterable and JSON input bounded incrementally, CLI limit validated, Windows runtime variables retained without forwarding secrets, UTF-8 byte protocol used on both streams, and invalid URL ports rejected. Regression tests were added and CI passed. Do not report the failed review service as an approval.
+- PR remains open. No merge or production deployment was performed; production continues to serve the last merged main commit until a human-approved merge and production deployment.
+
+
+## 16. 31 December 2026 — Expanded subagent source review
+
+Reviewed and integrated the three requested references into [Subagent integration options](../automation/SUBAGENT_INTEGRATION_OPTIONS.md), the Master Bundle, documentation index and public portal:
+
+- Official [ChatGPT Learn subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app): ChatGPT web delegation is available to eligible accounts; at most intelligence levels it must be requested explicitly. Codex desktop/CLI/IDE supports native delegation and project TOML roles. Child agents inherit parent permissions/provider/MCP settings; each performs additional model/tool work and may increase token use.
+- Community [gpt-subagents-api](https://github.com/Wally-Ahmed/gpt-subagents-api): an MCP server/CLI for Claude Code to call a selected OpenAI model through `ask_gpt`, with pattern helpers. It requires Node 18+ and an OpenAI API key; the project describes secret redaction as a best-effort backstop. Recorded as an optional, unadopted candidate pending source/dependency/security review and a sandboxed budgeted pilot.
+- Secondary [Codex subagents guide](https://www.codex-docs.com/en/docs/agent-configuration/subagents): incorporated its operational patterns—independent tasks, one editor per file, scoped outputs and parent reconciliation—while preferring official product docs for availability and permission behavior.
+
+**Decision:** native ChatGPT/Codex paths remain the default; the Python scout remains deterministic and model-free; no community MCP bridge, dependency, API key or provider execution was added. Token savings are not assumed. Any pilot must record provider usage, cost, quality and latency against a single-agent baseline. No merge/production claim is implied by this documentation update.

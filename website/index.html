@@ -20,11 +20,11 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Workflow portal home"><span class="brand-symbol">W<span>↗</span></span><span class="brand-word">WORKFLOW <small>AI ENGINEERING PORTAL</small></span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#ask">Ask</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#deployments">Deployments</a><a href="#research">Research</a><a href="#logs">Dev logs</a><a href="#docs">Docs</a>
+      <a href="#ask">Ask</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#subagents">Subagents</a><a href="#deployments">Deployments</a><a href="#research">Research</a><a href="#logs">Dev logs</a><a href="#docs">Docs</a>
     </nav>
     <div class="top-actions"><a class="github" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noopener">GitHub ↗</a><button id="mobileToggle" class="mobile-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">☰</button></div>
   </header>
-  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation"><a href="#ask">Ask</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#deployments">Deployments</a><a href="#research">Research</a><a href="#logs">Dev logs</a><a href="#docs">Docs</a></nav>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation"><a href="#ask">Ask</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#subagents">Subagents</a><a href="#deployments">Deployments</a><a href="#research">Research</a><a href="#logs">Dev logs</a><a href="#docs">Docs</a></nav>
 
   <main id="main">
     <section class="hero shell" id="top">
@@ -97,6 +97,13 @@
       <div id="resourceGrid" class="resource-grid"></div>
       <div class="research-note"><span>RESEARCH HYGIENE</span><p>Official documentation establishes documented product behavior, not project implementation. Community material is a discovery lead. Verify current versions, permissions, data provenance and license before adoption.</p><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/research/RESOURCE_CATALOG_2026-12-31.md">Full source notes ↗</a></div>
     </div></section>
+
+    <section class="section shell" id="subagents">
+      <div class="section-head"><div><div class="kicker">04 / NATIVE SUBAGENT WORKFLOWS</div><h2>Parallel where useful.<br><em>Controlled by design.</em></h2></div><p>Use native ChatGPT/Codex subagents for independent exploration, research, review and documentation. The supervisor owns scope, budgets, reconciliation and release decisions. Availability depends on the client and account.</p></div>
+      <div class="release-rule"><span>PROJECT DEFAULTS</span><b>Three concurrent children · no recursive spawning · one retry maximum</b><p>These are repository policy limits, not platform limits. Child agents inherit parent permissions and sandbox settings. Agent instructions do not create an independent security boundary.</p></div>
+      <div id="subagentGrid" class="workflow-grid"></div>
+      <div class="research-note"><span>TOKEN ECONOMICS</span><p>Every child performs additional model/tool work and may increase total tokens. Delegate only independent work where quality or latency gains justify the overhead. Compare total provider-reported usage against a single-agent baseline before claiming savings.</p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener noreferrer">Official subagent guide ↗</a></div>
+    </section>
 
     <section class="section shell" id="logs">
       <div class="section-head"><div><div class="kicker">06 / DEVELOPMENT LOG</div><h2>What changed.<br><em>What passed.</em></h2></div><p>Recent milestones link directly to their pull requests and CI runs. The full project history includes failed approaches, audit corrections and remaining tasks.</p></div>

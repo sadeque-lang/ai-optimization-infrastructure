@@ -41,6 +41,16 @@
   renderWorkflows();
   $$("#workflowFilters button").forEach(btn=>btn.addEventListener("click",()=>{$$("#workflowFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderWorkflows(btn.dataset.filter)}));
 
+  // Native ChatGPT/Codex subagent role guide
+  const subagentGrid = $("#subagentGrid");
+  if (subagentGrid && D.subagentGuide) {
+    subagentGrid.innerHTML = D.subagentGuide.roles.map(role =>
+      '<article class="workflow-card"><div class="workflow-toggle"><span><span class="workflow-title">'+esc(role.name)+'</span><span class="workflow-meta">'+esc(role.kind)+'</span></span><span class="workflow-state">PROJECT ROLE</span></div><div class="workflow-body" style="display:block"><p>'+esc(role.task)+'</p><div class="workflow-links"><a href="'+esc(hrefFor(role.file))+'" '+externalAttrs+'>'+esc(role.file)+' ↗</a></div></div></article>'
+    ).join("") + D.subagentGuide.rules.map(rule =>
+      '<article class="workflow-card"><div class="workflow-body" style="display:block"><p>'+esc(rule)+'</p></div></article>'
+    ).join("");
+  }
+
   // Deployment plans
   $("#deploymentGrid").innerHTML = D.deployments.map(d=>'<article class="deployment-card"><div class="deployment-top"><span class="deployment-target">'+esc(d.target)+'</span><span class="deployment-status">'+esc(d.status)+'</span></div><h3>'+esc(d.name)+'</h3><ol>'+d.plan.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol><div class="deployment-rollback"><b>ROLLBACK / RECOVERY</b>'+esc(d.rollback)+'</div><a class="deployment-link" href="'+esc(hrefFor(d.link))+'" '+externalAttrs+'>Open deployment guide ↗</a></article>').join("");
 
