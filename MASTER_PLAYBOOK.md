@@ -294,7 +294,7 @@ The canonical current audit is [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.
 
 ## Operating state
 - Main is an integration baseline. Independent workflow, data and research workstreams are separated into dedicated branches.
-- Collector and repository-quality safety fixes are proposed on their own branches; do not describe them as live on main until their PRs merge.
+- Collector and repository-quality safety fixes (PRs #3 and #4) are merged on main. The collector is read-only and artifact-first; quality CI no longer cancels in-progress runs.
 - Computer Vision has a dedicated track; its models and benchmark metrics remain candidates until measured.
 - Roblox/Steam are documented research and workflow tracks, not live platform integrations.
 - 39 original bundle sources remain unaudited at claim level; the word "verified" in the source bundle is not accepted as evidence.
@@ -315,7 +315,7 @@ GitHub, Hugging Face, Dropbox, Notion, Slack, Todoist and Vercel are connected. 
 
 
 ## Immediate workflow warning
-The scheduled collector run `52835436007` on main was observed queued under the old write-enabled workflow. The artifact-only replacement is in PR #3 and is not merged. Cancel that queued run manually in GitHub Actions before it starts; the connected GitHub action set cannot cancel workflow runs. This is a generated-data write governance risk, not evidence of secret exposure.
+The old scheduled collector run `52835436007` was cancelled. PR #3 is merged: the current collector workflow has `contents: read` and uploads generated outputs as artifacts without committing or pushing them. No pending write-enabled run is known from this audit.
 
 
 ## Local runner boundary
