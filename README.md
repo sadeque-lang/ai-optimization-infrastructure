@@ -1,6 +1,6 @@
 # AI Optimization Infrastructure
 
-**Version:** 3.3.0 · **Project snapshot:** 31 December 2026
+**Version:** 3.3.0 · **Project snapshot:** 1 January 2027
 
 A modular workspace for evidence-aware AI optimization, research collection, bounded AI-assisted automation, Computer Vision evaluation, and game-development workflows.
 
@@ -8,7 +8,8 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 
 | If you want to… | Start with |
 |---|---|
-| Understand the overall system | [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md) |\n| Evaluate the Blood systems language | [Blood integration assessment](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md) |
+| Understand the overall system | [AI Optimization Master Bundle](docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md) |
+| Evaluate the Blood systems language | [Blood integration assessment](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md) |
 | Run or audit automation | [Operations runbook](docs/operations/OPERATIONS_RUNBOOK.md) |
 | Configure and use Codex project subagents | [Codex agent guide](.codex/README.md) and [agent roles](.codex/agents/) |
 | Understand shared task and subagent controls | [Bounded delegation runtime](docs/automation/BOUNDED_SUBAGENT_RUNTIME.md) |
@@ -28,7 +29,7 @@ The public portal contains a local curated Q&A/search interface, six-layer archi
 | `tools/` | Provider runners and deterministic review utilities |
 | `config.json` | Collector configuration |
 | `data/research/` | Research data and source-verification ledger |
-| `evaluation/` | Benchmark definitions and result templates |
+| `evaluation/benchmarks/` | Canonical benchmark definitions, tasks and result templates |
 | `tests/` | Offline regression and safety tests |
 | `templates/roblox/` | Roblox/Rojo starter project |
 | `docs/architecture/` | Master blueprint, platform architecture and audit |
