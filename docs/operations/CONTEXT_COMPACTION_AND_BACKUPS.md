@@ -1,0 +1,40 @@
+# Context compaction and master backups
+
+## Purpose
+
+Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with the repository without repeatedly pasting the entire project into an AI session. GitHub Actions is the execution engine; the Vercel site is a read-only navigation surface and must never hold a GitHub write token.
+
+## Execution
+
+- Workflow: [Context compaction and master backup](../../.github/workflows/context-compaction.yml)
+- Cadence: every 15 minutes, plus manual dispatch and relevant pushes to `main`.
+- Manual entry: GitHub → Actions → Context compaction and master backup → Run workflow.
+- Inputs: backup retention count (default 5).
+- Inputs: architecture bundle, project history, repository audit, topic roadmap, adapter status, and Roblox/Steam/Computer Vision workstream docs.
+- Output: root unified master file and `backups/master-context/`.
+
+## Safety and idempotency
+
+- The compactor uses deterministic extraction and bounded excerpts. It makes no model or network calls.
+- A SHA-256 digest of all source documents determines whether the master file needs an update.
+- If the source digest is unchanged, no file, backup, commit, or PR is created.
+- Before a changed master file is replaced, the previous version is copied into the backup directory.
+- Only the five newest backups are retained by default. Git history remains the long-term audit trail.
+- The workflow opens a PR and never merges it, writes directly to `main`, deploys the site, changes secrets, or bypasses branch rules.
+- Workflow permissions are limited to repository contents and PR creation.
+- If GitHub Actions is not allowed to create PRs in repository settings, the workflow will leave the pushed branch for manual PR creation and report the error.
+
+## Restore
+
+1. Open `backups/master-context/` and choose the dated snapshot.
+2. Restore its content to the root unified master file on a feature branch.
+3. Open a PR and pass the normal repository quality gate.
+4. Merge only after review.
+
+## Acceptance checks
+
+- Unit tests verify idempotency, preservation of operator-authored content, fail-closed behavior for missing source docs, and five-file backup rotation.
+- The first hosted run must create a reviewable PR and a backup.
+- The next run with unchanged sources must produce no PR.
+- After merge, confirm the live portal and the repository master link still work.
+- Scheduled runs may be delayed by GitHub; the 15-minute cadence is best-effort, not a real-time SLA.
