@@ -119,5 +119,18 @@ class WebsiteStaticTests(unittest.TestCase):
         self.assertIn("camera=()", headers.get("permissions-policy", ""))
 
 
+    def test_cosmic_theme_uses_the_font_it_loads_and_matching_browser_color(self) -> None:
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("family=Space+Grotesk", html)
+        self.assertIn('content="#08111d"', html)
+        self.assertIn('--sans:"Space Grotesk",system-ui,sans-serif', css)
+
+    def test_computer_vision_app_is_separate_from_this_repository(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        cv_guide = (ROOT / "docs" / "computer-vision" / "COMPUTER_VISION_WORKFLOW.md").read_text(encoding="utf-8")
+        self.assertIn("maintained in a separate application repository", readme)
+        self.assertIn("Do not copy, merge or maintain application source here", cv_guide)
+
 if __name__ == "__main__":
     unittest.main()
