@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 12:45:49
-**Source revision:** `4002e0d478000e917a311a20e664df9f246bc673`
-**Input SHA-256:** `fb16531b58ba6330b6f88f1f94ce6dd233ec832e20acfff33d12c1da04083ebf`
+**Generated (UTC):** 2027-01-01 12:51:49
+**Source revision:** `a09190e89e27c7abdab831facb4e048d749917d2`
+**Input SHA-256:** `4c77ffc43f21043f8eb50f7820134306cbe6b07fe8fb3a9e4803d2a88a099733`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -76,23 +76,21 @@ Run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure
 The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call, as recorded in `docs/operations/EXECUTION_LOG_2026-12-31.md`. The correct boundary is: API authentication and a single read-only tool-call smoke are proven; a full coding task through the official workflow, with a reviewed patch and acceptance evidence, remains unproven.
 
 ## Current verified status
-## Current status (maintained)
-
 **Snapshot date:** 1 January 2027  
-**Main at snapshot:** `06c85f9cb81cc1d8b90f7504cdb73973d8cd9d8b`  
+**Main at snapshot:** `b0ff1edb58357fcd3a5ad0cfd4c22f3f51f68f61`  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
 - **Research collector:** scheduled main run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) passed (`event=schedule`). Automatic review run [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed and uploaded an 83,901-byte review artifact. This verifies the scheduled AI research collector-to-review handoff.
 - **Roblox / Steam:** topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review bundle [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed. The bundle contains 54 unverified candidates (23 Roblox, 31 Steam), with approval-gated proposed tasks. No repositories were cloned or executed.
-- **Production:** Vercel deployment run [53030595676](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53030595676) passed for main snapshot `06c85f9`. This is the last verified production deployment at this snapshot.
-- **Branch hygiene:** 60 refs proven merged were deleted by the cleanup automation. A fresh compare of the 20 remaining non-main refs shows them diverged from or ahead of main; none is safe to delete under the merged-only policy. Preserve them until a PR head SHA or ancestry check proves a ref merged.
-- **Context compaction:** the 15-minute scheduled workflow is enabled and recent runs succeeded. Automated PR #79 was closed as superseded because its generated history excerpt contained stale status wording; the generator is being updated to prefer this explicit maintained status section.
+- **Production:** Vercel production deployment [53140340681](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140340681) passed for commit `4002e0d` and aliased to the stable production URL. PR #82 changed only the compact master and backup, so the deployed website content remains the PR #80 release.
+- **Branch hygiene:** cleanup runs [53140340672](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140340672) and [53140763279](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140763279) each deleted one proven-merged branch. Total merged refs deleted: 62. Twenty-one non-main refs remain; 20 are older diverged/ahead work branches and one is the closed, superseded context-compaction branch. None is proven merged, so all remain preserved under the merged-only deletion policy.
+- **Context compaction:** the 15-minute scheduled workflow is enabled and recent runs succeeded. The generator now prefers this explicit maintained status section. The bot-created compaction PR encountered an `action_required` pull-request check, so a user-authored publication PR was used for the same generated snapshot. The original full master remains permanent and five compact snapshots rotate separately.
 - **Blood:** experimental research track only; no compiler/runtime adoption.
-- **OpenAI runner:** mocked bounded-flow tests and a read-only API smoke exist; a full provider-backed coding task with a reviewed patch is still pending.
+- **OpenAI runner:** mocked bounded-flow tests and a read-only API smoke exist; a full provider-backed coding task with a reviewed patch is still pending manual workflow execution.
 - **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
 - **Roblox:** template CI/build exists; Studio runtime, multiplayer, DataStore, exploit and publish validation remain outstanding.
 - **Steam:** research and starter workflow exist; no partner/SteamPipe integration or public release is configured.
-- **Creator video research:** Aiden Johnston's Instagram profile is now registered. Only one indexed “day 147” post was discoverable; the actual media and full profile listing were inaccessible. Comments are recorded only as questions, not verified creator claims. No video has been watched; full-account analysis requires accessible original post URLs or user-provided files.
+- **Creator video research:** Aiden Johnston's Instagram profile is registered. Only one indexed “day 147” post was discoverable; the actual media and full profile listing were inaccessible. Comments are recorded only as questions, not verified creator claims. No video has been watched; full-account analysis requires accessible original post URLs or user-provided files.
 
 ## Delivery roadmap
 # Topic-Specific AI Automation Systems — Delivery Roadmap
