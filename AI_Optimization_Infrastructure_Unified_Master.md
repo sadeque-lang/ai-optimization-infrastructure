@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 14:19:54
-**Source revision:** `10efcf857ae70eb949c3cdb8aef1d95c565b9ed8`
-**Input SHA-256:** `961ce1c2ade5bce4971a65a43f1db1212eb14f8382b20a91c4421843442c2433`
+**Generated (UTC):** 2027-01-01 14:47:07
+**Source revision:** `fd731a47d65263cf9022013283a6c8fc25451600`
+**Input SHA-256:** `9aac128cac430f109e5d2b10ba491e331c05c0541b2fc75be19a49faa895444c`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,13 +77,13 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 5afc5ce4ef7d3b702ee9146f54ba61beaa28cc3f  
+**Main at evidence snapshot:** c0b3b2d831f3790b42ac95d0488e70f3aff53bf4  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
 - **Repository quality:** required CI run [53150655714](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655714) passed on main commit 5afc5ce.
 - **Production:** Vercel production run [53150434141](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434141) built commit 57827c4, completed the production build and deployment steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The subsequent PR #121 changed only the compact master and dated backup; it did not change website source.
-- **Branch hygiene:** merged-only cleanup run [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 77 merged refs have been removed cumulatively.
-- **Open pull requests:** draft PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) remains open for the It's Giving / Virtual Hand Clone integration. It is not merged or production-ready; preserve it for review and Windows/OBS acceptance testing.
+- **Branch hygiene:** merged-only cleanup run [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 78 merged refs have been removed cumulatively.
+- **Open pull requests:** PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) was closed at the user's direction. It's Giving is maintained in a separate application repository and is tracked as a standalone Computer Vision project; no app code is to be merged or maintained here.
 - **Master context:** context-compaction run [53150434158](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434158) generated the compact root master and rotated a dated backup. User-authored PR #121 passed the required pull_request quality workflow and merged. The root master header records source revision 57827c4 and its input digest; the original full master plus five rolling compact snapshots are preserved. Future snapshots are generated from maintained sources and published through reviewable PRs.
 - **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
@@ -206,7 +206,7 @@ No Steamworks partner account, App ID, live lobby, multiplayer session, Steam Pl
 ### Computer Vision
 # Computer Vision Workflow
 
-Status: roster addition and research/collector coverage. No model training, GPU allocation or production vision service is enabled by this document.
+Status: first-class project track for research, evaluation and deployment standards. Application code is maintained in its own repository; this repository does not own the It's Giving application files. No model training, GPU allocation or production vision service is enabled by this document.
 
 ## Scope
 
@@ -221,11 +221,8 @@ Workstreams:
 - Depth estimation, visual localization and vision-language models.
 - Edge/mobile inference, camera pipelines and real-time streaming.
 
-## Baseline stack
+## Project ownership boundary
 
-| Layer | Candidate tools | Selection rule |
-|---|---|---|
-| Core tensors/training | PyTorch, torchvision | Default research/training foundation; pin versions and record hardware. |
 
 … middle omitted; full source remains versioned …
 
