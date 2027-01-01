@@ -74,7 +74,7 @@ def section_body(text: str, heading: str, limit: int) -> str:
 
 def current_status_excerpt(history: str, limit: int = 5600) -> str:
     """Prefer the maintained current-state block over stale historical entries."""
-    value = section(history, "## Current status (maintained)", 100000)
+    value = section_body(history, "## Current status (maintained)", 100000)
     if not value:
         value = "\n".join(history.splitlines()[-100:])
     return compact_excerpt(value, limit)
