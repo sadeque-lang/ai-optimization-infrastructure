@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 15:33:32
-**Source revision:** `60e8c7b384e6e18eda6088df0172ab64c8c5979b`
-**Input SHA-256:** `aaf69ec6b70662c0c79fad61c639b9cfec740d27c9f7250d5348dc27eaf1f0f4`
+**Generated (UTC):** 2027-01-01 15:37:04
+**Source revision:** `2949b456c2d2832e5fc331e9bf2a5caf85b926c0`
+**Input SHA-256:** `4c0b5fa7c07932158cc943211efb1ca1a456f1dded83f2ae0a9baeed672991dd`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,14 +77,14 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 7d511086dcd90357532a9c063d1d79bec7132aaf  
+**Main at evidence snapshot:** 9d95db975c0fc0c2289dd21fd8279aeee2903da3  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
-- **Repository quality:** main-branch quality run [53159196834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159196834) passed on main commit 7d51108. Python compilation, workflow YAML, network-isolated tests, JSON, website JavaScript and portal data/internal-link validation passed.
-- **Production:** Vercel production run [53158952927](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952927) built website commit 411f97e, completed production build and deployment, reported READY and aliased the stable portal. This includes the corrected Space Grotesk font, matching browser theme color and CSS-only starfield/nebula layer.
-- **Branch hygiene:** merged-only cleanup [53158952950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952950) deleted one proven-merged branch and preserved 27 other refs. The policy retains unmerged, open-PR, protected and unmatched refs; cumulative merged-ref removals exceed 80.
+- **Repository quality:** main-branch quality run [53159578462](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578462) passed on main commit 9d95db9. Python compilation, workflow YAML, network-isolated tests, JSON, website JavaScript and portal data/internal-link validation passed.
+- **Production:** Vercel production run [53159401205](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401205) built website commit 60e8c7b, completed production build and deployment, reported READY and aliased the stable portal. The only later main change at this snapshot is the compact-master publication; it does not alter website source.
+- **Branch hygiene:** merged-only cleanup [53159578559](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578559) deleted one proven-merged branch and preserved 27 other refs. The policy retains unmerged, open-PR, protected and unmatched refs; cumulative merged-ref removals exceed 80.
 - **Pull-request state:** no open pull requests at this snapshot. PR #113 remains closed without merging application files. It's Giving is a separate Computer Vision application; no app source is maintained in this repository.
-- **Master context:** context-compaction run [53158952883](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952883) generated the compact master and dated backup from commit 411f97e. User-authored PR #147 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
+- **Master context:** context-compaction run [53159401415](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401415) generated the compact master and dated backup from commit 60e8c7b. User-authored PR #150 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
 - **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records and one metadata-only post. Original Instagram media was not exhaustively watched and the account was not exhaustively enumerated; no scraping or login automation is claimed.
 - **Research collector:** AI and Roblox/Steam collection/review workflows have passed hosted runs. The 54 Roblox/Steam records remain candidate leads, not verified/adopted projects.
 - **Subagents:** Codex specialist roles are configured. Independent review-service use has been rate-limited; no native ChatGPT child-agent execution is claimed for this audit.
