@@ -741,3 +741,12 @@ This release publishes documentation and portal updates. It does **not** install
 - Corrective PR #157 replaces the root homepage with a new Cosmic Command Center composition: editorial hero, CSS orbital illustration, metrics strip, eight navigation cards and operating principles.
 - The original detailed portal is preserved at `/field-guide.html`; its searchable Q&A, content data and resource catalogue remain available.
 - Added CI checks for the new homepage and preserved guide. The correction is not considered live until merge and exact-commit Vercel production verification.
+
+
+### Corrected homepage released — 1 January 2027
+
+- The homepage correction was merged in PR #158 as `a2c3d3656a997cb78024ba52711a292376c7c7e9`.
+- Repository quality CI [53165226153](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226153) passed on the exact commit.
+- Vercel production workflow [53165226164](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226164) succeeded; deployment `dpl_EtcRmQqsigsZ8jMtUz4ynHMkKpdR` reached READY with the stable production alias.
+- Vercel's deployment file list confirms the new root `index.html`, `home.css`, seven Observatory pages and the preserved `field-guide.html` with original portal assets.
+- Direct browser smoke testing remains unverified from this environment; deployment and artifact inventory are confirmed.

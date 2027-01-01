@@ -47,3 +47,14 @@ The first release added the new destination pages but retained the prior homepag
 - Kept the seven Observatory destination pages and existing Vercel project/domain.
 - Added CI assertions that check the new homepage markup, stylesheet and preserved field-guide entry point.
 - This correction is not live until its PR is merged and the new exact main commit reaches Vercel production READY. Browser route checks remain a separate validation requirement.
+
+
+## Corrected homepage production verification — 1 January 2027
+
+- Homepage correction PR #158 merged as `a2c3d3656a997cb78024ba52711a292376c7c7e9`.
+- Required Repository quality workflow [53165226153](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226153) passed on the exact merged commit.
+- Vercel production workflow [53165226164](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226164) succeeded.
+- Vercel deployment `dpl_EtcRmQqsigsZ8jMtUz4ynHMkKpdR` is READY for the exact merged commit and is assigned the stable alias `ai-optimization-field-guide.vercel.app`.
+- The production deployment file inventory confirms `index.html`, `home.css`, `observatory.css`, all seven destination HTML files, `field-guide.html`, `portal-data.js`, and `app.js` are included.
+- The root page is now the new Cosmic Command Center; the former detailed portal remains available at `/field-guide.html`.
+- Direct browser HTTP verification is still not available from this execution environment. Deployment status, exact SHA, production alias and deployed file inventory are verified; do not claim a manual browser interaction pass.
