@@ -76,7 +76,7 @@ def current_status_excerpt(history: str, limit: int = 5600) -> str:
     """Prefer the maintained current-state block over stale historical entries."""
     value = section(history, "## Current status (maintained)", 100000)
     if not value:
-        value = "\\n".join(history.splitlines()[-100:])
+        value = "\n".join(history.splitlines()[-100:])
     return compact_excerpt(value, limit)
 
 
@@ -151,7 +151,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
     roblox = (root / SOURCE_FILES[5]).read_text(encoding="utf-8")
     steam = (root / SOURCE_FILES[6]).read_text(encoding="utf-8")
     cv = (root / SOURCE_FILES[7]).read_text(encoding="utf-8")
-    latest_history = "\n".join(history.splitlines()[-100:])
+    latest_history = current_status_excerpt(history)
     parts = [
         "# AI Optimization Infrastructure — Unified Master Context",
         "",
