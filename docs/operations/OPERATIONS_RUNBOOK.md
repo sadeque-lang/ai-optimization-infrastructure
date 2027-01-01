@@ -88,7 +88,17 @@ Workflow: `.github/workflows/roblox-quality.yml`.
 
 For runtime behavior, open the project in Studio and test the actual game. Include DataStore, remotes, server authority, respawn, disconnect/reconnect, replication and low-end device coverage where relevant. A successful template build is not a runtime test.
 
-## 7. Computer Vision experiments
+## 7. Creator video research intake
+
+- Queue sources in `data/research/social_video_sources.csv` and record provenance in `data/research/source_verification_ledger.csv`.
+- Use public post URLs, official export/API access where available, or media files supplied by the user. Do not automate Instagram login, reuse cookies or bypass access controls.
+- Preserve original media and SHA-256; record acquisition rights and metadata before processing.
+- Extract timestamped speech, bounded keyframes and OCR text; keep uncertainty and timecodes.
+- Separate creator statements, visible demonstrations, commenter speculation and independently verified claims. Cross-check tools, versions, pricing, package policies and licenses against primary sources.
+- Keep raw media local by default; do not upload or redistribute copyrighted videos without permission. No Instagram collector is implemented.
+- Current example: [Aiden Johnston source review](../research/INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md) is metadata-only because the video could not be retrieved. It is not a full-account review.
+
+## 8. Computer Vision experiments
 
 Before training or evaluation:
 - confirm dataset rights, consent and provenance;
@@ -100,7 +110,7 @@ Before training or evaluation:
 
 Do not start GPU/paid compute without explicit approval. A research roster entry is not a trained model or benchmark.
 
-## 8. Steam/co-op project checks
+## 9. Steam/co-op project checks
 
 Before a Steam integration:
 - obtain and verify the project's App ID and partner access;
@@ -111,11 +121,11 @@ Before a Steam integration:
 
 No Steamworks partner or SteamPipe integration is currently documented as configured. Do not upload or publish without explicit approval.
 
-## 9. Hugging Face and cloud compute
+## 10. Hugging Face and cloud compute
 
 The Hugging Face integration document records account/registry discovery and caveats. It does not establish a running VM. GitHub Actions jobs are ephemeral. A previous HF Jobs attempt returned HTTP 402 and no job was created. Recheck current account/plan, hardware availability, billing and job limits before any future attempt. Paid compute requires explicit approval.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Symptom | Likely cause | Safe response |
 |---|---|---|
@@ -128,7 +138,7 @@ The Hugging Face integration document records account/registry discovery and cav
 | Roblox build fails | Toolchain/project mapping error | Re-run pinned tool install, validate project JSON and inspect Rojo mapping |
 | Scheduled workflow not visible | Trigger has not fired or workflow was not enabled on default branch | Inspect Actions events and default-branch workflow; do not infer schedule success from a manual run |
 
-## 11. Incident and rollback
+## 12. Incident and rollback
 
 - Stop the affected workflow or local process.
 - Revoke exposed credentials at the provider; replace through the secret manager only.
@@ -137,7 +147,7 @@ The Hugging Face integration document records account/registry discovery and cav
 - Re-run quality and relevant domain checks after rollback.
 - Record the incident and verification result in the execution log.
 
-## 12. Change management
+## 13. Change management
 
 Every substantial change should include:
 - scope and risk statement;
