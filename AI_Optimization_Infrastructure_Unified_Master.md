@@ -270,3 +270,11 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Codex automated review could not complete because the connected review service reported a usage limit. No independent Codex review is claimed. Manual engineering/security/content review remains required.
 - Vercel deployment remains main-only, retaining the existing project and stable domain. Production must be verified against the exact merged commit; do not infer a live release from a branch preview.
 - Detailed records: [implementation](docs/site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md), [project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md), [PR #154](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/154).
+
+
+## Homepage redesign correction — 2027-01-01
+
+- User reported that the production homepage still appeared unchanged. Audit found that the initial Observatory release added destination pages but retained the original landing-page structure.
+- Corrective branch `site/cosmic-homepage-redesign-20270101` / PR #157 replaces the root homepage with a distinct Cosmic Command Center experience (new hero, orbital system illustration, metrics, eight destination cards, operating principles and dedicated responsive CSS).
+- Previous detailed overview preserved at `website/field-guide.html`; existing Q&A, search, architecture, workflows, deployments and research data remain intact.
+- CI now asserts the new homepage and preservation of the detailed guide. Production status must not be updated until the correction is merged and its exact commit is READY in Vercel.
