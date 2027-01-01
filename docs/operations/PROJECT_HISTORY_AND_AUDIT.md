@@ -97,7 +97,7 @@ A recurring collector schedule is configured for 20:00 UTC (02:00 Asia/Dhaka). *
 ### Hugging Face, Computer Vision, Roblox, and Steam
 
 - **Hugging Face:** integration/discovery documentation and a private evaluation registry exist. A free Jobs/VM attempt returned HTTP 402. No persistent VM, GPU, or paid job was created or is claimed to be running.
-- **Computer Vision:** research coverage, task roster, and evaluation contract are documented. No model/dataset benchmark baseline has been established.
+- **Computer Vision:** first-class project track. It's Giving is classified as a standalone CV application maintained in a separate repository. This repository maintains shared CV research, dataset/license reviews and evaluation contracts only. PR #113 was closed without merging application code. App-specific webcam, Windows/OBS, tray, streaming and accuracy claims must be validated in its own repository; no real-world accuracy or 1–5% error-rate claim is made.
 - **Roblox:** starter template and CI guidance exist. No live Studio runtime, DataStore, multiplayer, or production publishing integration has been verified.
 - **Steam:** platform, networking, and playtest guidance exists. No live Steamworks App ID, SteamPipe, partner-account, or playtest integration is configured.
 
@@ -614,13 +614,13 @@ This release publishes documentation and portal updates. It does **not** install
 ## Current status (maintained)
 
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 5afc5ce4ef7d3b702ee9146f54ba61beaa28cc3f  
+**Main at evidence snapshot:** c0b3b2d831f3790b42ac95d0488e70f3aff53bf4  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
 - **Repository quality:** required CI run [53150655714](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655714) passed on main commit 5afc5ce.
 - **Production:** Vercel production run [53150434141](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434141) built commit 57827c4, completed the production build and deployment steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The subsequent PR #121 changed only the compact master and dated backup; it did not change website source.
-- **Branch hygiene:** merged-only cleanup run [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 77 merged refs have been removed cumulatively.
-- **Open pull requests:** draft PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) remains open for the It's Giving / Virtual Hand Clone integration. It is not merged or production-ready; preserve it for review and Windows/OBS acceptance testing.
+- **Branch hygiene:** merged-only cleanup run [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 78 merged refs have been removed cumulatively.
+- **Open pull requests:** PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) was closed at the user's direction. It's Giving is maintained in a separate application repository and is tracked as a standalone Computer Vision project; no app code is to be merged or maintained here.
 - **Master context:** context-compaction run [53150434158](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434158) generated the compact root master and rotated a dated backup. User-authored PR #121 passed the required pull_request quality workflow and merged. The root master header records source revision 57827c4 and its input digest; the original full master plus five rolling compact snapshots are preserved. Future snapshots are generated from maintained sources and published through reviewable PRs.
 - **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
@@ -631,3 +631,13 @@ This release publishes documentation and portal updates. It does **not** install
 - **Computer Vision:** the evaluation harness exists. PR #113 adds a draft static 21-landmark hand-shape classifier with four synthetic geometry tests and an integration contract for It's Giving. Live webcam, Windows/OBS, tray and streaming acceptance remain pending; no real-world accuracy or 1–5% error-rate claim is made.
 - **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
 - **Steam:** research and starter workflow exists; no partner/SteamPipe integration or public release is configured.
+
+
+## 1 January 2027 — Computer Vision ownership and cosmic portal refresh
+
+- User direction: move It's Giving out of the game-development framing and classify it as a standalone Computer Vision project. Its application files are maintained in a separate repository; do not edit, merge or duplicate them in this infrastructure repository.
+- Closed draft PR #113 without merging. Its proposed app integration and classifier changes remain unmerged and are not part of the active codebase.
+- This repository's CV scope is shared research, source/dataset/license auditing, evaluation harnesses, benchmark methodology, model/runtime comparisons and deployment guidance. The canonical app-repository URL was not supplied, so no link was fabricated.
+- Portal visual direction updated to technology + deep space + restrained magical accents, while preserving readable contrast, existing information architecture, local curated Q&A and all research/documentation sections.
+- Portal code audit: dynamic outbound URLs now pass an HTTP(S)-only allowlist before rendering; non-HTTP protocols are rejected. Dynamic text remains HTML-escaped. Keyboard focus, reduced-motion handling and responsive navigation remain supported.
+- Validation boundary: visual styling and static site behavior are verified by repository CI/build checks; this does not claim cross-device user testing or app-level CV hardware acceptance.

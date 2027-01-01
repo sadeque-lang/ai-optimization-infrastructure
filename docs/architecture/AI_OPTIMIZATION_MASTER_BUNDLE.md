@@ -214,7 +214,7 @@ Main at the evidence snapshot is 5afc5ce4ef7d3b702ee9146f54ba61beaa28cc3f. Repos
 
 Context compaction [53150434158](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434158) generated the compact root master and rotated a dated backup. User-authored PR #121 passed its required pull_request quality check and merged. The root master header records source revision 57827c4 and its input digest; five rolling compact snapshots and the original full master remain preserved.
 
-Draft PR #113 contains the first It's Giving / Virtual Hand Clone integration slice: full 21-landmark hand-shape recognition, a mapping contract and four synthetic geometry tests. It is intentionally unmerged; webcam, Windows/OBS, tray and streaming acceptance are pending. No real-world accuracy claim is made.
+It's Giving is a standalone Computer Vision application maintained in a separate repository. Draft PR #113 was closed without merging application code. This repository maintains shared CV research, dataset/license audits, evaluation methodology and benchmark contracts only. App-specific webcam, Windows/OBS, tray, streaming and accuracy claims belong to the dedicated application repository and remain unverified here.
 
 PR #92 merged the partial Aiden Johnston creator-video research: six relevant transcript mirrors were reviewed at text level (days 72, 80, 84, 88, 90 and DARE/trial-Reels), plus one metadata-only day-147 post. The Instagram profile could not be enumerated and no original media was watched. The repository contains a transcript evidence/rights pipeline, similar creator/video/account references, candidate tools/repositories and license notes. No new tool was installed or adopted.
 
@@ -224,3 +224,8 @@ Blood v0.0.30 remains early pre-alpha and is not production-safe. The nightly AI
 ## Blood language evaluation
 
 Blood is tracked as an experimental systems-language candidate, not a replacement for the current Python/JavaScript/Luau stack. Its upstream project documents native/WebAssembly compilation, incremental checks, service-injected tests, property-based tests, finite-state model checking and structured concurrency. The upstream README labels it early pre-alpha, warns of known ownership-checker gaps and says outside pull requests are not accepted. No compiler/toolchain or dependency has been installed and no Blood code has been executed. See [the Blood integration assessment](BLOOD_LANGUAGE_INTEGRATION.md) for version pinning, license, security, benchmark and adoption gates.
+
+
+## Computer Vision ownership boundary — 1 January 2027
+
+It's Giving is a standalone Computer Vision project maintained in a separate application repository. It is not a game-development workstream and its application files must not be copied, merged or maintained here. This repository provides shared CV research, dataset/license reviews, evaluation harnesses, benchmark methodology and deployment guidance. Add the canonical application-repository URL only when supplied. No application-level runtime or accuracy claim is made by this infrastructure repository.

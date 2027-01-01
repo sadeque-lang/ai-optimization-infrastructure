@@ -1,6 +1,6 @@
 # Computer Vision Workflow
 
-Status: roster addition and research/collector coverage. No model training, GPU allocation or production vision service is enabled by this document.
+Status: first-class project track for research, evaluation and deployment standards. Application code is maintained in its own repository; this repository does not own the It's Giving application files. No model training, GPU allocation or production vision service is enabled by this document.
 
 ## Scope
 
@@ -14,6 +14,12 @@ Workstreams:
 - OCR and document/image understanding.
 - Depth estimation, visual localization and vision-language models.
 - Edge/mobile inference, camera pipelines and real-time streaming.
+
+## Project ownership boundary
+
+It's Giving is a standalone Computer Vision application/workstream, not a game-development subproject and not an application package in this repository. Its implementation and Windows/OBS release lifecycle belong in its dedicated repository. This repository provides the shared CV research catalog, dataset and license audits, evaluation harness, benchmark templates, model/runtime comparisons and deployment guidance. The dedicated repository URL is intentionally not guessed; add its canonical link when available.
+
+Do not copy, merge or maintain application source here. Treat app-specific accuracy, webcam, OBS, tray, streaming and performance claims as unverified until the dedicated project records reproducible target-hardware evidence.
 
 ## Baseline stack
 
@@ -54,7 +60,7 @@ Do not collapse all CV tasks into one score. For detection, report mAP plus per-
 
 ## Existing project connection
 
-The Windows OBS gesture-image application is a concrete CV workload. Its evaluation should measure gesture precision/recall per class, false activations per minute, missed gestures, calibration time, p50/p95 detection latency, FPS, CPU/GPU use, dropped frames and stability during OBS recording/streaming. The previously discussed 1–5% error target is a desired acceptance goal, not a verified result. Benchmark across lighting, distance, camera angle and backgrounds before claiming it.
+The separately maintained It's Giving Windows/OBS gesture-image application is a concrete CV workload. Its evaluation should measure gesture precision/recall per class, false activations per minute, missed gestures, calibration time, p50/p95 detection latency, FPS, CPU/GPU use, dropped frames and stability during OBS recording/streaming. The previously discussed 1–5% error target is a desired acceptance goal, not a verified result. Benchmark across lighting, distance, camera angle and backgrounds before claiming it.
 
 ## Initial open research sources
 

@@ -57,3 +57,14 @@ Use [Deployment Master Plan](../operations/DEPLOYMENT_MASTER_PLAN.md) and [Verce
 ## December 2026 research refresh
 
 The 31 December refresh adds 11 unique resources (four videos, four articles/documentation pages and three repositories) as source-led records 72–82. The site exposes them in the research library and adds Q&A shortcuts for Headless Roblox Studio, Roblox coding-harness setup, edge Computer Vision profiling and OpenAI Agents SDK references. The answer set remains static and locally matched; it is not a live chatbot or semantic retrieval service.
+
+
+## Visual system and workstream ownership update — 1 January 2027
+
+The portal uses a restrained cosmic systems visual language: midnight navy, starfield texture, violet/cyan aurora accents, subtle orbital geometry and glass-like technical panels. Contrast, focus visibility, responsive layouts and reduced-motion preferences take priority over decorative effects. All existing research, Q&A, architecture, workflow, deployment, changelog and documentation interactions remain intact.
+
+It's Giving is classified under Computer Vision and maintained in a separate application repository. The infrastructure portal links to the shared CV workflow and does not imply that application source is hosted or tested here.
+
+## Dynamic link safety
+
+All dynamic text is HTML-escaped. Data-driven external links are restricted to HTTP(S); other protocols resolve to a non-navigating fallback. The local Q&A remains client-side and does not transmit queries to an external model service.
