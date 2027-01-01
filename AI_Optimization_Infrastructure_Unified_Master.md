@@ -258,3 +258,15 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.
 - The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.
 - To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.
+
+
+## 2027-01-01 website rebuild update
+
+- Approved visual direction: Cosmic Command Center — NASA Eyes, Linear, Finding My Way, Eddy Naboulet and Vercel; deep-space navy, violet/cyan accents and restrained magical details.
+- Repository baseline at the start of the rebuild: `12fa4a1bdbd616e0f7f1c556a34de1944563dc25`. The pre-implementation repository-quality run [53162301903](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53162301903) passed.
+- Implementation branch: `site/rebuild-cosmic-command-center-20270101`; tracking PR #154. Seven static destination pages were added for Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base and History & Releases. Existing overview remains destination eight and retains the detailed local Q&A, six-layer architecture, workflow/deployment sections and 58-resource research library.
+- Shared cosmic styling and cross-page navigation were added. Existing site files and data are retained for rollback; no application code for It's Giving was copied or modified. It's Giving remains a separate Computer Vision application.
+- CI was extended to syntax-check the new shared JavaScript and validate page shells/data keys. Post-implementation CI, browser tests, accessibility review, preview verification and production runtime checks must be observed before marking the release complete.
+- Codex automated review could not complete because the connected review service reported a usage limit. No independent Codex review is claimed. Manual engineering/security/content review remains required.
+- Vercel deployment remains main-only, retaining the existing project and stable domain. Production must be verified against the exact merged commit; do not infer a live release from a branch preview.
+- Detailed records: [implementation](docs/site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md), [project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md), [PR #154](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/154).
