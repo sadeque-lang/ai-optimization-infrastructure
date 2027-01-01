@@ -64,9 +64,33 @@ See [full resource catalog](RESOURCE_CATALOG_2026-12-31.md) for source dates, de
 Additional current OpenAI references added 31 December 2026: [Agents SDK guide](https://developers.openai.com/api/docs/guides/agents/sdk), [Agents API tracing](https://developers.openai.com/api/docs/guides/agents-api/tracing), and [AgentKit lifecycle notice](https://openai.com/index/introducing-agentkit/). The AgentKit page's 2026-06-03 update records the 2026-11-30 wind-down of Agent Builder and Evals; prefer current code-first Agents SDK docs for new code-based workflows. See ledger IDs 69–71.
 
 
-## Creator video source intake — 1 January 2027
+## Creator video research — partial transcript review, 1 January 2027
 
-- [Aiden Johnston (@aidendjohnston)](https://www.instagram.com/aidendjohnston/) is registered as a community creator source for AI-assisted development and optimization research.
-- Only one indexed post mirror was discoverable in this audit: [day 147](https://imginn.com/p/DhMZBU0Trgd/), dated 21 December 2026. The post media and profile listing were inaccessible. No transcript, frames, OCR or video-specific findings are available.
-- Comments raise questions about package-download thresholds, hardware and token usage; these are commenter statements, not creator claims. See the [evidence-limited review](INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md) and [social-video queue](../../data/research/social_video_sources.csv).
-- Status: metadata-only; all video analysis remains pending accessible original media.
+- Six relevant Aiden Johnston transcript pages were reviewed at text level: day 72 (AI stack), day 80 (editing), day 84 (authorized app reverse-engineering discussion), day 88 (overnight agents), day 90 (agent authority/sandbox), and the DARE/trial-Reels video.
+- One additional post, day 147, remains metadata-only. The Instagram profile cannot be enumerated in this research session; the six transcript pages are not a complete account audit, and no original video media was watched.
+- See [Aiden Johnston video analysis](AIDEN_JOHNSTON_VIDEO_ANALYSIS_2027-01-01.md), [creator video pipeline](../automation/CREATOR_VIDEO_PIPELINE.md), and [social-video source queue](../../data/research/social_video_sources.csv).
+
+### Similar creators and learning resources
+
+| Creator / source | Focus | Resource |
+|---|---|---|
+| Nick Saraev (@nick_saraev) | n8n workflows and practical automation | https://n8n.io/creators/nicksaraev/ |
+| Nate Herk (@nateherkai) | n8n agents, memory, multi-agent systems and human-in-the-loop | https://www.nateherk.com/about |
+| Riley Brown (@realrileybrown) | AI app building, iteration and Codex workflows | https://www.youtube.com/watch?v=SD5E3xdEXuQ |
+| Keeran (@keeran.ai) | Claude skills and programmatic content workflows | https://keeranai.com/about |
+| Duke Pan / FryingPan | Software-engineering AI workflows and manager-worker patterns | https://www.youtube.com/@FryingPan |
+| n8n | AI-assisted workflow building with permissions and manual handoff | https://www.youtube.com/watch?v=7ilQMzKZ1cg |
+
+### Candidate repositories and tools
+
+- T3 Code — https://github.com/pingdotgg/t3code (MIT; optional local coding-agent control plane).
+- WhisperX — https://github.com/m-bain/whisperX (BSD-2-Clause; word-level ASR/alignment candidate).
+- REA — https://github.com/morluto/rea (MIT; authorized, read-only app/binary inspection only).
+- n8n — https://github.com/n8n-io/n8n (fair-code; review Sustainable Use License, not OSI open source).
+- FFmpeg — https://github.com/FFmpeg/FFmpeg (most files LGPL v2.1+; optional GPL components require --enable-gpl).
+- Keeran.ai skills — https://github.com/kjagsadvisors/keeran.ai (MIT; inspect each skill's commands and permissions before installation).
+
+n8n is fair-code: most source files use the Sustainable Use License, while .ee files/directories require a separate Enterprise license. See the source ledger for license checks.
+- Dare MCP — https://trydare.com/mcp (credit-based product; no credits spent and no integration adopted).
+
+These are learning leads, not endorsements or adopted dependencies. See the creator-video analysis for source-by-source caveats and verification gates.
