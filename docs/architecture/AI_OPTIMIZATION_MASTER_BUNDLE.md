@@ -76,7 +76,7 @@ Current adapter status:
 - arXiv Atom API: implemented.
 - GitHub public repository search: implemented; optional `GITHUB_TOKEN` improves rate limits.
 - YouTube: disabled / not implemented in the current collector.
-- Instagram: disabled / not implemented; no scraping or login automation.
+- Instagram: no automated collector. Use the documented manual video-intake workflow for public URLs or user-provided media; no scraping, login automation or cookie use. Current Aiden Johnston source review is metadata-only and the actual video has not been accessed.
 - Google News RSS: not implemented.
 
 The current scheduled workflow is configured for `0 20 * * *` UTC (02:00 Bangladesh time, UTC+6). It validates/tests, installs the package, collects public sources and uploads CSV, SQLite and report artifacts. It uses read-only repository permissions and does not push generated research data to main. Verify a real `schedule` event before claiming recurring success.

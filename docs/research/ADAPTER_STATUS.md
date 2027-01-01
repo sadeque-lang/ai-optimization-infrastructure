@@ -9,8 +9,14 @@ Last reviewed: 2027-01-01
 | GitHub repository search | Implemented; Batch 1 query corrected in PR | Public repository search API; optional GITHUB_TOKEN improves authenticated rate limits. Historical 422 cause confirmed: old workflow commit `3887525bd54485c77ff5b449b0c6517d5514b0c6` used qualifier-only OR expressions in batches 2–5; replaying all four exact queries returned HTTP 422. Current main already splits those four batches. The exact Batch 1 outcome in the historical run is not verifiable from retained request logs; replay of the configured mixed OR form returns HTTP 422. This PR splits it into three independent queries and tests that no configured query uses qualifier-only OR syntax. |
 | Roblox / Steam topic discovery | Filtered hosted run passed | Main run 53027876263 discovered 72 raw candidates, excluded 15 obvious noise records (7 exploit/executor/cheating, 6 employment listings, 2 Steam account/achievement automation), and inserted 54 records. Artifact 18354334191 uploaded; remaining rows are unverified candidates (23 Roblox, 31 Steam). |
 | YouTube | Not implemented | Explicitly disabled in config; do not assume channel collection occurs. |
-| Instagram | Disabled / not implemented | No scraping or login automation. |
+| Instagram | Manual source intake only; no collector adapter | Profile/post provenance is tracked in `data/research/social_video_sources.csv`. One Aiden Johnston post is metadata-only; no video media was accessible or reviewed. No scraping, login automation or cookie use. See [source review](INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md). |
 | Google News RSS | Not implemented | Candidate future adapter; aggregator results require canonical-source resolution. |
+
+### Scheduled run verification — 1 January 2027
+
+- Nightly research collection run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) completed successfully with `event=schedule` on main.
+- Automatic review bundle run [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) completed successfully and uploaded `research-review-53034302982` (83,901 bytes). This verifies the scheduled AI research collector-to-review handoff.
+- The separate Roblox/Steam topic collection and review handoff also passed: runs [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777). The review manifest contains 54 `candidate_unverified` records (23 Roblox, 31 Steam); proposed tasks have no allowed tools and require human approval.
 
 ## Research intelligence adapter
 
@@ -43,12 +49,13 @@ Do not bypass paywalls, logins, robots restrictions, platform controls, or terms
 
 ## Next
 
-1. Re-run topic collection after PR #73 merges and verify both the filtered research snapshot and the review-bundle artifact.
+1. Keep the weekly Roblox/Steam topic collection and review handoff healthy; the first filtered hosted run and review bundle have passed.
 2. Add a run manifest with artifact/run/adapter commit identifiers and output checksums.
 3. Apply GitHub star/activity lanes and rate-limit-aware pacing.
 4. Add a claim verification ledger with URL, retrieval date, evidence excerpt, reviewer and status.
 5. Add canonical-source resolution for syndication.
 6. Evaluate YouTube only through an appropriate official/public API strategy.
+7. Review creator-supplied/publicly accessible video files through the documented manual intake process; do not add an Instagram scraper or login automation.
 
 
 ### GitHub query syntax regression

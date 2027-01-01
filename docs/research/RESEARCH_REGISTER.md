@@ -62,3 +62,11 @@ See [full resource catalog](RESOURCE_CATALOG_2026-12-31.md) for source dates, de
 
 
 Additional current OpenAI references added 31 December 2026: [Agents SDK guide](https://developers.openai.com/api/docs/guides/agents/sdk), [Agents API tracing](https://developers.openai.com/api/docs/guides/agents-api/tracing), and [AgentKit lifecycle notice](https://openai.com/index/introducing-agentkit/). The AgentKit page's 2026-06-03 update records the 2026-11-30 wind-down of Agent Builder and Evals; prefer current code-first Agents SDK docs for new code-based workflows. See ledger IDs 69–71.
+
+
+## Creator video source intake — 1 January 2027
+
+- [Aiden Johnston (@aidendjohnston)](https://www.instagram.com/aidendjohnston/) is registered as a community creator source for AI-assisted development and optimization research.
+- Only one indexed post mirror was discoverable in this audit: [day 147](https://imginn.com/p/DhMZBU0Trgd/), dated 21 December 2026. The post media and profile listing were inaccessible. No transcript, frames, OCR or video-specific findings are available.
+- Comments raise questions about package-download thresholds, hardware and token usage; these are commenter statements, not creator claims. See the [evidence-limited review](INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md) and [social-video queue](../../data/research/social_video_sources.csv).
+- Status: metadata-only; all video analysis remains pending accessible original media.

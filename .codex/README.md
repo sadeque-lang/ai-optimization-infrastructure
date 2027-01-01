@@ -9,7 +9,8 @@ This directory contains project-scoped custom agent definitions. Codex clients t
 | `explorer` | Map code paths, symbols, tests and evidence | No; instructed read-only (run the parent session with read-only permissions) |
 | `research_scout` | Discover sources and extract claim-level provenance | No; instructed read-only (run the parent session with read-only permissions) |
 | `reviewer` | Independent correctness, security and regression review | No; instructed read-only (run the parent session with read-only permissions) |
-| `docs_researcher` | Verify current product/API documentation | No; instructed read-only (run the parent session with read-only permissions) |\n| `blood_researcher` | Verify Blood language versions, toolchain requirements, maturity and pilot fit | No; instructed read-only (run the parent session with read-only permissions) |
+| `docs_researcher` | Verify current product/API documentation | No; instructed read-only (run the parent session with read-only permissions) |
+| `blood_researcher` | Verify Blood language versions, toolchain requirements, maturity and pilot fit | No; instructed read-only (run the parent session with read-only permissions) |
 | `worker` | One scoped implementation after exploration | Only the parent-approved task scope |
 
 ## Example Codex request

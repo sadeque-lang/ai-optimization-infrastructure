@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.compact_project_context import (LEGACY_ORIGINAL_BACKUP_NAME, MASTER_NAME, ORIGINAL_BACKUP_NAME, SOURCE_FILES, compact_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
+from tools.compact_project_context import (LEGACY_ORIGINAL_BACKUP_NAME, MASTER_NAME, ORIGINAL_BACKUP_NAME, SOURCE_FILES, compact_excerpt, current_status_excerpt, historical_audit_excerpt, rewrite_root_relative_links, update)
 
 
 class ContextCompactionTests(unittest.TestCase):
@@ -115,6 +115,18 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertNotIn("git push origin main", workflow)
         self.assertNotIn("gh pr merge", workflow)
 
+
+
+    def test_current_status_excerpt_prefers_maintained_section(self) -> None:
+        history = (
+            "## Old status\nOld stale statement: first scheduled handoff pending.\n\n"
+            "## Current status (maintained)\nScheduled collection and review passed.\n\n"
+            "## Archive\nOlder detail."
+        )
+        result = current_status_excerpt(history)
+        self.assertIn("Scheduled collection and review passed.", result)
+        self.assertNotIn("first scheduled handoff pending", result)
+        self.assertNotIn("Older detail.", result)
 
     def test_compact_excerpt_keeps_complete_lines(self) -> None:
         source = "\n".join(["first complete row", "second complete row", "third complete row", "fourth complete row", "fifth complete row"])
