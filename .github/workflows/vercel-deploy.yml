@@ -6,34 +6,29 @@ on:
     paths:
       - "website/**"
       - ".github/workflows/vercel-deploy.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "website/**"
-      - ".github/workflows/vercel-deploy.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: vercel-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: vercel-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Deploy website
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Avoid exposing deployment credentials to forked pull requests.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
       VERCEL_ORG_ID: team_9rqi3oB8vixPh1QaD12wWkGX
       VERCEL_PROJECT_ID: prj_zWdVfuQPj19SBvALbkDcojNeygjn
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.0.0
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
@@ -44,31 +39,21 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@69.12.0
 
-      # Link from the repository root so Vercel applies its configured
-      # website/ Root Directory exactly once, rather than resolving website/website.
+      # Link from repository root so the configured website/ Root Directory is applied once.
       - name: Link Vercel project
-        run: vercel link --yes --project=ai-optimization-field-guide --scope=azman-sadeque --token="$VERCEL_TOKEN"
+        run: vercel link --yes --project=ai-optimization-field-guide --scope=azman-sadeque
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
-      - name: Pull Vercel settings
-        run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          else
-            vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
-          fi
+      - name: Pull production settings
+        run: vercel pull --yes --environment=production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
-      - name: Build for production
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Build production output
+        run: vercel build --prod
 
-      - name: Build preview
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        run: vercel build --token="$VERCEL_TOKEN"
-
-      - name: Deploy production
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
-
-      - name: Deploy preview
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+      - name: Deploy production output
+        run: vercel deploy --prebuilt --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
