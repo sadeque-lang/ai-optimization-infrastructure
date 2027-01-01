@@ -240,4 +240,9 @@ Main revision: fd731a47d65263cf9022013283a6c8fc25451600.
 - Vercel Preview and PR checks: [53153877644](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877644) and [53153877622](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877622) passed before merge.
 - PR #125 merged the technology / space / magic theme and hardened data-driven links to allow HTTP(S) only.
 - PR #113 was closed without merging app source. It's Giving is a separate Computer Vision application maintained outside this repository; only shared CV research, evaluation methodology, dataset/license audits and benchmark contracts are maintained here.
-- Merged-only cleanup [53153982290](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982290) removed one proven-merged branch and preserved 26 other refs. The original full master and five rolling compact snapshots remain preserved.
+- Latest merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) removed one proven-merged branch and preserved 27 other refs; at least 80 merged refs have been removed cumulatively. User-authored PR #132 published the corrected compact master and dated backup; the original full master and five rolling compact snapshots remain preserved.
+
+
+## Latest repository hygiene — 1 January 2027
+
+Merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) deleted one proven-merged ref and preserved 27 other refs. At least 80 merged refs have been removed cumulatively. The cleanup policy does not delete unmerged branches, open PR heads, protected branches or unmatched refs.
