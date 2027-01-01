@@ -724,3 +724,12 @@ This release publishes documentation and portal updates. It does **not** install
 - It's Giving application files were not copied or modified. It remains a separate Computer Vision application.
 - Preview/browser/accessibility checks and exact production deployment verification remain release gates. The existing Vercel production workflow remains restricted to main.
 - Implementation details: [Cosmic Command Center implementation record](../site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md); PR #154: https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/154.
+
+
+### Production release close-out — 1 January 2027
+
+- PR #154 merged as `322fe5624e60f7531b13019ccb5926985d977f06`.
+- Required repository quality run [53163954138](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954138) passed on the merged commit.
+- Vercel production workflow [53163954427](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954427) passed. Deployment `dpl_4j9jbu3Y627JJcs5cnWAvV2NhXW9` reached READY for the same SHA and carries the stable production alias `https://ai-optimization-field-guide.vercel.app`.
+- Vercel metadata confirms the production alias. Direct HTTP/browser route checks could not be run from this environment because outbound DNS/network resolution is unavailable; do not describe those as passed.
+- A follow-up compaction proposal PR #155 was generated from the new main revision. Its quality workflow reported `action_required` with no jobs, so it is not treated as a passing check or merged as part of this release.

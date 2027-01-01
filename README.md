@@ -17,7 +17,7 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | See the public explanation | [Workflow engineering portal](https://ai-optimization-field-guide.vercel.app) |
 | Review the complete history | [Project history and audit](docs/operations/PROJECT_HISTORY_AND_AUDIT.md) |
 
-The public portal contains a local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, research resources, development logs and a searchable documentation library. Its answers are static reviewed content, not a live LLM service.
+The public portal is an eight-destination Cosmic Systems Observatory: Overview, Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base, and History & Releases. The Overview retains the local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, 58-resource research catalogue, development logs and searchable documentation library. Its answers are static reviewed content, not a live LLM service. The production site is deployed at https://ai-optimization-field-guide.vercel.app.
 
 ## Repository map
 
