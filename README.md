@@ -36,14 +36,14 @@ The public portal contains a local curated Q&A/search interface, six-layer archi
 | `docs/automation/` | Shared automation, agent and runner guides |
 | `docs/operations/` | Runbooks, deployment plans and execution records |
 | `docs/research/` | Research register, source audits and adapter status |
-| `docs/computer-vision/` | Computer Vision evaluation workflow |
+| `docs/computer-vision/` | Computer Vision evaluation workflow and It's Giving / Virtual Hand Clone integration |
 | `docs/game-development/` | Roblox, Steam, co-op and release guidance |
 | `docs/references/` | Trusted-source register and provenance policy |
 | `docs/site/` | Portal information architecture |
 | `docs/workstreams/` | Workstream ownership and branch map |
 | `website/` | Static public field guide deployed on Vercel |
 
-## Contributing
+## Computer Vision integration\n\nThe `cv/itsgiving-virtual-hand-integration` workstream keeps It's Giving as the primary Windows/OBS app and ports Virtual Hand Clone's full 21-landmark, two-hand tracking semantics into its existing MediaPipe runtime. See [the integration audit and runtime contract](docs/computer-vision/ITSGIVING_VIRTUAL_HAND_INTEGRATION.md). The initial pure-Python classifier and tests are under `workstreams/computer-vision/itsgiving/`. Webcam accuracy and OBS end-to-end behavior remain pending hardware validation.\n\n## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test commands, evidence requirements and the pull-request checklist. Use the [bug report](https://github.com/sadeque-lang/ai-optimization-infrastructure/issues/new?template=bug-report.yml) or [feature request](https://github.com/sadeque-lang/ai-optimization-infrastructure/issues/new?template=feature-request.yml) templates for scoped proposals.
 
