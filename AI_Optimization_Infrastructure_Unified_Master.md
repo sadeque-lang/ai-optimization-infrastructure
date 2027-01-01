@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 13:33:06
-**Source revision:** `b734df6417cb4eeaac953d22264ccb654c6f12ce`
-**Input SHA-256:** `36aaaaf9c34c8597c5e98fed4eb8e84e1d1bef11581a1ac2a8f880675aa0531b`
+**Generated (UTC):** 2027-01-01 13:39:14
+**Source revision:** `8015b48f9f96cedef2149bf6eaa587f2a1a49915`
+**Input SHA-256:** `b054d5ae81d33c2c3daf982ffe2bb477fbae911efec8f87bcacd0af0e3cc3e9e`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,17 +77,17 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** a630f0d9ad69699419e4501798d0a69244ccc2b2  
+**Main at evidence snapshot:** 31218a6e991a79258a745bee79296738304da6d5  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
-- **Repository quality:** required CI run [53145301274](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145301274) passed on the evidence-snapshot commit.
-- **Production:** Vercel deployment [53145033182](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145033182) built commit 694cc909, reported READY and aliased the stable URL https://ai-optimization-field-guide.vercel.app. The subsequent main change only published the generated compact master and backups, not website content.
-- **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos, and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
+- **Repository quality:** required CI run [53145809964](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145809964) passed on the evidence-snapshot commit.
+- **Production:** Vercel production run [53145609864](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145609864) built commit b734df6, reported READY and aliased the stable portal URL. Subsequent main changes only refreshed generated master/backup docs.
+- **Creator-video research:** PR #92 merged six relevant Aiden Johnston transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos, and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
 - **Blood:** v0.0.30 remains an experimental early-pre-alpha candidate. The upstream release warns of no backward compatibility before 1.0 and unaudited crypto/TLS packages. No compiler or runtime is installed.
-- **Branch hygiene:** merged-only cleanup run [53145301280](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145301280) deleted the proven-merged context-compaction branch and preserved 24 other non-main refs. The cleanup policy leaves unmerged work and open-PR heads untouched. At least 68 merged refs have now been removed cumulatively.
-- **Context compaction:** scheduled run [53145033164](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145033164) passed generation and quality dispatch. Its generated snapshot was published through PR #96, which passed the required pull_request quality workflow and merged. The root master now records source revision 694cc909 and preserves the original full master plus five rolling compact snapshots. GitHub Actions PR creation remains restricted; a user-authored replacement PR was used.
-- **Open pull requests:** none at this evidence snapshot. PR #95 was closed as superseded; PR #96 published the generated compact master and backup.
+- **Branch hygiene:** merged-only cleanup run [53145810049](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145810049) deleted the proven-merged context-compaction branch and preserved 24 other non-main refs. The cleanup policy leaves unmerged work and open-PR heads untouched. At least 69 merged refs have now been removed cumulatively.
+- **Context compaction:** run [53145609859](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145609859) passed generation and quality dispatch. User-authored PR #99 passed the required pull_request quality workflow and merged. The root master records source revision b734df6 and preserves the original full master plus five rolling compact snapshots. GitHub Actions PR creation remains restricted; user-authored replacement PRs were used.
+- **Open pull requests:** none at this evidence snapshot. PR #98 was closed as superseded; PR #99 published the generated compact master and backup.
 - **Research collector:** scheduled AI collector run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) and review handoff [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed. Roblox/Steam topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed with 54 unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
 - **Subagents:** project-scoped Codex roles remain configured. Codex review requests on PR #92 were blocked by the review service's usage limit. No native ChatGPT child-agent execution is claimed for this web session. CI and manual source review were used instead.
 - **OpenAI runner:** bounded mock tests and a read-only API smoke exist; a complete provider-backed coding task with reviewed patch remains pending manual Actions dispatch.
