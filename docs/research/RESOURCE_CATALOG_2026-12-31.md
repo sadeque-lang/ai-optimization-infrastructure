@@ -98,3 +98,8 @@ These official documentation/lifecycle records are added to the source ledger as
 4. **Licensing:** OpenAI Agents SDK is MIT; Roblox Creator Docs prose is CC BY 4.0 and its code samples MIT; EdgeFirst HAL is Apache-2.0. These licenses are not interchangeable.
 5. **Evidence:** all 11 new ledger entries remain source-bundle-claimed-verified = No. Metadata checks do not independently validate vendor performance claims, tutorial correctness or this repository's implementation.
 
+
+
+## Added 1 January 2027 — creator video source (metadata-only)
+
+- **Aiden Johnston — Instagram `@aidendjohnston`:** [profile](https://www.instagram.com/aidendjohnston/), indexed post [“day 147”](https://imginn.com/p/DhMZBU0Trgd/) dated 21 December 2026. One post mirror was indexed; neither the direct profile nor post media could be retrieved. Comments ask about package-distribution thresholds, hardware and token usage, but these are not creator claims. Full video review is pending original accessible media. See [source review](INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md) and [social-video queue](../../data/research/social_video_sources.csv).
