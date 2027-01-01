@@ -47,7 +47,7 @@
     $$(".workflow-toggle",workflowGrid).forEach(btn=>btn.addEventListener("click",()=>{const card=btn.closest(".workflow-card");const open=card.classList.toggle("open");btn.setAttribute("aria-expanded",String(open))}));
   }
   renderWorkflows();
-  $$("#workflowFilters button").forEach(btn=>btn.addEventListener("click",()=>{$$("#workflowFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderWorkflows(btn.dataset.filter)}));
+  $$("#workflowFilters button").forEach(btn=>btn.addEventListener("click",()=>{$$("#workflowFilters button").forEach(b=>{b.classList.toggle("selected",b===btn);b.setAttribute("aria-pressed",String(b===btn))});renderWorkflows(btn.dataset.filter)}));
 
   // Native ChatGPT/Codex subagent role guide
   const subagentGrid = $("#subagentGrid");
@@ -98,8 +98,8 @@
     $("#allCount").textContent=D.resources.length;
     $("#resourceGrid").innerHTML=items.map(r=>'<article class="resource-card"><div class="resource-top"><small>'+esc(r.topic.toUpperCase())+'</small><small class="resource-type">'+esc(r.type.toUpperCase())+'</small></div><h3>'+esc(r.title)+'</h3><span class="resource-publisher">'+esc(r.publisher)+' · '+esc(r.date)+'</span><p>'+esc(r.summary)+'</p><p class="resource-caveat">SOURCE NOTE · '+esc(r.caveat)+'</p><a class="resource-open" href="'+esc(safeHref(r.url))+'" '+externalAttrs+'>OPEN SOURCE ↗</a></article>').join("")||empty("No resources match these filters. Try another topic or clear the search.");
   }
-  $$("#resourceFilters button").forEach(btn=>btn.addEventListener("click",()=>{typeFilter=btn.dataset.type;$$("#resourceFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderResources()}));
-  $$("#topicFilters button").forEach(btn=>btn.addEventListener("click",()=>{topicFilter=btn.dataset.topic;$$("#topicFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderResources()}));
+  $$("#resourceFilters button").forEach(btn=>btn.addEventListener("click",()=>{typeFilter=btn.dataset.type;$$("#resourceFilters button").forEach(b=>{b.classList.toggle("selected",b===btn);b.setAttribute("aria-pressed",String(b===btn))});renderResources()}));
+  $$("#topicFilters button").forEach(btn=>btn.addEventListener("click",()=>{topicFilter=btn.dataset.topic;$$("#topicFilters button").forEach(b=>{b.classList.toggle("selected",b===btn);b.setAttribute("aria-pressed",String(b===btn))});renderResources()}));
   resourceSearch.addEventListener("input",renderResources);
   renderResources();
 

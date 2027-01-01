@@ -68,3 +68,8 @@ It's Giving is classified under Computer Vision and maintained in a separate app
 ## Dynamic link safety
 
 All dynamic text is HTML-escaped. Data-driven external links are restricted to HTTP(S); other protocols resolve to a non-navigating fallback. The local Q&A remains client-side and does not transmit queries to an external model service.
+
+
+## Portal audit follow-up — 1 January 2027
+
+The cosmic visual system now includes a subtle technical grid, accessible selected filter states and global reduced-motion handling. Research filters are required to cover every topic present in the resource catalog; repository quality CI validates this. The It's Giving application is owned by its separate Computer Vision repository; this portal only describes shared CV research and evaluation, with no app source or integration code hosted here. Vercel production credentials are scoped to trusted main-branch deployment steps and are not exposed to pull-request builds or command-line arguments.
