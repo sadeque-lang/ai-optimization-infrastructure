@@ -246,3 +246,12 @@ Main revision: fd731a47d65263cf9022013283a6c8fc25451600.
 ## Latest repository hygiene — 1 January 2027
 
 Merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) deleted one proven-merged ref and preserved 27 other refs. At least 80 merged refs have been removed cumulatively. The cleanup policy does not delete unmerged branches, open PR heads, protected branches or unmatched refs.
+
+
+## Repository and portal scope audit — 1 January 2027
+
+It's Giving is a standalone Computer Vision application maintained in a separate repository. This infrastructure repository owns shared CV research, dataset/license review, evaluation methodology, benchmark templates and deployment guidance only. Its former app-integration draft PR #113 is closed without merge; its unmerged branch is retained, but no application source is part of main.
+
+The portal's technology / deep-space / restrained-magic design remains the visual direction. A final audit aligned the CSS font family with the imported Space Grotesk font, aligned the browser theme color with the page background, and added a restrained CSS-only starfield/nebula layer. No image or JavaScript dependency was added. Regression tests now cover these theme contracts and the Computer Vision ownership boundary.
+
+Production run [53158191279](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158191279) succeeded on main commit ab553d8. Merged-only cleanup [53158397667](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158397667) deleted one proven-merged branch and preserved 27 other refs. The new theme and status changes require PR CI, Preview and a post-merge production deployment before they can be called live.
