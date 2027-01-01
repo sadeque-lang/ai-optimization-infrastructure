@@ -6,7 +6,15 @@
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const repo = D.repository;
-  const hrefFor = path => /^https?:\/\//i.test(path) ? path : repo + "/blob/main/" + path.trim().replace(/^\//,"");
+  const safeHref = value => {
+    try {
+      const url = new URL(String(value ?? "").trim(), location.origin);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "#";
+    } catch { return "#"; }
+  };
+  const hrefFor = path => /^https?:\/\//i.test(String(path ?? ""))
+    ? safeHref(path)
+    : safeHref(repo + "/blob/main/" + String(path ?? "").trim().replace(/^\//,""));
   const externalAttrs = 'target="_blank" rel="noopener noreferrer"';
   const empty = (message) => '<div class="empty-state">'+esc(message)+'</div>';
 
@@ -88,7 +96,7 @@
     const q=resourceSearch.value.trim().toLowerCase();
     const items=D.resources.filter(r=>(typeFilter==="All"||r.type===typeFilter)&&(topicFilter==="All"||r.topic===topicFilter)&&(!q||(r.title+" "+r.publisher+" "+r.topic+" "+r.summary+" "+r.caveat).toLowerCase().includes(q)));
     $("#allCount").textContent=D.resources.length;
-    $("#resourceGrid").innerHTML=items.map(r=>'<article class="resource-card"><div class="resource-top"><small>'+esc(r.topic.toUpperCase())+'</small><small class="resource-type">'+esc(r.type.toUpperCase())+'</small></div><h3>'+esc(r.title)+'</h3><span class="resource-publisher">'+esc(r.publisher)+' · '+esc(r.date)+'</span><p>'+esc(r.summary)+'</p><p class="resource-caveat">SOURCE NOTE · '+esc(r.caveat)+'</p><a class="resource-open" href="'+esc(r.url)+'" '+externalAttrs+'>OPEN SOURCE ↗</a></article>').join("")||empty("No resources match these filters. Try another topic or clear the search.");
+    $("#resourceGrid").innerHTML=items.map(r=>'<article class="resource-card"><div class="resource-top"><small>'+esc(r.topic.toUpperCase())+'</small><small class="resource-type">'+esc(r.type.toUpperCase())+'</small></div><h3>'+esc(r.title)+'</h3><span class="resource-publisher">'+esc(r.publisher)+' · '+esc(r.date)+'</span><p>'+esc(r.summary)+'</p><p class="resource-caveat">SOURCE NOTE · '+esc(r.caveat)+'</p><a class="resource-open" href="'+esc(safeHref(r.url))+'" '+externalAttrs+'>OPEN SOURCE ↗</a></article>').join("")||empty("No resources match these filters. Try another topic or clear the search.");
   }
   $$("#resourceFilters button").forEach(btn=>btn.addEventListener("click",()=>{typeFilter=btn.dataset.type;$$("#resourceFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderResources()}));
   $$("#topicFilters button").forEach(btn=>btn.addEventListener("click",()=>{topicFilter=btn.dataset.topic;$$("#topicFilters button").forEach(b=>b.classList.toggle("selected",b===btn));renderResources()}));
@@ -96,7 +104,7 @@
   renderResources();
 
   // Development log
-  $("#changelog").innerHTML=D.changelog.map(x=>'<article class="log-row"><div><span class="log-date">'+esc(x.date)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p></div><a class="log-pr" href="'+esc(x.url)+'" '+externalAttrs+'>PR '+esc(x.pr)+' ↗</a><a class="log-ci" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/'+esc(x.check)+'" '+externalAttrs+'>'+esc(x.check)+' ↗</a></article>').join("");
+  $("#changelog").innerHTML=D.changelog.map(x=>'<article class="log-row"><div><span class="log-date">'+esc(x.date)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p></div><a class="log-pr" href="'+esc(safeHref(x.url))+'" '+externalAttrs+'>PR '+esc(x.pr)+' ↗</a><a class="log-ci" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/'+esc(x.check)+'" '+externalAttrs+'>'+esc(x.check)+' ↗</a></article>').join("");
 
   // Canonical docs index with client-side filtering
   const docsGrid=$("#docsGrid"), docsSearch=$("#docsSearch");
