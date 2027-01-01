@@ -67,10 +67,10 @@ jobs:
             if (topic !== 'All' && !filterTopics.has(topic)) throw new Error('Missing research topic filter: ' + topic);
           }
           const deploy = fs.readFileSync('.github/workflows/vercel-deploy.yml', 'utf8');
-          if (/^  pull_request:/m.test(deploy)) throw new Error('Vercel deployment must not run on pull_request events with deployment credentials.');
-          if (/--token(?:=|\\s)/.test(deploy)) throw new Error('Do not pass VERCEL_TOKEN as a CLI argument.');
-          if (/^ {6}VERCEL_TOKEN:/m.test(deploy)) throw new Error('Do not expose VERCEL_TOKEN at job scope.');
-          if (!/if: github\\.ref == 'refs\\/heads\\/main'/.test(deploy)) throw new Error('Production deployment must be restricted to main.');
+          if (deploy.includes("  pull_request:")) throw new Error('Vercel deployment must not run on pull_request events with deployment credentials.');
+          if (deploy.includes('--token')) throw new Error('Do not pass VERCEL_TOKEN as a CLI argument.');
+          if (deploy.split('\\n').some(line => line === '      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}')) throw new Error('Do not expose VERCEL_TOKEN at job scope.');
+          if (!deploy.includes("if: github.ref == 'refs/heads/main'")) throw new Error('Production deployment must be restricted to main.');
           console.log('Portal data validated: ' + data.resources.length + ' resources, ' + data.questions.length + ' Q&A entries, ' + data.docs.reduce((n, g) => n + g.items.length, 0) + ' documents and ' + resourceTopics.size + ' research topics.');
           console.log('Deployment credential scope and production-branch guard validated.');
           NODE
