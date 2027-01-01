@@ -62,7 +62,8 @@ The collector supports RSS/Atom, the public arXiv API and GitHub repository sear
 
 ## Current implementation boundaries
 
-- **Collector:** hosted one-off collection succeeded; confirm a successful scheduled event before claiming recurring operation.
+- **Collector:** scheduled main-branch collection and automatic review handoff both passed on 31 December 2026; see `docs/research/ADAPTER_STATUS.md` for run IDs and boundaries.
+- **Creator video research:** manual source register and evidence-review procedure exist; Instagram is not scraped. The Aiden Johnston profile currently has metadata-only evidence, not a completed video review.
 - **OpenAI runner:** API/tool-call smoke passed; a complete provider-backed coding task remains unverified.
 - **Claude runner:** local queue runner, not a persistent hosted worker.
 - **Subagents:** native Codex project roles and bounded defaults are configured; eligible ChatGPT web sessions can be asked to delegate. Children inherit parent permissions/sandbox. The deterministic Python research worker is not a native model-backed child; provider-backed child execution and measured token/cost comparisons remain separate next steps.
