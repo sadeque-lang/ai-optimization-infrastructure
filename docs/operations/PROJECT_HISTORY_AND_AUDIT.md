@@ -699,3 +699,15 @@ This release publishes documentation and portal updates. It does **not** install
 - The context compactor generated the compact master from source revision `3729ba4` in run [53157673320](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53157673320). User-authored PR #138 passed required CI and merged the generated root master and dated snapshot; five rolling compact snapshots and the permanent original remain.
 - PR #113 remains closed without merge. It's Giving application code is maintained in its separate Computer Vision repository; this repository holds shared research and evaluation guidance only.
 - PR #139 published this release record and added the merged audit to the portal changelog; it passed required CI and merged. PR #141 published the compact master and dated backup from source revision `ab553d8`. At this close-out snapshot, no pull requests remain open. No native child-agent execution or external model benchmark is claimed for this audit.
+
+
+## 1 January 2027 — repository and portal scope audit
+
+- Audited the current main tree, open pull requests, production workflow, site entry point, CSS, JavaScript data catalog, documentation index, Computer Vision ownership guide and project history.
+- Confirmed PR #113 is closed without merge. Its application changes are not in main; the unmerged branch is retained for recovery. It's Giving remains a separate Computer Vision application and is not maintained in this infrastructure repository.
+- Confirmed the public portal already has the technology / deep-space / restrained-magic direction. Fixed a theme consistency defect: the stylesheet requested Manrope while the page loaded Space Grotesk. The site now uses the font it actually imports, and the browser theme-color matches the page background.
+- Added a subtle CSS-only starfield / nebula background layer without adding image assets, JavaScript dependencies or runtime requests.
+- Updated the portal's deployment and branch-cleanup status from verified GitHub Actions evidence. Production run [53158191279](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158191279) succeeded on main commit ab553d8; cleanup run [53158397667](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158397667) removed one proven-merged branch and preserved 27 other refs.
+- Added regression tests for imported-font / CSS font consistency, browser theme-color consistency and the separate Computer Vision application ownership boundary.
+- No application files were modified, no unmerged work was deleted, no credentials or workflow permissions were changed, and no performance or hardware-accuracy claims were added.
+- Validation for this audit is the new pull-request CI and Vercel Preview; production deployment is expected only after merge.
