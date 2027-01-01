@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 12:51:49
-**Source revision:** `a09190e89e27c7abdab831facb4e048d749917d2`
-**Input SHA-256:** `4c77ffc43f21043f8eb50f7820134306cbe6b07fe8fb3a9e4803d2a88a099733`
+**Generated (UTC):** 2027-01-01 12:56:16
+**Source revision:** `36f46cb7ef11970776cb04715383b90e44289f63`
+**Input SHA-256:** `52892ad1b9abe20081a169c7fe8e37a1d3ae2901ac2c6af65c4d80d197b7b7e7`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,14 +77,15 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at snapshot:** `b0ff1edb58357fcd3a5ad0cfd4c22f3f51f68f61`  
+**Main at snapshot:** `054f89d4fdf0417d499b374e0e9f472729e46ad7`  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
 - **Research collector:** scheduled main run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) passed (`event=schedule`). Automatic review run [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed and uploaded an 83,901-byte review artifact. This verifies the scheduled AI research collector-to-review handoff.
 - **Roblox / Steam:** topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review bundle [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed. The bundle contains 54 unverified candidates (23 Roblox, 31 Steam), with approval-gated proposed tasks. No repositories were cloned or executed.
-- **Production:** Vercel production deployment [53140340681](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140340681) passed for commit `4002e0d` and aliased to the stable production URL. PR #82 changed only the compact master and backup, so the deployed website content remains the PR #80 release.
-- **Branch hygiene:** cleanup runs [53140340672](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140340672) and [53140763279](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53140763279) each deleted one proven-merged branch. Total merged refs deleted: 62. Twenty-one non-main refs remain; 20 are older diverged/ahead work branches and one is the closed, superseded context-compaction branch. None is proven merged, so all remain preserved under the merged-only deletion policy.
-- **Context compaction:** the 15-minute scheduled workflow is enabled and recent runs succeeded. The generator now prefers this explicit maintained status section. The bot-created compaction PR encountered an `action_required` pull-request check, so a user-authored publication PR was used for the same generated snapshot. The original full master remains permanent and five compact snapshots rotate separately.
+- **Production:** Vercel deployment [53141029501](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53141029501) succeeded for commit `a09190e` and updated the stable alias. The subsequent PR #85 changed only the generated master and backup, not the website.
+- **Branch hygiene:** merged-only cleanup runs have deleted 64 proven-merged refs. Twenty-two non-main refs remain preserved: 20 older diverged/ahead work branches and two closed/superseded context-compaction branches. None is proven merged, so the cleanup policy correctly leaves them intact.
+- **Context compaction:** the scheduled 15-minute workflow and deterministic generator are working. The generator now extracts the body of the maintained current-status block, producing one clear heading. Bot-generated PRs can be created, but their pull-request checks may be held at `action_required`; user-authored replacement PRs with normal CI were used for publication. The original full master remains permanent; the next successful compaction run will restore the five-snapshot rolling retention after manual snapshot publication.
+- **Subagents:** project-scoped Codex roles are configured. The Codex review service hit usage limits during PR #80, so no independent Codex review is claimed for that change. No separate native child-agent execution was available in this session.
 - **Blood:** experimental research track only; no compiler/runtime adoption.
 - **OpenAI runner:** mocked bounded-flow tests and a read-only API smoke exist; a full provider-backed coding task with a reviewed patch is still pending manual workflow execution.
 - **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
