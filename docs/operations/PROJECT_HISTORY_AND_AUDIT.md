@@ -609,3 +609,22 @@ This release publishes documentation and portal updates. It does **not** install
 - Priority evaluation leads: RoDev Architect (MIT Codex skill), Friendslop Template (MIT/Godot ENet), How to Zombie (MIT/GodotSteam) and steamship (MIT OR Apache-2.0/SteamCMD deployment). Renium is relevant but AGPL-3.0 requires a licensing gate.
 - StudioForge and ZeroDev are proprietary external products; Alien: Isolation Co-op is early alpha with no license detected and telemetry considerations. MERIDIAN and Roblox Project Foundation also have no license detected.
 - This is metadata/README-level verification only. No repository was cloned, installed, built, executed, benchmarked or adopted; publisher claims and security statements remain unverified.
+
+
+## Current status (maintained)
+
+**Snapshot date:** 1 January 2027  
+**Main at snapshot:** `06c85f9cb81cc1d8b90f7504cdb73973d8cd9d8b`  
+**Production portal:** https://ai-optimization-field-guide.vercel.app
+
+- **Research collector:** scheduled main run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) passed (`event=schedule`). Automatic review run [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed and uploaded an 83,901-byte review artifact. This verifies the scheduled AI research collector-to-review handoff.
+- **Roblox / Steam:** topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review bundle [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed. The bundle contains 54 unverified candidates (23 Roblox, 31 Steam), with approval-gated proposed tasks. No repositories were cloned or executed.
+- **Production:** Vercel deployment run [53030595676](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53030595676) passed for main snapshot `06c85f9`. This is the last verified production deployment at this snapshot.
+- **Branch hygiene:** 60 refs proven merged were deleted by the cleanup automation. A fresh compare of the 20 remaining non-main refs shows them diverged from or ahead of main; none is safe to delete under the merged-only policy. Preserve them until a PR head SHA or ancestry check proves a ref merged.
+- **Context compaction:** the 15-minute scheduled workflow is enabled and recent runs succeeded. Automated PR #79 was closed as superseded because its generated history excerpt contained stale status wording; the generator is being updated to prefer this explicit maintained status section.
+- **Blood:** experimental research track only; no compiler/runtime adoption.
+- **OpenAI runner:** mocked bounded-flow tests and a read-only API smoke exist; a full provider-backed coding task with a reviewed patch is still pending.
+- **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
+- **Roblox:** template CI/build exists; Studio runtime, multiplayer, DataStore, exploit and publish validation remain outstanding.
+- **Steam:** research and starter workflow exist; no partner/SteamPipe integration or public release is configured.
+- **Creator video research:** Aiden Johnston's Instagram profile is now registered. Only one indexed “day 147” post was discoverable; the actual media and full profile listing were inaccessible. Comments are recorded only as questions, not verified creator claims. No video has been watched; full-account analysis requires accessible original post URLs or user-provided files.
