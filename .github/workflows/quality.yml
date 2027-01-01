@@ -60,5 +60,17 @@ jobs:
           for (const deployment of data.deployments) checkPath(deployment.link);
           for (const question of data.questions) for (const path of question.links) if (!/^https:\/\//.test(path)) checkPath(path);
           for (const resource of data.resources) if (!/^https:\/\//.test(resource.url)) throw new Error('Invalid resource URL: ' + resource.url);
-          console.log('Portal data validated: ' + data.resources.length + ' resources, ' + data.questions.length + ' Q&A entries, ' + data.docs.reduce((n, g) => n + g.items.length, 0) + ' documents.');
+          const html = fs.readFileSync('website/index.html', 'utf8');
+          const resourceTopics = new Set(data.resources.map(resource => resource.topic));
+          const filterTopics = new Set([...html.matchAll(/data-topic="([^"]+)"/g)].map(match => match[1]));
+          for (const topic of resourceTopics) {
+            if (topic !== 'All' && !filterTopics.has(topic)) throw new Error('Missing research topic filter: ' + topic);
+          }
+          const deploy = fs.readFileSync('.github/workflows/vercel-deploy.yml', 'utf8');
+          if (/^  pull_request:/m.test(deploy)) throw new Error('Vercel deployment must not run on pull_request events with deployment credentials.');
+          if (/--token(?:=|\\s)/.test(deploy)) throw new Error('Do not pass VERCEL_TOKEN as a CLI argument.');
+          if (/^ {6}VERCEL_TOKEN:/m.test(deploy)) throw new Error('Do not expose VERCEL_TOKEN at job scope.');
+          if (!/if: github\\.ref == 'refs\\/heads\\/main'/.test(deploy)) throw new Error('Production deployment must be restricted to main.');
+          console.log('Portal data validated: ' + data.resources.length + ' resources, ' + data.questions.length + ' Q&A entries, ' + data.docs.reduce((n, g) => n + g.items.length, 0) + ' documents and ' + resourceTopics.size + ' research topics.');
+          console.log('Deployment credential scope and production-branch guard validated.');
           NODE
