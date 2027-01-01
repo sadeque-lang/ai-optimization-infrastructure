@@ -2,20 +2,26 @@
 
 **Reviewed:** 1 January 2027  
 **Account:** [@aidendjohnston](https://www.instagram.com/aidendjohnston/)  
-**Review state:** Partial metadata review only — no video has been watched.
+**Review state:** Partial transcript-only review — six relevant transcript pages inspected; no original video media watched; full profile not enumerated.
 
 ## Executive result
 
-The profile is now registered as a creator-research source for the AI Optimization Infrastructure. Public search indexed one post mirror, titled **“day 147”**, dated **21 December 2026**. The direct Instagram profile and the mirrored post could not be opened through the available research session. No video bytes, audio, transcript, frames, captions track, on-screen text or complete profile listing were available.
+The profile is registered as a creator-research source. The direct Instagram profile remains inaccessible and cannot be enumerated, but public transcript indexes exposed six relevant Aiden Johnston transcript pages (days 72, 80, 84, 88, 90 and the DARE/trial-Reels video). A separate indexed post mirror, **“day 147”**, is dated **21 December 2026** and remains metadata-only. The transcript pages are secondary mirrors; no original video bytes, audio, frames, captions track or on-screen text were reviewed.
 
-Therefore this is **not** a review of every video on the account. The number of videos on the profile is unknown. Do not describe any technique as demonstrated by the creator until the underlying video is available and reviewed.
+Therefore this is **not** a review of every video on the account. The number of videos on the profile is unknown. Transcript text supports only what is attributed to the speaker in the mirror; it does not verify screen demonstrations, tool versions, visual details or numerical claims.
 
 ## Sources inspected
 
 | Source | What was accessible | Limitation |
 |---|---|---|
 | [Instagram profile](https://www.instagram.com/aidendjohnston/) | Exact handle and profile URL supplied by the user | Direct profile request was inaccessible; no post listing or media retrieved |
-| [Indexed post mirror — “day 147”](https://imginn.com/p/DhMZBU0Trgd/) | Handle, post label, posted date and visible comment text from search index | Page could not be opened; no video media or transcript |
+| [Indexed post mirror — “day 147”](https://imginn.com/p/DhMZBU0Trgd/) | Handle, post label, posted date and visible comment text from search index | No video media or transcript |
+| [Transcript mirror — day 72](https://savedthat.app/transcript/instagram/DeLhVyuT8G9) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
+| [Transcript mirror — day 80](https://savedthat.app/transcript/instagram/DegOQG6Tydw) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
+| [Transcript mirror — day 84](https://savedthat.app/transcript/instagram/DeqeORDzYOb) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
+| [Transcript mirror — day 88](https://savedthat.app/transcript/instagram/De0zboJzAlO) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
+| [Transcript mirror — day 90](https://savedthat.app/transcript/instagram/De55X5_TFTK) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
+| [Transcript mirror — DARE trial Reels](https://savedthat.app/transcript/instagram/Df1BiOECKlC) | Creator-attributed transcript text | Secondary transcript; no original video or frames |
 | [Cross-platform discussion](https://www.teapawt.org/imlucki_/status/2129487515489063322) | A third-party thread references Aiden's own video and discussion of a high-end rig and long-term token usage | Secondary social discussion, not the original video or a verified technical claim |
 
 ## What the indexed material actually supports
@@ -48,7 +54,9 @@ Do not infer that any of these appears in the video from comments alone.
 
 The source is registered in:
 
-- `data/research/social_video_sources.csv` — post-level intake queue and review state.
+- `data/research/social_video_sources.csv` — post- and transcript-level intake queue and review state.
+- [Partial video analysis](AIDEN_JOHNSTON_VIDEO_ANALYSIS_2027-01-01.md) — transcript-derived technical findings, similar creators, tools and limitations.
+- [Creator video pipeline](../automation/CREATOR_VIDEO_PIPELINE.md) — proposed intake, evidence, editing and approval process.
 - `data/research/source_verification_ledger.csv` — source provenance and verification status.
 - [Research adapter status](ADAPTER_STATUS.md) — Instagram remains a manual intake source, not an automated collector.
 - [Portal research library](../../website/portal-data.js) — metadata-only resource entry with explicit caveat.
