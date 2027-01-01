@@ -72,6 +72,14 @@ def section_body(text: str, heading: str, limit: int) -> str:
     return value
 
 
+def current_status_excerpt(history: str, limit: int = 5600) -> str:
+    """Prefer the maintained current-state block over stale historical entries."""
+    value = section(history, "## Current status (maintained)", 100000)
+    if not value:
+        value = "\\n".join(history.splitlines()[-100:])
+    return compact_excerpt(value, limit)
+
+
 def compact_excerpt(text: str, limit: int) -> str:
     """Keep complete source lines when trimming long excerpts."""
     text = text.strip()
@@ -168,7 +176,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "## Current repository audit",
         rewrite_root_relative_links(historical_audit_excerpt(audit, 4200), SOURCE_FILES[2]),
         "",
-        "## Latest project history",
+        "## Current verified status",
         rewrite_root_relative_links(compact_excerpt(latest_history, 5600), SOURCE_FILES[1]),
         "",
         "## Delivery roadmap",
