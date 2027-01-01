@@ -184,7 +184,7 @@ Measure baseline versus delegated runs for task quality, total/cached tokens, co
 See [Subagent integration options and source review](../automation/SUBAGENT_INTEGRATION_OPTIONS.md) for the three reviewed references, routing decision, security gates and cost-measurement plan. Native ChatGPT/Codex subagents are distinct from the deterministic Python scout and from optional Claude-Code-to-OpenAI MCP bridges. Do not claim token savings without a measured baseline.
 
 
-## Current execution evidence update — 31 December 2026
+## Historical execution evidence — 31 December 2026
 
 Scheduled collector run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007), attempt 2, completed validation (18 tests), package installation, collection and artifact upload. It discovered 80 candidates and inserted 43. Artifact [18347442127](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52835436007/artifacts/18347442127) contains CSV, SQLite and Markdown digest. The CSV has 43 RSS/Atom rows (36 arXiv, 3 Hugging Face Blog, 3 PyTorch Blog, 1 Simon Willison Weblog). LangChain feed parsing failed, vLLM returned 404, and four GitHub search batches returned 422.
 
