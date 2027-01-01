@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 15:18:56
-**Source revision:** `3729ba4ef378f638cca756942f64335e7ca3d6d6`
-**Input SHA-256:** `e5b9b993081e15f42b4320fe164bf1fda3df215305553b78625419a5ad29b238`
+**Generated (UTC):** 2027-01-01 15:23:15
+**Source revision:** `ab553d8c211610a1a2c581e5819a244b9eab8c21`
+**Input SHA-256:** `5564421e77bedb524ca6bc50163a4a60593800a65059d9658553e2ce2d63a3fd`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
