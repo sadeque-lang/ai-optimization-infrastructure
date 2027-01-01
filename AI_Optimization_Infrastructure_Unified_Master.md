@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 15:37:04
-**Source revision:** `2949b456c2d2832e5fc331e9bf2a5caf85b926c0`
-**Input SHA-256:** `4c0b5fa7c07932158cc943211efb1ca1a456f1dded83f2ae0a9baeed672991dd`
+**Generated (UTC):** 2027-01-01 16:14:15
+**Source revision:** `4d3a55898310e322070d88036cfdfa8e303809ee`
+**Input SHA-256:** `2efbdea0f12be49da31c131598aabb06b8901cd1d0159dfc1bbc4733ea97de7b`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -258,15 +258,3 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.
 - The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.
 - To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.
-
-
-## 2027-01-01 website rebuild update
-
-- Approved visual direction: Cosmic Command Center — NASA Eyes, Linear, Finding My Way, Eddy Naboulet and Vercel; deep-space navy, violet/cyan accents and restrained magical details.
-- Repository baseline at the start of the rebuild: `12fa4a1bdbd616e0f7f1c556a34de1944563dc25`. The pre-implementation repository-quality run [53162301903](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53162301903) passed.
-- Implementation branch: `site/rebuild-cosmic-command-center-20270101`; tracking PR #154. Seven static destination pages were added for Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base and History & Releases. Existing overview remains destination eight and retains the detailed local Q&A, six-layer architecture, workflow/deployment sections and 58-resource research library.
-- Shared cosmic styling and cross-page navigation were added. Existing site files and data are retained for rollback; no application code for It's Giving was copied or modified. It's Giving remains a separate Computer Vision application.
-- CI was extended to syntax-check the new shared JavaScript and validate page shells/data keys. Post-implementation CI, browser tests, accessibility review, preview verification and production runtime checks must be observed before marking the release complete.
-- Codex automated review could not complete because the connected review service reported a usage limit. No independent Codex review is claimed. Manual engineering/security/content review remains required.
-- Vercel deployment remains main-only, retaining the existing project and stable domain. Production must be verified against the exact merged commit; do not infer a live release from a branch preview.
-- Detailed records: [implementation](docs/site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md), [project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md), [PR #154](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/154).
