@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2026-12-31 19:46:51
-**Source revision:** `d2d16b700ed9979a70fcc8101fd1787e603a37e3`
-**Input SHA-256:** `2a718578aa4e6f040b4b6f8b40dc69bbdcff566aad1ec5e52bf49d843ea96c3b`
+**Generated (UTC):** 2027-01-01 13:27:58
+**Source revision:** `694cc90988309538db62aea16f34986465493f23`
+**Input SHA-256:** `cc83b107b524d9d9c020e620c8dcac358c7c3be9f8d84e9489cbd5feeaadcf18`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -75,38 +75,24 @@ Run [52835436007](https://github.com/sadeque-lang/ai-optimization-infrastructure
 
 The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` call, as recorded in `docs/operations/EXECUTION_LOG_2026-12-31.md`. The correct boundary is: API authentication and a single read-only tool-call smoke are proven; a full coding task through the official workflow, with a reviewed patch and acceptance evidence, remains unproven.
 
-## Latest project history
-- The scheduled collector's older workflow revision (`3887525bd54485c77ff5b449b0c6517d5514b0c6`) used qualifier-only OR expressions in GitHub search batches 2–5.
-- Replayed all four exact queries against GitHub search; each returned HTTP 422 because GitHub logical operators apply to text terms, not topic qualifiers. These match the four batch names in the scheduled run logs.
-- Current main already has batches 2–5 split into individual queries. The retained historical logs do not establish Batch 1's actual response; replay of the configured mixed OR form returns HTTP 422. PR #48 splits it into `topic:ai-agents`, `topic:langgraph`, and `"context engineering"` and adds a regression test.
-- A fresh full collector run is still required to verify current-main collection and the review handoff end to end.
+## Current verified status
+**Snapshot date:** 1 January 2027  
+**Main at snapshot:** \`d5e8943daa3f9ca774412e31efe5745e7b8d0cb7\`  
+**Production portal:** https://ai-optimization-field-guide.vercel.app
 
-
-### Roblox template quality foundation — PR #49 (merged)
-
-- Added pinned StyLua 2.7.0 and Selene 0.33.0 to the existing Rokit toolchain.
-- Added Luau format/lint configuration and CI steps, plus a pure immutable round-state module and Lune transition tests.
-- Roblox workflow run [53011574390](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011574390) passed toolchain installation, JSON validation, formatting, lint, round-state tests, Rojo build and artifact upload. Artifact [RobloxStarter-place](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011574390/artifacts/18348499347) is 1,708 bytes (SHA-256 `086adecf7d9762c9baebed938740e11a1289fdc5b34c621851698040eeba711e`).
-- Repository quality CI [53011577112](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53011577112) passed.
-- PR [#49](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/49) merged after latest-head formatting, lint, tests, Rojo build and artifact checks passed. This proves a template CI/build slice only, not a live Studio playtest, multiplayer or DataStore integration, exploit testing, or public publishing. Luau type analysis and secret scanning remain follow-up work.
-
-
-### Domain research, Computer Vision and runner validation — 31 December 2026
-
-- [PR #53](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/53) supersedes the earlier PR #50 branch and is stacked on PR #48. It adds separate weekly Roblox/Luau and Steam/co-op public GitHub discovery. It bypasses the AI-only relevance gate only in its isolated config, preserves the originating GitHub query in source snippets for deterministic topic routing, and feeds the existing read-only review artifact pipeline. Initial CI caught an import-path defect; the module was moved into `src/aiopt/topic_research.py` with a thin CLI wrapper. The replacement PR #55 received a fresh successful repository-quality run [53013497727](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53013497727). No hosted collector/review handoff is yet verified. PR #50 was closed as superseded, not merged.
-
-… middle omitted; full source remains versioned …
-
-
-
-### 1 January 2027 — first hosted research, cleanup and compaction runs
-
-- PR #71 merged as 7fd6144995c84d8cd6cefe790828cd6b2d1dd0ad. Repository quality passed; production Vercel deployment run [53026904947](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904947) completed successfully.
-- The new topic collector ran on the main push: [run 53026904893](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904893) succeeded and uploaded artifact [18355561960](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904893/artifacts/18355561960), 21,645 bytes, SHA-256 cec45b8187b07128fd9fd190bef8da92053cbf9932cfac453d174eba5d903854. It contained 68 raw rows: 30 Roblox/Luau and 38 Steam/co-op. These are discovery candidates, not verified resources.
-- Review handoff [run 53026996834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026996834) downloaded the artifact and installed the project, but failed when tee attempted to create reports/research-review/summary.json before the directory existed. PR #73 creates the directory before the pipeline and adds topic-noise filtering. A successful review artifact is still pending.
-- Merged-branch cleanup [run 53026904880](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904880) succeeded and deleted 58 remote refs proven merged by main ancestry or exact merged-PR head SHA. Eighteen other refs were preserved; protected refs and open PR heads were excluded.
-- Context compaction [run 53026904989](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026904989) generated PR #72 automatically. Its branch quality run [53026938695](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53026938695) passed; PR #72 then merged as f642c4f2215a5232291816505fe66858e0261e76. The run confirms GitHub Actions currently has permission to create pull requests with its token.
-- The root master records source revision 7fd6144995c84d8cd6cefe790828cd6b2d1dd0ad; the next compaction will refresh it after PR #73 and later source changes merge.
+- **Repository quality:** required CI run [53144666273](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666273) passed on the current main commit.
+- **Production:** Vercel deployment [53144666502](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666502) built and deployed commit \`d5e8943\`, reported READY, and aliased the stable URL https://ai-optimization-field-guide.vercel.app.
+- **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos, and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
+- **Source/licensing updates:** the ledger now includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
+- **Blood:** v0.0.30 remains an experimental early-pre-alpha candidate. The upstream release warns of no backward compatibility before 1.0 and unaudited crypto/TLS packages. No compiler or runtime is installed.
+- **Branch hygiene:** merged-only cleanup run [53144666201](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666201) deleted the proven-merged research branch and preserved 24 other non-main refs. The cleanup policy leaves unmerged work and open-PR heads untouched. At least 66 merged refs have now been removed cumulatively.
+- **Context compaction:** scheduled run [53144666221](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666221) passed generation and quality dispatch, producing branch \`automation/context-compaction-53144666221\`. Its generated PR #93 was closed as stale because the canonical status source had not yet been reconciled. GitHub Actions still reports that PR creation is disabled in repository settings; the next scheduled run may require manual PR creation. The original full master and rolling compact backups remain in Git history/backups.
+- **Research collector:** scheduled AI collector run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) and review handoff [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed. Roblox/Steam topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed with 54 unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
+- **Subagents:** project-scoped Codex roles remain configured. Codex review requests on PR #92 were blocked by the review service's usage limit. No native ChatGPT child-agent execution is claimed for this web session. CI and manual source review were used instead.
+- **OpenAI runner:** bounded mock tests and a read-only API smoke exist; a complete provider-backed coding task with reviewed patch remains pending manual Actions dispatch.
+- **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
+- **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
+- **Steam:** research and starter workflow exist; no partner/SteamPipe integration or public release is configured.
 
 ## Delivery roadmap
 # Topic-Specific AI Automation Systems — Delivery Roadmap
@@ -169,7 +155,7 @@ Last reviewed: 2027-01-01
 … middle omitted; full source remains versioned …
 
 
-The scheduled run's four warnings were Batch 2 (Inference & Local Serving), Batch 3 (Training, Kernels & RL), Batch 4 (AI Coding & MCP), and Batch 5 (RAG, Evals & LLMOps). The exact config at the run's older commit used OR between topic qualifiers in each batch. Replaying all four exact queries returns HTTP 422 with GitHub's validation message that logical operators apply to text, not qualifiers. Current main already separates those queries. The retained historical logs do not establish Batch 1's actual response. A replay of the configured mixed OR form returns HTTP 422, so this PR splits it into three individual queries. A new collector run remains necessary to validate the full current workflow.
+Ten discovery candidates received a metadata/README/license/release check. The [shortlist report](docs/research/ROBLOX_STEAM_VERIFIED_CANDIDATES_2027-01-01.md) records the evidence and adoption gates. Priority evaluation leads are RoDev Architect (MIT Codex skill), Friendslop Template (MIT/Godot ENet), How to Zombie (MIT/GodotSteam) and steamship (MIT OR Apache-2.0/SteamCMD deployment). Renium is technically relevant but AGPL-3.0 requires a licensing gate. StudioForge and ZeroDev are proprietary products; Alien: Isolation Co-op has no detected license and is early alpha. MERIDIAN and Roblox Project Foundation also have no license detected. No candidate was installed, cloned, executed, benchmarked or adopted.
 ### Roblox
 # Roblox workflow audit
 
@@ -272,6 +258,6 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 ## Backup and update policy
 - GitHub Actions checks the source digest every 15 minutes (best-effort), on relevant main-branch documentation pushes, and on manual dispatch.
 - When sources change, the previous full master file is backed up before this compact file is regenerated.
-- Five dated backups are retained by default under `backups/master-context/`; manual dispatch can override retention. Git history is the longer-term audit trail.
+- The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.
 - The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.
 - To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.
