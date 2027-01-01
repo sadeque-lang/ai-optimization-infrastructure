@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 13:39:14
-**Source revision:** `8015b48f9f96cedef2149bf6eaa587f2a1a49915`
-**Input SHA-256:** `b054d5ae81d33c2c3daf982ffe2bb477fbae911efec8f87bcacd0af0e3cc3e9e`
+**Generated (UTC):** 2027-01-01 14:16:14
+**Source revision:** `57827c483f40251b1111bb9b080bb96de32e7ddd`
+**Input SHA-256:** `3a39fba561f3c6408ceb78fdfe5916a3c84fb653e7f880ed9b522b23be534c73`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,23 +77,23 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 31218a6e991a79258a745bee79296738304da6d5  
+**Main at evidence snapshot:** e01efd805ffd60756d55f735d5360882979fc647  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
-- **Repository quality:** required CI run [53145809964](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145809964) passed on the evidence-snapshot commit.
-- **Production:** Vercel production run [53145609864](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145609864) built commit b734df6, reported READY and aliased the stable portal URL. Subsequent main changes only refreshed generated master/backup docs.
-- **Creator-video research:** PR #92 merged six relevant Aiden Johnston transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos, and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
+- **Repository quality:** required CI run [53150126335](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150126335) passed on main commit e01efd8.
+- **Production:** Vercel production run [53149930939](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53149930939) built commit eb9ff48, completed the production build and deployment steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The subsequent PR #118 changed only the compact master and dated backup; it did not change website source.
+- **Branch hygiene:** merged-only cleanup run [53150126377](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150126377) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 76 merged refs have been removed cumulatively.
+- **Open pull requests:** draft PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) remains open for the It's Giving / Virtual Hand Clone integration. It is not merged or production-ready; preserve it for review and Windows/OBS acceptance testing.
+- **Master context:** context-compaction run [53149931037](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53149931037) generated the compact root master and rotated a dated backup. User-authored PR #118 passed the required pull_request quality workflow and merged. The root master header records source revision eb9ff48 and its input digest; the original full master plus five rolling compact snapshots are preserved. Future snapshots are generated from maintained sources and published through reviewable PRs.
+- **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
 - **Blood:** v0.0.30 remains an experimental early-pre-alpha candidate. The upstream release warns of no backward compatibility before 1.0 and unaudited crypto/TLS packages. No compiler or runtime is installed.
-- **Branch hygiene:** merged-only cleanup run [53145810049](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145810049) deleted the proven-merged context-compaction branch and preserved 24 other non-main refs. The cleanup policy leaves unmerged work and open-PR heads untouched. At least 69 merged refs have now been removed cumulatively.
-- **Context compaction:** run [53145609859](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53145609859) passed generation and quality dispatch. User-authored PR #99 passed the required pull_request quality workflow and merged. The root master records source revision b734df6 and preserves the original full master plus five rolling compact snapshots. GitHub Actions PR creation remains restricted; user-authored replacement PRs were used.
-- **Open pull requests:** none at this evidence snapshot. PR #98 was closed as superseded; PR #99 published the generated compact master and backup.
-- **Research collector:** scheduled AI collector run [53034133568](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034133568) and review handoff [53034302982](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53034302982) passed. Roblox/Steam topic collection [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263) and review [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777) passed with 54 unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
-- **Subagents:** project-scoped Codex roles remain configured. Codex review requests on PR #92 were blocked by the review service's usage limit. No native ChatGPT child-agent execution is claimed for this web session. CI and manual source review were used instead.
+- **Research collector:** scheduled AI collector/review and Roblox/Steam topic collection/review passed in earlier runs. The 54 Roblox/Steam records remain unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
+- **Subagents:** project-scoped Codex roles remain configured. Codex review requests on recent documentation PRs were blocked by review-service usage limits. No native ChatGPT child-agent execution is claimed for this session. CI and manual source review were used instead.
 - **OpenAI runner:** bounded mock tests and a read-only API smoke exist; a complete provider-backed coding task with reviewed patch remains pending manual Actions dispatch.
-- **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
+- **Computer Vision:** the evaluation harness exists. PR #113 adds a draft static 21-landmark hand-shape classifier with four synthetic geometry tests and an integration contract for It's Giving. Live webcam, Windows/OBS, tray and streaming acceptance remain pending; no real-world accuracy or 1–5% error-rate claim is made.
 - **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
-- **Steam:** research and starter workflow exist; no partner/SteamPipe integration or public release is configured.
+- **Steam:** research and starter workflow exists; no partner/SteamPipe integration or public release is configured.
 
 ## Delivery roadmap
 # Topic-Specific AI Automation Systems — Delivery Roadmap
