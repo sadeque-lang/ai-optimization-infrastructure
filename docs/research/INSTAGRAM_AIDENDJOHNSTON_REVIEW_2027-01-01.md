@@ -2,7 +2,7 @@
 
 **Reviewed:** 1 January 2027  
 **Account:** [@aidendjohnston](https://www.instagram.com/aidendjohnston/)  
-**Review state:** <badge>Partial metadata review only — no video has been watched</badge>
+**Review state:** Partial metadata review only — no video has been watched.
 
 ## Executive result
 
