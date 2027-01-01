@@ -78,7 +78,7 @@ Additional current OpenAI references added 31 December 2026: [Agents SDK guide](
 | Nate Herk (@nateherkai) | n8n agents, memory, multi-agent systems and human-in-the-loop | https://www.nateherk.com/about |
 | Riley Brown (@realrileybrown) | AI app building, iteration and Codex workflows | https://www.youtube.com/watch?v=SD5E3xdEXuQ |
 | Keeran (@keeran.ai) | Claude skills and programmatic content workflows | https://keeranai.com/about |
-| Duke Pan / FryingPan | Software-engineering AI workflows and manager-worker patterns | https://www.youtube.com/watch?v=TK6R_8ZWSvs |
+| Duke Pan / FryingPan | Software-engineering AI workflows and manager-worker patterns | https://www.youtube.com/@FryingPan |
 | n8n | AI-assisted workflow building with permissions and manual handoff | https://www.youtube.com/watch?v=7ilQMzKZ1cg |
 
 ### Candidate repositories and tools
@@ -87,7 +87,10 @@ Additional current OpenAI references added 31 December 2026: [Agents SDK guide](
 - WhisperX — https://github.com/m-bain/whisperX (BSD-2-Clause; word-level ASR/alignment candidate).
 - REA — https://github.com/morluto/rea (MIT; authorized, read-only app/binary inspection only).
 - n8n — https://github.com/n8n-io/n8n (fair-code; review Sustainable Use License, not OSI open source).
-- FFmpeg — https://github.com/FFmpeg/FFmpeg (LGPL/GPL implications depend on build configuration).
+- FFmpeg — https://github.com/FFmpeg/FFmpeg (most files LGPL v2.1+; optional GPL components require --enable-gpl).
+- Keeran.ai skills — https://github.com/kjagsadvisors/keeran.ai (MIT; inspect each skill's commands and permissions before installation).
+
+n8n is fair-code: most source files use the Sustainable Use License, while .ee files/directories require a separate Enterprise license. See the source ledger for license checks.
 - Dare MCP — https://trydare.com/mcp (credit-based product; no credits spent and no integration adopted).
 
 These are learning leads, not endorsements or adopted dependencies. See the creator-video analysis for source-by-source caveats and verification gates.
