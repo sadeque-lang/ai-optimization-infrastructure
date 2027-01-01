@@ -210,15 +210,15 @@ OpenAI evidence: hosted smoke run [52877372438](https://github.com/sadeque-lang/
 
 ## Current execution evidence update — 1 January 2027
 
-Main at the evidence snapshot is 5afc5ce4ef7d3b702ee9146f54ba61beaa28cc3f. Repository quality CI [53150655714](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655714) passed. Vercel production deployment [53150434141](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434141) built commit 57827c4, completed the production build and deployment steps, reported READY and aliased the stable portal. PR #121 subsequently changed only the compact master and dated backup, not website source. Merged-only cleanup [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) deleted one proven-merged branch and preserved 26 other refs; at least 77 merged refs have been removed cumulatively.
+Main at the evidence snapshot is 7d511086dcd90357532a9c063d1d79bec7132aaf. Repository quality CI [53159196834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159196834) passed. Vercel production run [53158952927](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952927) built website commit 411f97e, completed production build/deploy, reported READY and aliased the stable portal. Merged-only cleanup [53158952950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952950) deleted one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
 
-Context compaction [53150434158](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434158) generated the compact root master and rotated a dated backup. User-authored PR #121 passed its required pull_request quality check and merged. The root master header records source revision 57827c4 and its input digest; five rolling compact snapshots and the original full master remain preserved.
+Context compaction [53158952883](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952883) generated the compact root master and dated backup from 411f97e. User-authored PR #147 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
 
-It's Giving is a standalone Computer Vision application maintained in a separate repository. Draft PR #113 was closed without merging application code. This repository maintains shared CV research, dataset/license audits, evaluation methodology and benchmark contracts only. App-specific webcam, Windows/OBS, tray, streaming and accuracy claims belong to the dedicated application repository and remain unverified here.
+The public portal retains the technology / deep-space / restrained-magic theme. The audit fixed a loaded-font mismatch by using Space Grotesk in CSS, aligned browser theme-color with the page background, and added a restrained CSS-only starfield/nebula layer. New regression tests cover theme/font consistency and the separate Computer Vision application ownership boundary. Required main-branch CI passed after merge.
 
-PR #92 merged the partial Aiden Johnston creator-video research: six relevant transcript mirrors were reviewed at text level (days 72, 80, 84, 88, 90 and DARE/trial-Reels), plus one metadata-only day-147 post. The Instagram profile could not be enumerated and no original media was watched. The repository contains a transcript evidence/rights pipeline, similar creator/video/account references, candidate tools/repositories and license notes. No new tool was installed or adopted.
+It's Giving is a standalone Computer Vision application maintained in its own repository. PR #113 was closed without merging application source. This infrastructure repository owns shared CV research, dataset/license reviews, benchmark methodology and deployment guidance only. App-specific webcam, Windows/OBS, tray, streaming and accuracy evidence belongs in the dedicated app repository.
 
-Blood v0.0.30 remains early pre-alpha and is not production-safe. The nightly AI research collector/review handoff and Roblox/Steam topic collection/review passed in earlier runs. The 54 Roblox/Steam records are still unverified candidates. OpenAI full provider-backed coding, real Computer Vision baselines, Roblox Studio runtime/publishing and Steamworks production integration remain unproven. Project Codex roles exist, but review-service usage limits prevented independent bot reviews on recent documentation PRs; no native child-agent run is claimed here.
+The partial Aiden Johnston transcript research, Blood candidate assessment, Roblox/Steam research lane and bounded automation remain as documented. The 54 Roblox/Steam records are unverified candidates. A full provider-backed OpenAI coding task, real CV baseline, Roblox Studio runtime/publishing and Steamworks production integration remain unproven. No native ChatGPT child-agent run or external model benchmark is claimed for this audit.
 
 
 ## Blood language evaluation
@@ -233,14 +233,14 @@ It's Giving is a standalone Computer Vision project maintained in a separate app
 
 ## Current production and validation evidence — 1 January 2027
 
-Main revision: fd731a47d65263cf9022013283a6c8fc25451600.
+Main revision: 7d511086dcd90357532a9c063d1d79bec7132aaf.
 
-- Repository quality: [53153982270](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982270) passed.
-- Production deployment: [53153982121](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982121) built and deployed the cosmic portal to https://ai-optimization-field-guide.vercel.app and reported READY.
-- Vercel Preview and PR checks: [53153877644](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877644) and [53153877622](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877622) passed before merge.
-- PR #125 merged the technology / space / magic theme and hardened data-driven links to allow HTTP(S) only.
-- PR #113 was closed without merging app source. It's Giving is a separate Computer Vision application maintained outside this repository; only shared CV research, evaluation methodology, dataset/license audits and benchmark contracts are maintained here.
-- Latest merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) removed one proven-merged branch and preserved 27 other refs; at least 80 merged refs have been removed cumulatively. User-authored PR #132 published the corrected compact master and dated backup; the original full master and five rolling compact snapshots remain preserved.
+- Repository quality: [53159196834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159196834) passed.
+- Production deployment: [53158952927](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952927) built website commit 411f97e, deployed the cosmic portal and reported READY at https://ai-optimization-field-guide.vercel.app.
+- The release includes the corrected Space Grotesk font declaration, matching browser theme-color, CSS-only starfield/nebula texture, current Computer Vision ownership status and regression tests.
+- PR #113 remains closed without merging application source. It's Giving is a separate Computer Vision application maintained outside this repository.
+- Merged-only cleanup [53158952950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952950) removed one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
+- User-authored PR #147 published the compact master and dated backup from source revision 411f97e. The permanent original full master and five rolling compact snapshots remain preserved.
 
 
 ## Latest repository hygiene — 1 January 2027
