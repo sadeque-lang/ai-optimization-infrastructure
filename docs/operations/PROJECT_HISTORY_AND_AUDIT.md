@@ -658,3 +658,32 @@ This release publishes documentation and portal updates. It does **not** install
 
 - Latest merged-only branch cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) removed one branch proven merged and preserved 27 other refs. At least 80 merged refs have now been removed cumulatively; unmerged/open/protected/unmatched refs are preserved.
 - Context compaction [53154743885](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154743885) generated the corrected compact master from main 0af06ea. User-authored PR #132 passed required CI and merged the root master and dated backup. The snapshot now correctly classifies It's Giving as a standalone Computer Vision application maintained outside this repository.
+
+
+---
+
+## 2027-01-01 follow-up portal, ownership and deployment audit
+
+**Audit baseline:** main commit `1cfc426869e789af8db594046171c6ea15cc265b`. Repository quality run [53155344746](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53155344746) and merged-only cleanup run [53155344694](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53155344694) passed. The live production deployment was READY at commit `489d7efacca300c8c46d4b4fb514da200247a5e1`, including the cosmic systems theme from PR #125.
+
+### Ownership and scope
+
+- It's Giving is a standalone Computer Vision application maintained in its separate repository. This repository owns shared CV research, dataset/license review, evaluation methodology and deployment guidance only.
+- Draft PR #113 was closed without merging application files. No app code is to be copied, edited or maintained here.
+- Roblox and Steam remain separate game-development workstreams.
+
+### Portal audit findings and fixes in this follow-up
+
+- The existing technology / deep-space / restrained-magic visual system is retained and polished with a subtle technical grid, clearer interactive states and globally respected reduced-motion preferences.
+- Research filters now cover every topic currently present in the resource catalog; automated quality checks fail if a future resource topic lacks a filter.
+- Workflow and research filter controls expose `aria-pressed` state for assistive technology.
+- Dynamic URLs continue to pass through protocol validation and HTML escaping before insertion into the page.
+- The Vercel deployment workflow is restricted to pushes/manual runs on `main`. Pull-request builds no longer receive the Vercel token. The token is scoped only to link, pull and deploy steps and is read from the environment rather than a command-line argument.
+- Production deployment concurrency is serialized so a newer push cannot cancel an in-flight production release.
+
+### Remaining limits
+
+- The portal's Ask interface is a static curated local Q&A/search experience, not a live model endpoint.
+- Creator-video analysis remains partial; original Instagram media was not exhaustively watched or enumerated.
+- The OpenAI runner still needs a full provider-backed coding task and reviewed artifact.
+- Computer Vision, Roblox and Steam production/runtime claims remain subject to their respective acceptance gates.
