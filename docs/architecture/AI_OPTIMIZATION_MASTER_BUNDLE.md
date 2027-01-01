@@ -229,3 +229,15 @@ Blood is tracked as an experimental systems-language candidate, not a replacemen
 ## Computer Vision ownership boundary — 1 January 2027
 
 It's Giving is a standalone Computer Vision project maintained in a separate application repository. It is not a game-development workstream and its application files must not be copied, merged or maintained here. This repository provides shared CV research, dataset/license reviews, evaluation harnesses, benchmark methodology and deployment guidance. Add the canonical application-repository URL only when supplied. No application-level runtime or accuracy claim is made by this infrastructure repository.
+
+
+## Current production and validation evidence — 1 January 2027
+
+Main revision: fd731a47d65263cf9022013283a6c8fc25451600.
+
+- Repository quality: [53153982270](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982270) passed.
+- Production deployment: [53153982121](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982121) built and deployed the cosmic portal to https://ai-optimization-field-guide.vercel.app and reported READY.
+- Vercel Preview and PR checks: [53153877644](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877644) and [53153877622](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153877622) passed before merge.
+- PR #125 merged the technology / space / magic theme and hardened data-driven links to allow HTTP(S) only.
+- PR #113 was closed without merging app source. It's Giving is a separate Computer Vision application maintained outside this repository; only shared CV research, evaluation methodology, dataset/license audits and benchmark contracts are maintained here.
+- Merged-only cleanup [53153982290](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982290) removed one proven-merged branch and preserved 26 other refs. The original full master and five rolling compact snapshots remain preserved.
