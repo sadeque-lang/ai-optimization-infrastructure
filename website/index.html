@@ -1,125 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111d">
-  <meta name="description" content="A cosmic control room for evidence-led AI systems, Computer Vision, research, automation and game development.">
-  <meta property="og:title" content="Workflow — Cosmic Systems Portal">
-  <meta property="og:description" content="Technology, space and a little magic — grounded in evidence, engineering and controlled releases.">
-  <title>Workflow — Cosmic Systems Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/portal-data.js" defer></script>
-  <script src="/app.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Workflow portal home"><span class="brand-symbol">W<span>↗</span></span><span class="brand-word">WORKFLOW <small>COSMIC SYSTEMS PORTAL</small></span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="/index.html" aria-current="page">Overview</a><a href="/architecture.html">Architecture</a><a href="/workflows.html">Workflows</a><a href="/agents.html">AI Agents</a><a href="/research.html">Research Lab</a><a href="/operations.html">Operations</a><a href="/knowledge.html">Knowledge</a><a href="/history.html">History</a>
-    </nav>
-    <div class="top-actions"><a class="github" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noopener">GitHub ↗</a><button id="mobileToggle" class="mobile-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">☰</button></div>
-  </header>
-  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation"><a href="/index.html">Overview</a><a href="/architecture.html">Architecture</a><a href="/workflows.html">Workflows</a><a href="/agents.html">AI Agents</a><a href="/research.html">Research Lab</a><a href="/operations.html">Operations</a><a href="/knowledge.html">Knowledge</a><a href="/history.html">History</a></nav>
-
-  <main id="main">
-    <section class="hero shell" id="top">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> TECHNOLOGY · SPACE · A LITTLE MAGIC <span class="eyebrow-date">· 01 JAN 2027</span></div>
-        <h1>Build the future.<br><em>Make it real.</em></h1>
-        <p class="hero-lede">A living field guide for ambitious systems: AI research, bounded agents, Computer Vision, game technology and the infrastructure that turns ideas into working reality.</p>
-        <div class="hero-actions"><a class="btn primary" href="#ask">Ask the field guide <span>↗</span></a><a class="btn ghost" href="/architecture.html">Explore the observatory <span>↗</span></a></div>
-        <div class="hero-meta"><span>PUBLIC KNOWLEDGE PORTAL</span><span>·</span><span>VERSIONED SOURCE LINKS</span><span>·</span><span>NO LIVE CHAT API</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Workflow stages from research through verification and release">
-        <div class="orb orb-a"></div><div class="orb orb-b"></div>
-        <div class="flow-stack">
-          <div class="flow-node"><span class="node-icon">⌕</span><span><b>RESEARCH</b><small>Collect · source · classify</small></span><i>01</i></div>
-          <div class="flow-link"></div>
-          <div class="flow-node"><span class="node-icon">⌘</span><span><b>ORCHESTRATE</b><small>Route · plan · checkpoint</small></span><i>02</i></div>
-          <div class="flow-link"></div>
-          <div class="flow-node"><span class="node-icon">⚙</span><span><b>BUILD</b><small>Patch · test · package</small></span><i>03</i></div>
-          <div class="flow-link"></div>
-          <div class="flow-node active"><span class="node-icon">✓</span><span><b>VERIFY & RELEASE</b><small>Evidence · approval · deploy</small></span><i>04</i></div>
-        </div>
-        <div class="hero-caption">ENGINEERED WITH RIGOR · DESIGNED WITH WONDER</div>
-      </div>
-    </section>
-
-    <section class="status-strip shell" id="status"><div class="section-mini"><span class="dot-live"></span> SYSTEM STATUS <span class="muted">· CURRENT AUDIT</span></div><div id="statusGrid" class="status-grid"></div><div class="status-foot">Status is evidence-labelled. A configured workflow is not proof of a completed run; a READY deployment is not proof of user-level correctness.</div></section>
-
-    <section class="quickstart shell" id="quickstart" aria-labelledby="quickstartTitle">
-      <div class="quickstart-heading"><div><div class="kicker">START HERE</div><h2 id="quickstartTitle">Choose your next step.</h2></div><p>New to the project? Follow one of these paths instead of navigating the entire repository at once.</p></div>
-      <div class="quickstart-grid">
-        <a class="quickstart-card" href="#architecture"><span class="quickstart-number">01</span><b>Understand the system</b><p>Learn the six-layer blueprint, control boundaries and evaluation loop.</p><span>Explore architecture ↗</span></a>
-        <a class="quickstart-card" href="#workflows"><span class="quickstart-number">02</span><b>Run an automation</b><p>See triggers, execution steps, outputs, source files and acceptance gates.</p><span>Browse workflows ↗</span></a>
-        <a class="quickstart-card" href="#research"><span class="quickstart-number">03</span><b>Research a topic</b><p>Filter videos, articles and repositories; inspect source notes before adoption.</p><span>Open research library ↗</span></a>
-        <a class="quickstart-card" href="#docs"><span class="quickstart-number">04</span><b>Find the exact guide</b><p>Search the canonical documentation grouped by architecture and workstream.</p><span>Search documentation ↗</span></a>
-      </div>
-    </section>
-
-    <section class="section shell ask-section" id="ask">
-      <div class="section-head"><div><div class="kicker">01 / ASK THE FIELD GUIDE</div><h2>Search the system.<br><em>Get a sourced answer.</em></h2></div><p>Ask about deployment, code runners, research, Roblox, Computer Vision, Steam or architecture. Answers are curated from versioned project docs and link to the underlying source.</p></div>
-      <div class="ask-panel">
-        <div class="ask-input-wrap"><span class="ask-mark">⌕</span><input id="askInput" type="search" placeholder="e.g. How do I deploy the website? How does the research collector work?" autocomplete="off" aria-label="Ask a question about the Workflow project"><button id="askClear" type="button" aria-label="Clear query">×</button></div>
-        <div class="query-chips" id="queryChips"><button data-query="How do I deploy the website?">Deploy the website</button><button data-query="How does the research collector work?">Research automation</button><button data-query="What is the recommended Roblox AI development workflow?">Build a Roblox game</button><button data-query="Can I run Roblox Studio headlessly with AI agents?">Headless Roblox Studio</button><button data-query="How do I connect an AI coding harness to Roblox Studio?">Connect coding harness</button><button data-query="How do I measure real-world Computer Vision performance on edge hardware?">Edge CV profiling</button><button data-query="Which resources explain the OpenAI Agents SDK and production evaluations?">OpenAI Agents SDK</button></div>
-        <div class="answer-area" id="answerArea" aria-live="polite"><div class="answer-empty"><span>↳</span><div><b>Ask a project question</b><p>Try one of the suggested queries or type your own. Search runs locally against this curated knowledge base.</p></div></div></div>
-        <div class="ask-foot"><span>LOCAL SEARCH · NO QUERY SENT TO AN EXTERNAL AI SERVICE</span><span id="queryCount">16 CURATED ANSWERS</span></div>
-      </div>
-    </section>
-
-    <section class="section shell" id="architecture">
-      <div class="section-head"><div><div class="kicker">02 / MASTER ARCHITECTURE</div><h2>Six layers.<br><em>One feedback loop.</em></h2></div><p>Each layer has a job, a measurable gate and a failure boundary. Select a layer to see what it does, how it works and what evidence is required.</p></div>
-      <div class="architecture-layout"><div class="layer-list" id="layerList" role="tablist" aria-label="Architecture layers"></div><article class="layer-detail" id="layerDetail" aria-live="polite"><div class="layer-detail-top"><span id="layerTag">LAYER 01</span><span id="layerNum">01 / 06</span></div><div class="layer-glyph" id="layerGlyph">◉</div><h3 id="layerName">Inference & routing</h3><p id="layerPurpose"></p><div class="detail-columns"><div><small>HOW IT WORKS</small><p id="layerHow"></p></div><div><small>VERIFICATION GATE</small><p id="layerGate"></p></div></div><div class="tool-tags" id="layerTools"></div></article></div>
-      <div class="architecture-source"><span>CANONICAL DESIGN</span><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/AI_OPTIMIZATION_MASTER_BUNDLE.md">Master bundle ↗</a><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/MASTER_PLAYBOOK.md">Master playbook ↗</a><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/architecture/TOPIC_AUTOMATION_ROADMAP.md">Automation roadmap ↗</a></div>
-    </section>
-
-    <section class="section dark-band" id="workflows"><div class="shell">
-      <div class="section-head"><div><div class="kicker">03 / AUTOMATION SYSTEMS</div><h2>Workflows, not magic.<br><em>Inspectable steps.</em></h2></div><p>Each system shows its trigger, execution path, outputs and acceptance gate. Select a card to expand the implementation sequence and source files.</p></div>
-      <div class="workflow-filters" id="workflowFilters" aria-label="Filter workflows"><button class="selected" data-filter="All" aria-pressed="true">All systems</button><button data-filter="Research" aria-pressed="false">Research</button><button data-filter="Coding" aria-pressed="false">Coding agents</button><button data-filter="Vision" aria-pressed="false">Computer Vision</button><button data-filter="Games" aria-pressed="false">Game development</button><button data-filter="Platform" aria-pressed="false">Platform</button></div>
-      <div id="workflowGrid" class="workflow-grid"></div>
-    </div></section>
-
-    <section class="section shell" id="deployments">
-      <div class="section-head"><div><div class="kicker">04 / DEPLOYMENT PLANS</div><h2>From local build<br><em>to controlled release.</em></h2></div><p>Deployment plans cover target environments, prerequisites, ordered release stages and rollback. Pending integrations are shown as plans, not as live services.</p></div>
-      <div id="deploymentGrid" class="deployment-grid"></div>
-      <div class="release-rule"><span>RELEASE RULE</span><b>Build automatically. Verify independently. Approve production explicitly.</b><p>Never expose secrets to untrusted pull requests, skip checks, or let a model approve its own production change.</p></div>
-    </section>
-
-    <section class="section research-section" id="research"><div class="shell">
-      <div class="section-head"><div><div class="kicker">05 / RESEARCH LIBRARY</div><h2>Fresh signals.<br><em>Clear provenance.</em></h2></div><p>New videos, articles and repositories reviewed for relevance. Source class and limitations are shown alongside every item. Vendor performance claims are not treated as independent benchmarks.</p></div>
-      <div class="research-tools"><input id="resourceSearch" type="search" placeholder="Search title, topic, publisher…" aria-label="Search research resources"><div id="resourceFilters" class="resource-filters" aria-label="Filter resource type"><button class="selected" data-type="All" aria-pressed="true">All <span id="allCount">0</span></button><button data-type="Video" aria-pressed="false">Videos</button><button data-type="Article" aria-pressed="false">Articles</button><button data-type="Repository" aria-pressed="false">Repositories</button></div></div>
-      <div class="topic-filters" id="topicFilters" aria-label="Filter research by topic"><button class="selected" data-topic="All" aria-pressed="true">All topics</button><button data-topic="AI app development" aria-pressed="false">AI app development</button><button data-topic="AI automation" aria-pressed="false">AI automation</button><button data-topic="AI coding" aria-pressed="false">AI coding</button><button data-topic="AI engineering" aria-pressed="false">AI engineering</button><button data-topic="Coding" aria-pressed="false">Coding</button><button data-topic="Computer Vision" aria-pressed="false">Computer Vision</button><button data-topic="Computer vision / software inspection" aria-pressed="false">Vision / software inspection</button><button data-topic="Creator video" aria-pressed="false">Creator video</button><button data-topic="Evaluation" aria-pressed="false">Evaluation</button><button data-topic="Games" aria-pressed="false">Games</button><button data-topic="Inference" aria-pressed="false">Inference</button><button data-topic="Orchestration" aria-pressed="false">Orchestration</button><button data-topic="Platform" aria-pressed="false">Platform</button><button data-topic="Research" aria-pressed="false">Research</button><button data-topic="Roblox" aria-pressed="false">Roblox</button><button data-topic="Vision" aria-pressed="false">Vision</button></div>
-      <div id="resourceGrid" class="resource-grid"></div>
-      <div class="research-note"><span>RESEARCH HYGIENE</span><p>Official documentation establishes documented product behavior, not project implementation. Community material is a discovery lead. Verify current versions, permissions, data provenance and license before adoption.</p><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/research/RESOURCE_CATALOG_2026-12-31.md">Full source notes ↗</a></div>
-    </div></section>
-
-    <section class="section shell" id="subagents">
-      <div class="section-head"><div><div class="kicker">04 / NATIVE SUBAGENT WORKFLOWS</div><h2>Parallel where useful.<br><em>Controlled by design.</em></h2></div><p>Use native ChatGPT/Codex subagents for independent exploration, research, review and documentation. The supervisor owns scope, budgets, reconciliation and release decisions. Availability depends on the client and account.</p></div>
-      <div class="release-rule"><span>PROJECT DEFAULTS</span><b>Three concurrent children · no recursive spawning · one retry maximum</b><p>These are repository policy limits, not platform limits. Child agents inherit parent permissions and sandbox settings. Agent instructions do not create an independent security boundary.</p></div>
-      <div id="subagentGrid" class="workflow-grid"></div>
-      <div class="research-note"><span>TOKEN ECONOMICS</span><p>Every child performs additional model/tool work and may increase total tokens. Delegate only independent work where quality or latency gains justify the overhead. Compare total provider-reported usage against a single-agent baseline before claiming savings.</p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener noreferrer">Official subagent guide ↗</a></div>
-    </section>
-
-    <section class="section shell" id="logs">
-      <div class="section-head"><div><div class="kicker">06 / DEVELOPMENT LOG</div><h2>What changed.<br><em>What passed.</em></h2></div><p>Recent milestones link directly to their pull requests and CI runs. The full project history includes failed approaches, audit corrections and remaining tasks.</p></div>
-      <div class="log-header"><span>DATE / CHANGE</span><span>PR</span><span>CI EVIDENCE</span></div><div id="changelog" class="changelog"></div>
-      <div class="log-links"><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/commits/main">All commits ↗</a><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/actions">All workflow runs ↗</a><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/pulls?q=is%3Apr+is%3Amerged">Merged PRs ↗</a><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/operations/PROJECT_HISTORY_AND_AUDIT.md">Full project history ↗</a></div>
-    </section>
-
-    <section class="section docs-section" id="docs"><div class="shell">
-      <div class="section-head"><div><div class="kicker">07 / DOCUMENTATION LIBRARY</div><h2>Every plan.<br><em>Every runbook.</em></h2></div><p>Browse canonical repository files by domain. These are source links to GitHub main, not copied or detached summaries.</p></div>
-      <div class="docs-toolbar"><input id="docsSearch" type="search" placeholder="Find a document…" aria-label="Search documentation"><span id="docsCount"></span></div><div id="docsGrid" class="docs-grid"></div>
-    </div></section>
-
-    <section class="section shell" id="principles"><div class="section-head"><div><div class="kicker">08 / ENGINEERING RULES</div><h2>Guardrails are<br><em>part of the product.</em></h2></div><p>Automation is only useful when it can be constrained, observed and stopped. These rules govern every workstream.</p></div><div class="principles-grid"><article><span>01</span><h3>Evidence over claims</h3><p>Every source and status has provenance. Discovery scores are triage, not truth.</p></article><article><span>02</span><h3>Least privilege</h3><p>Allowlist tools, paths, permissions and environments. Keep secrets out of prompts and artifacts.</p></article><article><span>03</span><h3>Deterministic first</h3><p>Prefer explicit workflows, fixed checks, checkpoints and bounded retries over open-ended loops.</p></article><article><span>04</span><h3>Independent verification</h3><p>Tests, builds, benchmarks and source review must verify the outcome; the model cannot self-approve.</p></article><article><span>05</span><h3>Human release control</h3><p>Production publishing, paid resources and destructive changes require explicit approval.</p></article><article><span>06</span><h3>Recoverability</h3><p>Retain artifacts, checksums, logs and rollback points. Fail closed when prerequisites are missing.</p></article></div></section>
-
-    <section class="closing"><div class="shell closing-inner"><div><div class="kicker">THE SOURCE OF TRUTH</div><h2>Read the plan.<br><em>Inspect the code.</em></h2><p>The portal explains the system. GitHub holds the implementation, history, workflows and evidence.</p></div><div class="closing-actions"><a class="btn primary" href="https://github.com/sadeque-lang/ai-optimization-infrastructure">Open repository ↗</a><a class="btn ghost" href="https://github.com/sadeque-lang/ai-optimization-infrastructure/blob/main/docs/operations/OPERATIONS_RUNBOOK.md">Read operations runbook ↗</a></div></div></section>
-  </main>
-  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-symbol">W<span>↗</span></span><span class="brand-word">WORKFLOW <small>COSMIC SYSTEMS PORTAL</small></span></a><p>Evidence-led engineering · versioned docs · controlled automation</p><div><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div><small>Research and project status last reconciled 1 January 2027. See linked run records for exact timestamps and evidence.</small></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b18"><meta name="description" content="Workflow — a cosmic command center for AI infrastructure, automation, Computer Vision and game technology."><meta property="og:title" content="Workflow — Cosmic Command Center"><meta property="og:description" content="Explore the systems, research and workflows turning ambitious ideas into working reality."><title>Workflow — Cosmic Command Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/observatory.css"><link rel="stylesheet" href="/home.css"></head>
+<body class="home"><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="shell bar-inner"><a class="brand" href="/index.html">WORKFLOW <small>COSMIC COMMAND CENTER</small></a><nav aria-label="Primary"><a href="/index.html" aria-current="page">Home</a><a href="/architecture.html">Architecture</a><a href="/workflows.html">Workflows</a><a href="/agents.html">AI Agents</a><a href="/research.html">Research Lab</a><a href="/operations.html">Operations</a><a href="/knowledge.html">Knowledge</a><a href="/history.html">History</a></nav><a class="home-source" href="https://github.com/sadeque-lang/ai-optimization-infrastructure" target="_blank" rel="noopener">SOURCE ↗</a></div></header>
+<main id="main">
+<section class="home-hero shell"><div class="home-copy"><div class="eyebrow"><span class="home-pulse"></span> SYSTEMS ONLINE · KNOWLEDGE IN MOTION</div><p class="home-index">FIELD NOTES / 001 — 008</p><h1>Make the<br>impossible <em>work.</em></h1><p class="home-lede">An evolving command center for AI infrastructure, autonomous workflows, Computer Vision and game technology. Research deeply. Build deliberately. Verify everything.</p><div class="home-actions"><a class="home-primary" href="/architecture.html">Explore the system <span>↗</span></a><a class="home-secondary" href="/field-guide.html">Open detailed field guide <span>↗</span></a></div><div class="home-proof"><span>01 / RESEARCH</span><i></i><span>02 / ORCHESTRATE</span><i></i><span>03 / BUILD</span><i></i><span>04 / VERIFY</span></div></div>
+<div class="home-universe" role="img" aria-label="Abstract orbital visualization of the Workflow system"><div class="universe-halo halo-one"></div><div class="universe-halo halo-two"></div><div class="universe-orbit orbit-one"></div><div class="universe-orbit orbit-two"></div><div class="universe-orbit orbit-three"></div><div class="universe-core"><span>W</span><small>WORKFLOW<br>SYSTEMS</small></div><div class="planet planet-a"><b>AI</b></div><div class="planet planet-b"><b>CV</b></div><div class="planet planet-c"><b>DEV</b></div><div class="orbit-caption">IDEA → SYSTEM → REALITY</div></div></section>
+<section class="home-metrics shell" aria-label="Knowledge base summary"><div><strong>08</strong><span>DESTINATIONS</span></div><div><strong>06</strong><span>ARCHITECTURE LAYERS</span></div><div><strong>58</strong><span>RESEARCH RESOURCES</span></div><div><strong>∞</strong><span>ROOM TO EXPERIMENT</span></div></section>
+<section class="home-explore shell"><div class="home-section-heading"><div><span class="home-kicker">THE OBSERVATORY</span><h2>Explore the <em>constellation.</em></h2></div><p>Eight connected views into the infrastructure, experiments and knowledge behind the work.</p></div><div class="home-grid">
+<a class="home-card home-card-featured" href="/architecture.html"><span class="home-card-no">01 / FOUNDATION</span><span class="home-card-icon">◉</span><h3>Architecture</h3><p>Six layers, clear boundaries, feedback loops and the system blueprint.</p><span class="home-card-link">MAP THE SYSTEM ↗</span></a>
+<a class="home-card" href="/workflows.html"><span class="home-card-no">02 / EXECUTION</span><span class="home-card-icon">⌘</span><h3>Workflows</h3><p>Repeatable pipelines from research and coding to testing and release.</p><span class="home-card-link">TRACE THE FLOW ↗</span></a>
+<a class="home-card" href="/agents.html"><span class="home-card-no">03 / DELEGATION</span><span class="home-card-icon">✳</span><h3>AI Agents</h3><p>Bounded subagents, orchestration, context budgets and review gates.</p><span class="home-card-link">MEET THE AGENTS ↗</span></a>
+<a class="home-card" href="/research.html"><span class="home-card-no">04 / DISCOVERY</span><span class="home-card-icon">⌕</span><h3>Research Lab</h3><p>Roblox, Steam, Computer Vision and AI research with source provenance.</p><span class="home-card-link">FOLLOW THE SIGNALS ↗</span></a>
+<a class="home-card" href="/operations.html"><span class="home-card-no">05 / RELIABILITY</span><span class="home-card-icon">⟁</span><h3>Operations</h3><p>CI, deployment boundaries, verification evidence and release discipline.</p><span class="home-card-link">INSPECT OPERATIONS ↗</span></a>
+<a class="home-card" href="/knowledge.html"><span class="home-card-no">06 / MEMORY</span><span class="home-card-icon">⌬</span><h3>Knowledge Base</h3><p>Canonical project documentation, decisions and useful references.</p><span class="home-card-link">OPEN KNOWLEDGE ↗</span></a>
+<a class="home-card" href="/history.html"><span class="home-card-no">07 / TIMELINE</span><span class="home-card-icon">◷</span><h3>History & Releases</h3><p>What changed, what worked, what failed and what comes next.</p><span class="home-card-link">VIEW THE RECORD ↗</span></a>
+<a class="home-card home-card-guide" href="/field-guide.html"><span class="home-card-no">08 / DEEP DIVE</span><span class="home-card-icon">✧</span><h3>Detailed Field Guide</h3><p>Search the original long-form portal, Q&A, workflows and resource catalogue.</p><span class="home-card-link">ENTER THE FIELD GUIDE ↗</span></a>
+</div></section>
+<section class="home-principles shell"><div><span class="home-kicker">OPERATING PHILOSOPHY</span><h2>Wonder is the spark.<br><em>Evidence is the engine.</em></h2></div><div class="principle-list"><article><b>01</b><div><h3>Build in small, inspectable steps.</h3><p>Prefer modular systems, bounded execution and reversible changes.</p></div></article><article><b>02</b><div><h3>Keep claims tied to evidence.</h3><p>Separate research leads, implemented code, CI results and production proof.</p></div></article><article><b>03</b><div><h3>Automate with guardrails.</h3><p>Use least privilege, deterministic checks and human approval at release boundaries.</p></div></article></div></section>
+</main><footer><div class="shell footer-inner"><span>WORKFLOW · COSMIC COMMAND CENTER</span><span>TECHNOLOGY / SPACE / A LITTLE MAGIC</span><a href="https://github.com/sadeque-lang/ai-optimization-infrastructure">SOURCE REPOSITORY ↗</a></div></footer></body></html>

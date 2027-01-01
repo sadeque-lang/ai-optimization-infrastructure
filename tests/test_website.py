@@ -49,7 +49,7 @@ class WebsiteStaticTests(unittest.TestCase):
             )
 
     def test_javascript_dom_references_exist_and_ids_are_unique(self) -> None:
-        html = (SITE / "index.html").read_text(encoding="utf-8")
+        html = (SITE / "field-guide.html").read_text(encoding="utf-8")
         script = (SITE / "app.js").read_text(encoding="utf-8")
         parser = _DocumentParser()
         parser.feed(html)
@@ -68,7 +68,7 @@ class WebsiteStaticTests(unittest.TestCase):
 
 
     def test_quickstart_paths_are_present_and_link_to_existing_sections(self) -> None:
-        html = (SITE / "index.html").read_text(encoding="utf-8")
+        html = (SITE / "field-guide.html").read_text(encoding="utf-8")
         self.assertIn('id="quickstart"', html)
         self.assertEqual(html.count('class="quickstart-card"'), 4)
         for target in ("architecture", "workflows", "research", "docs"):
@@ -80,12 +80,29 @@ class WebsiteStaticTests(unittest.TestCase):
         self.assertIn('aria-current","location"', script)
 
     def test_portal_data_asset_is_loaded_before_application(self) -> None:
-        html = (SITE / "index.html").read_text(encoding="utf-8")
+        html = (SITE / "field-guide.html").read_text(encoding="utf-8")
         self.assertTrue((SITE / "portal-data.js").is_file(), "Portal data asset is missing")
         data_position = html.find('src="/portal-data.js"')
         app_position = html.find('src="/app.js"')
         self.assertGreaterEqual(data_position, 0, "Portal data script is not loaded")
         self.assertGreater(app_position, data_position, "App script must load after portal data")
+
+
+    def test_cosmic_homepage_has_eight_destinations_and_new_visual_system(self) -> None:
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        css = (SITE / "home.css").read_text(encoding="utf-8")
+        self.assertIn("Cosmic Command Center", html)
+        self.assertIn('class="home-universe"', html)
+        self.assertEqual(len(re.findall(r'class="home-card(?:\s|\")', html)), 8)
+        self.assertIn("/home.css", html)
+        self.assertIn(".home-hero", css)
+        self.assertIn(".universe-orbit", css)
+
+    def test_previous_detailed_portal_is_preserved_separately(self) -> None:
+        html = (SITE / "field-guide.html").read_text(encoding="utf-8")
+        self.assertIn('id="ask"', html)
+        self.assertIn('src="/portal-data.js"', html)
+        self.assertIn('src="/app.js"', html)
 
     def test_source_ledger_csv_has_consistent_schema(self) -> None:
         ledger = ROOT / "data" / "research" / "source_verification_ledger.csv"
@@ -121,10 +138,10 @@ class WebsiteStaticTests(unittest.TestCase):
 
     def test_cosmic_theme_uses_the_font_it_loads_and_matching_browser_color(self) -> None:
         html = (SITE / "index.html").read_text(encoding="utf-8")
-        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        css = (SITE / "observatory.css").read_text(encoding="utf-8")
         self.assertIn("family=Space+Grotesk", html)
-        self.assertIn('content="#08111d"', html)
-        self.assertIn('--sans:"Space Grotesk",system-ui,sans-serif', css)
+        self.assertIn('content="#070b18"', html)
+        self.assertIn('Space Grotesk', css)
 
     def test_computer_vision_app_is_separate_from_this_repository(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

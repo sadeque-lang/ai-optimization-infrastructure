@@ -733,3 +733,11 @@ This release publishes documentation and portal updates. It does **not** install
 - Vercel production workflow [53163954427](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954427) passed. Deployment `dpl_4j9jbu3Y627JJcs5cnWAvV2NhXW9` reached READY for the same SHA and carries the stable production alias `https://ai-optimization-field-guide.vercel.app`.
 - Vercel metadata confirms the production alias. Direct HTTP/browser route checks could not be run from this environment because outbound DNS/network resolution is unavailable; do not describe those as passed.
 - A follow-up compaction proposal PR #155 was generated from the new main revision. Its quality workflow reported `action_required` with no jobs, so it is not treated as a passing check or merged as part of this release.
+
+
+### Homepage redesign correction — 1 January 2027
+
+- User feedback identified that the deployed root homepage still looked like the old design. Audit confirmed the prior release had added new destination pages while leaving the original landing-page structure in place.
+- Corrective PR #157 replaces the root homepage with a new Cosmic Command Center composition: editorial hero, CSS orbital illustration, metrics strip, eight navigation cards and operating principles.
+- The original detailed portal is preserved at `/field-guide.html`; its searchable Q&A, content data and resource catalogue remain available.
+- Added CI checks for the new homepage and preserved guide. The correction is not considered live until merge and exact-commit Vercel production verification.
