@@ -93,7 +93,7 @@ class WebsiteStaticTests(unittest.TestCase):
         css = (SITE / "home.css").read_text(encoding="utf-8")
         self.assertIn("Cosmic Command Center", html)
         self.assertIn('class="home-universe"', html)
-        self.assertEqual(html.count('class="home-card'), 8)
+        self.assertEqual(len(re.findall(r'class="home-card(?:\s|\")', html)), 8)
         self.assertIn("/home.css", html)
         self.assertIn(".home-hero", css)
         self.assertIn(".universe-orbit", css)
