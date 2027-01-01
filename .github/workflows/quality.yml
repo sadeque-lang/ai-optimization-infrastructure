@@ -61,10 +61,11 @@ jobs:
           for (const deployment of data.deployments) checkPath(deployment.link);
           for (const question of data.questions) for (const path of question.links) if (!/^https:\/\//.test(path)) checkPath(path);
           for (const resource of data.resources) if (!/^https:\/\//.test(resource.url)) throw new Error('Invalid resource URL: ' + resource.url);
-          const html = fs.readFileSync('website/index.html', 'utf8');
+          const html = fs.readFileSync('website/field-guide.html', 'utf8');
+          const home = fs.readFileSync('website/index.html', 'utf8');
           const legacyGuide = fs.readFileSync('website/field-guide.html', 'utf8');
           const homeCss = fs.readFileSync('website/home.css', 'utf8');
-          if (!html.includes('Cosmic Command Center') || !html.includes('/home.css') || !html.includes('home-universe') || !html.includes('field-guide.html')) throw new Error('New Cosmic Command Center homepage is incomplete.');
+          if (!home.includes('Cosmic Command Center') || !home.includes('/home.css') || !home.includes('home-universe') || !home.includes('field-guide.html')) throw new Error('New Cosmic Command Center homepage is incomplete.');
           if (!legacyGuide.includes('id="ask"') || !legacyGuide.includes('portal-data.js')) throw new Error('Detailed field guide preservation check failed.');
           if (!homeCss.includes('.home-hero') || !homeCss.includes('.home-universe') || !homeCss.includes('.home-grid')) throw new Error('Homepage design stylesheet is incomplete.');
           for (const page of ['architecture','workflows','agents','research','operations','knowledge','history']) {
