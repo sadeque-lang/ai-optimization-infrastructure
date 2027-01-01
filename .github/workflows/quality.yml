@@ -41,6 +41,7 @@ jobs:
         run: |
           node --check website/portal-data.js
           node --check website/app.js
+          node --check website/observatory.js
       - name: Validate portal data and internal links
         run: |
           node <<'NODE'
@@ -61,6 +62,15 @@ jobs:
           for (const question of data.questions) for (const path of question.links) if (!/^https:\/\//.test(path)) checkPath(path);
           for (const resource of data.resources) if (!/^https:\/\//.test(resource.url)) throw new Error('Invalid resource URL: ' + resource.url);
           const html = fs.readFileSync('website/index.html', 'utf8');
+          for (const page of ['architecture','workflows','agents','research','operations','knowledge','history']) {
+            const path = 'website/' + page + '.html';
+            if (!fs.existsSync(path)) throw new Error('Missing observatory destination: ' + path);
+            const source = fs.readFileSync(path, 'utf8');
+            if (!source.includes('data-page="' + page + '"') || !source.includes('/observatory.css') || !source.includes('/observatory.js')) throw new Error('Invalid observatory page shell: ' + path);
+          }
+          const observatory = fs.readFileSync('website/observatory.js', 'utf8');
+          for (const page of ['architecture','workflows','agents','research','operations','knowledge','history']) if (!observatory.includes(page + ':')) throw new Error('Missing page data: ' + page);
+          console.log('Seven observatory destinations and shared assets validated.');
           const resourceTopics = new Set(data.resources.map(resource => resource.topic));
           const filterTopics = new Set([...html.matchAll(/data-topic="([^"]+)"/g)].map(match => match[1]));
           for (const topic of resourceTopics) {
