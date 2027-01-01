@@ -687,3 +687,15 @@ This release publishes documentation and portal updates. It does **not** install
 - Creator-video analysis remains partial; original Instagram media was not exhaustively watched or enumerated.
 - The OpenAI runner still needs a full provider-backed coding task and reviewed artifact.
 - Computer Vision, Roblox and Steam production/runtime claims remain subject to their respective acceptance gates.
+
+
+---
+
+## Release evidence update — 1 January 2027
+
+- Main release commit: `3729ba4ef378f638cca756942f64335e7ca3d6d6` (PR #136, merged). Required repository quality run [53157673419](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53157673419) passed; Vercel production run [53157673335](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53157673335) completed successfully; production deployment `dpl_FcXc9Hx7ZRdqHWNwBqBrmdD2Uq2N` reported READY on that commit.
+- The production portal includes the cosmic theme, full resource-topic filters, accessible filter states, reduced-motion handling and deployment-security status. The production build uses the hardened main-only workflow; Vercel credentials are scoped to the authenticated link/pull/deploy steps and are not passed as CLI arguments or exposed to PR builds.
+- Merged-only cleanup run [53157673520](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53157673520) succeeded. It preserves all unmerged, open-PR, protected and unmatched refs.
+- The context compactor generated the compact master from source revision `3729ba4` in run [53157673320](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53157673320). User-authored PR #138 passed required CI and merged the generated root master and dated snapshot; five rolling compact snapshots and the permanent original remain.
+- PR #113 remains closed without merge. It's Giving application code is maintained in its separate Computer Vision repository; this repository holds shared research and evaluation guidance only.
+- No open pull requests remained after PR #138 merged. No native child-agent execution or external model benchmark is claimed for this audit.
