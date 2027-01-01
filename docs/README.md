@@ -16,4 +16,4 @@ Use this index to find the canonical guide for each workstream. The repository r
 GitHub Actions definitions remain under `.github/workflows/`; Python package metadata and entrypoints remain at the repository root for tooling compatibility.
 
 
-- **Creator video research:** [Aiden Johnston source review and repeatable video-intake procedure](research/INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md); [social video source queue](../data/research/social_video_sources.csv).
+- **Creator video research:** [Aiden Johnston partial transcript analysis](research/AIDEN_JOHNSTON_VIDEO_ANALYSIS_2027-01-01.md), [creator video editing/research pipeline](automation/CREATOR_VIDEO_PIPELINE.md), [source review and intake record](research/INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md), and [social-video queue](../data/research/social_video_sources.csv).
