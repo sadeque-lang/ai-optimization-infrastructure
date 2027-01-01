@@ -80,3 +80,12 @@ Primary vendor/maintainer documentation is authoritative for documented product 
 ## Security and release control
 
 Never commit API keys, Roblox cookies, Steamworks credentials, signing keys, private footage or private datasets. Paid compute, production publishing, account permission changes, destructive operations and governance changes require explicit approval. See [AGENTS.md](AGENTS.md) and the [operations runbook](docs/operations/OPERATIONS_RUNBOOK.md).
+
+
+## Computer Vision workstream
+
+Computer Vision is a first-class project track covering image/video understanding, detection and segmentation, pose/keypoints, gesture recognition, tracking, OCR, edge inference and real-time camera systems.
+
+**It's Giving belongs to this Computer Vision track and is maintained in a separate application repository.** This repository does not own or modify its application source. It maintains the shared research register, dataset/license reviews, benchmark methodology, reproducible evaluation contracts and deployment guidance. Link the dedicated app repository when its canonical URL is confirmed.
+
+See [the Computer Vision workflow](docs/computer-vision/COMPUTER_VISION_WORKFLOW.md) for the shared evaluation and safety requirements.
