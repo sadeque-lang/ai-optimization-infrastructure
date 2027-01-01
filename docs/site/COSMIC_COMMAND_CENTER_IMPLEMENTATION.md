@@ -27,3 +27,12 @@ The new pages use concise, evidence-aware summaries. The existing overview remai
 ## Release and rollback
 
 The implementation is additive. Existing `website/index.html`, `styles.css`, `app.js`, `portal-data.js` and `vercel.json` are retained. If the new destination pages fail, the overview remains available and the new navigation can be reverted without data loss. Production is not considered complete until the exact merged commit has a READY deployment on the stable domain and all destination routes are checked over HTTPS.
+
+
+## Production release verification — 1 January 2027
+
+- PR #154 merged successfully as main commit `322fe5624e60f7531b13019ccb5926985d977f06`.
+- Required repository quality run [53163954138](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954138) completed successfully on that exact commit.
+- Vercel production workflow [53163954427](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954427) completed successfully.
+- Vercel deployment `dpl_4j9jbu3Y627JJcs5cnWAvV2NhXW9` is `READY` for that exact commit and carries the production aliases `ai-optimization-field-guide.vercel.app` and `ai-optimization-field-guide-azman-sadeque.vercel.app`.
+- The deployment's stable domain alias is confirmed by Vercel metadata. This environment could not independently fetch the public routes over HTTP (DNS/network access unavailable), so page-by-page browser verification is not claimed. Vercel's production build/deploy result is successful; a human browser smoke test remains recommended.
