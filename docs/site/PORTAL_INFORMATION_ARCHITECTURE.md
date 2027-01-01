@@ -30,7 +30,8 @@ The public site is the navigable, evidence-labelled entry point to the repositor
 ## Content governance
 
 - Status statements must distinguish implemented, CI-passed, deployment-ready, runtime-verified and pending.
-- Every research item must carry source class and limitations. The library is searchable by type (video/article/repository), topic and text; 33 resources are currently curated, including 11 additions in the 31 December 2026 refresh.
+- Every research item must carry source class and limitations.
+- Creator-video entries must distinguish original media, captions/transcripts, frame/OCR observations, comments and independently verified claims. Public visibility does not grant reuse rights. Instagram has no automated adapter; manual review requires an accessible public URL or user-provided media. The library is searchable by type (video/article/repository), topic and text; 34 resources are currently curated, including the Aiden Johnston Instagram source entry. That entry is explicitly metadata-only; no video content was retrieved or reviewed.
 - Vendor performance claims must identify publisher and test scope.
 - Community resources must be marked as community material and checked for license/security.
 - New resources must be deduplicated against the source ledger before adding.
