@@ -36,3 +36,14 @@ The implementation is additive. Existing `website/index.html`, `styles.css`, `ap
 - Vercel production workflow [53163954427](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53163954427) completed successfully.
 - Vercel deployment `dpl_4j9jbu3Y627JJcs5cnWAvV2NhXW9` is `READY` for that exact commit and carries the production aliases `ai-optimization-field-guide.vercel.app` and `ai-optimization-field-guide-azman-sadeque.vercel.app`.
 - The deployment's stable domain alias is confirmed by Vercel metadata. This environment could not independently fetch the public routes over HTTP (DNS/network access unavailable), so page-by-page browser verification is not claimed. Vercel's production build/deploy result is successful; a human browser smoke test remains recommended.
+
+
+## Homepage correction — 1 January 2027
+
+The first release added the new destination pages but retained the prior homepage layout. User feedback correctly identified that the requested redesign was therefore not visible on the landing page. Corrective work is tracked in PR #157:
+
+- Replaced `website/index.html` with a new Cosmic Command Center landing page using the dedicated `home.css` visual system: large editorial hero, orbital system illustration, project metrics, eight destination cards and operating principles.
+- Preserved the previous detailed portal as `website/field-guide.html`, retaining its Q&A, search, architecture layers, workflows, deployments and research catalogue.
+- Kept the seven Observatory destination pages and existing Vercel project/domain.
+- Added CI assertions that check the new homepage markup, stylesheet and preserved field-guide entry point.
+- This correction is not live until its PR is merged and the new exact main commit reaches Vercel production READY. Browser route checks remain a separate validation requirement.
