@@ -114,7 +114,7 @@ These are additional public learning sources selected by topic fit; they are not
 | [Nate Herk](https://www.instagram.com/nateherkai/) | AI-agent architecture, n8n, memory, multi-agent patterns and human-in-the-loop | [creator profile](https://www.nateherk.com/about), [8+ hour n8n agents course](https://www.youtube.com/watch?v=Ey18PDiaAYI) |
 | [Riley Brown](https://www.instagram.com/realrileybrown/) | AI-assisted app building, iteration and deployment | [mobile app tutorial](https://www.youtube.com/watch?v=SD5E3xdEXuQ), [Codex app-building course](https://www.youtube.com/watch?v=BpOsHF5Oj_I) |
 | [Keeran](https://www.instagram.com/keeran.ai/) | Claude skills, end-to-end creator workflows and programmatic video | [creator site](https://keeranai.com/about), [launch-video skill article](https://keeran-ai.beehiiv.com/p/i-made-a-claude-skill-that-makes-launch-videos-free), [skills repository](https://github.com/kjagsadvisors/keeran.ai) |
-| [Duke Pan / FryingPan](https://www.instagram.com/fryingpan.ig/) | Software-engineering AI workflows, memory and manager-worker orchestration | [AI workflow video](https://www.youtube.com/watch?v=TK6R_8ZWSvs) |
+| [Duke Pan / FryingPan](https://www.instagram.com/fryingpan.ig/) | Software-engineering AI workflows, memory and manager-worker orchestration | [AI workflow channel](https://www.youtube.com/@FryingPan), [agent workflow video mirror](https://zolotube.com/watch?v=g3eDApx1kQQ) |
 
 Additional vendor walkthrough: [n8n AI Assistant building workflows](https://www.youtube.com/watch?v=7ilQMzKZ1cg). It shows planning, workflow creation, testing, credential setup, permission prompts and manual pause/edit steps.
 
