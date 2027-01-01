@@ -125,6 +125,7 @@ class ContextCompactionTests(unittest.TestCase):
         )
         result = current_status_excerpt(history)
         self.assertIn("Scheduled collection and review passed.", result)
+        self.assertNotIn("## Current status (maintained)", result)
         self.assertNotIn("first scheduled handoff pending", result)
         self.assertNotIn("Older detail.", result)
 

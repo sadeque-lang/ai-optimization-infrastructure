@@ -63,3 +63,8 @@ Main push run [53029021222](https://github.com/sadeque-lang/ai-optimization-infr
 ## Generator v3 refresh — 1 January 2027
 
 Main-branch compaction run [53029503230](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53029503230) ran on commit `5d8b6e46c3ad076ad25e4b53a657fe3b328676e0`. The source digest had not changed since the generator v3 snapshot at source revision `dd821c3209ff1debce8c60f6e1f3bf839c0e0346`, so this run applied rolling-backup retention only and removed the oldest dated compact snapshot. The branch retains the permanent original full master plus five dated compact snapshots. Repository quality was explicitly dispatched for this branch.
+
+
+## Current-status extraction
+
+The compact root master uses the explicit `## Current status (maintained)` block from `docs/operations/PROJECT_HISTORY_AND_AUDIT.md`, rather than taking an arbitrary tail of historical entries. Keep that block concise and current; older event details remain in the preceding dated history. The heading itself is omitted from the extracted body so the generated master has one unambiguous section heading.
