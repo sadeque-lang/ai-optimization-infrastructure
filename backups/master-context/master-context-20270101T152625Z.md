@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 14:19:54
-**Source revision:** `10efcf857ae70eb949c3cdb8aef1d95c565b9ed8`
-**Input SHA-256:** `961ce1c2ade5bce4971a65a43f1db1212eb14f8382b20a91c4421843442c2433`
+**Generated (UTC):** 2027-01-01 15:23:15
+**Source revision:** `ab553d8c211610a1a2c581e5819a244b9eab8c21`
+**Input SHA-256:** `5564421e77bedb524ca6bc50163a4a60593800a65059d9658553e2ce2d63a3fd`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -77,21 +77,21 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 ## Current verified status
 **Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 5afc5ce4ef7d3b702ee9146f54ba61beaa28cc3f  
+**Main at evidence snapshot:** fd731a47d65263cf9022013283a6c8fc25451600  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
-- **Repository quality:** required CI run [53150655714](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655714) passed on main commit 5afc5ce.
-- **Production:** Vercel production run [53150434141](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434141) built commit 57827c4, completed the production build and deployment steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The subsequent PR #121 changed only the compact master and dated backup; it did not change website source.
-- **Branch hygiene:** merged-only cleanup run [53150655635](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150655635) succeeded. It deleted one branch proven merged and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). The cleanup policy does not delete unmerged work. At least 77 merged refs have been removed cumulatively.
-- **Open pull requests:** draft PR [#113](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/113) remains open for the It's Giving / Virtual Hand Clone integration. It is not merged or production-ready; preserve it for review and Windows/OBS acceptance testing.
-- **Master context:** context-compaction run [53150434158](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53150434158) generated the compact root master and rotated a dated backup. User-authored PR #121 passed the required pull_request quality workflow and merged. The root master header records source revision 57827c4 and its input digest; the original full master plus five rolling compact snapshots are preserved. Future snapshots are generated from maintained sources and published through reviewable PRs.
+- **Repository quality:** required main-branch CI run [53153982270](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982270) passed on commit fd731a4; Python tests, isolated test suite, JSON validation, website JavaScript syntax and portal data/internal links passed.
+- **Production:** Vercel production run [53153982121](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982121) built commit fd731a4, completed production build and deploy steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The cosmic redesign and CV ownership update are live.
+- **Branch hygiene:** latest merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) succeeded, deleted one branch proven merged, and preserved 27 other refs (unmerged, protected, open-PR or unmatched heads). At least 80 merged refs have been removed cumulatively.
+- **Pull-request state:** PR #113 (It's Giving app integration) was closed without merging. PR #125 (cosmic portal and Computer Vision ownership) passed required CI and Vercel Preview and merged to main. The app remains maintained in its separate repository; this infrastructure repository does not carry its app files.
+- **Master context:** context-compaction run [53154743885](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154743885) completed successfully from main 0af06ea. User-authored PR #132 passed required pull_request quality and merged the compact master plus dated backup. The original full master and five rolling compact snapshots remain preserved.
 - **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
 - **Blood:** v0.0.30 remains an experimental early-pre-alpha candidate. The upstream release warns of no backward compatibility before 1.0 and unaudited crypto/TLS packages. No compiler or runtime is installed.
 - **Research collector:** scheduled AI collector/review and Roblox/Steam topic collection/review passed in earlier runs. The 54 Roblox/Steam records remain unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
 - **Subagents:** project-scoped Codex roles remain configured. Codex review requests on recent documentation PRs were blocked by review-service usage limits. No native ChatGPT child-agent execution is claimed for this session. CI and manual source review were used instead.
 - **OpenAI runner:** bounded mock tests and a read-only API smoke exist; a complete provider-backed coding task with reviewed patch remains pending manual Actions dispatch.
-- **Computer Vision:** the evaluation harness exists. PR #113 adds a draft static 21-landmark hand-shape classifier with four synthetic geometry tests and an integration contract for It's Giving. Live webcam, Windows/OBS, tray and streaming acceptance remain pending; no real-world accuracy or 1–5% error-rate claim is made.
+- **Computer Vision:** first-class project track. It's Giving is a standalone application maintained in a separate repository; PR #113 was closed without merging app files. This infrastructure repository owns shared CV research, dataset/license audits, evaluation methodology and benchmark contracts only. App-specific webcam, Windows/OBS, tray, streaming and accuracy evidence belongs in the dedicated application repository. No real-world accuracy or 1–5% error-rate claim is made here.
 - **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
 - **Steam:** research and starter workflow exists; no partner/SteamPipe integration or public release is configured.
 
@@ -206,7 +206,7 @@ No Steamworks partner account, App ID, live lobby, multiplayer session, Steam Pl
 ### Computer Vision
 # Computer Vision Workflow
 
-Status: roster addition and research/collector coverage. No model training, GPU allocation or production vision service is enabled by this document.
+Status: first-class project track for research, evaluation and deployment standards. Application code is maintained in its own repository; this repository does not own the It's Giving application files. No model training, GPU allocation or production vision service is enabled by this document.
 
 ## Scope
 
@@ -221,11 +221,8 @@ Workstreams:
 - Depth estimation, visual localization and vision-language models.
 - Edge/mobile inference, camera pipelines and real-time streaming.
 
-## Baseline stack
+## Project ownership boundary
 
-| Layer | Candidate tools | Selection rule |
-|---|---|---|
-| Core tensors/training | PyTorch, torchvision | Default research/training foundation; pin versions and record hardware. |
 
 … middle omitted; full source remains versioned …
 
