@@ -193,6 +193,18 @@ The job's final legacy commit/push step failed because the run used older workfl
 OpenAI evidence: hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/52877372438) authenticated and completed an allowlisted `read_file` tool call. A full coding task, reviewed patch, and acceptance evidence remain outstanding.
 
 
+
+## Current execution evidence update — 1 January 2027
+
+Main is at commit \`d5e8943daa3f9ca774412e31efe5745e7b8d0cb7\`. Repository quality CI [53144666273](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666273) passed. Vercel production deployment [53144666502](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666502) built this commit, reported READY and aliased https://ai-optimization-field-guide.vercel.app.
+
+PR #92 merged the partial Aiden Johnston creator-video research: six relevant transcript mirrors were reviewed at text level (days 72, 80, 84, 88, 90 and DARE/trial-Reels), plus one metadata-only day-147 post. The Instagram profile could not be enumerated and no original media was watched. The repo now contains a transcript evidence/rights pipeline, similar creator/video/account references, candidate tool/repository entries and license notes. No new tool was installed or adopted.
+
+The Blood assessment is updated to upstream v0.0.30; it remains early pre-alpha and not production-safe. Merged-only branch cleanup [53144666201](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666201) deleted one proven-merged branch and preserved 24 other non-main refs. Context compaction [53144666221](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53144666221) passed generation and quality dispatch. Its stale generated PR #93 was closed while this source-status block was reconciled; Actions PR creation remains blocked by repository settings.
+
+The nightly AI research collector/review handoff and Roblox/Steam topic collection/review remain successful as recorded in the project history. The 54 Roblox/Steam records are still unverified candidates. OpenAI full provider-backed coding, real Computer Vision baselines, Roblox Studio runtime/publishing and Steamworks production integration remain unproven. Project Codex roles exist, but Codex review service usage limits prevented an independent bot review of PR #92; no native child-agent run is claimed here.
+
+
 ## Blood language evaluation
 
 Blood is tracked as an experimental systems-language candidate, not a replacement for the current Python/JavaScript/Luau stack. Its upstream project documents native/WebAssembly compilation, incremental checks, service-injected tests, property-based tests, finite-state model checking and structured concurrency. The upstream README labels it early pre-alpha, warns of known ownership-checker gaps and says outside pull requests are not accepted. No compiler/toolchain or dependency has been installed and no Blood code has been executed. See [the Blood integration assessment](BLOOD_LANGUAGE_INTEGRATION.md) for version pinning, license, security, benchmark and adoption gates.
