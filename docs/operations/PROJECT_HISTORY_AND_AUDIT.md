@@ -631,3 +631,14 @@ This release publishes documentation and portal updates. It does **not** install
 - **Computer Vision:** evaluation harness exists; no real model baseline has been measured.
 - **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
 - **Steam:** research and starter workflow exists; no partner/SteamPipe integration or public release is configured.
+
+
+## 1 January 2027 — It's Giving / Virtual Hand Clone integration
+
+- User direction: merge the two supplied Computer Vision projects; preserve It's Giving as the primary app and incorporate Virtual Hand Clone's full hand tracking to expand gesture vocabulary.
+- Audited the supplied It's Giving package and Virtual Hand Clone Python reference. It's Giving v2 already uses MediaPipe Tasks with `num_hands=2`, but its simplified `Hand` wrapper exposes only a small subset of the skeleton. Virtual Hand Clone's Python implementation preserves normalized 21-landmark coordinates and handedness. Its separate Godot scene and UDP transport are not needed in the merged desktop runtime.
+- Added a pure 21-landmark static-shape classifier (peace, point, open palm, fist, rock, call-me, pinch, thumbs-up, three and four where geometry is clear), a mapping to existing reaction assets, and deterministic geometry tests. The package retains the existing face/pose/custom-gesture/OBS/tray architecture.
+- Local verification: 4 classifier unit tests passed; `py_compile` passed for the calibrated app and recognizer. A merged application ZIP was produced from the supplied source while excluding bundled virtual environments and bytecode caches.
+- Repository work is isolated on `cv/itsgiving-virtual-hand-integration`; the integration design, source module, tests, root README and master bundle were updated there. This record is evidence of a first vertical slice, not a claim that the branch is merged or deployed.
+- Limitations: no live webcam, Windows/OBS Virtual Camera, tray, or streaming acceptance test was run in this environment. Synthetic geometry tests do not establish real-world accuracy. No 1–5% error-rate claim is made.
+- Next: temporal smoothing/debounce, mirrored-camera and handedness validation, labeled per-class evaluation, configurable UI mappings, and Windows/OBS end-to-end testing. Review via PR before merge; do not bypass branch protection.
