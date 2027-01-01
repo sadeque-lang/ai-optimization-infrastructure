@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 14:53:52
-**Source revision:** `0af06ea3286de67fab303a2761a3aba283974b2d`
-**Input SHA-256:** `390d79c8f6e7226acd41b2799f992c6d33dbde585ff4d256aee90880e0ba5ce1`
+**Generated (UTC):** 2027-01-01 15:29:45
+**Source revision:** `411f97e5605d32aae9c156dde76416ab2905d2c4`
+**Input SHA-256:** `9b52670eb5ee9b5b1dd6e2cc272a8bc8681271785bf5f6db03e1f70d2e31f3de`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -82,9 +82,9 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 
 - **Repository quality:** required main-branch CI run [53153982270](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982270) passed on commit fd731a4; Python tests, isolated test suite, JSON validation, website JavaScript syntax and portal data/internal links passed.
 - **Production:** Vercel production run [53153982121](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982121) built commit fd731a4, completed production build and deploy steps, reported READY and aliased https://ai-optimization-field-guide.vercel.app. The cosmic redesign and CV ownership update are live.
-- **Branch hygiene:** merged-only cleanup [53153982290](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982290) succeeded, deleted the single branch proven merged (the cosmic redesign branch), and preserved 26 other refs (unmerged, protected, open-PR or unmatched heads). At least 79 merged refs have been removed cumulatively.
+- **Branch hygiene:** latest merged-only cleanup [53154920226](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154920226) succeeded, deleted one branch proven merged, and preserved 27 other refs (unmerged, protected, open-PR or unmatched heads). At least 80 merged refs have been removed cumulatively.
 - **Pull-request state:** PR #113 (It's Giving app integration) was closed without merging. PR #125 (cosmic portal and Computer Vision ownership) passed required CI and Vercel Preview and merged to main. The app remains maintained in its separate repository; this infrastructure repository does not carry its app files.
-- **Master context:** context-compaction run [53153982162](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53153982162) completed successfully from main fd731a4. Its first generated PR #126 was closed so the compact snapshot can be regenerated from this final evidence update. The original full master and five rolling compact snapshots remain preserved; the regenerated snapshot is published through a reviewable PR.
+- **Master context:** context-compaction run [53154743885](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53154743885) completed successfully from main 0af06ea. User-authored PR #132 passed required pull_request quality and merged the compact master plus dated backup. The original full master and five rolling compact snapshots remain preserved.
 - **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records (days 72, 80, 84, 88, 90 and DARE/trial-Reels), a manual evidence/rights pipeline, similar creators/videos and candidate repositories/tools. One day-147 post remains metadata-only. No original Instagram media was watched and the account's full profile/video list remains unknown; do not claim exhaustive coverage.
 - **Source/licensing updates:** the ledger includes T3 Code (MIT), WhisperX (BSD-2-Clause), REA (MIT), Keeran's skills repo (MIT), n8n's Sustainable Use License/Enterprise carve-out, FFmpeg LGPL/GPL build conditions, and Blood v0.0.30 release notes. No new candidate was installed or adopted.
 - **Blood:** v0.0.30 remains an experimental early-pre-alpha candidate. The upstream release warns of no backward compatibility before 1.0 and unaudited crypto/TLS packages. No compiler or runtime is installed.
