@@ -214,3 +214,12 @@ Blood v0.0.30 remains early pre-alpha and is not production-safe. The nightly AI
 ## Blood language evaluation
 
 Blood is tracked as an experimental systems-language candidate, not a replacement for the current Python/JavaScript/Luau stack. Its upstream project documents native/WebAssembly compilation, incremental checks, service-injected tests, property-based tests, finite-state model checking and structured concurrency. The upstream README labels it early pre-alpha, warns of known ownership-checker gaps and says outside pull requests are not accepted. No compiler/toolchain or dependency has been installed and no Blood code has been executed. See [the Blood integration assessment](BLOOD_LANGUAGE_INTEGRATION.md) for version pinning, license, security, benchmark and adoption gates.
+
+
+## Computer Vision integration update — 1 January 2027
+
+The It's Giving + Virtual Hand Clone integration is tracked in [the dedicated integration audit](../computer-vision/ITSGIVING_VIRTUAL_HAND_INTEGRATION.md). It's Giving remains the primary Windows/OBS application. The supplied Virtual Hand Clone Python tracker is used as a reference for two-hand MediaPipe Tasks VIDEO tracking, full 21-point landmarks and handedness; the Godot/UDP demo is not part of the merged runtime.
+
+The first vertical slice adds an isolated 21-landmark static hand-shape classifier and offline tests under `workstreams/computer-vision/itsgiving/`. The companion application package uses the existing two-hand detector and maps recognized shapes to existing reaction assets, preserving face/pose detection, custom calibration, OBS output and tray behavior. Four deterministic geometry tests and Python syntax compilation passed in the local package check. This does not establish webcam accuracy, a 1–5% error rate, OBS interoperability, or streaming performance; those require a labeled validation set and Windows hardware smoke tests.
+
+Next gates: add temporal smoothing/debounce; validate handedness and mirrored-camera behavior; measure per-class precision/recall, false triggers and p95 latency; add UI mapping controls; then run full Windows/OBS acceptance tests. Keep changes in a reviewable branch and do not auto-merge.
