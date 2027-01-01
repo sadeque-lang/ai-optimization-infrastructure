@@ -59,3 +59,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes cosmic-breathe{0%,100%{transform:scale(.98);opacity:.75}50%{transform:scale(1.035);opacity:1}}
 @keyframes cosmic-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-13px,0)}}
 @media(prefers-reduced-motion:reduce){.hero-visual:before,.orb-a,.orb-b{animation:none!important}}
+
+
+/* Follow-up polish: technical grid, accessible controls and restrained motion. */
+:root{color-scheme:dark}
+::selection{background:#8f7bf0;color:#080a19}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.095;background-image:linear-gradient(#8bdcff18 1px,transparent 1px),linear-gradient(90deg,#8bdcff18 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000 0%,transparent 88%)}
+.topbar{backdrop-filter:blur(18px) saturate(140%)}
+.mobile-nav{background:#0d1024ed;backdrop-filter:blur(18px)}
+.status-item,.quickstart-card,.workflow-card,.deployment-card,.resource-card,.docs-group{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.status-item:hover,.workflow-card:hover,.deployment-card:hover,.docs-group:hover{border-color:#8b83d5a8;box-shadow:0 18px 42px #02030b55,0 0 22px #a78bfa12}
+.quickstart-card:hover,.resource-card:hover{border-color:#9b8cf0;box-shadow:0 18px 42px #02030b66,0 0 24px #78dcff16}
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.workflow-filters button[aria-pressed="true"],.topic-filters button[aria-pressed="true"],.resource-filters button[aria-pressed="true"]{border-color:#a78bfa;background:#302b5b;color:#fff;box-shadow:0 0 0 1px #a78bfa22}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .quickstart-card:hover,.resource-card:hover,.btn:hover{transform:none}
+}
