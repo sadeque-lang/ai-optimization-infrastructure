@@ -18,3 +18,44 @@
 @media(max-width:760px){.quickstart{padding-top:24px}.quickstart-heading{grid-template-columns:1fr;gap:8px}.quickstart-card{min-height:155px}}
 @media(max-width:420px){.quickstart-grid{grid-template-columns:1fr}.quickstart-card{min-height:0}.quickstart-number{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.quickstart-card{transition:none}.quickstart-card:hover{transform:none}}
+
+
+/* COSMIC SYSTEMS THEME — technology, deep space and restrained magic */
+:root{--bg:#080a19;--bg2:#0d1024;--panel:#11152d;--panel2:#191e3b;--line:#30375b;--text:#f1f0ff;--muted:#b5b6d0;--dim:#8589ad;--mint:#7df2d0;--cyan:#78dcff;--violet:#b59cff;--amber:#ffd27a;--red:#ff9fbd;--mono:"DM Mono",monospace;--sans:"Space Grotesk",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 14% 8%,#4b2e8a35,transparent 34%),radial-gradient(ellipse at 88% 23%,#116b8b26,transparent 32%),radial-gradient(ellipse at 55% 76%,#6e3e8b18,transparent 40%),linear-gradient(180deg,#080a19 0%,#0a0c20 52%,#080a19 100%);color:var(--text)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;background-image:radial-gradient(1px 1px at 18px 27px,#fff 98%,transparent),radial-gradient(1px 1px at 83px 114px,#9deaff 98%,transparent),radial-gradient(1.5px 1.5px at 146px 61px,#d4b7ff 98%,transparent),radial-gradient(1px 1px at 211px 178px,#fff 98%,transparent);background-size:257px 223px,311px 269px,397px 337px,463px 389px}
+body>*{position:relative;z-index:1}
+.topbar{background:#090b1ce8;border-bottom-color:#a78bfa2b;box-shadow:0 10px 35px #03040c55}
+.brand-symbol{border-color:#8e79d7;background:linear-gradient(145deg,#30265b,#111a35);color:var(--cyan);box-shadow:0 0 24px #9c82ff25,inset 0 0 14px #78dcff12}
+.brand-word small{color:#a9a3d2}.nav a:hover,.nav a[aria-current="location"]{color:var(--cyan)}
+.github{color:var(--cyan);border-color:#6f75bd88;background:#171a35}
+.hero{position:relative}.hero-copy{position:relative}
+.hero h1 em,.section-head h2 em,.closing h2 em{background:linear-gradient(100deg,#83e9ff 0%,#b49aff 48%,#ffd58b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow,.kicker,.quickstart-number,.quickstart-card>span:last-child{color:var(--cyan)}
+.hero-visual{border-radius:28px;background:radial-gradient(ellipse at center,#3d34732b 0%,#12152d1c 48%,transparent 72%)}
+.hero-visual:before{width:390px;height:390px;border-color:#9b8ae34a;box-shadow:0 0 0 34px #7d72cb12,0 0 0 76px #55cde90b,0 0 110px #9274f52c;animation:cosmic-breathe 9s ease-in-out infinite}
+.hero-visual:after{content:"";position:absolute;width:470px;height:180px;border:1px solid #7cdcfb35;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 35px #a78bfa17;pointer-events:none}
+.orb-a{background:radial-gradient(circle,#a98bff48,transparent 70%);animation:cosmic-float 13s ease-in-out infinite}
+.orb-b{background:radial-gradient(circle,#5fe6ff35,transparent 70%);animation:cosmic-float 16s ease-in-out infinite reverse}
+.flow-node{background:linear-gradient(120deg,#171b38ed,#10172cf2);border-color:#6b6da35c;backdrop-filter:blur(16px);box-shadow:0 18px 44px #02030b77,0 0 24px #8876dc0d}
+.flow-node.active{border-color:#7df2d0a8;background:linear-gradient(120deg,#152f3c,#1c2141);box-shadow:0 0 28px #7df2d022,0 18px 44px #02030b77}
+.node-icon{background:#27244c;color:var(--cyan)}
+.status-item,.quickstart-card,.workflow-card,.deployment-card,.resource-card,.docs-group,.layer-detail,.ask-panel,.answer-card,.principles-grid article{background:linear-gradient(145deg,#151a35ef,#0e1429f5);border-color:#565b8b80;box-shadow:0 14px 36px #02030b35}
+.status-item{backdrop-filter:blur(10px)}.status-value.good{color:var(--mint)}.status-value.info{color:var(--cyan)}.status-value.warn{color:var(--amber)}
+.btn.primary{background:linear-gradient(110deg,#6e5bd2,#398eaa 72%,#54c7ad);color:#080b1b;border:1px solid #c0b2ff80;box-shadow:0 8px 28px #7764e33d}
+.btn.ghost{border-color:#8a83c26e;background:#171a35;color:var(--text)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.workflow-toggle:hover,.quickstart-card:hover,.doc-link:hover{background:#25264a;border-color:#a78bfa}
+.layer-button.active{background:#252348;border-color:#9b8cf0}.layer-button:hover{background:#1b2140}
+.ask-panel{background:linear-gradient(130deg,#181a3a,#10263a)}.ask-input-wrap{background:#090e22;border-color:#666ba0}
+.ask-input-wrap input,.research-tools input,.docs-toolbar input{color:var(--text)}
+.query-chips button,.workflow-filters button,.resource-filters button,.topic-filters button{background:#171a35;border-color:#4b5079;color:#c9c9e4}
+.query-chips button:hover,.workflow-filters button.selected,.resource-filters button.selected,.topic-filters button.selected{background:#2c2854;border-color:#a78bfa;color:#fff}
+.resource-caveat,.deployment-rollback,.workflow-gate{border-left-color:var(--amber)}
+.research-note,.release-rule{background:linear-gradient(110deg,#191b3b,#102538);border-color:#7069a5}
+.closing{background:radial-gradient(ellipse at 80% 25%,#6345a54a 0,transparent 38%),radial-gradient(ellipse at 12% 85%,#087f9a25 0,transparent 35%),#0c1027;border-top-color:#7868bd66}
+.footer{border-top-color:#34375f}.footer>small{color:#a1a1c1}
+@keyframes cosmic-breathe{0%,100%{transform:scale(.98);opacity:.75}50%{transform:scale(1.035);opacity:1}}
+@keyframes cosmic-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(9px,-13px,0)}}
+@media(prefers-reduced-motion:reduce){.hero-visual:before,.orb-a,.orb-b{animation:none!important}}
