@@ -278,3 +278,13 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Corrective branch `site/cosmic-homepage-redesign-20270101` / PR #157 replaces the root homepage with a distinct Cosmic Command Center experience (new hero, orbital system illustration, metrics, eight destination cards, operating principles and dedicated responsive CSS).
 - Previous detailed overview preserved at `website/field-guide.html`; existing Q&A, search, architecture, workflows, deployments and research data remain intact.
 - CI now asserts the new homepage and preservation of the detailed guide. Production status must not be updated until the correction is merged and its exact commit is READY in Vercel.
+
+
+## Cosmic homepage release close-out — 2027-01-01
+
+- Corrective homepage PR #158 merged: `a2c3d3656a997cb78024ba52711a292376c7c7e9`.
+- The root `/` page is now the new Cosmic Command Center design (custom hero, orbital system illustration, project metrics, eight destination cards and responsive styling). The former detailed searchable portal is preserved at `/field-guide.html`.
+- Repository quality [53165226153](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226153) and Vercel production workflow [53165226164](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226164) both passed.
+- Vercel production deployment `dpl_EtcRmQqsigsZ8jMtUz4ynHMkKpdR` is READY on the exact main SHA and assigned the stable `ai-optimization-field-guide.vercel.app` alias. Deployment inventory includes the new homepage and all destination assets.
+- Direct interactive browser verification remains unclaimed because the execution environment cannot perform the public HTTP smoke test.
+- Canonical details: [implementation and release verification](docs/site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md), [project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md), [PR #158](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/158).
