@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-01 14:50:16
-**Source revision:** `c23e57e5d31422835493d5411c0c46d12e6950c5`
-**Input SHA-256:** `f53238a749717ac5d41617bc0cdcbea25cc46eee1771aaa57616c0c9e2094309`
+**Generated (UTC):** 2027-01-01 14:53:52
+**Source revision:** `0af06ea3286de67fab303a2761a3aba283974b2d`
+**Input SHA-256:** `390d79c8f6e7226acd41b2799f992c6d33dbde585ff4d256aee90880e0ba5ce1`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -91,7 +91,7 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 - **Research collector:** scheduled AI collector/review and Roblox/Steam topic collection/review passed in earlier runs. The 54 Roblox/Steam records remain unverified candidates (23 Roblox, 31 Steam); no repositories were cloned or executed.
 - **Subagents:** project-scoped Codex roles remain configured. Codex review requests on recent documentation PRs were blocked by review-service usage limits. No native ChatGPT child-agent execution is claimed for this session. CI and manual source review were used instead.
 - **OpenAI runner:** bounded mock tests and a read-only API smoke exist; a complete provider-backed coding task with reviewed patch remains pending manual Actions dispatch.
-- **Computer Vision:** the evaluation harness exists. PR #113 adds a draft static 21-landmark hand-shape classifier with four synthetic geometry tests and an integration contract for It's Giving. Live webcam, Windows/OBS, tray and streaming acceptance remain pending; no real-world accuracy or 1–5% error-rate claim is made.
+- **Computer Vision:** first-class project track. It's Giving is a standalone application maintained in a separate repository; PR #113 was closed without merging app files. This infrastructure repository owns shared CV research, dataset/license audits, evaluation methodology and benchmark contracts only. App-specific webcam, Windows/OBS, tray, streaming and accuracy evidence belongs in the dedicated application repository. No real-world accuracy or 1–5% error-rate claim is made here.
 - **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
 - **Steam:** research and starter workflow exists; no partner/SteamPipe integration or public release is configured.
 
