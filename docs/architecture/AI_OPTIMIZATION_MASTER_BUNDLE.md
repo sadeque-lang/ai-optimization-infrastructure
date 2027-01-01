@@ -210,11 +210,11 @@ OpenAI evidence: hosted smoke run [52877372438](https://github.com/sadeque-lang/
 
 ## Current execution evidence update — 1 January 2027
 
-Main at the evidence snapshot is 7d511086dcd90357532a9c063d1d79bec7132aaf. Repository quality CI [53159196834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159196834) passed. Vercel production run [53158952927](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952927) built website commit 411f97e, completed production build/deploy, reported READY and aliased the stable portal. Merged-only cleanup [53158952950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952950) deleted one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
+Main at the evidence snapshot is 9d95db975c0fc0c2289dd21fd8279aeee2903da3. Repository quality CI [53159578462](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578462) passed. Vercel production run [53159401205](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401205) built website commit 60e8c7b, completed production build/deploy, reported READY and aliased the stable portal. Merged-only cleanup [53159578559](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578559) deleted one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
 
-Context compaction [53158952883](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952883) generated the compact root master and dated backup from 411f97e. User-authored PR #147 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
+Context compaction [53159401415](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401415) generated the compact root master and dated backup from 60e8c7b. User-authored PR #150 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
 
-The public portal retains the technology / deep-space / restrained-magic theme. The audit fixed a loaded-font mismatch by using Space Grotesk in CSS, aligned browser theme-color with the page background, and added a restrained CSS-only starfield/nebula layer. New regression tests cover theme/font consistency and the separate Computer Vision application ownership boundary. Required main-branch CI passed after merge.
+The public portal retains the technology / deep-space / restrained-magic theme. The audit fixed a loaded-font mismatch by using Space Grotesk in CSS, aligned browser theme-color with the page background, and added a restrained CSS-only starfield/nebula layer. Regression tests cover theme/font consistency and the separate Computer Vision application ownership boundary.
 
 It's Giving is a standalone Computer Vision application maintained in its own repository. PR #113 was closed without merging application source. This infrastructure repository owns shared CV research, dataset/license reviews, benchmark methodology and deployment guidance only. App-specific webcam, Windows/OBS, tray, streaming and accuracy evidence belongs in the dedicated app repository.
 
@@ -233,14 +233,14 @@ It's Giving is a standalone Computer Vision project maintained in a separate app
 
 ## Current production and validation evidence — 1 January 2027
 
-Main revision: 7d511086dcd90357532a9c063d1d79bec7132aaf.
+Main revision: 9d95db975c0fc0c2289dd21fd8279aeee2903da3.
 
-- Repository quality: [53159196834](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159196834) passed.
-- Production deployment: [53158952927](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952927) built website commit 411f97e, deployed the cosmic portal and reported READY at https://ai-optimization-field-guide.vercel.app.
+- Repository quality: [53159578462](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578462) passed.
+- Production deployment: [53159401205](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401205) built website commit 60e8c7b, deployed the cosmic portal and reported READY at https://ai-optimization-field-guide.vercel.app. The later compact-master-only update does not change website source.
 - The release includes the corrected Space Grotesk font declaration, matching browser theme-color, CSS-only starfield/nebula texture, current Computer Vision ownership status and regression tests.
 - PR #113 remains closed without merging application source. It's Giving is a separate Computer Vision application maintained outside this repository.
-- Merged-only cleanup [53158952950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53158952950) removed one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
-- User-authored PR #147 published the compact master and dated backup from source revision 411f97e. The permanent original full master and five rolling compact snapshots remain preserved.
+- Merged-only cleanup [53159578559](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578559) removed one proven-merged branch and preserved 27 other refs; cumulative merged-ref removals exceed 80.
+- User-authored PR #150 published the compact master and dated backup from source revision 60e8c7b. The permanent original full master and five rolling compact snapshots remain preserved.
 
 
 ## Latest repository hygiene — 1 January 2027
