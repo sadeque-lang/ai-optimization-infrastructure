@@ -68,7 +68,7 @@ jobs:
           }
           const app = fs.readFileSync('website/app.js', 'utf8');
           for (const selector of ['#workflowFilters button', '#resourceFilters button', '#topicFilters button']) {
-            if (!app.includes('$("' + selector + '")')) throw new Error('Filter handler must iterate all buttons: ' + selector);
+            if (!app.includes('$$("' + selector + '")')) throw new Error('Filter handler must iterate all buttons: ' + selector);
           }
           const deploy = fs.readFileSync('.github/workflows/vercel-deploy.yml', 'utf8');
           if (deploy.includes("  pull_request:")) throw new Error('Vercel deployment must not run on pull_request events with deployment credentials.');
