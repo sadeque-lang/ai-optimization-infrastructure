@@ -14,3 +14,6 @@ Use this index to find the canonical guide for each workstream. The repository r
 - **Workstreams:** ownership and branch-map files in [workstreams](workstreams/).
 
 GitHub Actions definitions remain under `.github/workflows/`; Python package metadata and entrypoints remain at the repository root for tooling compatibility.
+
+
+- **Creator video research:** [Aiden Johnston source review and repeatable video-intake procedure](research/INSTAGRAM_AIDENDJOHNSTON_REVIEW_2027-01-01.md); [social video source queue](../data/research/social_video_sources.csv).
