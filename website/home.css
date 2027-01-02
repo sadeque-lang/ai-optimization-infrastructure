@@ -80,3 +80,22 @@
 @keyframes planet-drift{from{transform:rotate(-18deg) scale(1)}to{transform:rotate(-13deg) scale(1.035)}}
 @keyframes moon-drift{from{transform:translate(0,0)}to{transform:translate(12px,-8px)}}
 @keyframes orbit-breathe{from{transform:rotate(-31deg) scale(.98)}to{transform:rotate(-26deg) scale(1.02)}}
+
+
+/* Large-format image gallery — visual anchors between the dashboard and the field guide */
+.visual-gallery{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin:0 auto 5rem}
+.visual-tile{height:210px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px;border:1px solid #b4c8d13b;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 22px 48px #0009,inset 0 0 60px #02050c}
+.visual-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03071100 12%,#03071124 42%,#030711e8 100%);transition:opacity .3s}
+.visual-tile:after{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='.35'/%3E%3C/svg%3E")}
+.visual-tile>*{position:relative;z-index:1}
+.visual-tile span{font:8px 'DM Mono';letter-spacing:.18em;color:#b9d8e7}
+.visual-tile strong{font:600 15px 'Space Grotesk';letter-spacing:.04em;color:#f1f5f8}
+.visual-tile small{font:10px 'DM Mono';color:#c3ccd4}
+.visual-earth{background-image:url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=85")}
+.visual-nebula{background-image:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85")}
+.visual-orbit{background-image:url("https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1200&q=85")}
+.visual-tile:hover:before{opacity:.78}
+.home .footer-inner .visual-credit{font:7px 'DM Mono';letter-spacing:.04em;color:#7e8c9c}
+.home .footer-inner .visual-credit a{color:#a9c8d9}
+@media(max-width:760px){.visual-gallery{grid-template-columns:1fr 1fr}.visual-tile:first-child{grid-column:span 2;height:190px}}
+@media(max-width:520px){.visual-gallery{grid-template-columns:1fr}.visual-tile:first-child{grid-column:auto}.visual-tile{height:185px}.home .footer-inner .visual-credit{width:100%}}
