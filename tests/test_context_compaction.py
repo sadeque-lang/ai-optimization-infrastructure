@@ -98,7 +98,7 @@ class ContextCompactionTests(unittest.TestCase):
         self.assertIn("Skip if a compaction proposal is already open", workflow)
         self.assertIn("actions: write", workflow)
         self.assertIn("gh workflow run quality.yml --ref", workflow)
-        self.assertIn('cron: "*/15 * * * *"', workflow)
+        self.assertIn('cron: "0 21 * * 0"', workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("gh pr create", workflow)
         self.assertIn("--limit 1000", workflow)
