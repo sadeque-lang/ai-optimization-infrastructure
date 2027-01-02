@@ -16,6 +16,12 @@ Build a modular, low-friction, evidence-backed AI engineering and automation wor
 6. **Human approval.** Require explicit approval for production publishing, merge, destructive changes, live DataStore changes, paid compute, permission changes and external account operations.
 7. **No invented evidence.** Report failures, skipped steps, missing tests and unknowns. Never infer a successful schedule from a configured cron or a production UX test from a Vercel READY state.
 
+### Agent toolkit operating standard
+
+See [Agent and inference toolkit adoption](../references/AGENT_TOOLKIT_ADOPTION.md) for source links, evaluation gates, licensing and status. Apply spec → plan → incremental implementation → tests → independent whole-path review → evidence-backed PR for non-trivial work. Reuse existing abstractions; never reduce tokens by removing correctness or safety. Parallelize only independent tasks with one supervisor, non-overlapping file ownership, explicit budgets and read-only verification. Keep human approval for merge, publishing, spending and destructive actions.
+
+OmniRoute remains an optional gateway candidate pending security and same-task benchmark acceptance. Ponytail's minimal-change and whole-repository review practices are adopted, but its benchmark figures are not our results. Use selected Agent Skills practices without bulk installation. Graphify remains a local pilot candidate; never treat inferred graph edges as verified facts.
+
 ### Working commands
 
 - `/architect [use-case]` — map a use case to the six layers, with a measured baseline and candidate stack.
