@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from tools.openai_overnight_runner import _sandboxed_test_run, _successful_test_check, _usage_counts, apply_patch, check, path, read_file, run
+from tools.openai_overnight_runner import MAX_MODEL_TURNS, MAX_READ_CHARS, _sandboxed_test_run, _successful_test_check, _usage_counts, apply_patch, check, path, read_file, run
 
 
 class SafetyTests(unittest.TestCase):
@@ -25,6 +25,10 @@ class SafetyTests(unittest.TestCase):
 
     def test_read(self):
         self.assertEqual(read_file(self.r, "a.txt"), "old\n")
+
+    def test_read_output_is_bounded(self):
+        (self.r / "large.txt").write_text("x" * (MAX_READ_CHARS + 500), encoding="utf-8")
+        self.assertEqual(len(read_file(self.r, "large.txt")), MAX_READ_CHARS)
 
     def test_sensitive_file_read_rejected(self):
         with self.assertRaisesRegex(ValueError, "sensitive"):
@@ -221,12 +225,12 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertIn("Task status: awaiting_review", result)
         self.assertIn('"tool_calls": 3', result)
 
-    def test_sixth_tool_response_does_not_issue_seventh_api_request(self):
+    def test_last_tool_response_does_not_issue_an_extra_api_request(self):
         temp, root = self._repo()
         self.addCleanup(temp.cleanup)
         responses = [
             self._response(self._call("read_file", {"path": "README.md"}, f"c{i}"))
-            for i in range(1, 7)
+            for i in range(1, MAX_MODEL_TURNS + 1)
         ]
         class FakeResponses:
             def __init__(self):
@@ -243,15 +247,19 @@ class RunnerIntegrationTests(unittest.TestCase):
              patch.dict("sys.modules", {"openai": fake_openai}):
             with self.assertRaisesRegex(RuntimeError, "no additional API request was issued"):
                 run(root, "Inspect one small repository issue.", "gpt-6-luna")
-        self.assertEqual(fake_responses.index, 6)
+        self.assertEqual(fake_responses.index, MAX_MODEL_TURNS)
 
     def test_any_patch_after_tests_invalidates_test_success(self):
         temp, root = self._repo()
         self.addCleanup(temp.cleanup)
+        first = self._response()
+        first.output = [
+            self._call("read_file", {"path": "README.md"}, "c1"),
+            self._call("apply_patch", {"unified_diff": "fixture-1"}, "c2"),
+            self._call("run_check", {"check_id": "tests"}, "c3"),
+        ]
         responses = [
-            self._response(self._call("read_file", {"path": "README.md"}, "c1")),
-            self._response(self._call("apply_patch", {"unified_diff": "fixture-1"}, "c2")),
-            self._response(self._call("run_check", {"check_id": "tests"}, "c3")),
+            first,
             self._response(self._call("apply_patch", {"unified_diff": "fixture-2"}, "c4")),
             self._response(text="Attempt to finish without rerunning tests."),
         ]
