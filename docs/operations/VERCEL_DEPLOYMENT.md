@@ -33,3 +33,12 @@ finishes successfully and that the Vercel deployment is marked Ready.
 The existing Vercel project is not Git-connected. This GitHub Actions workflow uses
 the Vercel CLI and the existing project IDs, so it automates the current project
 without creating a duplicate Vercel project or moving its domains.
+
+
+## Production verification — 2 January 2027
+
+- Vercel project `ai-optimization-field-guide` retains the stable domain `https://ai-optimization-field-guide.vercel.app`.
+- Latest inspected production deployment is READY: `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4`, built from website commit `9227d55c99e4756126bd7041fed2441bd7df1137`.
+- The main baseline after the subsequent documentation-only close-out is `77291da7bb6d66f66c07827711c6a91875a136b9`; website files did not change after the deployed website commit.
+- Repository quality CI passed on that main baseline: [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482).
+- Browser route checks, remote image delivery, mobile rendering, keyboard navigation and accessibility checks remain outstanding. Deployment READY is not browser QA.
