@@ -354,3 +354,11 @@ This evidence supersedes the earlier statement that no hosted dispatch had occur
 - Runner hardening now limits file/tool output to 5,000 characters, task input to 3,000 characters, response output to 900 tokens, four model turns and eight tool calls; first-request context is compacted and per-turn usage/projected budget telemetry is logged. Local suite passes 136/136. Provider-backed rerun remains pending.
 - Site mobile fix is rechecked with the exact PR stylesheet: document/body widths are 1440px at desktop and 390px at 390px mobile. axe-core reports zero WCAG 2.1 A/AA violations at both sizes (20 passes, 2 incomplete/manual review each). Production remains unchanged until merge/deploy.
 - Detailed evidence: [WEB_QA_2027-01-02.md](docs/operations/WEB_QA_2027-01-02.md) and [OpenAI runner guide](docs/automation/OPENAI_OVERNIGHT_RUNNER.md).
+
+
+## Full-site QA closeout — 2027-01-02 (PR branch only)
+
+- Chromium exercised nine site routes at desktop 1440×1000 and mobile 390×844 (18 route/viewport combinations). All returned HTTP 200, document width matched viewport, and no console/page errors or failed requests were recorded.
+- axe-core WCAG 2.1 A/AA reported zero violations on every route/viewport. One to three incomplete manual-review items remain per route. Legacy field-guide navigation, query and workflow-card interactions passed; the two prior serious accessibility findings are fixed.
+- Fixed legacy app.js selector misuse, filtered navigation observation to in-page anchors, corrected visible-name/contrast issues, and fixed long-path overflow on the knowledge page. Added static regression tests. Repository suite now passes 140/140.
+- This is verified against PR-branch assets intercepted into Chromium; production has not yet received these changes. See [WEB_QA_2027-01-02.md](docs/operations/WEB_QA_2027-01-02.md).
