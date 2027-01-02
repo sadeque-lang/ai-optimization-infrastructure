@@ -976,3 +976,13 @@ Verification: 140/140 Python tests passed; JavaScript syntax check passed; all s
 OpenAI runner [53304761582](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53304761582) completed successfully. The bounded read-only task reported README title “AI Optimization Infrastructure”, first heading “Start here”, and fixed test check exit 0. Usage was 5,153 total tokens and two tool calls. No files were modified; the 334-byte artifact is expected. This is a provider-backed read-only smoke only, not a completed code-writing task.
 
 Roblox Actions workflow is defined at `.github/workflows/roblox-quality.yml` and appears as **Roblox template build**. It is available on main with `workflow_dispatch`; select branch `audit/remaining-work-baseline-20270102` to run pinned template lint/tests/build and upload the .rbxl artifact. It does not publish to Roblox. Windows Studio playtest remains a separate acceptance task.
+
+## 2027-01-02 — Consolidated continuation and cleanup plan
+
+See the canonical master file section “2027-01-02 — Consolidated status and repository hygiene” for the compact evidence matrix, lessons, do-not-repeat list and next actions.
+
+Verified additions: OpenAI provider read-only smoke #53304761582 passed (5,153 tokens, two tool calls, no writes); coding-task acceptance remains unproven. Roblox pinned Linux toolchain passed lint/test/build; Windows Studio acceptance remains unverified. Godot Linux candidate smoke #53302339690 passed seven assertions; Windows/gameplay acceptance remains open. Seven secondary portal pages were rebuilt route-specifically; 140 Python tests and static checks passed. Preview READY at https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app; authenticated browser QA remains pending. PR #190 remains open, mergeable and unmerged. Production remains untouched.
+
+Repository hygiene: branch inventory returned 38 branches. Target is four active branches (main, current audit PR branch, future runner-hardening, future domain vertical-slices). Do not delete until open PRs and unique commits are reconciled. Connected GitHub actions available in this session do not expose branch deletion; owner-side GitHub UI or an approved Git client is required for actual remote deletion. No deletion is claimed.
+
+Lessons: keep provider tasks tiny and bounded; a passing smoke is not a coding pass; Linux toolchain success is not Windows acceptance; READY/static site checks are not browser QA; synthetic CV tests are not a real benchmark. Never repeat broad runs or infer production readiness from artifacts alone.
