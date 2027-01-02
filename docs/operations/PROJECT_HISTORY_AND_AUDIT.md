@@ -816,3 +816,8 @@ A manual source-level refresh added four candidates to the evidence ledger: Robl
 ## Second-wave Roblox / Steam candidate review — 2 January 2027
 
 Reviewed studstax (MIT/early Claude Code plugin), Roblue (no detected license; external product only), Godot Online & WebRTC Voice Chat (MIT with bundled native dependencies requiring separate review), and Edgegap's GodotSteam dedicated-server sample (MIT; Steam-ticket tests are publisher-reported). Godot Multiplayer Starter remains the first local test target because its bot and network-impairment harness avoids Steam partner credentials. No candidate was installed or adopted.
+
+
+## 2027-01-02 — External agent tooling evaluation
+
+Added [External Agent Tooling — Evaluation and Adoption Plan](EXTERNAL_AGENT_TOOLING_ADOPTION.md), covering OmniRoute, Ponytail, Addy Osmani Agent Skills and Graphify. The record distinguishes Codex plugin installs from the OmniRoute inference gateway and Graphify's local CLI versus hosted MCP plugin. It documents setup commands, security review, staged rollout and verification boundaries. This is a documentation/evaluation change only: no third-party plugin, hook, gateway or index was installed in the user's Codex runtime. The branch is `research/toolchain-additions-20270102`; changes are not merged to `main`.
