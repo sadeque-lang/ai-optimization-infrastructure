@@ -54,3 +54,25 @@ This is a separate source-level follow-up, not a rerun of the GitHub topic colle
 4. Keep game-ci/steam-deploy as a deployment design reference only. No Steam credentials, App ID, or upload were used.
 
 All four remain research candidates, not project dependencies or verified integrations. See the source verification ledger for dates and evidence boundaries.
+
+
+## Second-wave candidate review — 2 January 2027
+
+The fresh collector snapshot produced additional candidates. Five high-signal leads received a GitHub repository API, README, license-field and release check. These checks are still source-level only; no repository was cloned, installed, executed, or benchmarked.
+
+| Repository | Verified facts | License / release | Assessment |
+|---|---|---|---|
+| [studstax](https://github.com/jino27/studstax) | README describes a Claude Code plugin for Roblox development with clarification before edits, small checked steps, remembered project preferences, and safety prompts. It reports early v0.3.0 and explicitly says most real sessions were on Haiku and mostly without Roblox Studio; it cannot yet show superiority over plain Claude Code. | MIT; no GitHub release found. Last push 2027-01-02. | **Promising workflow design, not a validated integration.** Review skill instructions and hooks; do not infer Studio playtest support from README. |
+| [Roblue](https://github.com/artzeeker/roblue) | README describes a Windows 10/11 desktop studio with ACP agents, own API keys, Rojo, Studio MCP, Git/GitHub and 3D asset tooling. It advertises installer and portable Windows packages. GitHub reports no license field; latest release v0.3.3 published 2027-01-02. | No license detected; v0.3.3. | **External product evaluation only.** No source reuse until a license is added/clarified. Review installer provenance, auto-update, secret storage, agent permissions and telemetry before running. |
+| [Godot Online & WebRTC Voice Chat](https://github.com/GRieck2/godot-online-and-voice-chat) | README describes Steam lobbies/P2P, ENet fallback, WebRTC audio processing and Opus spatial voice. It bundles GodotSteam and TwoVoIP GDExtensions and lists Windows/Linux/macOS binaries. | MIT; v1.0.0 published 2026-12-20. | **Potential co-op feature reference, with dependency gate.** Audit bundled native binaries, upstream licenses, platform compatibility and voice-data handling before installation or redistribution. |
+| [Edgegap GodotSteam dedicated-server sample](https://github.com/edgegap/server-sample-godotsteam-dedicated-server) | README describes a headless GodotSteam server, ENet client connection, Steam auth-ticket validation and Edgegap deployment. It documents test dates in November/December 2026, including a Windows client ticket-auth flow. | MIT; no GitHub release found. | **High-value dedicated-server reference.** Author-reported tests are not independently reproduced. Review API token scope, short-lived registry credentials, container image and deployment cleanup before use. |
+| [Godot Multiplayer Starter](https://github.com/CodingQuests/godot-multiplayer-starter) | Previously reviewed in this report; server-authoritative ENet, validated RPCs, bot client and lag/loss test harness. | MIT; v1.0.0. | **First co-op runtime-validation target.** Keep this ahead of more complex Steam integrations for the first local test. |
+
+### Second-wave decision
+
+- First local test target: Godot Multiplayer Starter, because its bot and impairment tools support repeatable network testing without Steam credentials.
+- First Roblox workflow target: Roblox's official Studio Agent Plugin; studstax is a Claude-specific comparison and Roblue remains unlicensed external software.
+- Dedicated-server reference: Edgegap sample, not a production deployment template until its secrets and lifecycle are reviewed.
+- Voice-chat candidate: defer until privacy, native dependency and redistribution review is complete.
+
+All remain candidates. No dependencies were added to this repository.
