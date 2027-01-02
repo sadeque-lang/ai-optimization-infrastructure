@@ -953,3 +953,15 @@ The runner's `gpt-6-luna` identifier is listed on the current official OpenAI AP
 
 ### Computer Vision dataset candidate
 Hugging Face metadata identifies `cj-mills/hagrid-sample-30k-384p` as a public 1.01 GB derivative containing 31,833 images and tagged `cc-by-sa-4.0`. Dataset Viewer processing currently reports failures/no processed split metadata, so do not rely on Viewer statistics. It is a third-party derivative, not the canonical HaGRID repository. Treat it only as a candidate pending provenance and CC BY-SA 4.0 attribution/share-alike review; no download or model training occurred. Source: https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p.
+
+
+## Parallel validation update — 2 January 2027
+
+### Roblox — pinned Linux toolchain validated
+The user approved the pinned publisher trust. In a disposable Linux audit sandbox, official Rokit 1.2.0 was downloaded from the upstream GitHub release. Explicit trust was recorded for the five exact manifest publishers: `rojo-rbx/rojo`, `upliftgames/wally`, `lune-org/lune`, `JohnnyMorganz/StyLua`, and `Kampfkarren/selene`. Installed versions matched the manifest: Rojo 7.7.1, Wally 0.3.2, Lune 0.10.4, StyLua 2.7.0 and Selene 0.33.0. `stylua --check src tests` passed; Selene reported 0 errors, 0 warnings and 0 parse errors; `lune run tests/round_state.spec.luau` passed; `rojo build` produced a 2.5 KB `RobloxStarter.rbxl`. This is Linux template validation only. Windows Studio plugin connection, disposable-place playtest, save/reopen and rollback remain outstanding. No publish occurred.
+
+### Computer Vision — alternative dataset provenance review
+Reviewed the Hugging Face card and Dataset Viewer structure for `travis-moore/egocentric-xr-hand-gestures`. Card declares CC BY 4.0. Viewer reports one train split with 5,396 rows and 15 columns: image, session/frame/time, gesture label, prompt and Apple Vision/MediaPipe hand-found, pinch-ratio and processing-time fields. The card describes 5,396 1920×1080 JPEG frames, 2,733 labelled frames, one wearer, both hands, one session (about 3.6 minutes) and 16 labels including transition. Its published benchmark is a narrow egocentric pinch-detection comparison; reported figures are the dataset publisher's own benchmark, not independently reproduced here. It is a useful candidate for a focused MediaPipe/temporal pinch evaluation but not a representative general gesture dataset. Dataset repository metadata reports approximately 1.56 GB; no files were downloaded and no training occurred. Source: https://huggingface.co/datasets/travis-moore/egocentric-xr-hand-gestures.
+
+### Latest CI confirmation
+On PR head `8cf0673831e91f7d04da2ccb686e5c5350e97360`, Repository quality run [53302339688](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339688) and Godot multiplayer candidate smoke run [53302339690](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339690) both completed successfully. Local Python suite also passed 140/140. PR #190 remains open and unmerged.
