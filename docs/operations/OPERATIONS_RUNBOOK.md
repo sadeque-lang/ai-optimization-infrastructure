@@ -41,6 +41,10 @@ For an actual local collection, omit `--dry-run`. The collector accesses public 
 
 To verify a schedule, inspect the Actions run event and confirm `event=schedule`. A manual dispatch or branch-scoped run does not prove the scheduled trigger.
 
+### Dependency updates
+- Dependabot runs weekly for pip and GitHub Actions.
+- Automatic major-version updates are disabled; major upgrades require a separate compatibility/migration PR and explicit review. Minor/patch proposals still require normal CI and human merge approval.
+
 ### Context compaction
 - Workflow: `.github/workflows/context-compaction.yml`.
 - Schedule: Sunday 21:00 UTC; relevant documentation pushes and manual dispatch also trigger it.
