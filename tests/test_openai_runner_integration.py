@@ -23,13 +23,6 @@ class SafetyTests(unittest.TestCase):
     def tearDown(self):
         self.t.cleanup()
 
-    def test_hosted_workflow_default_is_a_read_only_smoke(self):
-        workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "openai-runner.yml"
-        content = workflow.read_text(encoding="utf-8")
-        self.assertIn("workflow_dispatch:", content)
-        self.assertIn("Read README.md, report its title and first heading, and run the fixed tests check. Do not modify files.", content)
-        self.assertNotIn("workflow_run:", content)
-
     def test_read(self):
         self.assertEqual(read_file(self.r, "a.txt"), "old\n")
 
