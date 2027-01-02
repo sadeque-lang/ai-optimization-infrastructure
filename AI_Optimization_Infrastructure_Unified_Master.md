@@ -336,3 +336,13 @@ Run #53296558271 was manually dispatched on `main` at `e474c72249b5e24618b2d47b1
 **Next correction:** inspect the platform's supervisor budget separately from the repository UsageLedger; reduce task context and task scope, cap initial output lower, require one targeted read before any patch, and add explicit run-level token/turn telemetry. Validate the chosen model ID against the current OpenAI API model catalogue rather than assuming the configured `gpt-6-luna` name is valid. Do not increase limits blindly or retry the same broad task. First run a tiny read-only smoke, then a single-file bounded task, then the coding task. Keep patch review and merge human-controlled.
 
 This evidence supersedes the earlier statement that no hosted dispatch had occurred. The OpenAI end-to-end coding acceptance task remains **not complete**.
+
+
+## 2027-01-02 parallel execution update
+
+- Production homepage Chromium smoke: HTTP 200 at desktop 1440×1000 and mobile 390×844; no console/page errors, failed requests or broken anchors. Fourteen observed Unsplash backgrounds returned HTTP 200. NASA Earth image delivery was not confirmed in the captured response set.
+- axe-core WCAG 2.1 A/AA: zero reported violations at both viewports (20 passed rules and 2 incomplete/manual-review rules per viewport). Keyboard focus begins at the visible “Skip to content” link.
+- Found mobile document overflow of 19px at 390px. A narrow-screen CSS containment fix is proposed in this PR; it must be rechecked on the branch/preview before release.
+- Repository tests pass: 135/135 with `PYTHONPATH=src python -m unittest discover -s tests -v`. Running unittest without the src path caused 11 import errors; corrected command passes.
+- Roblox/Godot/CV real-device integration remains blocked by unavailable local Studio, Godot project/runtime and target CV device/dataset. Existing Roblox starter and CV evaluator are in repository; no Godot project directory was found in the tracked tree scan.
+- OpenAI run #53296558271 proved dispatch, secret injection, dependency/sandbox setup and runner startup, then stopped at the supervisor token budget. No coding patch or test run resulted. The configured model ID `gpt-6-luna` is listed in the current OpenAI API catalogue; model-ID invalidity is not the supported explanation. See the execution evidence above and [browser QA record](docs/operations/WEB_QA_2027-01-02.md).
