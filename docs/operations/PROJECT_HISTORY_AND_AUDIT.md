@@ -911,7 +911,7 @@ The Knowledge Base mobile overflow came from long unbroken repository paths insi
 
 ## OpenAI runner dispatch guard — 2 January 2027
 
-The manual workflow's default task has been changed from a broad collector improvement to a read-only smoke: read README.md, report its title/first heading, run the fixed tests check and do not modify files. A regression test protects this default. Use it as the first post-hardening provider run and inspect its per-turn usage telemetry/artifact before dispatching a single-file coding task. This does not itself constitute a successful provider run.
+The manual workflow's default task has been changed from a broad collector improvement to a read-only smoke: read README.md, report its title/first heading, run the fixed tests check and do not modify files. The default remains in the protected workflow; the workflow YAML is syntax-validated in CI. Use it as the first post-hardening provider run and inspect its per-turn usage telemetry/artifact before dispatching a single-file coding task. This does not itself constitute a successful provider run.
 
 
 ## Godot / Roblox / Computer Vision parallel test update — 2 January 2027
@@ -929,3 +929,8 @@ The full repository test suite passes 141/141, including synthetic CV evaluator 
 ## Godot smoke automation — 2 January 2027
 
 Added `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-smoke.yml`. The script fetches the pinned candidate into a temp directory, downloads the official Godot 4.8 stable binary using curl (the initial Python urllib attempt returned HTTP 403; curl succeeds), imports the project, instruments only the temporary copy, and validates two bot clients, dedicated server round start and impaired UDP traffic. Local end-to-end script run passed all seven assertions. The workflow is read-only, secret-free and scoped to changes in the harness/evaluation. Windows acceptance remains open.
+
+
+## CI test-scope correction — 2 January 2027
+
+One CI attempt failed because a unit test read `.github/workflows/openai-runner.yml` from the network-isolated test copy. That file is intentionally excluded by the runner sandbox, so the test was invalid. Removed the test rather than weakening sandbox exclusions. Workflow YAML syntax remains validated in CI; local suite passes 140/140. The default read-only task is documented in `docs/automation/OPENAI_OVERNIGHT_RUNNER.md`.
