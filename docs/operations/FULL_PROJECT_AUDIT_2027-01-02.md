@@ -1,7 +1,7 @@
 # Full project audit — 2 January 2027
 
 **Audit baseline:** `main` at `77291da7bb6d66f66c07827711c6a91875a136b9`  
-**Production website source:** `9227d55c99e4756126bd7041fed2441bd7df1137`  
+**Production website source:** `264e79b919013ea619c24051ed3293382d0ad05e`  
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure  
 **Production site:** https://ai-optimization-field-guide.vercel.app
 
@@ -18,12 +18,12 @@ This audit distinguishes implementation, workflow execution, artifact creation, 
 - Main quality run [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482) passed on baseline main. It compiles Python, parses workflow YAML, runs tests in a network-isolated bubblewrap sandbox, validates JSON, checks browser JavaScript syntax, and validates portal data, links and destination pages.
 - Stale PRs #157 (outdated generated context) and #160 (superseded homepage branch) were closed with explanations. Their branches were retained; no unmerged branch data was deleted.
 - The short root-level `docs/*.md` files containing “Moved” notices are intentional compatibility pointers. Canonical guides live under categorized subdirectories; these are not missing documents.
-- Main had no dependency-update automation. This audit adds weekly Dependabot checks for pip and GitHub Actions. Security scanning and repository secret-scanning settings still require account-level verification.
+- Main had no dependency-update automation. This audit adds weekly Dependabot checks for pip and GitHub Actions, with automatic major updates disabled after four major proposals were closed without merging. Security scanning and repository secret-scanning settings still require account-level verification.
 
 ## Release and website
 
 - Vercel project: `ai-optimization-field-guide`; stable aliases: `ai-optimization-field-guide.vercel.app` and `ai-optimization-field-guide-azman-sadeque.vercel.app`.
-- Latest production deployment: [READY deployment](https://vercel.com/azman-sadeque/ai-optimization-field-guide/5KH5k3Nyb6m982E7bKGh5qWkxun4), ID `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4`, built from website commit `9227d55c99e4756126bd7041fed2441bd7df1137`.
+- Latest production deployment: [READY deployment](https://vercel.com/azman-sadeque/ai-optimization-field-guide/4TMQctgLepi4sJfFh1sYGfXyZXGY), ID `dpl_4TMQctgLepi4sJfFh1sYGfXyZXGY`, built from main commit `264e79b919013ea619c24051ed3293382d0ad05e`. The deployment inventory contains 20 files, including `index.html`, `home.css`, all seven destination pages, `field-guide.html`, `portal-data.js` and observatory assets.
 - Main changes after the deployed website commit include documentation, metadata and automation hardening; no website source change occurred after that deployed commit.
 - The root page is the NOVA-inspired Mission Control dashboard. Seven destination pages and the detailed legacy field guide at `/field-guide.html` remain present.
 - The visual-depth pass uses NASA Visible Earth imagery and remote Unsplash CDN images. These are hotlinked, not vendored. External image delivery, mobile browser rendering, keyboard interaction, accessibility and screenshot regression are **not** verified by the deployment metadata.
@@ -104,4 +104,4 @@ This audit distinguishes implementation, workflow execution, artifact creation, 
 
 ## Audit acceptance
 
-The changes in this branch must pass repository quality CI before merge. The website deployment should only be considered updated if a new production deployment is tied to the merged main SHA. This audit does not claim browser QA, external image delivery, new research collection, provider-backed OpenAI execution, live game integration or measured CV performance unless a later run records that evidence.
+The full audit PR #166 passed repository quality CI [53290235950](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290235950) and Vercel production [53290235955](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290235955); deployment `dpl_4TMQctgLepi4sJfFh1sYGfXyZXGY` is READY. Compact master PR #172 and Dependabot policy PR #173 also passed their required quality checks. The website deployment should only be considered updated if a new production deployment is tied to the merged main SHA. This audit does not claim browser QA, external image delivery, new research collection, provider-backed OpenAI execution, live game integration or measured CV performance unless a later run records that evidence.
