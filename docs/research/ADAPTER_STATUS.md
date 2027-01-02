@@ -103,3 +103,10 @@ Added focused GitHub search phrases `Roblox MCP`, `GodotSteam` and `Steam P2P` t
 ### Second-wave source review — 2 January 2027
 
 Five current candidates received source-level checks and were added as ledger IDs 123–126 plus a cross-reference to the previously reviewed Godot Multiplayer Starter. New findings: studstax is MIT but Claude-specific and explicitly early/unproven with Studio; Roblue has no detected license and remains external-product-only; Godot Online & WebRTC Voice Chat is MIT but bundles native GodotSteam/TwoVoIP binaries requiring separate license/security review; Edgegap's GodotSteam server sample is MIT and documents Steam ticket-auth tests, still publisher-reported. No repository was installed or adopted. See the second-wave section of the [candidate report](ROBLOX_STEAM_VERIFIED_CANDIDATES_2027-01-01.md).
+
+
+### Filtered follow-up run — 2 January 2027
+
+- After adding focused Roblox MCP/GodotSteam/Steam P2P queries and correcting the precision filter, collector run [53293874067](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293874067) passed on main commit `d7612f2797b51455b7eb3c07e65bb0ec6b394b90`. Snapshot artifact `research-snapshot-53293874067` (24,530 bytes; SHA-256 `02bba8a5f937baa97e66fbc5eaa68d2d2dd07dc46e5bc3be0ed52161a8952a50`).
+- Automatic review [53293975886](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293975886) passed and uploaded `research-review-53293975886` (20,578 bytes; SHA-256 `01bcfd8afc0c4ff13c023decf2275fa46a54c5f0902b5241c86a6721f18406d7`). The manifest records 76 candidates: 25 Roblox, 51 Steam, all `candidate_unverified`; source database read-only. The 5 obvious exploit/unrelated noise items were removed and the two GodotSteam repositories now route to Steam.
+- This improves topic classification and reduces noise but does not validate all 76 leads. Manual source review has now added four candidates from the snapshot to the source register; the rest require triage. No candidate has been installed/adopted.
