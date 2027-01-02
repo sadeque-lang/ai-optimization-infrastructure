@@ -63,3 +63,31 @@
 @media(max-width:850px){.home.nova .bar-inner{width:calc(100% - 2rem);flex-wrap:wrap;min-height:auto;padding:14px 0}.home.nova nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}.nova-tools{margin-left:auto}.nova-hero{grid-template-columns:1fr 1fr;width:calc(100% - 2.5rem);min-height:0;padding:45px 0 25px}.nova-copy{padding-left:0}.nova-rail{display:none}.nova-space{height:390px}.nova-planet{width:280px;height:280px;min-width:0;min-height:0}.space-orbit{width:420px;height:180px}.space-orbit-b{width:440px;height:220px}.space-orbit-c{width:300px;height:300px}.planet-tag{right:0}.nova-console{width:calc(100% - 2.5rem);grid-template-columns:repeat(2,minmax(0,1fr))}.explore-card{display:flex}.console-card{height:260px}}
 @media(max-width:580px){.nova-frame{width:calc(100% - 12px);margin:6px auto 12px;border-radius:20px}.home.nova .bar-inner{width:calc(100% - 1.4rem)}.nova-brand{font-size:.9rem}.profile-chip>span:nth-child(2){display:none}.home.nova nav{gap:1.1rem}.nova-hero{grid-template-columns:1fr;width:calc(100% - 1.8rem);padding-top:35px}.nova-copy{padding:0 .35rem}.home.nova h1{font-size:clamp(3.3rem,14vw,5rem)}.nova-space{height:330px;margin-top:5px}.nova-planet{width:245px;height:245px}.space-orbit{width:340px;height:145px}.space-orbit-b{width:360px;height:190px}.space-orbit-c{width:250px;height:250px}.moon-one{width:48px;height:48px}.moon-two{width:70px;height:70px}.planet-tag{top:12%;right:-1%}.nova-console{width:calc(100% - 1.8rem);grid-template-columns:1fr 1fr;gap:8px}.console-card{height:235px;padding:12px;border-radius:16px}.explore-card{display:none}.home.nova .home-explore{padding-top:38px}.home.nova .home-grid{grid-template-columns:1fr}.home.nova .home-principles{padding:4rem 0}.home.nova .footer-inner{width:calc(100% - 1.8rem)}}
 @media(prefers-reduced-motion:reduce){.console-card{transition:none}.console-card:hover{transform:none}}
+
+/* Shared content sections retained beneath the mission-control dashboard */
+.home-pulse{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#b5e6c0;box-shadow:0 0 13px #b5e6c0}
+.home.nova .home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1.7rem}
+.home.nova .home-section-heading h2,.home.nova .home-principles h2{font-size:clamp(2.2rem,4.5vw,3.7rem);line-height:1.1;margin:.6rem 0 0}
+.home.nova .home-section-heading>p{max-width:360px;color:#9da9b1;font-size:.92rem}
+.home.nova .home-kicker{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:#b5d9d1}
+.home.nova .home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home.nova .home-card{min-height:245px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:21px;border:1px solid #75818a3b;border-radius:15px;background:linear-gradient(145deg,#111923,#090e16);color:#e9edef;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.home.nova .home-card:before{content:"";position:absolute;width:170px;height:170px;right:-85px;top:-95px;border:1px solid #b4d4c41d;border-radius:50%;box-shadow:0 0 0 20px #b4d4c408,0 0 0 42px #b4d4c405;pointer-events:none}
+.home.nova .home-card:hover{transform:translateY(-4px);border-color:#a7c9bd;box-shadow:0 16px 42px #0008;text-decoration:none}
+.home.nova .home-card-featured{background:linear-gradient(145deg,#1a2529,#0c1219);border-color:#9dbbb34f}
+.home.nova .home-card-guide{background:linear-gradient(145deg,#17202b,#0b1119)}
+.home.nova .home-card-no{font:9px 'DM Mono',monospace;letter-spacing:.13em;color:#89969d}
+.home.nova .home-card-icon{font-size:2.1rem;color:#b5d9d1;margin:22px 0 13px;text-shadow:0 0 22px #b5d9d155}
+.home.nova .home-card h3{font-size:1.25rem;margin:0 0 .45rem}
+.home.nova .home-card p{font-size:.82rem;line-height:1.65;color:#aab4ba;margin:0 0 18px}
+.home.nova .home-card-link{margin-top:auto;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#b5d9d1}
+.home.nova .home-principles{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;padding:5rem 0}
+.home.nova .principle-list article{display:grid;grid-template-columns:44px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid #303b42}
+.home.nova .principle-list article>b{font:11px 'DM Mono',monospace;color:#b5d9d1}
+.home.nova .principle-list h3{font-size:1.05rem;margin:0 0 5px}
+.home.nova .principle-list p{font-size:.85rem;color:#9da9b1;margin:0}
+.home.nova footer{border-top:1px solid #68747c3b;padding:1.5rem 0;color:#89969d;font-size:.8rem}
+@media(max-width:1000px){.home.nova .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.home.nova .home-section-heading{display:block}.home.nova .home-section-heading>p{margin-top:12px}.home.nova .home-principles{grid-template-columns:1fr;gap:2rem;padding:4rem 0}}
+@media(max-width:580px){.home.nova .home-grid{grid-template-columns:1fr}.home.nova .home-card{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.home.nova .home-card{transition:none}.home.nova .home-card:hover{transform:none}}
