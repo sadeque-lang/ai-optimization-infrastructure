@@ -27,6 +27,10 @@ EXCLUDED_TOPIC_PATTERNS = (
         ),
     ),
     (
+        "unrelated game/mod or browser-script repository",
+        re.compile(r"\b(?:GTA\s*VI|roblox[- ]userscripts?|browser userscripts?)\b", re.IGNORECASE),
+    ),
+    (
         "employment listing unrelated to game development",
         re.compile(r"\b(?:internships?|job board|student jobs?|career listings?)\b", re.IGNORECASE),
     ),
