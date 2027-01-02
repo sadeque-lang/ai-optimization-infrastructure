@@ -24,7 +24,7 @@ This audit distinguishes implementation, workflow execution, artifact creation, 
 
 - Vercel project: `ai-optimization-field-guide`; stable aliases: `ai-optimization-field-guide.vercel.app` and `ai-optimization-field-guide-azman-sadeque.vercel.app`.
 - Latest production deployment: [READY deployment](https://vercel.com/azman-sadeque/ai-optimization-field-guide/5KH5k3Nyb6m982E7bKGh5qWkxun4), ID `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4`, built from website commit `9227d55c99e4756126bd7041fed2441bd7df1137`.
-- Current main has later documentation-only changes; no website source change occurred after the deployed website commit.
+- Main changes after the deployed website commit include documentation, metadata and automation hardening; no website source change occurred after that deployed commit.
 - The root page is the NOVA-inspired Mission Control dashboard. Seven destination pages and the detailed legacy field guide at `/field-guide.html` remain present.
 - The visual-depth pass uses NASA Visible Earth imagery and remote Unsplash CDN images. These are hotlinked, not vendored. External image delivery, mobile browser rendering, keyboard interaction, accessibility and screenshot regression are **not** verified by the deployment metadata.
 - Dashboard counts and status labels are static explanatory summaries, not live telemetry. The Ask/search interface is curated local content, not a live LLM service.
