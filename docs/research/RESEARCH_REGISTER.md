@@ -94,3 +94,15 @@ n8n is fair-code: most source files use the Sustainable Use License, while .ee f
 - Dare MCP — https://trydare.com/mcp (credit-based product; no credits spent and no integration adopted).
 
 These are learning leads, not endorsements or adopted dependencies. See the creator-video analysis for source-by-source caveats and verification gates.
+
+
+## Platform source refresh — 2 January 2027
+
+The following official sources were rechecked for current platform capabilities. These are source-backed workflow updates, not evidence that this repository has completed a live integration.
+
+- **OpenAI API models:** the current catalogue lists `gpt-6-luna`, matching the configured bounded-runner model identifier. Model catalogue presence does not prove the linked API account can access the model or that the Actions secret is valid. https://developers.openai.com/api/docs/models
+- **Roblox Studio MCP:** the built-in Studio MCP server uses local stdio and can interact with a connected Studio session. It can reach any place the connected user can open; use trusted clients, a development place, source-control checkpoints and reviewed diffs. https://create.roblox.com/docs/studio/mcp
+- **Roblox AI workflows / Assistant:** Creator Hub documents direct DataModel and script operations, asset/material/model generation and playtest assistance. Generated content still requires quality, safety and rights review. https://create.roblox.com/docs/ai/accelerated-workflows and https://create.roblox.com/docs/assistant/guide
+- **Roblox multiplayer:** validate every client-originated remote input server-side; evaluate server authority with client prediction for suitable movement-heavy/competitive games. https://create.roblox.com/docs/scripting/security/client-server-boundary and https://create.roblox.com/docs/projects/server-authority
+- **Steam:** treat lobbies as discovery/grouping, not the gameplay transport. Choose Steam Networking or another transport separately and validate reconnect/host-loss. Steam Playtest uses an associated child App ID for gated testing. https://partner.steamgames.com/doc/features/multiplayer/matchmaking, https://partner.steamgames.com/doc/features/multiplayer/networking, https://partner.steamgames.com/doc/features/playtest
+- **Computer Vision data rights:** Qualcomm Jester is research-use licensed; do not assume commercial use. Roboflow's EgoHands derivative CC BY 4.0 listing does not automatically settle rights for every original source asset. HaGRID terms were not revalidated in this pass. No dataset was downloaded or promoted to approved use.
