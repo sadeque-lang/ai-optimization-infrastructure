@@ -78,3 +78,8 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .quickstart-card:hover,.resource-card:hover,.btn:hover{transform:none}
 }
+
+
+/* Accessibility contrast corrections for secondary labels and count badges. */
+.layer-button small{color:#aeb4d5}
+.resource-filters button span{color:#b7b8d6}

@@ -816,3 +816,188 @@ A manual source-level refresh added four candidates to the evidence ledger: Robl
 ## Second-wave Roblox / Steam candidate review — 2 January 2027
 
 Reviewed studstax (MIT/early Claude Code plugin), Roblue (no detected license; external product only), Godot Online & WebRTC Voice Chat (MIT with bundled native dependencies requiring separate review), and Edgegap's GodotSteam dedicated-server sample (MIT; Steam-ticket tests are publisher-reported). Godot Multiplayer Starter remains the first local test target because its bot and network-impairment harness avoids Steam partner credentials. No candidate was installed or adopted.
+
+
+## 2027-01-02 execution update — remaining-work baseline
+
+**Source of truth:** repository main at `e474c72249b5e24618b2d47b1ab71fdd66d36157`. This addendum supersedes earlier assumptions where noted.
+
+### What worked
+- The manual OpenAI runner workflow exists and is enabled. It uses the Responses API, a four-tool allowlist, bounded request/tool/token budgets, bubblewrap-isolated tests, and uploads a review artifact. Its runner code cannot commit, merge, deploy, publish, or run arbitrary shell/network operations.
+- Runner unit and mocked integration tests are part of repository CI. These validate safety and control flow without consuming API credits.
+- Roblox Studio MCP setup and a private-place read-first procedure are documented; the repo includes a Luau/Rojo starter and CI checks.
+- Computer Vision has a metadata evaluator for per-class/macro/micro metrics, p50/p95 latency, throughput and supplied memory measurements. Synthetic fixtures test the evaluator, not model accuracy.
+- The site and deployment path exist; the latest production site commit and independent browser acceptance remain separate concerns.
+
+### What did not work / is not yet proven
+- **OpenAI:** no complete hosted coding run is recorded in the current Actions evidence. The previous hosted smoke only proved one allowlisted read. The workflow is `workflow_dispatch` only; the available GitHub connection here can inspect runs/files but cannot dispatch a workflow. The user reports the API secret is configured, but secret values and presence cannot be read back. Do not label the hosted coding task complete until a new run and patch artifact are inspected.
+- **Roblox:** no disposable Windows Studio place/MCP session is available to this hosted environment. No live DataModel read, edit, playtest or save/publish behavior is proven.
+- **Godot:** no Godot executable, project checkout, two-client runtime or network simulator is available in this environment. Do not imply these tests were run.
+- **Computer Vision:** no licensed, pinned dataset/model prediction file or target-device measurements are attached. The evaluator is ready for metadata, but accuracy/FPS/memory/latency baselines do not exist.
+- **Website:** deployment metadata and repository CI do not prove browser layout, remote image loading, mobile behavior, keyboard navigation or accessibility. No browser session is available here.
+
+### Why / lessons
+- Mocked tests cannot prove provider authentication, model availability, correct generated patches or real runtime integration.
+- A configured GitHub Actions workflow is not an execution. Trigger, run ID, artifact, logs and final test evidence are all required.
+- Windows Studio, Godot clients and target CV hardware require local runtime access. Do not substitute documentation or synthetic fixtures for these tests.
+- Do not treat static portal counters as telemetry or hotlinked images as guaranteed assets.
+
+### What not to repeat
+1. Do not claim a run happened because a secret or workflow exists.
+2. Do not reuse revoked credentials, paste keys into chat, or attempt to inspect secret values.
+3. Do not give the coding agent broad write scope, workflow/dependency access, arbitrary shell, network or publishing rights.
+4. Do not use a production Roblox place, real user data, public Steam release, or destructive save data for first integration tests.
+5. Do not benchmark CV on training data, random adjacent video frames, mixed subjects across splits, or unpinned model/hardware settings.
+6. Do not call a deploy READY equivalent to a browser/accessibility pass.
+
+### Next actions and acceptance evidence
+1. **OpenAI (first):** GitHub → Actions → OpenAI bounded repository runner → Run workflow on `main`. Task: “Inspect the collector's retry/backoff behavior and improve one concrete reliability edge case in `src/aiopt/` with a focused regression test. Do not modify workflows, dependencies, credentials, generated research artifacts, or unrelated files.” Download the patch/status artifact; check run logs, request/tool/token budgets, scope, and that full tests passed after the final patch. Keep the patch unmerged pending review. Record run ID, artifact digest, usage and test result.
+2. **Roblox:** on Windows, create a disposable private place with no production data; enable Studio MCP; start read-only; record Studio/client and MCP versions; inspect the DataModel; make one reversible change; run local server/client playtests; verify save/reopen and undo/version rollback. Do not publish.
+3. **Godot:** pin engine version and commit; run headless import/unit tests; launch server plus two independent clients; run a bot scenario; add latency, jitter and packet-loss profiles; capture logs, assertions, FPS and desync/disconnect results. Record exact commands and environment.
+4. **Computer Vision:** choose a license-approved dataset and target device; pin checksums, subject/session split, model revision, preprocessing and runtime; generate held-out predictions; run at least three repetitions; report accuracy/F1, FPS, p50/p95 latency, peak memory, false activations and temporal flicker.
+5. **Website:** run Chromium desktop and mobile viewport checks on production; verify images, all nav/internal links, console/network errors, keyboard-only navigation, focus visibility, reduced motion, semantic landmarks, contrast and axe/WCAG checks; capture screenshots and attach report. Fix regressions via PR.
+6. **Close-out:** update this master, project history and detailed audit with exact evidence only. Merge via protected-main PR after CI; verify Vercel only if website files changed.
+
+**Status:** planning and test harnesses are implemented; the five end-to-end acceptance tasks remain open. The first OpenAI workflow dispatch is blocked only by the missing dispatch capability in this session, not by a confirmed API-key failure.
+
+
+## OpenAI runner execution evidence — 2027-01-02
+
+Run #53296558271 was manually dispatched on `main` at `e474c72249b5e24618b2d47b1ab71fdd66d36157`. GitHub Actions injected `OPENAI_API_KEY` (masked in logs); package installation and bubblewrap setup succeeded; the OpenAI runner started using configured model `gpt-6-luna`.
+
+**Outcome: failed safely, not an authentication failure.** The runner stopped with `supervisor token budget exceeded` after approximately 17 seconds. The coding task did not complete; no regression test ran and no usable patch was produced. GitHub uploaded artifact `openai-runner-review-53296558271` (334 bytes; SHA-256 `c6bf2c6c88d7b31d45663fd8663b7b921a8e99a10235e663d42efa29a4030f20`). This is effectively an empty/no-change review artifact, not a code proposal.
+
+**What worked:** dispatch, secret injection, runner environment, dependency installation, bubblewrap installation, runner startup and fail-safe artifact upload.
+
+**What failed:** model/agent execution exhausted the supervisor token budget before a bounded edit could be completed. The six-turn, 1,500-output-token-per-turn runner ceiling and 30,000-token UsageLedger do not override the supervisor's separate budget; the observed supervisor stop is earlier. No claim of model completion, tests, or code changes is justified.
+
+**Next correction:** inspect the platform's supervisor budget separately from the repository UsageLedger; reduce task context and task scope, cap initial output lower, require one targeted read before any patch, and add explicit run-level token/turn telemetry. Validate the chosen model ID against the current OpenAI API model catalogue rather than assuming the configured `gpt-6-luna` name is valid. Do not increase limits blindly or retry the same broad task. First run a tiny read-only smoke, then a single-file bounded task, then the coding task. Keep patch review and merge human-controlled.
+
+This evidence supersedes the earlier statement that no hosted dispatch had occurred. The OpenAI end-to-end coding acceptance task remains **not complete**.
+
+
+## Parallel execution evidence — 2 January 2027
+
+The production homepage was exercised with Chromium at 1440×1000 and 390×844. Both returned HTTP 200; no browser console errors, uncaught page errors, failed requests or broken in-page anchors were observed. Fourteen observed Unsplash background-image requests returned HTTP 200; the NASA Earth image request was not present in the captured response set and remains unverified. Keyboard-first focus landed on the “Skip to content” link with visible browser focus styling.
+
+axe-core WCAG 2.1 A/AA reported zero violations at both sizes (20 passing rules and 2 incomplete/manual-review rules per viewport). This is a homepage scan, not a full accessibility certification or exhaustive destination-page interaction test.
+
+The first mobile probe found document/body width 409px at a 390px viewport due to decorative geometry. A live CSS injection of `.home main { overflow-x: clip }` reduced both widths to 390px. The same fix is now proposed in `website/home.css`; final browser verification against the PR branch/preview is still required.
+
+Repository tests passed 135/135 using `PYTHONPATH=src python -m unittest discover -s tests -v`. The initial invocation without `PYTHONPATH=src` failed 11 imports because the project uses a src-layout package; this was a command correction, not a code defect. Playwright navigation using `networkidle` timed out, so the successful smoke uses `domcontentloaded` and a bounded settle delay.
+
+The OpenAI workflow run #53296558271 confirms that the API secret was injected and the runner started. The run failed at the separate supervisor token budget; no coding patch or regression test was completed. The configured `gpt-6-luna` identifier appears in the current official API model catalogue, so do not misdiagnose this run as a model-not-found or API-key failure. The exact next step is a small-context read-only smoke followed by a one-file task, with supervisor limits/telemetry checked separately from the internal UsageLedger.
+
+No Roblox Studio session, disposable Windows place, Godot project/runtime, licensed CV test dataset or target device was available. The repository scan found the Roblox starter and CV metadata evaluator but no Godot project directory. These remain local-runtime acceptance gates, not completed tests. Detailed browser results: [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
+
+
+## Corrected OpenAI budget diagnosis and branch verification — 2 January 2027
+
+Source inspection found that the exact `supervisor token budget exceeded` error is emitted by `src/aiopt/automation/delegation.py` in `UsageLedger.record()` when cumulative provider-reported input and output tokens exceed the runner's 30,000-token budget. The earlier statement that a separate external supervisor budget had been confirmed was incorrect and is superseded. The failed run did not log per-turn token usage, so the exact amount/turn is unknown. The configured `gpt-6-luna` model is listed in the current official OpenAI API model catalogue; the run is not evidence of invalid model ID or API-key failure.
+
+The runner now reduces read/tool output to 5,000 characters, task input to 3,000 characters, output cap to 900 tokens, turn cap to four and tool-call cap to eight; it sends a compact initial task contract and emits per-turn usage/projected budget telemetry before enforcing the ledger. Local test suite passed 136/136. No post-fix provider-backed run is yet recorded; use a compact read-only task plus fixed test check first.
+
+The mobile overflow CSS change was tested with the exact PR-branch stylesheet intercepted into Chromium: desktop document/body width 1440px at a 1440px viewport; mobile document/body width 390px at a 390px viewport. Both returned HTTP 200, retained 25 links, one main landmark and one H1, and had no console errors or failed requests. axe-core found zero WCAG 2.1 A/AA violations at either size (20 passed rules, 2 incomplete/manual review). See [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
+
+
+## Full-site browser and accessibility recheck — 2 January 2027
+
+A Chromium pass exercised all nine site routes at desktop 1440×1000 and mobile 390×844 (18 combinations). All routes returned HTTP 200; document width matched viewport in every case; no console/page errors or failed requests were observed. axe-core WCAG 2.1 A/AA reported zero violations in every route/viewport run, with one to three incomplete/manual-review items per page.
+
+The legacy field guide had three code-level issues uncovered by the broader pass: a single-element querySelector result was iterated as a collection; page-path links were passed to querySelector as if they were in-page anchors; and its brand link's aria-label did not contain the visible text. These are fixed by using querySelectorAll for collections, observing only hrefs beginning with #, and deriving the link name from its visible text. The two color-contrast failures were fixed with higher-contrast secondary label colors. Interaction smoke passed for mobile menu open/Escape close, a curated query answer and workflow-card expansion.
+
+The Knowledge Base mobile overflow came from long unbroken repository paths inside card paragraphs. `overflow-wrap:anywhere` fixed the 106px overflow at 390px. The homepage overflow fix also rechecked cleanly. Branch assets were injected into Chromium using response interception; these are not production changes until merge and deployment. The repository test suite now passes 140/140. Full details: [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
+
+
+## OpenAI runner dispatch guard — 2 January 2027
+
+The manual workflow's default task has been changed from a broad collector improvement to a read-only smoke: read README.md, report its title/first heading, run the fixed tests check and do not modify files. The default remains in the protected workflow; the workflow YAML is syntax-validated in CI. Use it as the first post-hardening provider run and inspect its per-turn usage telemetry/artifact before dispatching a single-file coding task. This does not itself constitute a successful provider run.
+
+
+## Godot / Roblox / Computer Vision parallel test update — 2 January 2027
+
+### Godot — partial pass
+The external MIT candidate `CodingQuests/godot-multiplayer-starter` at commit `ccde74b9490cdd8ff5856dc83eba4ff65dd7b380` was imported using official Godot 4.8 stable Linux x86_64. Import scan exited 0. A dedicated server listened on UDP 7654; two clients registered and received roster snapshots. In an instrumented disposable copy, a two-bot test gate waited until both peers were present, then both became ready and the server started a round with `peers=2` and `world_ready=3`. One bot connected through the candidate's UDP proxy configured at 80ms one-way delay, ±20ms jitter and 2% loss; bidirectional traffic and packet drops were observed. No crashes/errors appeared during the 9-second smoke. The instrumented copy adds log statements and a test-only readiness gate; the candidate repo was not altered. This is not Windows acceptance, full gameplay verification, or a project integration. Full record: [GODOT_MULTIPLAYER_STARTER_EVALUATION.md](../game-development/GODOT_MULTIPLAYER_STARTER_EVALUATION.md).
+
+### Roblox — blocked at tool trust / Studio boundary
+The repository contains a Rojo-first starter, pinned Rokit manifest and CI workflow. Local Rokit installation stopped because it requested explicit publisher trust for `JohnnyMorganz/StyLua`; no `--force` or trust bypass was used. No Rojo build, Roblox Studio plugin connection, Windows disposable-place test or publish test is claimed. Next action: obtain approval for the pinned tool publishers and run the starter in a disposable Windows Studio place. Never publish a test place to production.
+
+### Computer Vision — evaluator only
+The full repository test suite passes 141/141, including synthetic CV evaluator coverage. No licensed dataset/model prediction fixture or target device was supplied, so no real accuracy, throughput/FPS, memory or latency baseline is claimed.
+
+
+## Godot smoke automation — 2 January 2027
+
+Added `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-smoke.yml`. The script fetches the pinned candidate into a temp directory, downloads the official Godot 4.8 stable binary using curl (the initial Python urllib attempt returned HTTP 403; curl succeeds), imports the project, instruments only the temporary copy, and validates two bot clients, dedicated server round start and impaired UDP traffic. Local end-to-end script run passed all seven assertions. The workflow is read-only, secret-free and scoped to changes in the harness/evaluation. Windows acceptance remains open.
+
+
+## CI test-scope correction — 2 January 2027
+
+One CI attempt failed because a unit test read `.github/workflows/openai-runner.yml` from the network-isolated test copy. That file is intentionally excluded by the runner sandbox, so the test was invalid. Removed the test rather than weakening sandbox exclusions. Workflow YAML syntax remains validated in CI; local suite passes 140/140. The default read-only task is documented in `docs/automation/OPENAI_OVERNIGHT_RUNNER.md`.
+
+
+## Final CI / Vercel preview status — 2 January 2027
+
+The corrected PR head passed Repository quality in run `53299409441` (commit `282d0db17d21fb68a8d3e86b8bfbc098ed5356c3`). The prior failing run was due to a unit test trying to read `.github/workflows/openai-runner.yml` from a sandbox copy that intentionally excludes protected workflow files; the invalid test was removed and the 140-test suite passes in CI. The newly added Godot smoke workflow is not yet a default-branch PR check because the workflow file is itself new in this PR; the same script passed locally and will be runnable once merged/manual dispatch is available.
+
+Vercel preview deployment `dpl_5SmRctBP1e8mn9NhK9GDDrV9Xhe6` failed before build with `git_info_fail` while resolving Git metadata. No preview URL is considered valid and production was not changed. The branch stylesheet/JS/HTML was tested through Playwright response interception instead. Keep the production deployment untouched until PR review/merge and a successful Vercel deployment.
+
+
+## Parallel continuation — preview recovery and dataset discovery (2 January 2027)
+
+### Vercel preview recovery
+The Vercel Git-source API path continued to fail with `git_info_fail`. Project settings revealed the deployment root is `website`. A direct source-file deployment initially failed because its upload omitted the root-directory prefix; the next attempt included all 16 tracked files as `website/<file>` and succeeded. Deployment `dpl_5hPscuT38B5gjjCt1ybNdaAgwkTD` is **READY** at https://ai-optimization-field-guide-as0krz1lx-azman-sadeque.vercel.app. The preview is protected by project SSO: unauthenticated HTTP checks return 302 to Vercel SSO. Build readiness is verified, but authenticated content QA is not. No production deployment/domain was touched. This direct-file preview is a snapshot of the PR branch's website files, not a Git-linked deployment; use Git integration after its metadata issue is fixed.
+
+### OpenAI model ID verification
+The runner's `gpt-6-luna` identifier is listed on the current official OpenAI API overview as GPT-6 Luna, so the model identifier is not the cause of the prior token-budget failure. Keep it unchanged. Source: https://platform.openai.com/overview.
+
+### Computer Vision dataset candidate
+Hugging Face metadata identifies `cj-mills/hagrid-sample-30k-384p` as a public 1.01 GB derivative containing 31,833 images and tagged `cc-by-sa-4.0`. Dataset Viewer processing currently reports failures/no processed split metadata, so do not rely on Viewer statistics. It is a third-party derivative, not the canonical HaGRID repository. Treat it only as a candidate pending provenance and CC BY-SA 4.0 attribution/share-alike review; no download or model training occurred. Source: https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p.
+
+
+## Parallel validation update — 2 January 2027
+
+### Roblox — pinned Linux toolchain validated
+The user approved the pinned publisher trust. In a disposable Linux audit sandbox, official Rokit 1.2.0 was downloaded from the upstream GitHub release. Explicit trust was recorded for the five exact manifest publishers: `rojo-rbx/rojo`, `upliftgames/wally`, `lune-org/lune`, `JohnnyMorganz/StyLua`, and `Kampfkarren/selene`. Installed versions matched the manifest: Rojo 7.7.1, Wally 0.3.2, Lune 0.10.4, StyLua 2.7.0 and Selene 0.33.0. `stylua --check src tests` passed; Selene reported 0 errors, 0 warnings and 0 parse errors; `lune run tests/round_state.spec.luau` passed; `rojo build` produced a 2.5 KB `RobloxStarter.rbxl`. This is Linux template validation only. Windows Studio plugin connection, disposable-place playtest, save/reopen and rollback remain outstanding. No publish occurred.
+
+### Computer Vision — alternative dataset provenance review
+Reviewed the Hugging Face card and Dataset Viewer structure for `travis-moore/egocentric-xr-hand-gestures`. Card declares CC BY 4.0. Viewer reports one train split with 5,396 rows and 15 columns: image, session/frame/time, gesture label, prompt and Apple Vision/MediaPipe hand-found, pinch-ratio and processing-time fields. The card describes 5,396 1920×1080 JPEG frames, 2,733 labelled frames, one wearer, both hands, one session (about 3.6 minutes) and 16 labels including transition. Its published benchmark is a narrow egocentric pinch-detection comparison; reported figures are the dataset publisher's own benchmark, not independently reproduced here. It is a useful candidate for a focused MediaPipe/temporal pinch evaluation but not a representative general gesture dataset. Dataset repository metadata reports approximately 1.56 GB; no files were downloaded and no training occurred. Source: https://huggingface.co/datasets/travis-moore/egocentric-xr-hand-gestures.
+
+### Latest CI confirmation
+On PR head `8cf0673831e91f7d04da2ccb686e5c5350e97360`, Repository quality run [53302339688](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339688) and Godot multiplayer candidate smoke run [53302339690](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339690) both completed successfully. Local Python suite also passed 140/140. PR #190 remains open and unmerged.
+
+
+## 2027-01-02 — Full secondary portal rebuild and runner smoke
+
+User reported that the earlier Vercel preview redesigned only the landing page. Inspection confirmed the seven secondary route templates were effectively copies of one generic layout with interchangeable card lists. Replaced those routes with route-specific content and shared page components: architecture layers, execution workflow catalog, bounded agent roles, research domains and evidence caveats, operations status, canonical document navigation, and release history. Added responsive navigation and a more complete visual system with metrics, evidence panels, next actions and source trails.
+
+Verification: 140/140 Python tests passed; JavaScript syntax check passed; all seven HTML templates have required render targets and no duplicate IDs. The sandbox did not have Playwright installed, so this pass does not claim new browser/axe verification. A fresh Vercel preview snapshot is READY at https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app (deployment `dpl_DpDRnjJ24XdeSbsz456t8fUzQ6x3`). Production was not modified. Authenticated route-by-route visual QA remains pending user confirmation/access.
+
+OpenAI runner [53304761582](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53304761582) completed successfully. The bounded read-only task reported README title “AI Optimization Infrastructure”, first heading “Start here”, and fixed test check exit 0. Usage was 5,153 total tokens and two tool calls. No files were modified; the 334-byte artifact is expected. This is a provider-backed read-only smoke only, not a completed code-writing task.
+
+Roblox Actions workflow is defined at `.github/workflows/roblox-quality.yml` and appears as **Roblox template build**. It is available on main with `workflow_dispatch`; select branch `audit/remaining-work-baseline-20270102` to run pinned template lint/tests/build and upload the .rbxl artifact. It does not publish to Roblox. Windows Studio playtest remains a separate acceptance task.
+
+## 2027-01-02 — Consolidated continuation and cleanup plan
+
+See the canonical master file section “2027-01-02 — Consolidated status and repository hygiene” for the compact evidence matrix, lessons, do-not-repeat list and next actions.
+
+Verified additions: OpenAI provider read-only smoke #53304761582 passed (5,153 tokens, two tool calls, no writes); coding-task acceptance remains unproven. Roblox pinned Linux toolchain passed lint/test/build; Windows Studio acceptance remains unverified. Godot Linux candidate smoke #53302339690 passed seven assertions; Windows/gameplay acceptance remains open. Seven secondary portal pages were rebuilt route-specifically; 140 Python tests and static checks passed. Preview READY at https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app; authenticated browser QA remains pending. PR #190 remains open, mergeable and unmerged. Production remains untouched.
+
+Repository hygiene: branch inventory returned 38 branches. Target is four active branches (main, current audit PR branch, future runner-hardening, future domain vertical-slices). Do not delete until open PRs and unique commits are reconciled. Connected GitHub actions available in this session do not expose branch deletion; owner-side GitHub UI or an approved Git client is required for actual remote deletion. No deletion is claimed.
+
+Lessons: keep provider tasks tiny and bounded; a passing smoke is not a coding pass; Linux toolchain success is not Windows acceptance; READY/static site checks are not browser QA; synthetic CV tests are not a real benchmark. Never repeat broad runs or infer production readiness from artifacts alone.
+
+## 2027-01-02 — Latest PR-head CI confirmation
+The updated master/history commits at PR head `b29858d69197495b6349463c9e2dddc1a47e303d` passed Repository quality [53310650246](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53310650246) and Godot multiplayer candidate smoke [53310650256](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53310650256). Both completed successfully. PR #190 remains open and unmerged.
+
+## 2027-01-02 — Parallel acceptance and branch reconciliation
+
+Branch audit: 38 branches; only PR #190 is open. PR #190 has no reviews or inline review threads. Eight closed-unmerged branches contain unique work (CV hand tracking, context-compaction hardening, Roblox/Steam intake, repository/Blood integration, research CI and site redesign) and are ahead of main by 5–32 commits. Preserve them; do not delete by pattern. One one-commit context-compaction snapshot still needs content comparison. Connected GitHub actions lack remote branch deletion.
+
+Playwright Chromium tested eight routes at desktop (1440px) and mobile (390px), but every route returned Vercel Authentication login (`Login – Vercel`) rather than portal content. This verifies access protection, not page UI. No bypass was attempted. Complete authenticated visual/accessibility QA after owner access is available.
+
+OpenAI coding-task dispatch is blocked because the available GitHub connector has no workflow-dispatch operation and the sandbox has no repository OpenAI credential. Do not substitute mocks. Roblox Studio and Godot Windows acceptance require a real Windows desktop/editor; Linux smoke remains the only verified evidence.
+
+CV pilot candidate: `travis-moore/egocentric-xr-hand-gestures`, CC BY 4.0, 5,396 frames, one subject/session, 16 labels and 21-joint metadata. Pilot only; not a general benchmark. Define splits, target device, macro/per-class F1, confusion matrix, p50/p95 latency and throughput. No download/training performed.
+
+Next: preserve/triage unique branches and selectively integrate tested deltas; obtain normal authenticated preview access; run a one-file OpenAI Actions task; complete Windows Studio/Godot acceptance; approve a bounded licensed CV subset and target device; keep evidence synchronized in the master.

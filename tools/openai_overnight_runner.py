@@ -5,13 +5,18 @@ from pathlib import Path
 
 MAX_FILE = 200_000
 MAX_DIFF = 100_000
+MAX_READ_CHARS = 5_000
+MAX_TASK_CHARS = 3_000
+MAX_OUTPUT_TOKENS = 900
+MAX_MODEL_TURNS = 4
+MAX_TOOL_CALLS = 8
 TOOLS = [
     {"type": "function", "name": "read_file", "description": "Read a non-sensitive UTF-8 file within the repository.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"], "additionalProperties": False}},
     {"type": "function", "name": "apply_patch", "description": "Apply a validated text-only unified diff within the task write scope.", "parameters": {"type": "object", "properties": {"unified_diff": {"type": "string"}}, "required": ["unified_diff"], "additionalProperties": False}},
     {"type": "function", "name": "run_check", "description": "Run fixed check: compile, tests, or json-config.", "parameters": {"type": "object", "properties": {"check_id": {"type": "string", "enum": ["compile", "tests", "json-config"]}}, "required": ["check_id"], "additionalProperties": False}},
     {"type": "function", "name": "git_diff", "description": "Return the current text diff.", "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False}},
 ]
-INSTRUCTIONS = """Work only on the supplied repository task. Inspect before editing and make the smallest change. Use only supplied tools and respect the task write scope. Never access credentials or environment variables, network, install packages, deploy, publish, delete files, modify CI workflows or dependency policy, or run arbitrary commands. Run the full tests after the final patch. Never claim a check passed unless you ran it."""
+INSTRUCTIONS = """Work only on the supplied repository task. Inspect before editing and make the smallest change. Use only supplied tools and respect the task write scope. Never access credentials or environment variables, network, install packages, deploy, publish, delete files, modify CI workflows or dependency policy, or run arbitrary commands. Run the full tests after the final patch. Never claim a check passed unless you ran it. Read only the smallest relevant files, one at a time; do not request repository-wide dumps. Keep tool outputs concise and stop when the acceptance criteria are met."""
 
 SENSITIVE_NAMES = {".env", ".env.local", ".env.production", ".envrc", ".netrc", ".npmrc", ".pypirc", ".ssh", ".aws", ".kube", "credentials", "credentials.json", "id_rsa", "id_ed25519", "secrets.json", "service-account.json", "application_default_credentials.json", "token.json"}
 SENSITIVE_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".token")
@@ -79,7 +84,7 @@ def read_file(root, rel):
     p = path(root, rel)
     if not p.is_file() or p.stat().st_size > MAX_FILE:
         raise ValueError("missing file or file too large")
-    return p.read_text(encoding="utf-8")[-12000:]
+    return p.read_text(encoding="utf-8")[:MAX_READ_CHARS]
 
 
 def apply_patch(root, diff, write_scope=None):
@@ -223,7 +228,7 @@ def tool(root, name, args, task_spec):
 def run(root, task, model):
     if not os.environ.get("OPENAI_API_KEY"):
         raise RuntimeError("OPENAI_API_KEY missing")
-    if not task.strip() or len(task) > 8000:
+    if not task.strip() or len(task) > MAX_TASK_CHARS:
         raise ValueError("task length invalid")
     from aiopt.automation import RiskLevel, TaskSpec, TaskStatus, UsageLedger, transition
     task_spec = TaskSpec(
@@ -252,14 +257,27 @@ def run(root, task, model):
         raise RuntimeError("working tree must be clean")
     from openai import OpenAI
     client = OpenAI(timeout=60, max_retries=1)
-    response = client.responses.create(model=model, instructions=INSTRUCTIONS, input=f"Repository: {root}\nTask contract: {json.dumps(task_spec.to_dict())}", tools=TOOLS, max_output_tokens=1500)
+    response = client.responses.create(model=model, instructions=INSTRUCTIONS, input=f"Task: {task_spec.objective}\nWrite scope: src/, tests/, docs/.\nAcceptance: inspect first; make one minimal change; run tests after the final patch; stop for human review.", tools=TOOLS, max_output_tokens=MAX_OUTPUT_TOKENS)
     ledger = UsageLedger(budget_tokens=30000)
     calls = 0
     tests_passed = False
-    for turn_index in range(6):
+    for turn_index in range(MAX_MODEL_TURNS):
         usage = getattr(response, "usage", None)
         function_calls = [item for item in response.output if getattr(item, "type", None) == "function_call"]
         input_tokens, output_tokens, cached_tokens = _usage_counts(usage)
+        projected_total = ledger.total_tokens + input_tokens + output_tokens
+        print(json.dumps({
+            "event": "usage", "turn": turn_index + 1,
+            "input_tokens": input_tokens, "output_tokens": output_tokens,
+            "cached_input_tokens": cached_tokens,
+            "projected_total_tokens": projected_total,
+            "budget_tokens": ledger.budget_tokens,
+        }, sort_keys=True), file=sys.stderr)
+        if projected_total > ledger.budget_tokens:
+            raise RuntimeError(
+                f"token budget would be exceeded on turn {turn_index + 1}: "
+                f"{projected_total}/{ledger.budget_tokens} tokens"
+            )
         ledger.record(
             child_task_id=task_spec.task_id,
             input_tokens=input_tokens,
@@ -276,7 +294,7 @@ def run(root, task, model):
         outputs = []
         for item in function_calls:
             calls += 1
-            if calls > 12:
+            if calls > MAX_TOOL_CALLS:
                 raise RuntimeError("tool-call ceiling reached")
             try:
                 result = tool(root, item.name, json.loads(item.arguments), task_spec)
@@ -286,10 +304,10 @@ def run(root, task, model):
                     tests_passed = _successful_test_check(result)
             except Exception as exc:
                 result = json.dumps({"error": str(exc)})
-            outputs.append({"type": "function_call_output", "call_id": item.call_id, "output": result[:12000]})
-        if turn_index == 5:
+            outputs.append({"type": "function_call_output", "call_id": item.call_id, "output": result[:MAX_READ_CHARS]})
+        if turn_index == MAX_MODEL_TURNS - 1:
             raise RuntimeError("model-turn ceiling reached; no additional API request was issued")
-        response = client.responses.create(model=model, instructions=INSTRUCTIONS, previous_response_id=response.id, input=outputs, tools=TOOLS, max_output_tokens=1500)
+        response = client.responses.create(model=model, instructions=INSTRUCTIONS, previous_response_id=response.id, input=outputs, tools=TOOLS, max_output_tokens=MAX_OUTPUT_TOKENS)
     raise RuntimeError("model-turn ceiling reached")
 
 

@@ -99,3 +99,6 @@
 .home .footer-inner .visual-credit a{color:#a9c8d9}
 @media(max-width:760px){.visual-gallery{grid-template-columns:1fr 1fr}.visual-tile:first-child{grid-column:span 2;height:190px}}
 @media(max-width:520px){.visual-gallery{grid-template-columns:1fr}.visual-tile:first-child{grid-column:auto}.visual-tile{height:185px}.home .footer-inner .visual-credit{width:100%}}
+
+/* Keep decorative orbital geometry from widening narrow mobile viewports. */
+@media(max-width:760px){.home main{overflow-x:clip}}

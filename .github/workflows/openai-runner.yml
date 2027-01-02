@@ -6,7 +6,7 @@ on:
         description: One bounded repository task
         required: true
         type: string
-        default: "Review the Python collector and improve one concrete reliability issue with a regression test."
+        default: "Read README.md, report its title and first heading, and run the fixed tests check. Do not modify files."
 permissions:
   contents: read
 concurrency:
