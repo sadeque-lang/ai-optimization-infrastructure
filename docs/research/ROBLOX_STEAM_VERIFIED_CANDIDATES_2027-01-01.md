@@ -33,3 +33,24 @@ This is an initial source-level review of ten repositories discovered by the Rob
 ## Evidence boundary
 
 All ten rows are source-level checks only. None is marked as a tested integration, adopted dependency, safe-to-run binary, or verified production workflow. See the [source verification ledger](../../data/research/source_verification_ledger.csv) for per-repository records.
+
+
+## Follow-up candidate refresh — 2 January 2027
+
+This is a separate source-level follow-up, not a rerun of the GitHub topic collector. Four additional repositories were checked against the GitHub repository API, default-branch README and latest-release endpoint where available. The repository API supplied the license field; release tags/dates are GitHub release metadata. No repository was cloned, installed, executed, benchmarked, or connected to Studio/Steam.
+
+| Repository | Verified facts | License / release | Assessment |
+|---|---|---|---|
+| [BloxForge](https://github.com/princeofscale/bloxforge) | README describes a local MCP bridge for Roblox Studio covering Luau inspection/editing, world construction, playtests, debugging, Rojo/Rokit/Wally orchestration, scoped capabilities, confirmation gates, dry runs and rollback. GitHub reports 9 stars, default branch `main`, last push 2026-10-15. | MIT; latest release v4.4.0 published 2026-09-01. | **High-priority isolated evaluation.** Promising capability model, but release/push freshness gap and low adoption mean inspect source, dependencies, network binding and permission boundaries before trial. |
+| [Godot Multiplayer Starter](https://github.com/CodingQuests/godot-multiplayer-starter) | README documents server-authoritative ENet co-op, host/client/dedicated-server modes, client prediction/reconciliation, validated RPCs, bot client, network inspector and lag/loss simulation. README reports testing on Godot 4.7.2 stable with host/client on one machine and headless dedicated server. GitHub reports 74 stars; last push 2026-10-09. | MIT; v1.0.0 published 2026-10-03. | **High-priority co-op test harness candidate.** Its test tooling makes it a stronger first review target than a template with no stated fault-injection tools. README test claims remain publisher claims until reproduced. |
+| [Roblox Studio Agent Plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | Official Roblox repository. README describes setup for Claude and ChatGPT desktop/Codex, connecting to Studio's built-in MCP server. It warns that agents can modify places and recommends saving a version before larger changes. GitHub reports 166 stars; last push 2026-12-18. | MIT; no GitHub release found. | **Preferred first Roblox integration path.** Official source and native Studio MCP reduce third-party bridge dependency. Use a disposable development place and review every mutation. |
+| [game-ci/steam-deploy](https://github.com/game-ci/steam-deploy) | README describes a GitHub Action wrapper around `game-ci/cli deploy steam`, invoking Valve SteamCMD on the runner. Requires Steam partner access and a dedicated build account; supports Config VDF or username/password/TOTP. GitHub reports 353 stars; last push 2026-12-21. | MIT; v3.3.2 published 2026-12-01. | **Deployment workflow reference, gated.** Do not add secrets or publish until there is a Steam partner account, dedicated least-privilege build account, App ID and test branch. Pin a reviewed version/commit. |
+
+### Priority changes
+
+1. Test the official Roblox Studio Agent Plugin in a disposable place before evaluating third-party bridges. It is the official integration and directly documents the Windows/Codex setup path.
+2. Keep BloxForge as a comparison candidate, not an adopted tool. Its README's safety features are not a security audit, and release freshness needs review.
+3. Use Godot Multiplayer Starter as the first multiplayer code-review/validation target. Reproduce its two-client and dedicated-server tests before comparing Friendslop Template or GodotSteam-specific projects.
+4. Keep game-ci/steam-deploy as a deployment design reference only. No Steam credentials, App ID, or upload were used.
+
+All four remain research candidates, not project dependencies or verified integrations. See the source verification ledger for dates and evidence boundaries.
