@@ -147,8 +147,7 @@ A topic automation is ready for controlled recurring use only when it has a writ
 
 Last reviewed: 2027-01-01
 
-| Adapter | Status | Notes |
-|---|---|---|
+| Adapter | Status | Notes ||---|---|---|
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 
@@ -298,7 +297,6 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Source image reference: NASA Blue Marble / NASA Goddard Space Flight Center, https://science.nasa.gov/resource/blue-marble/ . The globe texture is an Earth imagery asset from NASA's Visible Earth catalog (eoimages.gsfc.nasa.gov).
 - Implementation branch: site/nova-command-dashboard-20270102. CI and production deployment must pass on the merged commit before this redesign is described as live. Manual browser verification remains a separate check.
 
-
 ## NOVA mission-control production release close-out — 2 January 2027
 
 - PR #161 merged successfully as main commit `8aa47ec7bf16557381489c66a4b2c8773067ab2e`.
@@ -307,3 +305,10 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Deployment inventory confirms the new `index.html` and `home.css`, shared observatory assets, all seven destination pages and the preserved `field-guide.html` with its original portal data and application script.
 - The public web inspection endpoint could not fetch the live hostname, so no manual browser interaction or external image-fetch pass is claimed. The deployment status, exact commit, aliases, workflow result and deployed file inventory are verified.
 - The homepage now uses a NASA Blue Marble / Visible Earth texture reference with CSS lighting and orbit details. The site remains static and responsive; no new runtime JavaScript dependency was introduced.
+
+## Visual texture and image-depth update — 2 January 2027
+
+- Follow-up to the NOVA dashboard: added photographic space context, layered material grain, atmospheric planet lighting, image-backed dashboard panels and a three-tile visual gallery so the homepage no longer relies on flat CSS geometry alone.
+- Source references include NASA Blue Marble / Visible Earth and Unsplash image CDN endpoints. Asset URLs, usage notes, performance constraints and remote-host caveats are recorded in [Visual Asset Enhancement](docs/site/VISUAL_ASSET_ENHANCEMENT_20270102.md).
+- Project history records the implementation branch and verification boundaries. The page remains static, responsive and reduced-motion aware; no WebGL runtime or new application backend was introduced.
+- Status is pending PR/CI/production verification. A READY deployment is not claimed until the merged commit is confirmed in Vercel.
