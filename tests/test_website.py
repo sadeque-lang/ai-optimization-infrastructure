@@ -74,6 +74,26 @@ class WebsiteStaticTests(unittest.TestCase):
         for target in ("architecture", "workflows", "research", "docs"):
             self.assertIn(f'href="#{target}"', html)
 
+    def test_mobile_navigation_uses_query_all_for_link_iteration(self) -> None:
+        script = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertIn('$("a",nav).forEach', script)
+        self.assertIn('const sectionLinks=$(".nav a, .mobile-nav a")', script)
+
+    def test_mobile_overflow_and_long_path_wrapping_are_guarded(self) -> None:
+        home_css = (SITE / "home.css").read_text(encoding="utf-8")
+        observatory_css = (SITE / "observatory.css").read_text(encoding="utf-8")
+        self.assertIn(".home main{overflow-x:clip}", home_css)
+        self.assertIn(".card p{overflow-wrap:anywhere}", observatory_css)
+
+    def test_legacy_portal_brand_name_uses_visible_text(self) -> None:
+        html = (SITE / "field-guide.html").read_text(encoding="utf-8")
+        self.assertNotIn('aria-label="Workflow portal home"', html)
+
+    def test_secondary_label_contrast_overrides_are_present(self) -> None:
+        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".layer-button small{color:#aeb4d5}", css)
+        self.assertIn(".resource-filters button span{color:#b7b8d6}", css)
+
     def test_mobile_navigation_has_escape_and_active_section_support(self) -> None:
         script = (SITE / "app.js").read_text(encoding="utf-8")
         self.assertIn('event.key==="Escape"', script)
