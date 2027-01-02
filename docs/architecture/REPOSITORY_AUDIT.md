@@ -1,4 +1,21 @@
-# Repository-wide audit — 31 December 2026
+# Current repository audit — 2 January 2027
+
+The fresh repository-wide audit and current evidence ledger are maintained in [Full project audit](../operations/FULL_PROJECT_AUDIT_2027-01-02.md). This file's original 31 December 2026 assessment is retained below as a historical baseline; do not use its old run IDs or status statements as current.
+
+## Current baseline
+
+- Main baseline at audit start: `77291da7bb6d66f66c07827711c6a91875a136b9`; protected `main`; 241 tracked tree entries.
+- Main quality CI passed: [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482).
+- Production deployment READY: `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4`, website source commit `9227d55c99e4756126bd7041fed2441bd7df1137`.
+- Latest observed scheduled AI collector and automatic review handoff passed: [53195616730](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195616730) and [53195783455](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195783455).
+- Roblox/Steam topic discovery remains at 54 unverified candidates from the previous verified snapshot; no fresh 2 January topic run was found in the inspected recent Actions window.
+- Open stale PRs #157 and #160 were closed as superseded; their branches remain preserved.
+- Context compaction is being reduced from every 15 minutes to weekly Sunday 21:00 UTC, with relevant documentation pushes and manual dispatch retained.
+- Full hosted OpenAI coding, real CV baseline, Roblox runtime, Steam partner integration and browser-level website QA remain unverified.
+
+---
+
+# Historical repository-wide audit — 31 December 2026
 
 ## Executive status
 
