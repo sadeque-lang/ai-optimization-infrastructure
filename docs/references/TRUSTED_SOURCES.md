@@ -50,3 +50,13 @@
 | Steam Networking — https://partner.steamgames.com/doc/features/multiplayer/networking | Primary | Current networking API families | No target-game integration or network benchmark |
 | Qualcomm Jester — https://www.qualcomm.com/developer/software/jester-dataset | Primary | Dataset size/classes and research-use agreement | Research license; obtain/inspect agreement before use |
 | EgoHands derivative — https://universe.roboflow.com/brad-dwyer/egohands-public | Secondary hosting/license listing | Roboflow-hosted derivative listing says CC BY 4.0 | Verify exact version and original-source rights before redistribution |
+
+
+## Agent and inference tooling source review — 2 January 2027
+
+| Source | Class | Scope checked | Limits |
+|---|---|---|---|
+| [OmniRoute repository](https://github.com/cheaper-inference/OmniRoute) · [security policy](https://github.com/cheaper-inference/OmniRoute/blob/main/SECURITY.md) · [auth posture](https://github.com/cheaper-inference/OmniRoute/blob/main/docs/security/INFERENCE_AUTH_POSTURE.md) | P1 maintainer source | OpenAI-compatible gateway, routing, provider integrations, auth/security documentation and MIT license indication | Maintainer claims do not establish our security posture, provider availability, current quotas, privacy suitability or cost/quality gains. Review exact release before installation. |
+| [Ponytail repository](https://github.com/dietrichgebert/ponytail) · [benchmark report](https://github.com/dietrichgebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md) | P1 maintainer source | Simplification, whole-repository review, audit and isolated task-to-PR workflow; MIT license indication | Published benchmark numbers are maintainer-reported for their setup and are not results for this project. |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | P1 maintainer source | Skill workflows for spec, planning, incremental implementation, TDD, source-driven development and review; MIT license indication | Host compatibility varies; inspect exact skills/scripts and pin revision before installing. |
+| [Graphify repository](https://github.com/Graphify-Labs/graphify) | P1 maintainer source | Local AST/code graph, documentation ingestion, graph query/update and edge provenance labels; repository reports Apache-2.0 and MIT license files | Verify exact release/component licenses; inferred edges and model-assisted extraction are not ground truth; token claims are corpus-specific. |
