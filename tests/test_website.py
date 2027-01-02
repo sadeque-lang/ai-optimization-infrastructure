@@ -78,6 +78,7 @@ class WebsiteStaticTests(unittest.TestCase):
         script = (SITE / "app.js").read_text(encoding="utf-8")
         self.assertIn('$("a",nav).forEach', script)
         self.assertIn('const sectionLinks=$$(".nav a, .mobile-nav a")', script)
+        self.assertIn('href.startsWith("#")', script)
 
     def test_mobile_overflow_and_long_path_wrapping_are_guarded(self) -> None:
         home_css = (SITE / "home.css").read_text(encoding="utf-8")
