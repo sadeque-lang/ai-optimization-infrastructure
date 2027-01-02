@@ -628,7 +628,7 @@ This release publishes documentation and portal updates. It does **not** install
 - **Blood:** experimental early-pre-alpha candidate; no compiler, runtime or dependency adopted.
 - **Roblox:** template CI builds an artifact; Studio runtime, multiplayer, DataStore, exploit-resistance and publishing remain unverified. Official Studio MCP docs were refreshed on 2 January.
 - **Steam:** workflow/research guidance only; no partner/SteamPipe production integration. Official Playtest, lobby and networking docs were refreshed on 2 January.
-- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added; major-version proposals #168–#171 were closed pending compatibility review, and PR #173 disabled automatic major updates.
+- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added; major-version proposals #168–#171 were closed pending compatibility review, and PR #173 disabled automatic major updates. Compatible minor update PR #174 upgraded `actions/download-artifact` to v4.3.0; PR #177 removed invalid optional labels.
 - **Website QA:** Vercel deployment and deployed files are verified; real-browser route, image-host, mobile, keyboard and accessibility testing remains outstanding. Dashboard metrics are static summaries, not live telemetry.
 ## 1 January 2027 — Computer Vision ownership and cosmic portal refresh
 
@@ -798,3 +798,11 @@ This release publishes documentation and portal updates. It does **not** install
 - PR #172 merged the generated compact master and dated backup after its pull_request quality run [53290458448](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290458448) passed. The permanent original and five rolling compact snapshots remain preserved.
 - Dependabot initially opened four major-version proposals (#168–#171); all were closed without merging. PR #173 added major-version ignore rules, passed quality CI [53290607539](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290607539), and merged as `623f3b8`. Minor/patch update proposals remain enabled.
 - Browser-level verification of the public hostname and remote image delivery remains outstanding; the public URL inspection endpoint was inaccessible. Deployment READY is not a substitute for manual browser QA.
+
+
+## Dependency maintenance follow-up — 2 January 2027
+
+- Dependabot's initial major proposals #168–#171 were closed without merging. PR #173 disabled semver-major updates while retaining weekly minor/patch proposals.
+- Dependabot then proposed a compatible minor `actions/download-artifact` v4.3.0 update. PR #174 passed repository quality [53290737673](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290737673) and merged as `dff6ff0`.
+- Dependabot warned that optional labels `dependencies`, `python` and `github-actions` did not exist. PR #177 removed those labels, passed quality [53290876998](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290876998), and merged as `ead8dba`.
+- Major updates remain manual compatibility/migration work; minor/patch PRs still require CI and human merge approval.

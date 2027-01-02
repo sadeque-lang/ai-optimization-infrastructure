@@ -43,7 +43,7 @@ To verify a schedule, inspect the Actions run event and confirm `event=schedule`
 
 ### Dependency updates
 - Dependabot runs weekly for pip and GitHub Actions.
-- Automatic major-version updates are disabled; major upgrades require a separate compatibility/migration PR and explicit review. Minor/patch proposals still require normal CI and human merge approval.
+- Automatic major-version updates are disabled; major upgrades require a separate compatibility/migration PR and explicit review. Minor/patch proposals are weekly, carry no labels unless those labels are created in the repository, and still require normal CI and human merge approval. The first compatible action minor update (`actions/download-artifact` v4.3.0) passed CI and merged; invalid optional labels were removed.
 
 ### Context compaction
 - Workflow: `.github/workflows/context-compaction.yml`.
