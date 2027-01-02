@@ -934,3 +934,10 @@ Added `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-
 ## CI test-scope correction — 2 January 2027
 
 One CI attempt failed because a unit test read `.github/workflows/openai-runner.yml` from the network-isolated test copy. That file is intentionally excluded by the runner sandbox, so the test was invalid. Removed the test rather than weakening sandbox exclusions. Workflow YAML syntax remains validated in CI; local suite passes 140/140. The default read-only task is documented in `docs/automation/OPENAI_OVERNIGHT_RUNNER.md`.
+
+
+## Final CI / Vercel preview status — 2 January 2027
+
+The corrected PR head passed Repository quality in run `53299409441` (commit `282d0db17d21fb68a8d3e86b8bfbc098ed5356c3`). The prior failing run was due to a unit test trying to read `.github/workflows/openai-runner.yml` from a sandbox copy that intentionally excludes protected workflow files; the invalid test was removed and the 140-test suite passes in CI. The newly added Godot smoke workflow is not yet a default-branch PR check because the workflow file is itself new in this PR; the same script passed locally and will be runnable once merged/manual dispatch is available.
+
+Vercel preview deployment `dpl_5SmRctBP1e8mn9NhK9GDDrV9Xhe6` failed before build with `git_info_fail` while resolving Git metadata. No preview URL is considered valid and production was not changed. The branch stylesheet/JS/HTML was tested through Playwright response interception instead. Keep the production deployment untouched until PR review/merge and a successful Vercel deployment.
