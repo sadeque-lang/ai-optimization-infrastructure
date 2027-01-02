@@ -463,3 +463,29 @@ All other branches are cleanup candidates, not presumed safe to delete. Preserve
 
 ### Latest PR-head CI confirmation — 2027-01-02
 - After the master/history updates, current PR head `b29858d69197495b6349463c9e2dddc1a47e303d` passed Repository quality run [53310650246](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53310650246) and Godot multiplayer candidate smoke run [53310650256](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53310650256). Both completed successfully. PR #190 remains open and unmerged.
+
+## 2027-01-02 — Parallel acceptance and branch reconciliation
+
+### Branch reconciliation evidence
+- Inventory: 38 remote branches. Open PR inventory: only PR #190, targeting main. PR #190 has no submitted reviews or inline review threads; it is mergeable and unmerged.
+- Merged PR heads in the inventory are safe cleanup candidates only after checking that the branch is not needed by another workflow. Closed-unmerged branch candidates are not safe to delete: `cv/itsgiving-virtual-hand-integration` is 6 commits ahead of main and includes a hand-gesture implementation and tests; `fix/context-compaction-pr-permission-fallback` is 7 commits ahead and changes compaction workflow/tests; `automation/context-compaction-20270101` is 13 commits ahead; `feat/roblox-steam-research-intake-20270101` is 18 commits ahead; `chore/repository-dedupe-blood-integration` is 31 commits ahead; `verify/domain-research-intake-ci` is 32 commits ahead; `feat/domain-research-intake-roblox-steam` is 25 commits ahead; `site/nova-observatory-dashboard-20270102` is 5 commits ahead. These contain potentially unique work and must be preserved or selectively cherry-picked before any deletion.
+- `automation/context-compaction-53019608318` is one commit ahead but also needs backup/master-content comparison. No branch deletion is exposed by the connected GitHub action set. Do not delete the unique-work candidates.
+- Consolidation rule: merge/cherry-pick reusable work into PR #190 or a small number of domain branches after tests; archive branch refs before deleting. Do not force-push or prune by name pattern alone.
+
+### Browser QA result
+- Playwright Chromium was installed in an isolated QA sandbox and attempted all eight portal routes at 1440px and 390px.
+- All routes returned HTTP 200 but rendered the Vercel Authentication login page (`title: Login – Vercel`, `h1: Log in to Vercel`) rather than the portal. The run therefore verifies the protection boundary and responsive login page only; it does not verify the actual portal pages. No SSO bypass or protection change was attempted.
+- Required next step: authenticated owner browser session or temporary preview access granted through Vercel's normal team controls; then rerun route-by-route screenshots, navigation, console/network, keyboard/focus, reduced-motion and axe checks.
+
+### Acceptance blockers
+- OpenAI coding-task run: the connected GitHub toolset has no workflow-dispatch action and the sandbox has no repository OpenAI credential. Do not substitute a local mock or claim provider success. Use the repository's Actions UI with a one-file, test-only task and branch-scoped permissions; then independently inspect patch and CI.
+- Roblox Windows Studio and Godot Windows acceptance require a real Windows desktop/editor. Linux smoke cannot substitute. Execute the documented local Studio save/reopen/playtest and Godot Windows client/server checks; no publishing.
+- CV benchmark candidate: use a clearly scoped hand-gesture benchmark first, not a broad all-gesture claim. Existing candidate `travis-moore/egocentric-xr-hand-gestures` is CC BY 4.0, 5,396 frames, one subject/session, 16 labels and 21-joint metadata. This is suitable for a small reproducible pilot only; it is not representative of multi-user/general gesture recognition. Freeze train/validation/test splits by session (or report the single-session limitation), establish per-class/macro-F1, confusion matrix, p50/p95 latency and throughput, and record hardware/model/version. No data was downloaded and no training was run in this pass.
+
+### Next parallel lanes
+1. Preserve/triage the eight unique-work branches above; compare their file diffs to main and selectively integrate tested, non-duplicate changes into the domain workstream.
+2. Obtain normal authenticated Vercel preview access and finish browser QA without weakening SSO.
+3. Dispatch one small OpenAI coding task from Actions UI; verify diff, tests and artifacts.
+4. Run Windows Studio/Godot acceptance on a Windows machine and capture logs/screenshots.
+5. Approve/download a bounded CC BY 4.0 hand-gesture subset and define the target device before claiming a real benchmark.
+6. Keep master/history as the single current evidence source; record only completed checks and blockers.
