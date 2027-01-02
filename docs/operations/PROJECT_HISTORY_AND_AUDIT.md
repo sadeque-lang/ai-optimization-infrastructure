@@ -769,3 +769,13 @@ This release publishes documentation and portal updates. It does **not** install
 - Deployment inventory confirms the new `index.html` and `home.css`, shared observatory assets, all seven destination pages and the preserved `field-guide.html` with its original portal data and application script.
 - The public web inspection endpoint could not fetch the live hostname, so no manual browser interaction or external image-fetch pass is claimed. The deployment status, exact commit, aliases, workflow result and deployed file inventory are verified.
 - The homepage now uses a NASA Blue Marble / Visible Earth texture reference with CSS lighting and orbit details. The site remains static and responsive; no new runtime JavaScript dependency was introduced.
+
+
+## Visual texture and photographic asset pass — 2 January 2027
+
+- User reported that the NOVA dashboard still looked flat and requested richer textures, imagery, models and visuals.
+- New branch `site/rich-textures-visual-assets-20270102` adds a layered photographic deep-space backdrop, grain/noise material overlays, richer planetary lighting and cloud treatment, photo-backed fleet/mission/scan panels, three large visual field-note tiles, and image source credits.
+- Uses NASA Blue Marble / Visible Earth references and Unsplash CDN imagery. Images are hotlinked rather than copied into the repository; widths and JPEG quality are constrained in URLs. The site remains static and does not introduce a WebGL/3D runtime.
+- Existing workstream content, navigation, detailed field guide and conservative status labels remain intact.
+- Visual implementation notes and asset URLs: [Visual asset and depth pass](../site/VISUAL_ASSET_ENHANCEMENT_20270102.md).
+- External image fetch and browser screenshot checks are not claimed from the current environment. Run CI and production deployment checks on the merged commit; then inspect the page in a real browser and verify all image hosts load.

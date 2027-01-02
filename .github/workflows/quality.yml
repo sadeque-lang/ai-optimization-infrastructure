@@ -68,6 +68,7 @@ jobs:
           if (!home.includes('Cosmic Command Center') || !home.includes('/home.css') || !home.includes('home-universe') || !home.includes('field-guide.html')) throw new Error('New Cosmic Command Center homepage is incomplete.');
           if (!legacyGuide.includes('id="ask"') || !legacyGuide.includes('portal-data.js')) throw new Error('Detailed field guide preservation check failed.');
           if (!homeCss.includes('.home-hero') || !homeCss.includes('.home-universe') || !homeCss.includes('.home-grid')) throw new Error('Homepage design stylesheet is incomplete.');
+          if (!home.includes('visual-gallery') || !home.includes('visual-credit') || !homeCss.includes('.visual-gallery') || !homeCss.includes('images.unsplash.com') || !homeCss.includes('feTurbulence')) throw new Error('Photographic visual gallery, image assets or material texture layer is incomplete.');
           for (const page of ['architecture','workflows','agents','research','operations','knowledge','history']) {
             const path = 'website/' + page + '.html';
             if (!fs.existsSync(path)) throw new Error('Missing observatory destination: ' + path);
