@@ -750,3 +750,12 @@ This release publishes documentation and portal updates. It does **not** install
 - Vercel production workflow [53165226164](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53165226164) succeeded; deployment `dpl_EtcRmQqsigsZ8jMtUz4ynHMkKpdR` reached READY with the stable production alias.
 - Vercel's deployment file list confirms the new root `index.html`, `home.css`, seven Observatory pages and the preserved `field-guide.html` with original portal assets.
 - Direct browser smoke testing remains unverified from this environment; deployment and artifact inventory are confirmed.
+
+
+## NOVA mission-control homepage redesign — 2 January 2027
+
+- User supplied a NOVA dashboard visual reference and requested a closer match. The previous abstract CSS orbital hero was replaced with a dashboard composition: compact pill navigation, status eyebrow, large three-line mission headline, dual action links, right-side project metrics, a NASA Blue Marble globe treatment with orbit paths and moons, and a multi-panel lower dashboard.
+- The new dashboard uses real project facts already present in the repository: four core workstreams (AI infrastructure, Roblox/Steam game development, Computer Vision, AI agents), six architecture layers and 58 research resources. Status labels are deliberately conservative; roadmap milestones are not presented as completed production operations.
+- The homepage remains static and responsive. It uses CSS-rendered panel/radar/timeline graphics and a NASA Earth texture URL; no JavaScript runtime dependency or invented operational telemetry was added. The detailed searchable portal remains at /field-guide.html, and all seven destination pages are preserved.
+- Source image reference: NASA Blue Marble / NASA Goddard Space Flight Center, https://science.nasa.gov/resource/blue-marble/ . The globe texture is an Earth imagery asset from NASA's Visible Earth catalog (eoimages.gsfc.nasa.gov).
+- Implementation branch: site/nova-command-dashboard-20270102. CI and production deployment must pass on the merged commit before this redesign is described as live. Manual browser verification remains a separate check.

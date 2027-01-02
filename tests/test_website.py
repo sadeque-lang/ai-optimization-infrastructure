@@ -88,15 +88,20 @@ class WebsiteStaticTests(unittest.TestCase):
         self.assertGreater(app_position, data_position, "App script must load after portal data")
 
 
-    def test_cosmic_homepage_has_eight_destinations_and_new_visual_system(self) -> None:
+    def test_nova_mission_control_homepage_has_dashboard_visual_system(self) -> None:
         html = (SITE / "index.html").read_text(encoding="utf-8")
         css = (SITE / "home.css").read_text(encoding="utf-8")
         self.assertIn("Cosmic Command Center", html)
         self.assertIn('class="home-universe"', html)
-        self.assertEqual(len(re.findall(r'class="home-card(?:\s|\")', html)), 8)
+        self.assertIn('class="home-hero command-hero shell"', html)
+        self.assertIn('class="home-grid dashboard-grid shell"', html)
+        for panel in ("fleet-card", "mission-card", "scan-card", "timeline-card", "workstream-card"):
+            self.assertIn(panel, html)
+        self.assertIn('href="/field-guide.html"', html)
         self.assertIn("/home.css", html)
         self.assertIn(".home-hero", css)
-        self.assertIn(".universe-orbit", css)
+        self.assertIn(".earth{", css)
+        self.assertIn(".mission-timeline", css)
 
     def test_previous_detailed_portal_is_preserved_separately(self) -> None:
         html = (SITE / "field-guide.html").read_text(encoding="utf-8")
@@ -136,12 +141,13 @@ class WebsiteStaticTests(unittest.TestCase):
         self.assertIn("camera=()", headers.get("permissions-policy", ""))
 
 
-    def test_cosmic_theme_uses_the_font_it_loads_and_matching_browser_color(self) -> None:
+    def test_mission_control_theme_uses_loaded_font_and_matching_browser_color(self) -> None:
         html = (SITE / "index.html").read_text(encoding="utf-8")
-        css = (SITE / "observatory.css").read_text(encoding="utf-8")
+        css = (SITE / "home.css").read_text(encoding="utf-8")
         self.assertIn("family=Space+Grotesk", html)
         self.assertIn('content="#070b18"', html)
-        self.assertIn('Space Grotesk', css)
+        self.assertIn("Space Grotesk", css)
+        self.assertIn("background:#05070d", css)
 
     def test_computer_vision_app_is_separate_from_this_repository(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
