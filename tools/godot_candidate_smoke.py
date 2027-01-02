@@ -12,7 +12,6 @@ import shutil
 import subprocess
 import tempfile
 import time
-import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -104,7 +103,10 @@ def main() -> int:
         godot = args.godot
         if godot is None:
             archive = root / "godot-4.8.zip"
-            urllib.request.urlretrieve(GODOT_URL, archive)
+            run_checked(
+                ["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", str(archive), GODOT_URL],
+                timeout=120,
+            )
             with zipfile.ZipFile(archive) as zipped:
                 zipped.extractall(root)
             candidates = list(root.glob("Godot_v4.8-stable_linux.x86_64"))
