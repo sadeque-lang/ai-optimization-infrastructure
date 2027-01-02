@@ -874,3 +874,18 @@ Run #53296558271 was manually dispatched on `main` at `e474c72249b5e24618b2d47b1
 **Next correction:** inspect the platform's supervisor budget separately from the repository UsageLedger; reduce task context and task scope, cap initial output lower, require one targeted read before any patch, and add explicit run-level token/turn telemetry. Validate the chosen model ID against the current OpenAI API model catalogue rather than assuming the configured `gpt-6-luna` name is valid. Do not increase limits blindly or retry the same broad task. First run a tiny read-only smoke, then a single-file bounded task, then the coding task. Keep patch review and merge human-controlled.
 
 This evidence supersedes the earlier statement that no hosted dispatch had occurred. The OpenAI end-to-end coding acceptance task remains **not complete**.
+
+
+## Parallel execution evidence — 2 January 2027
+
+The production homepage was exercised with Chromium at 1440×1000 and 390×844. Both returned HTTP 200; no browser console errors, uncaught page errors, failed requests or broken in-page anchors were observed. Fourteen observed Unsplash background-image requests returned HTTP 200; the NASA Earth image request was not present in the captured response set and remains unverified. Keyboard-first focus landed on the “Skip to content” link with visible browser focus styling.
+
+axe-core WCAG 2.1 A/AA reported zero violations at both sizes (20 passing rules and 2 incomplete/manual-review rules per viewport). This is a homepage scan, not a full accessibility certification or exhaustive destination-page interaction test.
+
+The first mobile probe found document/body width 409px at a 390px viewport due to decorative geometry. A live CSS injection of `.home main { overflow-x: clip }` reduced both widths to 390px. The same fix is now proposed in `website/home.css`; final browser verification against the PR branch/preview is still required.
+
+Repository tests passed 135/135 using `PYTHONPATH=src python -m unittest discover -s tests -v`. The initial invocation without `PYTHONPATH=src` failed 11 imports because the project uses a src-layout package; this was a command correction, not a code defect. Playwright navigation using `networkidle` timed out, so the successful smoke uses `domcontentloaded` and a bounded settle delay.
+
+The OpenAI workflow run #53296558271 confirms that the API secret was injected and the runner started. The run failed at the separate supervisor token budget; no coding patch or regression test was completed. The configured `gpt-6-luna` identifier appears in the current official API model catalogue, so do not misdiagnose this run as a model-not-found or API-key failure. The exact next step is a small-context read-only smoke followed by a one-file task, with supervisor limits/telemetry checked separately from the internal UsageLedger.
+
+No Roblox Studio session, disposable Windows place, Godot project/runtime, licensed CV test dataset or target device was available. The repository scan found the Roblox starter and CV metadata evaluator but no Godot project directory. These remain local-runtime acceptance gates, not completed tests. Detailed browser results: [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
