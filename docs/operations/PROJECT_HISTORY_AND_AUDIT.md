@@ -806,3 +806,8 @@ This release publishes documentation and portal updates. It does **not** install
 - Dependabot then proposed a compatible minor `actions/download-artifact` v4.3.0 update. PR #174 passed repository quality [53290737673](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290737673) and merged as `dff6ff0`.
 - Dependabot warned that optional labels `dependencies`, `python` and `github-actions` did not exist. PR #177 removed those labels, passed quality [53290876998](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53290876998), and merged as `ead8dba`.
 - Major updates remain manual compatibility/migration work; minor/patch PRs still require CI and human merge approval.
+
+
+## Roblox / Steam follow-up research — 2 January 2027
+
+A manual source-level refresh added four candidates to the evidence ledger: Roblox's official Studio Agent Plugin (MIT), BloxForge (MIT), Godot Multiplayer Starter (MIT), and game-ci/steam-deploy (MIT). The official Studio plugin is the preferred first Roblox integration path; Godot Multiplayer Starter is the first co-op code-review target; game-ci/steam-deploy remains gated on Steam partner credentials and a least-privilege build account. None has been installed or adopted. The separate scheduled topic collector still needs a fresh hosted run; manual source review is not a substitute for that artifact.
