@@ -415,3 +415,48 @@ A CI run failed because a unit test attempted to read `.github/workflows/openai-
 - New Vercel direct-file preview snapshot is READY: https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app (deployment `dpl_DpDRnjJ24XdeSbsz456t8fUzQ6x3`). Preview only; production unchanged. User confirmation and authenticated visual QA pending.
 - OpenAI runner run [53304761582](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53304761582) succeeded with a deliberately read-only task: README title/first heading returned, fixed tests check exit 0, 5,153 total tokens and two tool calls, no files modified. 334-byte artifact is expected no-change patch/status output. This verifies provider-backed read-only execution, not code-writing task acceptance.
 - Roblox workflow is `.github/workflows/roblox-quality.yml`, displayed in Actions as **Roblox template build**. It is present on main and supports manual dispatch. Choose branch `audit/remaining-work-baseline-20270102`; this builds and uploads a place artifact, it does not publish a Roblox experience.
+
+## 2027-01-02 — Consolidated status and repository hygiene
+
+### Verified progress
+- OpenAI Actions run #53304761582 passed the bounded read-only provider smoke: README title/heading read, fixed test check exit 0, 5,153 tokens, two tool calls, no file changes. This is not a coding-task acceptance pass.
+- Roblox template toolchain passed in disposable Linux: Rojo 7.7.1 build, Wally 0.3.2 installed, Lune 0.10.4 test, StyLua 2.7.0 check and Selene 0.33.0 (zero errors/warnings). Windows Studio, place save/reopen and gameplay acceptance remain open; no publish.
+- Godot candidate smoke workflow passed #53302339690, seven Linux assertions. Windows soak/gameplay/internet acceptance remains open.
+- Website secondary routes were rebuilt with distinct route content and shared responsive styling. 140 Python tests, JS syntax and static template/ID checks passed. Preview snapshot is READY: https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app. Authenticated route-by-route browser/accessibility QA is still pending; production was not changed.
+- PR #190 is open, mergeable and unmerged. Keep it open until fresh checks, browser QA and review are complete.
+
+### What worked
+- Narrow, read-only provider task completed after reducing context/output/tool limits and adding usage telemetry; evidence is clean and bounded.
+- Pinned toolchains plus disposable environments produced reproducible Linux smoke evidence.
+- Replacing copied generic pages with route-specific content addressed the reported homepage-only redesign issue at source level.
+- Protected-main plus PR workflow keeps unreviewed changes out of production.
+
+### What did not / why
+- The earlier OpenAI run failed with UsageLedger budget exhaustion: provider-reported token total exceeded the configured 30,000 budget. Exact per-turn amount was not logged. This was not evidence of an API-key or model-ID failure.
+- A new authenticated browser QA pass was not possible in the current sandbox; static checks do not prove visual quality, keyboard behavior or accessibility on the new preview.
+- Roblox and Godot Linux smokes do not prove Windows Studio/editor acceptance or public deployment.
+- CV has synthetic evaluator coverage only; no licensed representative prediction set, real model or target-device baseline exists.
+- Steamworks/public release integration and a complete hosted coding-task patch remain unverified.
+
+### Do not repeat
+- Do not dispatch broad coding tasks before a tiny smoke and a one-file task; do not raise token limits blindly.
+- Do not treat an uploaded artifact, READY deployment, static check or Linux build as proof of end-to-end operation.
+- Do not duplicate generic pages or maintain competing master documents as independent sources of truth.
+- Do not delete branches merely to reduce the count before checking open PRs, unique commits and recoverability.
+- Do not merge PR #190, deploy production, publish Roblox/Steam, weaken SSO/rulesets or rotate credentials without appropriate approval and evidence.
+
+### Next actions
+1. Run authenticated browser QA on all nine routes at desktop and mobile: links, menu, console/network, keyboard/focus, reduced motion and axe/WCAG; attach screenshots/report and fix defects on this PR branch.
+2. Run one narrow OpenAI single-file coding task with patch artifact and independent tests; keep write permissions scoped to the PR branch and no merge/deploy rights.
+3. Run Roblox workflow “Roblox template build” on the audit branch, then Windows Studio disposable-place save/reopen/playtest; no publish.
+4. Continue Godot Windows acceptance and CV dataset/license/target-device planning; do not download/train until rights and scope are approved.
+5. Reconcile duplicate/stale branches and PRs; keep a 3–5 branch active set after verifying every candidate for open PRs, unique commits and backup tags. Current connector exposes branch search/create/update but no branch-delete operation, so remote deletion requires the repository owner in GitHub UI or an approved Git client. Do not claim branch count reduced yet.
+6. Keep this master canonical; append evidence to project history and the detailed audit, then update the portal from the same source through PR/CI.
+
+### Branch policy (target active set: 4)
+- main: protected production baseline.
+- audit/remaining-work-baseline-20270102: PR #190 integration and QA branch.
+- automation/runner-hardening: future bounded runner changes (create only when needed).
+- domain/vertical-slices: Roblox/Steam/CV/Godot integration work (create only when needed).
+
+All other branches are cleanup candidates, not presumed safe to delete. Preserve any branch with an open PR or unique unmerged work; archive/backup before deletion. The live branch inventory currently contains 38 branches, so the 3–5 target is not yet achieved.
