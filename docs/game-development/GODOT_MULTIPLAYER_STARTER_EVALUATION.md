@@ -46,3 +46,8 @@ The direct client+bot smoke also showed two successful client registrations. The
 - Candidate source and README: https://github.com/CodingQuests/godot-multiplayer-starter
 - Godot 4.8 stable download: https://godotengine.org/download/linux/
 - Godot 4.7.2 archive: https://godotengine.org/download/archive/4.7.2-stable/
+
+
+## Reproducible CI smoke
+
+The repository now includes `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-smoke.yml`. The script downloads official Godot 4.8 stable, fetches the pinned upstream commit, creates an instrumented temporary copy, runs the same dedicated-server/two-bot/UDP-proxy smoke, asserts the registration/readiness/round/traffic evidence, and cleans up. It was run locally without a preinstalled binary and passed all seven assertions. The workflow runs on changes to this harness/evaluation or by manual dispatch. It uses no secrets and has read-only repository permissions.
