@@ -47,7 +47,7 @@ jobs:
           assert project == config, f'Package/config version mismatch: {project} != {config}'
           print(f'Project and collector config version: {project}')
           PY
-          git check-ignore -q data/research.csv reports/nightly_digest.md
+          git check-ignore -q data/research.csv && git check-ignore -q reports/nightly_digest.md
       - name: Check website JavaScript syntax
         run: |
           node --check website/portal-data.js
