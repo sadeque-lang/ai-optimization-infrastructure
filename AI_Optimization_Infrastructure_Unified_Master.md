@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-02 11:30:53
-**Source revision:** `4bb25cfc5c310554386c56d32047d8e13a63187f`
-**Input SHA-256:** `344703abc966605196400369d096243c20090768a101306c38107587d3b5cae9`
+**Generated (UTC):** 2027-01-02 11:51:21
+**Source revision:** `53c0dac020e7f68e4d3c64ef29f52d338f6e0774`
+**Input SHA-256:** `599ca928c9094024c13629ca98d6c657fc0e5ddec69619247b9828a878d5d574`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -166,9 +166,6 @@ Last reviewed: 2027-01-01
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 
 … middle omitted; full source remains versioned …
-
-- YouTube and Instagram remain disabled/not implemented as collectors. Steam sales/partner analytics and Roblox analytics are not implemented.
-- The latest AI snapshot and review artifacts are execution evidence, not claim-level verification. Candidate status is unchanged until human/source review.
 ### Roblox
 # Roblox workflow audit
 
