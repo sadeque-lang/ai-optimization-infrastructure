@@ -1,0 +1,26 @@
+name: Godot multiplayer candidate smoke
+on:
+  push:
+    paths:
+      - 'tools/godot_candidate_smoke.py'
+      - 'docs/game-development/GODOT_MULTIPLAYER_STARTER_EVALUATION.md'
+      - '.github/workflows/godot-multiplayer-smoke.yml'
+  pull_request:
+    paths:
+      - 'tools/godot_candidate_smoke.py'
+      - 'docs/game-development/GODOT_MULTIPLAYER_STARTER_EVALUATION.md'
+      - '.github/workflows/godot-multiplayer-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: godot-candidate-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux-multiplayer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # immutable commit
+      - name: Run pinned Godot multiplayer smoke
+        run: python tools/godot_candidate_smoke.py
