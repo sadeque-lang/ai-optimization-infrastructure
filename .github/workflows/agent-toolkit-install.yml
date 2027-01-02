@@ -1,0 +1,55 @@
+name: Agent toolkit install smoke
+
+on:
+  pull_request:
+    paths:
+      - ".agents/skills/**"
+      - "scripts/install-agent-toolkit.*"
+      - "docs/references/AGENT_TOOLKIT_INSTALL_LOCK.md"
+      - ".github/workflows/agent-toolkit-install.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-smoke:
+    name: Install and smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pinned CLI tools
+        shell: bash
+        run: |
+          npm install --global --ignore-scripts --include=optional omniroute@3.8.57
+          uv tool install graphifyy==0.9.140
+      - name: Smoke test CLIs
+        shell: bash
+        run: |
+          omniroute --help
+          graphify --help
+      - name: Validate installed skill frontmatter
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          files = sorted(Path(".agents/skills").glob("*/SKILL.md"))
+          assert len(files) == 8, f"expected 8 pinned skills, found {len(files)}"
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"missing YAML frontmatter: {path}"
+              assert "\nname:" in text.split("---", 2)[1], f"missing name: {path}"
+              assert "\ndescription:" in text.split("---", 2)[1], f"missing description: {path}"
+          print(f"validated {len(files)} installed skills")
+          PY
