@@ -8,9 +8,6 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-    labels:
-      - dependencies
-      - python
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -19,6 +16,3 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-    labels:
-      - dependencies
-      - github-actions
