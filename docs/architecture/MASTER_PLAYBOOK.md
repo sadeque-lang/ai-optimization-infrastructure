@@ -18,6 +18,25 @@ This playbook extends the user's original AI Optimization Master Bundle. The ori
 5. Optimization: prompt compilation/fine-tuning only after a stable baseline and representative evaluation set exist.
 6. Observability/evaluation: trace inputs/outputs/tool calls, latency, token/cost, failure classes and user outcomes; gate releases on regression tests.
 
+## Agent, coding and inference toolkit standard
+
+The selective adoption register is [Agent and inference toolkit adoption](../references/AGENT_TOOLKIT_ADOPTION.md). The following practices are now the default for non-trivial changes:
+
+1. Specify measurable behavior and boundaries before implementation; create a capability map first when one request bundles independent modules.
+2. Plan atomic tasks, ownership, dependencies, risks and verification before coding.
+3. Implement one vertical slice at a time; reuse existing abstractions; use tests-first for behavior changes.
+4. Independently review the changed path, callers, security, failure modes and load assumptions—not only the diff.
+5. Record exact test/run/artifact evidence and uncertainty; PRs do not auto-merge.
+6. Keep delegation bounded: one supervisor, no overlapping writers, at most three concurrent children, no recursive spawning, one retry maximum, explicit task budgets and compact evidence handoffs.
+
+Simplification means removing unnecessary work, not deleting validation, security, error handling, accessibility or tests. Agent-count and token-savings claims require provider telemetry and a comparable baseline.
+
+Tool posture:
+- OmniRoute: optional local gateway candidate; do not replace direct OpenAI until security review and a same-task quality/cost/latency benchmark passes.
+- Ponytail: apply minimal-change, whole-path review and isolated task-to-PR principles; upstream benchmark claims are not project results.
+- Agent Skills: use selected spec/plan/TDD/incremental/source/doubt-review practices; no bulk installation.
+- Graphify: pilot locally on a scrubbed source/docs corpus; extracted/inferred/ambiguous edges remain distinct; generated graph is not source of truth.
+
 ## Roblox game development
 Recommended starting point: Roblox Studio + Luau, partially managed Rojo workflow (Git owns scripts/config; Studio owns place assets and collaboration). Pin tools with Rokit; use Wally for packages, Lune for automation where suitable, StyLua and Selene for code quality, Luau Language Server for editor feedback. Build .rbxl artifacts with Rojo in CI. Add Studio integration tests for platform APIs and multiplayer behavior. Keep production publishing manual until release permissions, rollback and validation are proven.
 
