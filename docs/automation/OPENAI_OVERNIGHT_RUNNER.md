@@ -53,3 +53,19 @@ The original implementation included seven focused safety tests. The hardening w
 - https://developers.openai.com/api/docs/guides/function-calling
 - https://developers.openai.com/api/docs/guides/tools
 - https://developers.openai.com/api/docs/quickstart
+
+
+## Context-budget hardening — 2 January 2027
+
+The manual run #53296558271 stopped with `supervisor token budget exceeded`. Source inspection confirms that exact error string is raised by this repository's `UsageLedger.record()` when accumulated provider-reported input + output tokens exceed the runner's 30,000-token ledger. It is therefore not evidence of a separate hosted supervisor quota. The run did not emit per-turn usage telemetry before the exception, so the exact turn and token totals are not recoverable from the artifact. Do not repeat the earlier diagnosis that an external supervisor budget was confirmed.
+
+The configured model `gpt-6-luna` is listed in the current OpenAI API model catalogue. This run is not evidence of model-not-found or API-key authentication failure; GitHub logs show secret injection and runner startup.
+
+This hardening change:
+- caps file reads and tool-result text at 5,000 characters (previously 12,000);
+- caps task text at 3,000 characters (previously 8,000);
+- reduces response output to 900 tokens, model turns to 4 and tool calls to 8;
+- sends a compact task contract rather than serializing the full TaskSpec and repository path into the first request;
+- prints per-turn provider usage and projected ledger total before enforcing the 30,000-token ceiling.
+
+Local repository tests: 136 passed. This validates deterministic code and safety tests only. The provider-backed run after these changes is still pending. First dispatch a compact read-only smoke that reads one small file and runs the fixed test check; then attempt one narrowly scoped edit and review its artifact. Never auto-merge.
