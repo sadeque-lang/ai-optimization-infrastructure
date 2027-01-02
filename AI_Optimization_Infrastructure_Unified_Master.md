@@ -321,3 +321,18 @@ The first benchmark must pin dataset version and license, split identities, mode
 6. **Close-out:** update this master, project history and detailed audit with exact evidence only. Merge via protected-main PR after CI; verify Vercel only if website files changed.
 
 **Status:** planning and test harnesses are implemented; the five end-to-end acceptance tasks remain open. The first OpenAI workflow dispatch is blocked only by the missing dispatch capability in this session, not by a confirmed API-key failure.
+
+
+## OpenAI runner execution evidence — 2027-01-02
+
+Run #53296558271 was manually dispatched on `main` at `e474c72249b5e24618b2d47b1ab71fdd66d36157`. GitHub Actions injected `OPENAI_API_KEY` (masked in logs); package installation and bubblewrap setup succeeded; the OpenAI runner started using configured model `gpt-6-luna`.
+
+**Outcome: failed safely, not an authentication failure.** The runner stopped with `supervisor token budget exceeded` after approximately 17 seconds. The coding task did not complete; no regression test ran and no usable patch was produced. GitHub uploaded artifact `openai-runner-review-53296558271` (334 bytes; SHA-256 `c6bf2c6c88d7b31d45663fd8663b7b921a8e99a10235e663d42efa29a4030f20`). This is effectively an empty/no-change review artifact, not a code proposal.
+
+**What worked:** dispatch, secret injection, runner environment, dependency installation, bubblewrap installation, runner startup and fail-safe artifact upload.
+
+**What failed:** model/agent execution exhausted the supervisor token budget before a bounded edit could be completed. The six-turn, 1,500-output-token-per-turn runner ceiling and 30,000-token UsageLedger do not override the supervisor's separate budget; the observed supervisor stop is earlier. No claim of model completion, tests, or code changes is justified.
+
+**Next correction:** inspect the platform's supervisor budget separately from the repository UsageLedger; reduce task context and task scope, cap initial output lower, require one targeted read before any patch, and add explicit run-level token/turn telemetry. Validate the chosen model ID against the current OpenAI API model catalogue rather than assuming the configured `gpt-6-luna` name is valid. Do not increase limits blindly or retry the same broad task. First run a tiny read-only smoke, then a single-file bounded task, then the coding task. Keep patch review and merge human-controlled.
+
+This evidence supersedes the earlier statement that no hosted dispatch had occurred. The OpenAI end-to-end coding acceptance task remains **not complete**.
