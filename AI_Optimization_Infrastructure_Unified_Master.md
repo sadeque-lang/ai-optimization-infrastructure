@@ -278,3 +278,46 @@ The first benchmark must pin dataset version and license, split identities, mode
 - The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.
 - The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.
 - To change project facts, edit the detailed source documents and let compaction regenerate this file. Do not hand-edit generated output.
+
+
+## 2027-01-02 execution update — remaining-work baseline
+
+**Source of truth:** repository main at `e474c72249b5e24618b2d47b1ab71fdd66d36157`. This addendum supersedes earlier assumptions where noted.
+
+### What worked
+- The manual OpenAI runner workflow exists and is enabled. It uses the Responses API, a four-tool allowlist, bounded request/tool/token budgets, bubblewrap-isolated tests, and uploads a review artifact. Its runner code cannot commit, merge, deploy, publish, or run arbitrary shell/network operations.
+- Runner unit and mocked integration tests are part of repository CI. These validate safety and control flow without consuming API credits.
+- Roblox Studio MCP setup and a private-place read-first procedure are documented; the repo includes a Luau/Rojo starter and CI checks.
+- Computer Vision has a metadata evaluator for per-class/macro/micro metrics, p50/p95 latency, throughput and supplied memory measurements. Synthetic fixtures test the evaluator, not model accuracy.
+- The site and deployment path exist; the latest production site commit and independent browser acceptance remain separate concerns.
+
+### What did not work / is not yet proven
+- **OpenAI:** no complete hosted coding run is recorded in the current Actions evidence. The previous hosted smoke only proved one allowlisted read. The workflow is `workflow_dispatch` only; the available GitHub connection here can inspect runs/files but cannot dispatch a workflow. The user reports the API secret is configured, but secret values and presence cannot be read back. Do not label the hosted coding task complete until a new run and patch artifact are inspected.
+- **Roblox:** no disposable Windows Studio place/MCP session is available to this hosted environment. No live DataModel read, edit, playtest or save/publish behavior is proven.
+- **Godot:** no Godot executable, project checkout, two-client runtime or network simulator is available in this environment. Do not imply these tests were run.
+- **Computer Vision:** no licensed, pinned dataset/model prediction file or target-device measurements are attached. The evaluator is ready for metadata, but accuracy/FPS/memory/latency baselines do not exist.
+- **Website:** deployment metadata and repository CI do not prove browser layout, remote image loading, mobile behavior, keyboard navigation or accessibility. No browser session is available here.
+
+### Why / lessons
+- Mocked tests cannot prove provider authentication, model availability, correct generated patches or real runtime integration.
+- A configured GitHub Actions workflow is not an execution. Trigger, run ID, artifact, logs and final test evidence are all required.
+- Windows Studio, Godot clients and target CV hardware require local runtime access. Do not substitute documentation or synthetic fixtures for these tests.
+- Do not treat static portal counters as telemetry or hotlinked images as guaranteed assets.
+
+### What not to repeat
+1. Do not claim a run happened because a secret or workflow exists.
+2. Do not reuse revoked credentials, paste keys into chat, or attempt to inspect secret values.
+3. Do not give the coding agent broad write scope, workflow/dependency access, arbitrary shell, network or publishing rights.
+4. Do not use a production Roblox place, real user data, public Steam release, or destructive save data for first integration tests.
+5. Do not benchmark CV on training data, random adjacent video frames, mixed subjects across splits, or unpinned model/hardware settings.
+6. Do not call a deploy READY equivalent to a browser/accessibility pass.
+
+### Next actions and acceptance evidence
+1. **OpenAI (first):** GitHub → Actions → OpenAI bounded repository runner → Run workflow on `main`. Task: “Inspect the collector's retry/backoff behavior and improve one concrete reliability edge case in `src/aiopt/` with a focused regression test. Do not modify workflows, dependencies, credentials, generated research artifacts, or unrelated files.” Download the patch/status artifact; check run logs, request/tool/token budgets, scope, and that full tests passed after the final patch. Keep the patch unmerged pending review. Record run ID, artifact digest, usage and test result.
+2. **Roblox:** on Windows, create a disposable private place with no production data; enable Studio MCP; start read-only; record Studio/client and MCP versions; inspect the DataModel; make one reversible change; run local server/client playtests; verify save/reopen and undo/version rollback. Do not publish.
+3. **Godot:** pin engine version and commit; run headless import/unit tests; launch server plus two independent clients; run a bot scenario; add latency, jitter and packet-loss profiles; capture logs, assertions, FPS and desync/disconnect results. Record exact commands and environment.
+4. **Computer Vision:** choose a license-approved dataset and target device; pin checksums, subject/session split, model revision, preprocessing and runtime; generate held-out predictions; run at least three repetitions; report accuracy/F1, FPS, p50/p95 latency, peak memory, false activations and temporal flicker.
+5. **Website:** run Chromium desktop and mobile viewport checks on production; verify images, all nav/internal links, console/network errors, keyboard-only navigation, focus visibility, reduced motion, semantic landmarks, contrast and axe/WCAG checks; capture screenshots and attach report. Fix regressions via PR.
+6. **Close-out:** update this master, project history and detailed audit with exact evidence only. Merge via protected-main PR after CI; verify Vercel only if website files changed.
+
+**Status:** planning and test harnesses are implemented; the five end-to-end acceptance tasks remain open. The first OpenAI workflow dispatch is blocked only by the missing dispatch capability in this session, not by a confirmed API-key failure.
