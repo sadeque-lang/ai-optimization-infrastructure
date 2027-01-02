@@ -816,3 +816,18 @@ A manual source-level refresh added four candidates to the evidence ledger: Robl
 ## Second-wave Roblox / Steam candidate review — 2 January 2027
 
 Reviewed studstax (MIT/early Claude Code plugin), Roblue (no detected license; external product only), Godot Online & WebRTC Voice Chat (MIT with bundled native dependencies requiring separate review), and Edgegap's GodotSteam dedicated-server sample (MIT; Steam-ticket tests are publisher-reported). Godot Multiplayer Starter remains the first local test target because its bot and network-impairment harness avoids Steam partner credentials. No candidate was installed or adopted.
+
+
+## Agent and inference toolkit review — 2 January 2027
+
+Reviewed four user-supplied upstream repositories and recorded their roles, source links, license indications, boundaries and evaluation gates in [Agent and inference toolkit adoption](../references/AGENT_TOOLKIT_ADOPTION.md).
+
+- **OmniRoute:** optional OpenAI-compatible gateway candidate for routing/fallback/quota/caching evaluation. Not installed, not configured, and not connected to the OpenAI runner. Direct OpenAI remains unchanged until a pinned release passes security review and a same-task quality, latency, cost and reliability benchmark.
+- **Ponytail:** adopted selective engineering practices—reuse before adding code, simplify without removing safety, review whole affected paths, rank technical debt, isolate task branches and use fresh bounded review rounds. Its published benchmark figures remain upstream claims, not project measurements.
+- **Agent Skills:** adopted selected spec/plan/incremental implementation/TDD/source-driven/doubt-review practices in repository instructions. No bulk plugin install or vendoring.
+- **Graphify:** approved as a local pilot candidate for scrubbed source/docs only. No package install or graph generation performed. Generated edges must distinguish extracted, inferred and ambiguous relationships; graph output is not canonical truth.
+- Updated `AGENTS.md`, the master playbook, master bundle, agent workflow, documentation index and root README. Added a source-review section to the trusted-source register.
+- No application code, API credentials, external provider accounts or paid resources were changed. No external project was cloned into the repository.
+- **What worked:** source-level review revealed distinct, complementary roles; selective adoption fits the existing six-layer architecture and bounded-subagent policy.
+- **What did not happen:** plugins were not installed, gateway was not deployed, no Graphify graph was built, and no performance/cost improvement was measured. Do not report these as completed integrations.
+- **Next:** run the OmniRoute security/benchmark pilot and Graphify corpus pilot in isolated branches/artifacts; add selected agent-skill checks to CI only after evaluating compatibility and maintenance cost.
