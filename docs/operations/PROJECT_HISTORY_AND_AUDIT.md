@@ -898,3 +898,12 @@ Source inspection found that the exact `supervisor token budget exceeded` error 
 The runner now reduces read/tool output to 5,000 characters, task input to 3,000 characters, output cap to 900 tokens, turn cap to four and tool-call cap to eight; it sends a compact initial task contract and emits per-turn usage/projected budget telemetry before enforcing the ledger. Local test suite passed 136/136. No post-fix provider-backed run is yet recorded; use a compact read-only task plus fixed test check first.
 
 The mobile overflow CSS change was tested with the exact PR-branch stylesheet intercepted into Chromium: desktop document/body width 1440px at a 1440px viewport; mobile document/body width 390px at a 390px viewport. Both returned HTTP 200, retained 25 links, one main landmark and one H1, and had no console errors or failed requests. axe-core found zero WCAG 2.1 A/AA violations at either size (20 passed rules, 2 incomplete/manual review). See [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
+
+
+## Full-site browser and accessibility recheck — 2 January 2027
+
+A Chromium pass exercised all nine site routes at desktop 1440×1000 and mobile 390×844 (18 combinations). All routes returned HTTP 200; document width matched viewport in every case; no console/page errors or failed requests were observed. axe-core WCAG 2.1 A/AA reported zero violations in every route/viewport run, with one to three incomplete/manual-review items per page.
+
+The legacy field guide had three code-level issues uncovered by the broader pass: a single-element querySelector result was iterated as a collection; page-path links were passed to querySelector as if they were in-page anchors; and its brand link's aria-label did not contain the visible text. These are fixed by using querySelectorAll for collections, observing only hrefs beginning with #, and deriving the link name from its visible text. The two color-contrast failures were fixed with higher-contrast secondary label colors. Interaction smoke passed for mobile menu open/Escape close, a curated query answer and workflow-card expansion.
+
+The Knowledge Base mobile overflow came from long unbroken repository paths inside card paragraphs. `overflow-wrap:anywhere` fixed the 106px overflow at 390px. The homepage overflow fix also rechecked cleanly. Branch assets were injected into Chromium using response interception; these are not production changes until merge and deployment. The repository test suite now passes 140/140. Full details: [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
