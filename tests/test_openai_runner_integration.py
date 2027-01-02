@@ -252,10 +252,14 @@ class RunnerIntegrationTests(unittest.TestCase):
     def test_any_patch_after_tests_invalidates_test_success(self):
         temp, root = self._repo()
         self.addCleanup(temp.cleanup)
+        first = self._response()
+        first.output = [
+            self._call("read_file", {"path": "README.md"}, "c1"),
+            self._call("apply_patch", {"unified_diff": "fixture-1"}, "c2"),
+            self._call("run_check", {"check_id": "tests"}, "c3"),
+        ]
         responses = [
-            self._response(self._call("read_file", {"path": "README.md"}, "c1")),
-            self._response(self._call("apply_patch", {"unified_diff": "fixture-1"}, "c2")),
-            self._response(self._call("run_check", {"check_id": "tests"}, "c3")),
+            first,
             self._response(self._call("apply_patch", {"unified_diff": "fixture-2"}, "c4")),
             self._response(text="Attempt to finish without rerunning tests."),
         ]
