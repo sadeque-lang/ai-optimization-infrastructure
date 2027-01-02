@@ -85,3 +85,8 @@ Ten discovery candidates received a metadata/README/license/release check. The [
 ### Follow-up Roblox / Steam source verification — 2 January 2027
 
 Four additional candidates received a GitHub repository metadata, default-branch README, license-field and latest-release check. New leads: [BloxForge](https://github.com/princeofscale/bloxforge) (MIT, local Studio MCP bridge; inspect security/freshness), [Godot Multiplayer Starter](https://github.com/CodingQuests/godot-multiplayer-starter) (MIT, server-authoritative ENet plus bot/lag tests), [Roblox official Studio Agent Plugin](https://github.com/Roblox/roblox-studio-agent-plugin) (MIT, preferred first Roblox integration path), and [game-ci/steam-deploy](https://github.com/game-ci/steam-deploy) (MIT, SteamPipe deployment reference requiring partner access and dedicated build account). See [updated candidate review](ROBLOX_STEAM_VERIFIED_CANDIDATES_2027-01-01.md). These remain source-level candidates only; none was cloned, installed, executed, benchmarked or adopted. This manual review does not replace the pending fresh topic-collector run.
+
+
+### Topic query expansion — 2 January 2027
+
+Added focused GitHub search phrases `Roblox MCP`, `GodotSteam` and `Steam P2P` to improve recall for AI Studio bridges and co-op networking integrations. The config remains discovery-only and candidates remain unverified. A merge-triggered hosted run is required to validate the new lanes and produce a fresh artifact.
