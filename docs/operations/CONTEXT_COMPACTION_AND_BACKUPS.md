@@ -7,7 +7,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 ## Execution
 
 - Workflow: [Context compaction and master backup](../../.github/workflows/context-compaction.yml)
-- Cadence: every 15 minutes, plus manual dispatch and relevant pushes to `main`.
+- Cadence: weekly on Sunday at 21:00 UTC, plus manual dispatch and relevant pushes to `main`. This follows the Sunday topic-research collection window and avoids repeated idle runs.
 - Manual entry: GitHub → Actions → Context compaction and master backup → Run workflow.
 - Input: rolling compact-snapshot retention count (default 5); the permanent original full master is not counted.
 - Inputs: architecture bundle, project history, repository audit, topic roadmap, adapter status, and Roblox/Steam/Computer Vision workstream docs.
@@ -37,7 +37,7 @@ Keep the root `AI_Optimization_Infrastructure_Unified_Master.md` aligned with th
 - The first hosted run must create a reviewable PR, preserve the permanent original full master, and create a rolling compact snapshot.
 - The next run with unchanged sources must produce no PR.
 - After merge, confirm the live portal and the repository master link still work.
-- Scheduled runs may be delayed by GitHub; the 15-minute cadence is best-effort, not a real-time SLA.
+- Scheduled runs may be delayed by GitHub; weekly cadence is best-effort, not a real-time SLA.
 
 
 ## Editing policy

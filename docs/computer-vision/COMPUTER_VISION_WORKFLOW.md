@@ -87,3 +87,13 @@ No dataset scraping that violates terms, no face/identity recognition by default
 This is a research candidate, not an adopted dependency. Before selecting it, confirm support for the target device, runtime and model format; inspect the profiler CLI distribution license separately (the GitHub API returned NOASSERTION for that repository); and compare its measurements with an independently instrumented baseline. For the first Workflow baseline, retain raw frames/labels, dataset split, model/preprocessing versions, accuracy metrics, end-to-end p50/p95, FPS, memory, power and dropped-frame measurements. A vendor demo is not a substitute for measurements on our own hardware.
 
 Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube.com/watch?v=NRIDIJes-4o), [Raspberry Pi + OpenVINO guide](https://www.raspberrypi.com/news/run-ultralytics-yolo-on-raspberry-pi-with-openvino/).
+
+
+## Dataset and evaluation rights refresh — 2 January 2027
+
+- Qualcomm Jester is a useful dynamic gesture candidate: 148,092 labelled clips across 27 classes. Qualcomm states it is available for research purposes under a dataset license agreement. Do not assume commercial redistribution or unrestricted use; review the agreement before acquisition or use. https://www.qualcomm.com/developer/software/jester-dataset
+- The Roboflow EgoHands public derivative listing states CC BY 4.0 for that hosted derivative. This does not independently settle rights for all original source assets or other mirrors; pin the exact version and review the original paper/source terms. https://universe.roboflow.com/brad-dwyer/egohands-public
+- HaGRID license and redistribution terms were not revalidated in this pass; it remains a candidate pending direct license confirmation.
+- No dataset was downloaded or adopted during this audit. No real-world gesture accuracy, 1–5% error rate, FPS, p95 latency or memory baseline is claimed.
+
+The first benchmark must pin dataset version and license, split identities, model weights, preprocessing, runtime/hardware, and report quality plus end-to-end p50/p95 latency, FPS, memory and failure cases. Keep the It's Giving application source and its Windows/OBS validation in its separate repository.

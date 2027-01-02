@@ -71,3 +71,12 @@ The scheduled run's four warnings were Batch 2 (Inference & Local Serving), Batc
 ## Initial Roblox / Steam source verification — 1 January 2027
 
 Ten discovery candidates received a metadata/README/license/release check. The [shortlist report](ROBLOX_STEAM_VERIFIED_CANDIDATES_2027-01-01.md) records the evidence and adoption gates. Priority evaluation leads are RoDev Architect (MIT Codex skill), Friendslop Template (MIT/Godot ENet), How to Zombie (MIT/GodotSteam) and steamship (MIT OR Apache-2.0/SteamCMD deployment). Renium is technically relevant but AGPL-3.0 requires a licensing gate. StudioForge and ZeroDev are proprietary products; Alien: Isolation Co-op has no detected license and is early alpha. MERIDIAN and Roblox Project Foundation also have no license detected. No candidate was installed, cloned, executed, benchmarked or adopted.
+
+
+## Fresh verification — 2 January 2027
+
+- Latest observed scheduled AI collection: [53195616730](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195616730), scheduled event on main, completed successfully. Snapshot artifact `research-snapshot-53195616730` is 108,095 bytes.
+- Automatic collector-to-review handoff: [53195783455](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195783455), completed successfully. Review artifact `research-review-53195783455` is 89,305 bytes and remains review-only.
+- The separate Roblox/Steam topic workflow's latest specifically verified snapshot remains the 54-candidate run [53027876263](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027876263), with review [53027986777](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53027986777). The recent Actions window inspected on 2 January did not contain a newer topic-research run. Do not describe those 54 records as a fresh 2 January collection or verified projects.
+- YouTube and Instagram remain disabled/not implemented as collectors. Steam sales/partner analytics and Roblox analytics are not implemented.
+- The latest AI snapshot and review artifacts are execution evidence, not claim-level verification. Candidate status is unchanged until human/source review.

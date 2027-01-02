@@ -1,6 +1,6 @@
 # Operations Runbook
 
-**Last reconciled:** 2026-12-31  
+**Last reconciled:** 2027-01-02  
 This runbook describes how to operate the repository safely. It does not imply that every workflow is continuously running.
 
 ## 1. Before any run
@@ -40,6 +40,11 @@ For an actual local collection, omit `--dry-run`. The collector accesses public 
 - No generated-data commit/push is performed.
 
 To verify a schedule, inspect the Actions run event and confirm `event=schedule`. A manual dispatch or branch-scoped run does not prove the scheduled trigger.
+
+### Context compaction
+- Workflow: `.github/workflows/context-compaction.yml`.
+- Schedule: Sunday 21:00 UTC; relevant documentation pushes and manual dispatch also trigger it.
+- The workflow creates a review PR only; it does not merge or deploy. Keep the permanent original master and five rolling snapshots.
 
 ## 3. Quality checks
 

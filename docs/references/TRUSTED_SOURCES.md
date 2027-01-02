@@ -33,3 +33,20 @@
 7. Never mark a claim verified solely because a URL exists, a search result mentions it, or its publisher is trusted.
 
 **Important:** the source ledger is a review queue, not a ground-truth dataset. Inherited “verified” labels require claim-level rechecking. Discovery scores are heuristics, not confidence scores or model accuracy.
+
+
+## Fresh source checks — 2 January 2027
+
+| Source | Class | Scope checked | Limits |
+|---|---|---|---|
+| OpenAI API model catalogue — https://developers.openai.com/api/docs/models | Primary | Model identifiers and catalogue metadata | Does not prove account access, API key validity or runner success |
+| Roblox Studio MCP — https://create.roblox.com/docs/studio/mcp | Primary | Built-in local MCP, supported interaction model and trust boundary | Studio actions depend on connected user/place permissions; no project integration claimed |
+| Roblox AI workflows — https://create.roblox.com/docs/ai/accelerated-workflows | Primary | Current AI-assisted Studio workflow | Feature availability may vary; not proof of local use |
+| Roblox Assistant — https://create.roblox.com/docs/assistant/guide | Primary | DataModel, scripts, assets, materials, meshes and assistant capabilities | Generated assets/code require review |
+| Roblox server authority — https://create.roblox.com/docs/projects/server-authority | Primary | Server-authoritative state and client prediction | Not evidence of template runtime tests |
+| Roblox client/server boundary — https://create.roblox.com/docs/scripting/security/client-server-boundary | Primary | Validation of client-originated inputs | Not proof a game implementation is secure |
+| Steam Playtest — https://partner.steamgames.com/doc/features/playtest | Primary | Child App ID and gated testing model | No partner account or Playtest app configured |
+| Steam matchmaking/lobbies — https://partner.steamgames.com/doc/features/multiplayer/matchmaking | Primary | Lobby discovery/grouping | Lobby API is not gameplay packet transport |
+| Steam Networking — https://partner.steamgames.com/doc/features/multiplayer/networking | Primary | Current networking API families | No target-game integration or network benchmark |
+| Qualcomm Jester — https://www.qualcomm.com/developer/software/jester-dataset | Primary | Dataset size/classes and research-use agreement | Research license; obtain/inspect agreement before use |
+| EgoHands derivative — https://universe.roboflow.com/brad-dwyer/egohands-public | Secondary hosting/license listing | Roboflow-hosted derivative listing says CC BY 4.0 | Verify exact version and original-source rights before redistribution |

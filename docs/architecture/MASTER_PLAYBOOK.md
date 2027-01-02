@@ -334,3 +334,14 @@ The current official ChatGPT Learn subagent guide is the product behavior refere
 - Custom agent instructions and feature reductions do not create a sandbox. Child agents inherit parent permissions, sandbox, approval mode, provider and MCP servers. ChatGPT web hosted-agent controls are separate from this local Codex configuration.
 - No model is hard-coded. The supervisor routes supported model/reasoning settings by task complexity and current client availability.
 - See [bounded subagent architecture](BOUNDED_SUBAGENTS_AND_TOKEN_EFFICIENCY.md) and [runtime contract](../automation/BOUNDED_SUBAGENT_RUNTIME.md).
+
+
+## 2 January 2027 — platform and operations refresh
+
+- Current OpenAI API model catalogue lists `gpt-6-luna`, matching the bounded runner's configured model ID. Catalogue presence does not prove account access or the Actions secret's validity: https://developers.openai.com/api/docs/models
+- Roblox Studio now documents its built-in local MCP server and AI-assisted Studio workflow. Treat it as privileged local editor access; use trusted clients and development places, then review all changes: https://create.roblox.com/docs/studio/mcp
+- Roblox remote input validation and server authority remain core multiplayer security controls: https://create.roblox.com/docs/scripting/security/client-server-boundary and https://create.roblox.com/docs/projects/server-authority
+- Steam lobbies, gameplay networking and Playtest child App IDs remain distinct parts of the integration architecture: https://partner.steamgames.com/doc/features/multiplayer/matchmaking, https://partner.steamgames.com/doc/features/multiplayer/networking, https://partner.steamgames.com/doc/features/playtest
+- The latest observed scheduled AI collector/review handoff passed on 1 January 2027; the Roblox/Steam topic dataset remains the previous 54 unverified candidates until a fresh topic run is observed.
+- Context compaction now runs weekly on Sunday at 21:00 UTC, plus relevant documentation pushes and manual dispatch. The repository's quality workflow validates the package/config version and ignores generated collector outputs.
+- See [Full project audit — 2 January 2027](../operations/FULL_PROJECT_AUDIT_2027-01-02.md) for current release evidence and unverified gates.

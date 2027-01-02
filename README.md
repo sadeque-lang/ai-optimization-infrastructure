@@ -1,6 +1,6 @@
 # AI Optimization Infrastructure
 
-**Version:** 3.3.0 · **Project snapshot:** 1 January 2027
+**Version:** 3.3.1 · **Project snapshot:** 2 January 2027
 
 A modular workspace for evidence-aware AI optimization, research collection, bounded AI-assisted automation, Computer Vision evaluation, and game-development workflows.
 
@@ -16,8 +16,9 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | Find a topic-specific guide | [Documentation index](docs/README.md) |
 | See the public explanation | [Workflow engineering portal](https://ai-optimization-field-guide.vercel.app) |
 | Review the complete history | [Project history and audit](docs/operations/PROJECT_HISTORY_AND_AUDIT.md) |
+| Read the latest full audit | [Full project audit — 2 January 2027](docs/operations/FULL_PROJECT_AUDIT_2027-01-02.md) |
 
-The public portal is an eight-destination Cosmic Systems Observatory: Overview, Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base, and History & Releases. The Overview retains the local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, 58-resource research catalogue, development logs and searchable documentation library. Its answers are static reviewed content, not a live LLM service. The production site is deployed at https://ai-optimization-field-guide.vercel.app.
+The public portal is an NOVA Mission Control dashboard with seven destination pages: Overview, Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base, and History & Releases. The Overview retains the local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, 58-resource research catalogue, development logs and searchable documentation library. Its answers are static reviewed content, not a live LLM service. The production site is deployed at https://ai-optimization-field-guide.vercel.app.
 
 ## Repository map
 
@@ -62,7 +63,7 @@ The collector supports RSS/Atom, the public arXiv API and GitHub repository sear
 
 ## Current implementation boundaries
 
-- **Collector:** scheduled main-branch collection and automatic review handoff both passed on 31 December 2026; see `docs/research/ADAPTER_STATUS.md` for run IDs and boundaries.
+- **Collector:** latest observed scheduled AI collection and automatic review handoff passed on 1 January 2027 (runs 53195616730 and 53195783455); the latest Roblox/Steam topic snapshot remains the earlier 54-candidate run and is not a fresh 2 January collection. See `docs/research/ADAPTER_STATUS.md`.
 - **Creator video research:** six Aiden Johnston transcript pages have been reviewed at text level and one additional post is metadata-only. Original media has not been watched and the profile is not exhaustively enumerated. Instagram is not scraped; see the [partial analysis](docs/research/AIDEN_JOHNSTON_VIDEO_ANALYSIS_2027-01-01.md) and [creator video pipeline](docs/automation/CREATOR_VIDEO_PIPELINE.md).
 - **OpenAI runner:** API/tool-call smoke passed; a complete provider-backed coding task remains unverified.
 - **Claude runner:** local queue runner, not a persistent hosted worker.

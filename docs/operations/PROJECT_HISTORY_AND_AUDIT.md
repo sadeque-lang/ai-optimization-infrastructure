@@ -1,6 +1,6 @@
 # AI Optimization Infrastructure — Project History, Audit & Roadmap
 
-**Audit snapshot:** 31 December 2026 (UTC)  
+**Audit snapshot:** 2 January 2027 (UTC); detailed current audit: [Full project audit](FULL_PROJECT_AUDIT_2027-01-02.md)  
 **Repository:** [sadeque-lang/ai-optimization-infrastructure](https://github.com/sadeque-lang/ai-optimization-infrastructure)  
 **Production field guide:** [ai-optimization-field-guide.vercel.app](https://ai-optimization-field-guide.vercel.app)  
 **Purpose:** A durable hand-off record of the project's goals, work completed, evidence, failures, current limitations, and next actions.
@@ -613,25 +613,23 @@ This release publishes documentation and portal updates. It does **not** install
 
 ## Current status (maintained)
 
-**Snapshot date:** 1 January 2027  
-**Main at evidence snapshot:** 9d95db975c0fc0c2289dd21fd8279aeee2903da3  
+**Snapshot date:** 2 January 2027  
+**Main baseline at audit start:** `77291da7bb6d66f66c07827711c6a91875a136b9`  
+**Production website source commit:** `9227d55c99e4756126bd7041fed2441bd7df1137`  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
-- **Repository quality:** main-branch quality run [53159578462](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578462) passed on main commit 9d95db9. Python compilation, workflow YAML, network-isolated tests, JSON, website JavaScript and portal data/internal-link validation passed.
-- **Production:** Vercel production run [53159401205](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401205) built website commit 60e8c7b, completed production build and deployment, reported READY and aliased the stable portal. The only later main change at this snapshot is the compact-master publication; it does not alter website source.
-- **Branch hygiene:** merged-only cleanup [53159578559](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159578559) deleted one proven-merged branch and preserved 27 other refs. The policy retains unmerged, open-PR, protected and unmatched refs; cumulative merged-ref removals exceed 80.
-- **Pull-request state:** no open pull requests at this snapshot. PR #113 remains closed without merging application files. It's Giving is a separate Computer Vision application; no app source is maintained in this repository.
-- **Master context:** context-compaction run [53159401415](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53159401415) generated the compact master and dated backup from commit 60e8c7b. User-authored PR #150 passed required pull_request quality and merged the snapshot. Five rolling compact snapshots and the permanent original full master remain preserved.
-- **Creator-video research:** PR #92 merged the partial Aiden Johnston analysis, six relevant transcript-mirror records and one metadata-only post. Original Instagram media was not exhaustively watched and the account was not exhaustively enumerated; no scraping or login automation is claimed.
-- **Research collector:** AI and Roblox/Steam collection/review workflows have passed hosted runs. The 54 Roblox/Steam records remain candidate leads, not verified/adopted projects.
-- **Subagents:** Codex specialist roles are configured. Independent review-service use has been rate-limited; no native ChatGPT child-agent execution is claimed for this audit.
-- **OpenAI runner:** bounded tests and a read-only API smoke exist; a full provider-backed coding task with reviewed patch remains outstanding.
-- **Computer Vision:** first-class shared workstream for datasets, license reviews, benchmark methodology and deployment guidance. It's Giving is maintained in its own application repository. Windows/OBS behavior, gesture accuracy and runtime performance must be verified there; no 1–5% error-rate or other measured baseline is claimed here.
+- **Repository quality:** main run [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482) passed on the 2 January audit baseline. It compiled Python, validated workflow YAML, ran the network-isolated test suite, validated JSON, checked browser JavaScript and validated portal data/internal links.
+- **Production:** Vercel deployment `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4` is READY for website commit `9227d55c99e4756126bd7041fed2441bd7df1137`, with the stable alias. Later main changes include documentation, metadata and automation hardening; no website source changed after that deployed commit.
+- **Open pull requests:** stale PR #157 (old generated context) and #160 (superseded Nova homepage branch) were closed; their branches were retained. PR #163 and #164/#165 are merged.
+- **Collector/review:** scheduled AI collection [53195616730](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195616730) and automatic review [53195783455](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195783455) passed on 1 January and uploaded artifacts. Latest Roblox/Steam topic snapshot remains 54 unverified leads from the earlier run; a fresh 2 January topic run is not verified.
+- **OpenAI runner:** configured model `gpt-6-luna` is listed in current OpenAI API documentation; account access and Actions secret validity remain unknown. Prior hosted smoke is read-only only. A full provider-backed coding task with reviewed patch remains outstanding.
+- **Subagents:** Codex project roles and deterministic task/budget contracts exist. Provider-backed child execution and measured token/cost savings are not demonstrated.
+- **Computer Vision:** shared research/evaluation only; no downloaded dataset or real benchmark baseline. It's Giving remains in its separate app repository. No 1–5% error rate or other measured performance claim is made.
 - **Blood:** experimental early-pre-alpha candidate; no compiler, runtime or dependency adopted.
-- **Roblox:** template quality/build CI exists; Studio runtime, multiplayer, DataStore, exploit and publishing validation remain outstanding.
-- **Steam:** research and starter workflow exists; no partner/SteamPipe production integration or public release is configured.
-
-
+- **Roblox:** template CI builds an artifact; Studio runtime, multiplayer, DataStore, exploit-resistance and publishing remain unverified. Official Studio MCP docs were refreshed on 2 January.
+- **Steam:** workflow/research guidance only; no partner/SteamPipe production integration. Official Playtest, lobby and networking docs were refreshed on 2 January.
+- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added in the audit branch.
+- **Website QA:** Vercel deployment and deployed files are verified; real-browser route, image-host, mobile, keyboard and accessibility testing remains outstanding. Dashboard metrics are static summaries, not live telemetry.
 ## 1 January 2027 — Computer Vision ownership and cosmic portal refresh
 
 - User direction: move It's Giving out of the game-development framing and classify it as a standalone Computer Vision project. Its application files are maintained in a separate repository; do not edit, merge or duplicate them in this infrastructure repository.
@@ -779,3 +777,15 @@ This release publishes documentation and portal updates. It does **not** install
 - Existing workstream content, navigation, detailed field guide and conservative status labels remain intact.
 - Visual implementation notes and asset URLs: [Visual asset and depth pass](../site/VISUAL_ASSET_ENHANCEMENT_20270102.md).
 - Repository quality CI passed on the final PR head, and Vercel production deployment `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4` is READY for main commit `9227d55c99e4756126bd7041fed2441bd7df1137` at https://ai-optimization-field-guide.vercel.app. External image delivery and browser screenshot/interaction checks remain unverified; inspect the live page in a real browser before treating visual QA as complete.
+
+
+## Full project audit and infrastructure refresh — 2 January 2027
+
+- Performed a fresh repository-wide inventory of main, the recursive 241-entry tree, workflow definitions and recent Actions runs, open PRs/branches, key implementation modules/tests, research registers, documentation, Vercel project metadata, latest production deployment and deployed source commit.
+- Main quality CI passed on audit baseline `77291da7bb6d66f66c07827711c6a91875a136b9` (run [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482)). Production remains READY at deployment `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4` for website source commit `9227d55c99e4756126bd7041fed2441bd7df1137`; main's later changes are docs/metadata only.
+- Closed stale PR #157 (old generated context) and PR #160 (superseded homepage branch) with explanatory comments. Their branches were retained; no unmerged branch was deleted.
+- Reconciled the latest scheduled AI collector run [53195616730](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195616730) and automatic review handoff [53195783455](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195783455), both successful with artifacts. The latest known Roblox/Steam topic snapshot remains 54 unverified leads; no fresh 2 January topic collection was observed in the recent Actions window.
+- Refreshed platform-source records for OpenAI model IDs, Roblox Studio MCP/AI/server-authority/security, Steam Playtest/lobbies/networking and Qualcomm Jester/EgoHands licensing caveats. Source discovery does not prove integration or license approval.
+- Fixed project version drift to 3.3.1, ignored generated CSV/report outputs, reduced scheduled context compaction to weekly Sunday 21:00 UTC (documentation pushes and manual dispatch remain), and added weekly Dependabot checks for pip and GitHub Actions. Quality CI now validates all GitHub YAML, package/config version consistency and generated-output ignore rules.
+- Updated the README, documentation index, adapter status, trusted-source register, repository audit, public portal history and this project history. The root unified master is generated from canonical source docs; the context-compaction workflow will produce its review PR after the documentation merge.
+- Remaining gates are recorded in [Full project audit](FULL_PROJECT_AUDIT_2027-01-02.md): OpenAI full task, fresh Roblox/Steam topic collection, browser/image/accessibility QA, measured CV baseline, live Roblox/Steam runtime and account-level security settings.

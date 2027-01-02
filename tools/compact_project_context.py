@@ -210,7 +210,7 @@ def build_document(root: Path, source_digest: str, generated_at: str, commit_sha
         "- [Live portal](https://ai-optimization-field-guide.vercel.app)",
         "",
         "## Backup and update policy",
-        "- GitHub Actions checks the source digest every 15 minutes (best-effort), on relevant main-branch documentation pushes, and on manual dispatch.",
+        "- GitHub Actions checks the source digest weekly (Sunday 21:00 UTC), on relevant main-branch documentation pushes, and on manual dispatch.",
         "- When sources change, the previous full master file is backed up before this compact file is regenerated.",
         "- The original full master is kept permanently as `backups/master-context/original-full-master.md`; five dated compact snapshots are retained by default. Manual dispatch can override only the rolling compact-snapshot count. Git history is the longer-term audit trail.",
         "- The workflow opens a PR; it never pushes to protected main, auto-merges, or deploys production.",
