@@ -34,3 +34,8 @@ No scraping of logged-in platforms, Steam account access, Roblox account access,
 - Dry-run creates no output files.
 - The GitHub Actions artifact must be inspected after the first hosted run; workflow configuration and PR CI alone do not prove the collector-to-review handoff.
 - If every GitHub search query errors, the collector exits nonzero and does not upload a misleading empty snapshot. A successful query returning zero matches remains a valid empty discovery result.
+
+
+## Query expansion — 2 January 2027
+
+The Roblox lane now includes the exact phrase `Roblox MCP` to find Studio-agent bridges and automation tools that may not carry broad Roblox topics. The Steam/co-op lane now includes `GodotSteam` and `Steam P2P` to surface concrete Godot/Steam networking implementations. These are discovery-only additions; results remain unverified until source review.
