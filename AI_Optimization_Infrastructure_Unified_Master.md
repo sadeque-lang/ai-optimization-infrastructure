@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-02 11:21:35
-**Source revision:** `264e79b919013ea619c24051ed3293382d0ad05e`
-**Input SHA-256:** `ee269e4fec89ad7c2eaf38c756e1b2fc98aaa8180081b6b8ccac352527341b8a`
+**Generated (UTC):** 2027-01-02 11:26:45
+**Source revision:** `54b8140515f259a61f19a6a491c4eaa64f3dba0a`
+**Input SHA-256:** `9fd13baf029629a1547c7ec96e95e06444aa0a98f69bb82b76b7763ebf826f65`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -91,12 +91,12 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 ## Current verified status
 **Snapshot date:** 2 January 2027  
 **Main baseline at audit start:** `77291da7bb6d66f66c07827711c6a91875a136b9`  
-**Production website source commit:** `9227d55c99e4756126bd7041fed2441bd7df1137`  
+**Production website source commit:** `264e79b919013ea619c24051ed3293382d0ad05e`  
 **Production portal:** https://ai-optimization-field-guide.vercel.app
 
 - **Repository quality:** main run [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482) passed on the 2 January audit baseline. It compiled Python, validated workflow YAML, ran the network-isolated test suite, validated JSON, checked browser JavaScript and validated portal data/internal links.
-- **Production:** Vercel deployment `dpl_5KH5k3Nyb6m982E7bKGh5qWkxun4` is READY for website commit `9227d55c99e4756126bd7041fed2441bd7df1137`, with the stable alias. Later main changes include documentation, metadata and automation hardening; no website source changed after that deployed commit.
-- **Open pull requests:** stale PR #157 (old generated context) and #160 (superseded Nova homepage branch) were closed; their branches were retained. PR #163 and #164/#165 are merged.
+- **Production:** Vercel deployment `dpl_4TMQctgLepi4sJfFh1sYGfXyZXGY` is READY for website commit `264e79b919013ea619c24051ed3293382d0ad05e`, with the stable alias. Later main changes include documentation, metadata and automation hardening; no website source changed after that deployed commit.
+- **Open pull requests:** stale PR #157 (old generated context) and #160 (superseded Nova homepage branch) were closed; their branches were retained. PR #163, #164/#165, #166, #172 and #173 are merged. PR #167 was closed because the bot's manual dispatch check did not satisfy the required PR status; the same generated master and backup were published through #172.
 - **Collector/review:** scheduled AI collection [53195616730](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195616730) and automatic review [53195783455](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53195783455) passed on 1 January and uploaded artifacts. Latest Roblox/Steam topic snapshot remains 54 unverified leads from the earlier run; a fresh 2 January topic run is not verified.
 - **OpenAI runner:** configured model `gpt-6-luna` is listed in current OpenAI API documentation; account access and Actions secret validity remain unknown. Prior hosted smoke is read-only only. A full provider-backed coding task with reviewed patch remains outstanding.
 - **Subagents:** Codex project roles and deterministic task/budget contracts exist. Provider-backed child execution and measured token/cost savings are not demonstrated.
@@ -104,7 +104,7 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 - **Blood:** experimental early-pre-alpha candidate; no compiler, runtime or dependency adopted.
 - **Roblox:** template CI builds an artifact; Studio runtime, multiplayer, DataStore, exploit-resistance and publishing remain unverified. Official Studio MCP docs were refreshed on 2 January.
 - **Steam:** workflow/research guidance only; no partner/SteamPipe production integration. Official Playtest, lobby and networking docs were refreshed on 2 January.
-- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added in the audit branch.
+- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added; major-version proposals #168–#171 were closed pending compatibility review, and PR #173 disabled automatic major updates.
 - **Website QA:** Vercel deployment and deployed files are verified; real-browser route, image-host, mobile, keyboard and accessibility testing remains outstanding. Dashboard metrics are static summaries, not live telemetry.
 
 ## Delivery roadmap
