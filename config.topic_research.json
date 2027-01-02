@@ -14,8 +14,14 @@
     "require_ai_relevance": false,
     "blocked_domains": []
   },
-  "blogs": { "enabled": false, "feeds": [] },
-  "arxiv": { "enabled": false, "queries_by_batch": {} },
+  "blogs": {
+    "enabled": false,
+    "feeds": []
+  },
+  "arxiv": {
+    "enabled": false,
+    "queries_by_batch": {}
+  },
   "github": {
     "enabled": true,
     "request_delay_seconds": 2,
@@ -25,14 +31,17 @@
         "topic:roblox",
         "topic:luau",
         "topic:rojo",
-        "\"Roblox Studio\""
+        "\"Roblox Studio\"",
+        "\"Roblox MCP\""
       ],
       "Steam and co-op": [
         "topic:steamworks",
         "topic:multiplayer",
         "topic:coop",
         "\"friendslop\"",
-        "\"Steam multiplayer\""
+        "\"Steam multiplayer\"",
+        "\"GodotSteam\"",
+        "\"Steam P2P\""
       ]
     }
   },
