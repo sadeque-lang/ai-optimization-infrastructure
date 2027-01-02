@@ -382,3 +382,10 @@ The Godot smoke is now reproducible in CI via `tools/godot_candidate_smoke.py` a
 ## CI test-scope correction — 2027-01-02
 
 A CI run failed because a unit test attempted to read `.github/workflows/openai-runner.yml` from the network-isolated test copy. The sandbox intentionally excludes protected workflow files, so this was an invalid test assumption, not a runner failure. The test was removed; workflow YAML remains syntax-validated by the repository quality job. Local suite now passes 140/140. Do not weaken sandbox exclusions just to make a unit test read protected workflow files.
+
+
+## Latest CI / deployment state — 2027-01-02
+
+- Repository quality workflow on PR head `282d0db17d21fb68a8d3e86b8bfbc098ed5356c3` passed (run `53299409441`); the sandbox-safe suite passed 140 tests. An earlier run failed only because a test tried to read a protected workflow file excluded from the test sandbox; that invalid test was removed and documented.
+- The Godot smoke script passed locally. Its workflow is new in this PR and is not yet available as a default-branch PR check; it can run after the workflow is merged or by manual dispatch when available.
+- A Vercel preview creation attempt failed before build with `git_info_fail` while resolving Git metadata. No preview was produced and production was not changed. Keep PR assets branch-only until merge and deployment can be verified.
