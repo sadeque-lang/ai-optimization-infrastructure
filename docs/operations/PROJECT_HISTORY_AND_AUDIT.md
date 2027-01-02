@@ -965,3 +965,14 @@ Reviewed the Hugging Face card and Dataset Viewer structure for `travis-moore/eg
 
 ### Latest CI confirmation
 On PR head `8cf0673831e91f7d04da2ccb686e5c5350e97360`, Repository quality run [53302339688](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339688) and Godot multiplayer candidate smoke run [53302339690](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53302339690) both completed successfully. Local Python suite also passed 140/140. PR #190 remains open and unmerged.
+
+
+## 2027-01-02 — Full secondary portal rebuild and runner smoke
+
+User reported that the earlier Vercel preview redesigned only the landing page. Inspection confirmed the seven secondary route templates were effectively copies of one generic layout with interchangeable card lists. Replaced those routes with route-specific content and shared page components: architecture layers, execution workflow catalog, bounded agent roles, research domains and evidence caveats, operations status, canonical document navigation, and release history. Added responsive navigation and a more complete visual system with metrics, evidence panels, next actions and source trails.
+
+Verification: 140/140 Python tests passed; JavaScript syntax check passed; all seven HTML templates have required render targets and no duplicate IDs. The sandbox did not have Playwright installed, so this pass does not claim new browser/axe verification. A fresh Vercel preview snapshot is READY at https://ai-optimization-field-guide-nswunpjff-azman-sadeque.vercel.app (deployment `dpl_DpDRnjJ24XdeSbsz456t8fUzQ6x3`). Production was not modified. Authenticated route-by-route visual QA remains pending user confirmation/access.
+
+OpenAI runner [53304761582](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53304761582) completed successfully. The bounded read-only task reported README title “AI Optimization Infrastructure”, first heading “Start here”, and fixed test check exit 0. Usage was 5,153 total tokens and two tool calls. No files were modified; the 334-byte artifact is expected. This is a provider-backed read-only smoke only, not a completed code-writing task.
+
+Roblox Actions workflow is defined at `.github/workflows/roblox-quality.yml` and appears as **Roblox template build**. It is available on main with `workflow_dispatch`; select branch `audit/remaining-work-baseline-20270102` to run pinned template lint/tests/build and upload the .rbxl artifact. It does not publish to Roblox. Windows Studio playtest remains a separate acceptance task.
