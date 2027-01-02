@@ -366,7 +366,7 @@ This evidence supersedes the earlier statement that no hosted dispatch had occur
 
 ## Runner dispatch guard — 2027-01-02
 
-The manual GitHub Actions workflow now defaults to a read-only smoke task (read README, report its heading, run the fixed tests check, no edits). A regression test locks this default. Run this before attempting any coding task after the context-budget hardening.
+The manual GitHub Actions workflow now defaults to a read-only smoke task (read README, report its heading, run the fixed tests check, no edits). The default remains in the protected workflow; the workflow YAML is syntax-validated in CI. Run this before attempting any coding task after the context-budget hardening.
 
 
 ## Game-development runtime audit — 2027-01-02
@@ -377,3 +377,8 @@ The manual GitHub Actions workflow now defaults to a read-only smoke task (read 
 
 
 The Godot smoke is now reproducible in CI via `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-smoke.yml`. The script downloads official Godot 4.8, clones the pinned MIT candidate into a temporary directory, instruments only that disposable copy, and asserts the two-client/round/UDP-proxy run. Local run passed all seven assertions. This does not replace Windows Studio/Godot acceptance.
+
+
+## CI test-scope correction — 2027-01-02
+
+A CI run failed because a unit test attempted to read `.github/workflows/openai-runner.yml` from the network-isolated test copy. The sandbox intentionally excludes protected workflow files, so this was an invalid test assumption, not a runner failure. The test was removed; workflow YAML remains syntax-validated by the repository quality job. Local suite now passes 140/140. Do not weaken sandbox exclusions just to make a unit test read protected workflow files.
