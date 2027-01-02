@@ -924,3 +924,8 @@ The repository contains a Rojo-first starter, pinned Rokit manifest and CI workf
 
 ### Computer Vision — evaluator only
 The full repository test suite passes 141/141, including synthetic CV evaluator coverage. No licensed dataset/model prediction fixture or target device was supplied, so no real accuracy, throughput/FPS, memory or latency baseline is claimed.
+
+
+## Godot smoke automation — 2 January 2027
+
+Added `tools/godot_candidate_smoke.py` and `.github/workflows/godot-multiplayer-smoke.yml`. The script fetches the pinned candidate into a temp directory, downloads the official Godot 4.8 stable binary using curl (the initial Python urllib attempt returned HTTP 403; curl succeeds), imports the project, instruments only the temporary copy, and validates two bot clients, dedicated server round start and impaired UDP traffic. Local end-to-end script run passed all seven assertions. The workflow is read-only, secret-free and scoped to changes in the harness/evaluation. Windows acceptance remains open.
