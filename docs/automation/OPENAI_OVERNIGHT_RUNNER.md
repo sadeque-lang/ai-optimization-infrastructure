@@ -69,3 +69,6 @@ This hardening change:
 - prints per-turn provider usage and projected ledger total before enforcing the 30,000-token ceiling.
 
 Local repository tests: 136 passed. This validates deterministic code and safety tests only. The provider-backed run after these changes is still pending. First dispatch a compact read-only smoke that reads one small file and runs the fixed test check; then attempt one narrowly scoped edit and review its artifact. Never auto-merge.
+
+
+The workflow's default manual-dispatch task is now a read-only smoke: read `README.md`, report its title/first heading, and run the fixed test check without modifying files. Use this as the first post-hardening provider run. Only after it completes and its usage artifact is inspected should a one-file coding task be dispatched.
