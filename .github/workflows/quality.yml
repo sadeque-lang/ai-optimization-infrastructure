@@ -20,7 +20,7 @@ jobs:
       - name: Compile Python
         run: python -m compileall -q src run_collector.py tools
       - name: Validate GitHub Actions workflow YAML
-        run: ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.{yml,yaml}").sort.each { |path| YAML.parse_file(path) }; puts "Workflow YAML syntax validated."'
+        run: ruby -e 'require "yaml"; Dir.glob(".github/**/*.{yml,yaml}").sort.each { |path| YAML.parse_file(path) }; puts "Workflow YAML syntax validated."'
       - name: Install bubblewrap sandbox
         run: |
           if ! command -v bwrap >/dev/null 2>&1; then
@@ -37,6 +37,17 @@ jobs:
         run: |
           python -m json.tool config.json > /dev/null
           python -m json.tool website/vercel.json > /dev/null
+      - name: Validate package/config version and generated-output ignores
+        run: |
+          python - <<'PY'
+          import json, tomllib
+          from pathlib import Path
+          project = tomllib.loads(Path('pyproject.toml').read_text())['project']['version']
+          config = json.loads(Path('config.json').read_text())['meta']['version']
+          assert project == config, f'Package/config version mismatch: {project} != {config}'
+          print(f'Project and collector config version: {project}')
+          PY
+          git check-ignore -q data/research.csv reports/nightly_digest.md
       - name: Check website JavaScript syntax
         run: |
           node --check website/portal-data.js
