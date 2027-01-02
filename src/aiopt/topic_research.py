@@ -22,7 +22,9 @@ EXCLUDED_TOPIC_PATTERNS = (
         "Roblox exploit/executor or cheating tool",
         re.compile(
             r"\b(?:script executor|luau executor|roblox executor|aimbot|silent aim|"
-            r"script hub|roblox[- ]hub[- ]script|keyless executor|auto[- ]?farm)\b",
+            r"script hub|roblox[- ]hub[- ]script|keyless executor|auto[- ]?farm|"
+            r"aim trainer script|script[- ]free|mod menu|anti[- ]?afk|"
+            r"delta executor|script injection|executor)\b",
             re.IGNORECASE,
         ),
     ),
