@@ -18,7 +18,7 @@ This audit distinguishes implementation, workflow execution, artifact creation, 
 - Main quality run [53289154482](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53289154482) passed on baseline main. It compiles Python, parses workflow YAML, runs tests in a network-isolated bubblewrap sandbox, validates JSON, checks browser JavaScript syntax, and validates portal data, links and destination pages.
 - Stale PRs #157 (outdated generated context) and #160 (superseded homepage branch) were closed with explanations. Their branches were retained; no unmerged branch data was deleted.
 - The short root-level `docs/*.md` files containing “Moved” notices are intentional compatibility pointers. Canonical guides live under categorized subdirectories; these are not missing documents.
-- Main had no dependency-update automation. This audit adds weekly Dependabot checks for pip and GitHub Actions, with automatic major updates disabled after four major proposals were closed without merging. Security scanning and repository secret-scanning settings still require account-level verification.
+- Main had no dependency-update automation. This audit adds weekly Dependabot checks for pip and GitHub Actions, with automatic major updates disabled after four major proposals were closed without merging. The compatible `actions/download-artifact` v4.3.0 minor update merged in PR #174 after CI passed; PR #177 removed optional labels that the repository had not defined. Security scanning and repository secret-scanning settings still require account-level verification.
 
 ## Release and website
 
