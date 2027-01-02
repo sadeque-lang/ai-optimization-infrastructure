@@ -367,3 +367,10 @@ This evidence supersedes the earlier statement that no hosted dispatch had occur
 ## Runner dispatch guard — 2027-01-02
 
 The manual GitHub Actions workflow now defaults to a read-only smoke task (read README, report its heading, run the fixed tests check, no edits). A regression test locks this default. Run this before attempting any coding task after the context-budget hardening.
+
+
+## Game-development runtime audit — 2027-01-02
+
+- **Godot:** imported and ran the MIT-licensed CodingQuests Godot Multiplayer Starter in a disposable sandbox using official Godot 4.8 stable on Linux. Dedicated server started; two clients registered; a two-bot test harness waited for both clients, both became ready, and the server started a round. One client used the UDP proxy at 80ms one-way delay, ±20ms jitter and 2% loss; bidirectional traffic and dropped datagrams were observed. Network logging used a disposable instrumented copy and test-only bot readiness gate. No candidate source was changed or vendored. Windows 4.7.2 acceptance remains pending. Evidence: [Godot evaluation](docs/game-development/GODOT_MULTIPLAYER_STARTER_EVALUATION.md).
+- **Roblox:** the repository's Rojo-first starter and pinned toolchain manifest exist, but Roblox Studio integration has not been run. A local Rokit install stopped at its explicit publisher-trust prompt for StyLua; this was not bypassed. No place build, Studio connection, disposable Windows place, or publish test is claimed. Next step requires toolchain trust approval and a Windows Studio session.
+- **Computer Vision:** 141-test repository suite passes, including synthetic evaluator tests. No licensed real-world dataset, pinned model output set or target device benchmark was available; accuracy/FPS/memory/latency baseline remains open.
