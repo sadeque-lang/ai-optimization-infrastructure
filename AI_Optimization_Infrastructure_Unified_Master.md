@@ -288,3 +288,12 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Vercel production deployment `dpl_EtcRmQqsigsZ8jMtUz4ynHMkKpdR` is READY on the exact main SHA and assigned the stable `ai-optimization-field-guide.vercel.app` alias. Deployment inventory includes the new homepage and all destination assets.
 - Direct interactive browser verification remains unclaimed because the execution environment cannot perform the public HTTP smoke test.
 - Canonical details: [implementation and release verification](docs/site/COSMIC_COMMAND_CENTER_IMPLEMENTATION.md), [project history](docs/operations/PROJECT_HISTORY_AND_AUDIT.md), [PR #158](https://github.com/sadeque-lang/ai-optimization-infrastructure/pull/158).
+
+
+## NOVA mission-control homepage redesign — 2 January 2027
+
+- User supplied a NOVA dashboard visual reference and requested a closer match. The previous abstract CSS orbital hero was replaced with a dashboard composition: compact pill navigation, status eyebrow, large three-line mission headline, dual action links, right-side project metrics, a NASA Blue Marble globe treatment with orbit paths and moons, and a multi-panel lower dashboard.
+- The new dashboard uses real project facts already present in the repository: four core workstreams (AI infrastructure, Roblox/Steam game development, Computer Vision, AI agents), six architecture layers and 58 research resources. Status labels are deliberately conservative; roadmap milestones are not presented as completed production operations.
+- The homepage remains static and responsive. It uses CSS-rendered panel/radar/timeline graphics and a NASA Earth texture URL; no JavaScript runtime dependency or invented operational telemetry was added. The detailed searchable portal remains at /field-guide.html, and all seven destination pages are preserved.
+- Source image reference: NASA Blue Marble / NASA Goddard Space Flight Center, https://science.nasa.gov/resource/blue-marble/ . The globe texture is an Earth imagery asset from NASA's Visible Earth catalog (eoimages.gsfc.nasa.gov).
+- Implementation branch: site/nova-command-dashboard-20270102. CI and production deployment must pass on the merged commit before this redesign is described as live. Manual browser verification remains a separate check.
