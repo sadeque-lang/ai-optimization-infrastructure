@@ -27,6 +27,11 @@ class TopicResearchTests(unittest.TestCase):
             {"title": "Roblox Luau script executor", "summary": "keyless executor for Roblox"},
             {"title": "2027 internship board", "summary": "student jobs and internships"},
             {"title": "Steam game idler", "summary": "trading card farming and playtime sync"},
+            {"title": "Flare Executor Keyless", "summary": "Roblox script executor"},
+            {"title": "Brookhaven Script Free", "summary": "money rewards and anti-AFK tools"},
+            {"title": "Rivals Aim Trainer Script", "summary": "silent aim and tracking cheat"},
+            {"title": "GTA VI ModsMenu", "summary": "mods menu for GTA VI"},
+            {"title": "Roblox userscripts", "summary": "browser userscripts for catalog"},
             {"title": "Godot co-op starter", "summary": "Steam multiplayer lobby template"},
             {"title": "Roblox Studio two-way sync", "summary": "Rojo workflow and automated playtests"},
         ]
@@ -35,7 +40,7 @@ class TopicResearchTests(unittest.TestCase):
             [item["title"] for item in accepted],
             ["Godot co-op starter", "Roblox Studio two-way sync"],
         )
-        self.assertEqual(len(rejected), 3)
+        self.assertEqual(len(rejected), 8)
 
     def test_run_stores_only_filtered_topic_candidates(self):
         good = {
@@ -98,6 +103,7 @@ class TopicResearchTests(unittest.TestCase):
     def test_query_provenance_routes_topic_candidates(self):
         self.assertEqual(classify_topic("example/game", "GitHub query: topic:roblox"), "roblox")
         self.assertEqual(classify_topic("example/game", "GitHub query: topic:steamworks"), "steam")
+        self.assertEqual(classify_topic("Blobfish-Games/godotsteam", 'GitHub query: "GodotSteam"'), "steam")
 
     def test_dry_run_does_not_write_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:

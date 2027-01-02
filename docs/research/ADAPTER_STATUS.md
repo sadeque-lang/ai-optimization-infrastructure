@@ -90,3 +90,11 @@ Four additional candidates received a GitHub repository metadata, default-branch
 ### Topic query expansion — 2 January 2027
 
 Added focused GitHub search phrases `Roblox MCP`, `GodotSteam` and `Steam P2P` to improve recall for AI Studio bridges and co-op networking integrations. The config remains discovery-only and candidates remain unverified. A merge-triggered hosted run is required to validate the new lanes and produce a fresh artifact.
+
+
+### Fresh topic collection and precision review — 2 January 2027
+
+- Expanded-query collector run [53293528649](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293528649) completed successfully from main commit `4e1e63d55bd1e5353552b27dfbb4226b45bfb1da`. Snapshot artifact `research-snapshot-53293528649` (26,246 bytes; SHA-256 `15204360c970bea796ba2edf749715409c85c494aef1c49e39fb2f536a242428`).
+- Automatic review handoff [53293618477](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293618477) completed and uploaded `research-review-53293618477` (22,067 bytes; SHA-256 `f23448a538014901eaf140bfa343407037974d4f1d20b33de9da3c07a44bd4d4`). The manifest records 81 unverified candidates: 31 Roblox, 48 Steam, and 2 AI research. The AI-research misclassification is due to `GodotSteam` not matching a word-boundary `steam` rule; this is being corrected.
+- Snapshot review identified clear noise missed by the prior filter: executor/cheat scripts, an aim-trainer script, browser userscripts, GTA VI mods and unrelated script-free repositories. A precision-filter patch adds regression cases; it does not promote remaining candidates to verified status.
+- The new run is a fresh hosted snapshot, unlike the older 54-candidate artifact. All 81 rows are still unverified and the proposed tasks have no allowed tools and require human approval.
