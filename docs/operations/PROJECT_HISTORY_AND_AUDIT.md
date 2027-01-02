@@ -912,3 +912,15 @@ The Knowledge Base mobile overflow came from long unbroken repository paths insi
 ## OpenAI runner dispatch guard — 2 January 2027
 
 The manual workflow's default task has been changed from a broad collector improvement to a read-only smoke: read README.md, report its title/first heading, run the fixed tests check and do not modify files. A regression test protects this default. Use it as the first post-hardening provider run and inspect its per-turn usage telemetry/artifact before dispatching a single-file coding task. This does not itself constitute a successful provider run.
+
+
+## Godot / Roblox / Computer Vision parallel test update — 2 January 2027
+
+### Godot — partial pass
+The external MIT candidate `CodingQuests/godot-multiplayer-starter` at commit `ccde74b9490cdd8ff5856dc83eba4ff65dd7b380` was imported using official Godot 4.8 stable Linux x86_64. Import scan exited 0. A dedicated server listened on UDP 7654; two clients registered and received roster snapshots. In an instrumented disposable copy, a two-bot test gate waited until both peers were present, then both became ready and the server started a round with `peers=2` and `world_ready=3`. One bot connected through the candidate's UDP proxy configured at 80ms one-way delay, ±20ms jitter and 2% loss; bidirectional traffic and packet drops were observed. No crashes/errors appeared during the 9-second smoke. The instrumented copy adds log statements and a test-only readiness gate; the candidate repo was not altered. This is not Windows acceptance, full gameplay verification, or a project integration. Full record: [GODOT_MULTIPLAYER_STARTER_EVALUATION.md](../game-development/GODOT_MULTIPLAYER_STARTER_EVALUATION.md).
+
+### Roblox — blocked at tool trust / Studio boundary
+The repository contains a Rojo-first starter, pinned Rokit manifest and CI workflow. Local Rokit installation stopped because it requested explicit publisher trust for `JohnnyMorganz/StyLua`; no `--force` or trust bypass was used. No Rojo build, Roblox Studio plugin connection, Windows disposable-place test or publish test is claimed. Next action: obtain approval for the pinned tool publishers and run the starter in a disposable Windows Studio place. Never publish a test place to production.
+
+### Computer Vision — evaluator only
+The full repository test suite passes 141/141, including synthetic CV evaluator coverage. No licensed dataset/model prediction fixture or target device was supplied, so no real accuracy, throughput/FPS, memory or latency baseline is claimed.
