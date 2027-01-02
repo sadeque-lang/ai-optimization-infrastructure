@@ -389,3 +389,12 @@ A CI run failed because a unit test attempted to read `.github/workflows/openai-
 - Repository quality workflow on PR head `282d0db17d21fb68a8d3e86b8bfbc098ed5356c3` passed (run `53299409441`); the sandbox-safe suite passed 140 tests. An earlier run failed only because a test tried to read a protected workflow file excluded from the test sandbox; that invalid test was removed and documented.
 - The Godot smoke script passed locally. Its workflow is new in this PR and is not yet available as a default-branch PR check; it can run after the workflow is merged or by manual dispatch when available.
 - A Vercel preview creation attempt failed before build with `git_info_fail` while resolving Git metadata. No preview was produced and production was not changed. Keep PR assets branch-only until merge and deployment can be verified.
+
+
+## Vercel preview recovery — 2027-01-02
+
+- Git-source deployments through the connected-project API continue to fail at Git metadata resolution (`git_info_fail`). The Vercel project root is configured as `website`.
+- Worked around the Git-source failure by deploying the exact 16 tracked files from `website/` via the Vercel file-upload deployment API, preserving the `website/...` paths. Preview deployment **READY**: [ai-optimization-field-guide-as0krz1lx-azman-sadeque.vercel.app](https://ai-optimization-field-guide-as0krz1lx-azman-sadeque.vercel.app), ID `dpl_5hPscuT38B5gjjCt1ybNdaAgwkTD`.
+- HTTP requests currently receive 302 to Vercel SSO because project SSO protection applies to preview deployments. Thus deployment build is READY, but authenticated browser content QA remains pending. Production domains and production deployment were not modified.
+- The runner's configured API model `gpt-6-luna` was cross-checked against the current official OpenAI API overview; it is listed as GPT-6 Luna. Keep the workflow model unchanged unless API model availability changes. Source: https://platform.openai.com/overview.
+- CV candidate discovery: Hugging Face lists `cj-mills/hagrid-sample-30k-384p` as a public 1.01 GB, 31,833-image HaGRID derivative tagged CC BY-SA 4.0. This is a third-party sample, not the canonical dataset. Do not download or use in training until attribution/share-alike obligations, source provenance and project use rights are reviewed. HF metadata: https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p.
