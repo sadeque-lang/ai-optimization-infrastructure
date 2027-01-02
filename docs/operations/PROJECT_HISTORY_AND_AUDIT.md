@@ -907,3 +907,8 @@ A Chromium pass exercised all nine site routes at desktop 1440×1000 and mobile 
 The legacy field guide had three code-level issues uncovered by the broader pass: a single-element querySelector result was iterated as a collection; page-path links were passed to querySelector as if they were in-page anchors; and its brand link's aria-label did not contain the visible text. These are fixed by using querySelectorAll for collections, observing only hrefs beginning with #, and deriving the link name from its visible text. The two color-contrast failures were fixed with higher-contrast secondary label colors. Interaction smoke passed for mobile menu open/Escape close, a curated query answer and workflow-card expansion.
 
 The Knowledge Base mobile overflow came from long unbroken repository paths inside card paragraphs. `overflow-wrap:anywhere` fixed the 106px overflow at 390px. The homepage overflow fix also rechecked cleanly. Branch assets were injected into Chromium using response interception; these are not production changes until merge and deployment. The repository test suite now passes 140/140. Full details: [WEB_QA_2027-01-02.md](WEB_QA_2027-01-02.md).
+
+
+## OpenAI runner dispatch guard — 2 January 2027
+
+The manual workflow's default task has been changed from a broad collector improvement to a read-only smoke: read README.md, report its title/first heading, run the fixed tests check and do not modify files. A regression test protects this default. Use it as the first post-hardening provider run and inspect its per-turn usage telemetry/artifact before dispatching a single-file coding task. This does not itself constitute a successful provider run.
