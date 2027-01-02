@@ -811,3 +811,8 @@ This release publishes documentation and portal updates. It does **not** install
 ## Roblox / Steam follow-up research — 2 January 2027
 
 A manual source-level refresh added four candidates to the evidence ledger: Roblox's official Studio Agent Plugin (MIT), BloxForge (MIT), Godot Multiplayer Starter (MIT), and game-ci/steam-deploy (MIT). The official Studio plugin is the preferred first Roblox integration path; Godot Multiplayer Starter is the first co-op code-review target; game-ci/steam-deploy remains gated on Steam partner credentials and a least-privilege build account. None has been installed or adopted. The separate scheduled topic collector still needs a fresh hosted run; manual source review is not a substitute for that artifact.
+
+
+## Second-wave Roblox / Steam candidate review — 2 January 2027
+
+Reviewed studstax (MIT/early Claude Code plugin), Roblue (no detected license; external product only), Godot Online & WebRTC Voice Chat (MIT with bundled native dependencies requiring separate review), and Edgegap's GodotSteam dedicated-server sample (MIT; Steam-ticket tests are publisher-reported). Godot Multiplayer Starter remains the first local test target because its bot and network-impairment harness avoids Steam partner credentials. No candidate was installed or adopted.
