@@ -19,3 +19,19 @@ Official docs reviewed: https://partner.steamgames.com/doc/features/playtest ; h
 
 ## Not yet verified
 No Steamworks partner account, App ID, live lobby, multiplayer session, Steam Playtest app, SteamPipe release or commercial market dataset was audited. This is a platform workflow review, not release certification.
+
+
+## Fresh platform update — 2 January 2027
+
+Current Steamworks documentation reinforces three separate concerns:
+
+1. **Lobbies** provide discovery, grouping, metadata and invites. They are not the gameplay packet transport.
+2. **Networking** must be selected and tested independently (for example Steam Networking Messages/Sockets or an engine/dedicated-server solution).
+3. **Steam Playtest** uses an associated child App ID and can gate tester access separately from the main game's review/wishlist flow.
+
+Primary references:
+- https://partner.steamgames.com/doc/features/playtest
+- https://partner.steamgames.com/doc/features/multiplayer/matchmaking
+- https://partner.steamgames.com/doc/features/multiplayer/networking
+
+No Steamworks partner integration, App ID, SteamPipe upload or production publishing is configured in this repository. The next meaningful acceptance test is a small playable prototype with lobby/join, transport, disconnect/reconnect, host-loss, packet-loss and external playtest coverage.
