@@ -18,7 +18,7 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | Review the complete history | [Project history and audit](docs/operations/PROJECT_HISTORY_AND_AUDIT.md) |
 | Read the latest full audit | [Full project audit — 2 January 2027](docs/operations/FULL_PROJECT_AUDIT_2027-01-02.md) |
 
-The public portal is an eight-destination Cosmic Systems Observatory: Overview, Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base, and History & Releases. The Overview retains the local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, 58-resource research catalogue, development logs and searchable documentation library. Its answers are static reviewed content, not a live LLM service. The production site is deployed at https://ai-optimization-field-guide.vercel.app.
+The public portal is an NOVA Mission Control dashboard with seven destination pages: Overview, Architecture, Workflows, AI Agents, Research Lab, Operations, Knowledge Base, and History & Releases. The Overview retains the local curated Q&A/search interface, six-layer architecture, automation workflows, deployment and rollback plans, 58-resource research catalogue, development logs and searchable documentation library. Its answers are static reviewed content, not a live LLM service. The production site is deployed at https://ai-optimization-field-guide.vercel.app.
 
 ## Repository map
 
