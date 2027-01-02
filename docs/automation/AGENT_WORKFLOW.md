@@ -37,3 +37,18 @@ Use parallel agents only when work can be separated by files and acceptance crit
 
 ## Current limitation
 This repository defines an agent-ready process; it does not itself provision external agent accounts or run background agents. Use connected tools or configured local agents when available, and report which ones actually ran.
+
+
+## Adopted workflow gates (2 January 2027)
+
+For non-trivial work, use the lifecycle **spec → plan → incremental build → test → independent review → PR**. The full adoption register and tool-specific boundaries are in [Agent and inference toolkit adoption](../references/AGENT_TOOLKIT_ADOPTION.md).
+
+- Spec significant changes; state assumptions, acceptance criteria, boundaries, tests and deferred scope.
+- Plan small tasks with explicit file ownership, dependencies, commands and rollback.
+- Search existing code before adding a dependency or abstraction.
+- Use red/green/refactor for behavior changes where practical; preserve tests and safety checks during simplification.
+- Review callers, data flow, security, error paths and load—not only changed lines.
+- Fresh reviewers provide severity, reproduction, fix and impact; they do not merge.
+- For task-to-PR automation, use an isolated branch/worktree and bounded review rounds; stop and ask rather than silently merge.
+- Keep all provider routing optional until benchmarked. Do not replace the direct OpenAI runner with OmniRoute until the gateway passes security, quality, latency, cost and failure-mode gates.
+- Graphify output is generated context, not canonical truth; distinguish extracted, inferred and ambiguous edges and exclude secrets/private data.

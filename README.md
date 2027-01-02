@@ -12,6 +12,7 @@ A modular workspace for evidence-aware AI optimization, research collection, bou
 | Evaluate the Blood systems language | [Blood integration assessment](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md) |
 | Run or audit automation | [Operations runbook](docs/operations/OPERATIONS_RUNBOOK.md) |
 | Configure and use Codex project subagents | [Codex agent guide](.codex/README.md) and [agent roles](.codex/agents/) |
+| Follow the engineering and inference toolkit standard | [Agent and inference toolkit adoption](docs/references/AGENT_TOOLKIT_ADOPTION.md) |
 | Understand shared task and subagent controls | [Bounded delegation runtime](docs/automation/BOUNDED_SUBAGENT_RUNTIME.md) |
 | Find a topic-specific guide | [Documentation index](docs/README.md) |
 | See the public explanation | [Workflow engineering portal](https://ai-optimization-field-guide.vercel.app) |
@@ -65,9 +66,10 @@ The collector supports RSS/Atom, the public arXiv API and GitHub repository sear
 
 - **Collector:** latest observed scheduled AI collection and automatic review handoff passed on 1 January 2027 (runs 53195616730 and 53195783455); the latest Roblox/Steam topic snapshot remains the earlier 54-candidate run and is not a fresh 2 January collection. See `docs/research/ADAPTER_STATUS.md`.
 - **Creator video research:** six Aiden Johnston transcript pages have been reviewed at text level and one additional post is metadata-only. Original media has not been watched and the profile is not exhaustively enumerated. Instagram is not scraped; see the [partial analysis](docs/research/AIDEN_JOHNSTON_VIDEO_ANALYSIS_2027-01-01.md) and [creator video pipeline](docs/automation/CREATOR_VIDEO_PIPELINE.md).
-- **OpenAI runner:** API/tool-call smoke passed; a complete provider-backed coding task remains unverified.
+- **OpenAI runner:** API/tool-call smoke passed; a complete provider-backed coding task remains unverified. OmniRoute is documented as an optional gateway candidate only; it is not installed or connected.
 - **Claude runner:** local queue runner, not a persistent hosted worker.
-- **Subagents:** native Codex project roles and bounded defaults are configured; eligible ChatGPT web sessions can be asked to delegate. Children inherit parent permissions/sandbox. The deterministic Python research worker is not a native model-backed child; provider-backed child execution and measured token/cost comparisons remain separate next steps.
+- **Subagents:** native Codex project roles and bounded defaults are configured; eligible ChatGPT web sessions can be asked to delegate. Children inherit parent permissions/sandbox. The deterministic Python research worker is not a native model-backed child; provider-backed child execution and measured token/cost comparisons remain separate next steps. Selected Ponytail and Agent Skills practices are now in the operating playbook; no bulk plugin installation is claimed.
+- **Knowledge graph:** Graphify is a local pilot candidate only; no package install or graph build is claimed.
 - **Hugging Face:** no persistent VM or paid Job is running.
 - **Computer Vision:** research and evaluation contract documented; no benchmark baseline claimed.
 - **Blood:** experimental systems-language candidate only; no compiler/toolchain, dependency or project runtime adopted. See the [version-pinned pilot gates](docs/architecture/BLOOD_LANGUAGE_INTEGRATION.md).

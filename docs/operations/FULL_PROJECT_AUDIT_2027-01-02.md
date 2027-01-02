@@ -115,3 +115,16 @@ The full audit PR #166 passed repository quality CI [53290235950](https://github
 - The post-fix hosted collection [53293874067](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293874067) and automatic review [53293975886](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53293975886) passed. Manifest: 76 candidates (25 Roblox, 51 Steam), all unverified; source DB read-only.
 - Second-wave source checks were added for studstax, Roblue, Godot Online & WebRTC Voice Chat, and Edgegap's GodotSteam server sample in PR #186. Roblue has no detected license; native binaries and API/credential boundaries on the other candidates remain separate review gates.
 - The next priority is reproducing Godot Multiplayer Starter's host/client/bot and network-impairment tests, then testing Roblox Studio's official agent plugin in a disposable place. Neither can be truthfully called complete without a local Windows/Studio/Godot environment.
+
+
+## Addendum — agent and inference toolkit review (2 January 2027)
+
+Four upstream projects supplied by the owner were reviewed and documented:
+- [OmniRoute](https://github.com/cheaper-inference/OmniRoute): optional gateway evaluation candidate; not installed or connected. Direct OpenAI runner remains unchanged pending security and same-task benchmark.
+- [Ponytail](https://github.com/dietrichgebert/ponytail): selected minimal-change, whole-path review, technical-debt ranking and isolated task-to-PR practices adopted as policy. Upstream benchmarks are not project measurements.
+- [Agent Skills](https://github.com/addyosmani/agent-skills): selected spec, planning, incremental implementation, TDD, source-driven and independent-review practices adopted in repository guidance. No bulk installation.
+- [Graphify](https://github.com/Graphify-Labs/graphify): local scrubbed-corpus pilot candidate; no installation or graph generation.
+
+Canonical details, licensing indications, exclusions and acceptance gates: [Agent and inference toolkit adoption](../references/AGENT_TOOLKIT_ADOPTION.md).
+
+No external code was vendored, no API credential was accessed, no paid compute was started, and no tool integration or performance improvement is claimed.

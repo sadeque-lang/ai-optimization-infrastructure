@@ -1,5 +1,5 @@
 window.PORTAL_DATA = {
-  updated: "2 January 2027 — full project audit; workflow, research and production evidence refreshed",
+  updated: "2 January 2027 — toolkit sources reviewed; selective workflow adoption recorded",
   repository: "https://github.com/sadeque-lang/ai-optimization-infrastructure",
   production: "https://ai-optimization-field-guide.vercel.app",
   statuses: [
@@ -18,7 +18,10 @@ window.PORTAL_DATA = {
     {label:"OpenAI runner",value:"Bounded prototype · live task pending",tone:"info",detail:"Scoped tools, isolated post-patch tests and provider-reported token ledger. Previous hosted smoke only exercised a read operation; a full coding task still requires manual Actions dispatch and review of its patch artifact."},
     {label:"Claude runner",value:"Local CLI",tone:"info",detail:"Requires an authenticated, powered-on host; not a persistent hosted worker."},
     {label:"Computer Vision",value:"Dedicated app project · evaluation pending",tone:"info",detail:"It's Giving is classified as a standalone Computer Vision project and is maintained in a separate repository. This repository owns shared CV research, evaluation methodology and benchmark contracts only; no app source is maintained here. Real-world accuracy and Windows/OBS acceptance must be evidenced in the app repository."},
-    {label:"Roblox / Steam",value:"Guides + starter work",tone:"info",detail:"No verified public Roblox release or Steamworks production integration."}
+    {label:"Roblox / Steam",value:"Guides + starter work",tone:"info",detail:"No verified public Roblox release or Steamworks production integration."},
+    {label:"OmniRoute gateway",value:"Evaluation candidate · not installed",tone:"info",detail:"Optional OpenAI-compatible routing gateway. Not connected to the runner; requires a pinned-release security review and same-task quality, cost, latency and failure benchmark."},
+    {label:"Ponytail + Agent Skills",value:"Selective practices adopted",tone:"success",detail:"Spec/plan/TDD/incremental implementation, minimal-change discipline and independent whole-path review are recorded in AGENTS.md and the master playbook. No bulk plugin install is claimed."},
+    {label:"Graphify knowledge graph",value:"Local pilot planned · not installed",tone:"info",detail:"Candidate for a scrubbed source/docs corpus only. No graph has been generated; extracted, inferred and ambiguous edges must remain distinct."}
   ],
   layers: [
     {n:"01",name:"Inference & routing",tag:"SPEED + COST",purpose:"Choose the runtime and model for each workload, then measure the real end-to-end cost.",how:"Profile prompt and output lengths, concurrency, TTFT, p50/p95 latency, throughput, KV-cache reuse and memory. Compare vLLM, SGLang and local runtimes under the same workload.",tools:["vLLM","SGLang","llama.cpp"],gate:"Comparable benchmark report with hardware, model, precision, batch/concurrency, throughput, latency and memory."},
