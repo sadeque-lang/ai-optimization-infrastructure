@@ -346,3 +346,11 @@ This evidence supersedes the earlier statement that no hosted dispatch had occur
 - Repository tests pass: 135/135 with `PYTHONPATH=src python -m unittest discover -s tests -v`. Running unittest without the src path caused 11 import errors; corrected command passes.
 - Roblox/Godot/CV real-device integration remains blocked by unavailable local Studio, Godot project/runtime and target CV device/dataset. Existing Roblox starter and CV evaluator are in repository; no Godot project directory was found in the tracked tree scan.
 - OpenAI run #53296558271 proved dispatch, secret injection, dependency/sandbox setup and runner startup, then stopped at the supervisor token budget. No coding patch or test run resulted. The configured model ID `gpt-6-luna` is listed in the current OpenAI API catalogue; model-ID invalidity is not the supported explanation. See the execution evidence above and [browser QA record](docs/operations/WEB_QA_2027-01-02.md).
+
+
+## Corrected runner diagnosis and branch QA — 2027-01-02
+
+- **OpenAI failure root cause correction:** the exact `supervisor token budget exceeded` string is thrown by this repository's `UsageLedger.record()` when cumulative provider-reported tokens exceed its 30,000-token budget. Earlier wording that attributed this to a separate external supervisor budget was incorrect and is superseded. The prior run did not log per-turn usage, so exact totals are unknown. The current configured model `gpt-6-luna` is listed in the official API catalogue; the run is not evidence of model-not-found or authentication failure.
+- Runner hardening now limits file/tool output to 5,000 characters, task input to 3,000 characters, response output to 900 tokens, four model turns and eight tool calls; first-request context is compacted and per-turn usage/projected budget telemetry is logged. Local suite passes 136/136. Provider-backed rerun remains pending.
+- Site mobile fix is rechecked with the exact PR stylesheet: document/body widths are 1440px at desktop and 390px at 390px mobile. axe-core reports zero WCAG 2.1 A/AA violations at both sizes (20 passes, 2 incomplete/manual review each). Production remains unchanged until merge/deploy.
+- Detailed evidence: [WEB_QA_2027-01-02.md](docs/operations/WEB_QA_2027-01-02.md) and [OpenAI runner guide](docs/automation/OPENAI_OVERNIGHT_RUNNER.md).
