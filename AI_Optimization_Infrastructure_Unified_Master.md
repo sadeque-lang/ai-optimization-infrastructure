@@ -3,9 +3,9 @@
 **Purpose:** compact, evidence-led handoff for the Workflow project.
 **Repository:** https://github.com/sadeque-lang/ai-optimization-infrastructure
 **Live portal:** https://ai-optimization-field-guide.vercel.app
-**Generated (UTC):** 2027-01-02 11:26:45
-**Source revision:** `54b8140515f259a61f19a6a491c4eaa64f3dba0a`
-**Input SHA-256:** `9fd13baf029629a1547c7ec96e95e06444aa0a98f69bb82b76b7763ebf826f65`
+**Generated (UTC):** 2027-01-02 11:30:53
+**Source revision:** `4bb25cfc5c310554386c56d32047d8e13a63187f`
+**Input SHA-256:** `344703abc966605196400369d096243c20090768a101306c38107587d3b5cae9`
 
 > This file is a compact navigation and handoff snapshot, not the complete project record. Detailed source documents listed below remain authoritative. The compactor uses deterministic extraction; it does not call an AI model or verify source claims.
 
@@ -104,7 +104,7 @@ The prior hosted smoke run [52877372438](https://github.com/sadeque-lang/ai-opti
 - **Blood:** experimental early-pre-alpha candidate; no compiler, runtime or dependency adopted.
 - **Roblox:** template CI builds an artifact; Studio runtime, multiplayer, DataStore, exploit-resistance and publishing remain unverified. Official Studio MCP docs were refreshed on 2 January.
 - **Steam:** workflow/research guidance only; no partner/SteamPipe production integration. Official Playtest, lobby and networking docs were refreshed on 2 January.
-- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added; major-version proposals #168–#171 were closed pending compatibility review, and PR #173 disabled automatic major updates.
+- **Governance/operations:** protected main remains in use. Stale PRs were closed without deleting branches. Context compaction is changed to weekly Sunday 21:00 UTC plus relevant documentation pushes/manual dispatch. Weekly Dependabot checks for pip and GitHub Actions were added; major-version proposals #168–#171 were closed pending compatibility review, and PR #173 disabled automatic major updates. Compatible minor update PR #174 upgraded `actions/download-artifact` to v4.3.0; PR #177 removed invalid optional labels.
 - **Website QA:** Vercel deployment and deployed files are verified; real-browser route, image-host, mobile, keyboard and accessibility testing remains outstanding. Dashboard metrics are static summaries, not live telemetry.
 
 ## Delivery roadmap
