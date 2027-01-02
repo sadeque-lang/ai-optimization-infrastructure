@@ -831,3 +831,16 @@ Reviewed four user-supplied upstream repositories and recorded their roles, sour
 - **What worked:** source-level review revealed distinct, complementary roles; selective adoption fits the existing six-layer architecture and bounded-subagent policy.
 - **What did not happen:** plugins were not installed, gateway was not deployed, no Graphify graph was built, and no performance/cost improvement was measured. Do not report these as completed integrations.
 - **Next:** run the OmniRoute security/benchmark pilot and Graphify corpus pilot in isolated branches/artifacts; add selected agent-skill checks to CI only after evaluating compatibility and maintenance cost.
+
+
+## Agent toolkit installation — 2 January 2027
+
+Following approval, merged adoption guidance in PR #192 and added the first pinned project-local install in PR #194 (pending CI/merge at this snapshot).
+
+- Vendored eight selected skills under `.agents/skills/`: Ponytail core + review; Agent Skills spec, planning, incremental implementation, TDD and code review; Graphify.
+- Pinned OmniRoute 3.8.57 and Graphify 0.9.140 CLI installers for Windows and macOS/Linux. npm lifecycle scripts are disabled during OmniRoute install.
+- Added Ubuntu + Windows CI install smoke tests. Ubuntu install and both CLI `--help` checks passed; Windows job is still running.
+- **What worked:** project-local skills are versioned with provenance; CLI setup is repeatable and does not need API keys for smoke tests.
+- **What is not done:** global Codex/Claude plugin installation on the user's PC cannot be performed from GitHub; local setup script must be run there. OmniRoute is not started or connected; no provider credential is used. Graphify has not generated a graph. No paid Hugging Face sandbox was started.
+- **Do not repeat:** do not enable third-party lifecycle hooks or autonomous task-to-PR behavior without separate review; do not connect free-tier providers without terms/credential review; do not build a semantic graph over the entire private corpus by default.
+- **Next:** finish Windows install verification, merge PR #194 after green CI, run the PowerShell installer on the user's Windows host, then configure OmniRoute with a chosen provider/API key and loopback/API-key hardening. Run Graphify on a small scrubbed source-only corpus first and evaluate output before expanding.
