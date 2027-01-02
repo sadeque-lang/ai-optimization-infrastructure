@@ -759,3 +759,13 @@ This release publishes documentation and portal updates. It does **not** install
 - The homepage remains static and responsive. It uses CSS-rendered panel/radar/timeline graphics and a NASA Earth texture URL; no JavaScript runtime dependency or invented operational telemetry was added. The detailed searchable portal remains at /field-guide.html, and all seven destination pages are preserved.
 - Source image reference: NASA Blue Marble / NASA Goddard Space Flight Center, https://science.nasa.gov/resource/blue-marble/ . The globe texture is an Earth imagery asset from NASA's Visible Earth catalog (eoimages.gsfc.nasa.gov).
 - Implementation branch: site/nova-command-dashboard-20270102. CI and production deployment must pass on the merged commit before this redesign is described as live. Manual browser verification remains a separate check.
+
+
+## NOVA mission-control production release close-out — 2 January 2027
+
+- PR #161 merged successfully as main commit `8aa47ec7bf16557381489c66a4b2c8773067ab2e`.
+- Repository quality workflow [53287656665](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53287656665) passed on the final PR head `b6abee7fef74d9bca68798a7912ad6ee36a1a2e1`; the main-branch quality workflow was also triggered for the merge commit.
+- Vercel production workflow [53287691273](https://github.com/sadeque-lang/ai-optimization-infrastructure/actions/runs/53287691273) completed successfully. Deployment `dpl_EbGNSobfAnuXBNXtUFh7Un4B8eeS` is READY for the exact merge commit and has aliases `ai-optimization-field-guide.vercel.app` and `ai-optimization-field-guide-azman-sadeque.vercel.app`.
+- Deployment inventory confirms the new `index.html` and `home.css`, shared observatory assets, all seven destination pages and the preserved `field-guide.html` with its original portal data and application script.
+- The public web inspection endpoint could not fetch the live hostname, so no manual browser interaction or external image-fetch pass is claimed. The deployment status, exact commit, aliases, workflow result and deployed file inventory are verified.
+- The homepage now uses a NASA Blue Marble / Visible Earth texture reference with CSS lighting and orbit details. The site remains static and responsive; no new runtime JavaScript dependency was introduced.
