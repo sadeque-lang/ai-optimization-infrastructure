@@ -147,7 +147,8 @@ A topic automation is ready for controlled recurring use only when it has a writ
 
 Last reviewed: 2027-01-01
 
-| Adapter | Status | Notes ||---|---|---|
+| Adapter | Status | Notes |
+|---|---|---|
 | RSS / Atom | Implemented | Per-feed batch labels and item caps; SQLite deduplication, atomic CSV export and Markdown digests. |
 | arXiv API | Implemented | Public Atom API queries from config; failures are logged without stopping other sources. |
 
@@ -311,4 +312,4 @@ Related resources: [The IoT Show edge profiling walkthrough](https://www.youtube
 - Follow-up to the NOVA dashboard: added photographic space context, layered material grain, atmospheric planet lighting, image-backed dashboard panels and a three-tile visual gallery so the homepage no longer relies on flat CSS geometry alone.
 - Source references include NASA Blue Marble / Visible Earth and Unsplash image CDN endpoints. Asset URLs, usage notes, performance constraints and remote-host caveats are recorded in [Visual Asset Enhancement](docs/site/VISUAL_ASSET_ENHANCEMENT_20270102.md).
 - Project history records the implementation branch and verification boundaries. The page remains static, responsive and reduced-motion aware; no WebGL runtime or new application backend was introduced.
-- Status is pending PR/CI/production verification. A READY deployment is not claimed until the merged commit is confirmed in Vercel.
+- Repository quality CI passed on commit `4368f0c374c9b20cb573b848d9092ff5f87f046f`; PR #163 is awaiting merge and production deployment verification.
