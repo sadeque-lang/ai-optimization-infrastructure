@@ -941,3 +941,15 @@ One CI attempt failed because a unit test read `.github/workflows/openai-runner.
 The corrected PR head passed Repository quality in run `53299409441` (commit `282d0db17d21fb68a8d3e86b8bfbc098ed5356c3`). The prior failing run was due to a unit test trying to read `.github/workflows/openai-runner.yml` from a sandbox copy that intentionally excludes protected workflow files; the invalid test was removed and the 140-test suite passes in CI. The newly added Godot smoke workflow is not yet a default-branch PR check because the workflow file is itself new in this PR; the same script passed locally and will be runnable once merged/manual dispatch is available.
 
 Vercel preview deployment `dpl_5SmRctBP1e8mn9NhK9GDDrV9Xhe6` failed before build with `git_info_fail` while resolving Git metadata. No preview URL is considered valid and production was not changed. The branch stylesheet/JS/HTML was tested through Playwright response interception instead. Keep the production deployment untouched until PR review/merge and a successful Vercel deployment.
+
+
+## Parallel continuation — preview recovery and dataset discovery (2 January 2027)
+
+### Vercel preview recovery
+The Vercel Git-source API path continued to fail with `git_info_fail`. Project settings revealed the deployment root is `website`. A direct source-file deployment initially failed because its upload omitted the root-directory prefix; the next attempt included all 16 tracked files as `website/<file>` and succeeded. Deployment `dpl_5hPscuT38B5gjjCt1ybNdaAgwkTD` is **READY** at https://ai-optimization-field-guide-as0krz1lx-azman-sadeque.vercel.app. The preview is protected by project SSO: unauthenticated HTTP checks return 302 to Vercel SSO. Build readiness is verified, but authenticated content QA is not. No production deployment/domain was touched. This direct-file preview is a snapshot of the PR branch's website files, not a Git-linked deployment; use Git integration after its metadata issue is fixed.
+
+### OpenAI model ID verification
+The runner's `gpt-6-luna` identifier is listed on the current official OpenAI API overview as GPT-6 Luna, so the model identifier is not the cause of the prior token-budget failure. Keep it unchanged. Source: https://platform.openai.com/overview.
+
+### Computer Vision dataset candidate
+Hugging Face metadata identifies `cj-mills/hagrid-sample-30k-384p` as a public 1.01 GB derivative containing 31,833 images and tagged `cc-by-sa-4.0`. Dataset Viewer processing currently reports failures/no processed split metadata, so do not rely on Viewer statistics. It is a third-party derivative, not the canonical HaGRID repository. Treat it only as a candidate pending provenance and CC BY-SA 4.0 attribution/share-alike review; no download or model training occurred. Source: https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p.
