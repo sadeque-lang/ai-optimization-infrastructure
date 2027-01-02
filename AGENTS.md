@@ -37,3 +37,12 @@
 ## Release
 - Human approval is required for merge, production deployment, game publishing, paid compute and destructive actions.
 - Verify exact commit SHA, CI result, deployment state and relevant runtime behavior before claiming success.
+
+
+## Selective agent-toolkit practices
+
+Follow the canonical [toolkit adoption register](docs/references/AGENT_TOOLKIT_ADOPTION.md). For substantial work: specify measurable acceptance criteria, plan atomic tasks, implement incrementally, test behavior, and perform an independent whole-path review before opening a PR. Reuse existing abstractions and avoid unnecessary dependencies. Simplification must not remove validation, security, error handling, accessibility or tests.
+
+Use one supervisor and at most three independent child tasks. No recursive spawning, no overlapping writers, one retry maximum, explicit per-task budgets and compact evidence handoffs. Do not claim token savings without provider usage telemetry and a comparable baseline.
+
+OmniRoute is not the default runner: use only as a local, optional evaluation until its pinned release passes security and same-task quality/cost/latency/reliability tests. Ponytail and Agent Skills contribute selected workflow practices, not permission overrides. Graphify is a generated local index; extracted/inferred/ambiguous edges must remain labelled and never replace source docs. Exclude secrets, credentials, private datasets and user media from graph ingestion.
