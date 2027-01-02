@@ -362,3 +362,8 @@ This evidence supersedes the earlier statement that no hosted dispatch had occur
 - axe-core WCAG 2.1 A/AA reported zero violations on every route/viewport. One to three incomplete manual-review items remain per route. Legacy field-guide navigation, query and workflow-card interactions passed; the two prior serious accessibility findings are fixed.
 - Fixed legacy app.js selector misuse, filtered navigation observation to in-page anchors, corrected visible-name/contrast issues, and fixed long-path overflow on the knowledge page. Added static regression tests. Repository suite now passes 140/140.
 - This is verified against PR-branch assets intercepted into Chromium; production has not yet received these changes. See [WEB_QA_2027-01-02.md](docs/operations/WEB_QA_2027-01-02.md).
+
+
+## Runner dispatch guard — 2027-01-02
+
+The manual GitHub Actions workflow now defaults to a read-only smoke task (read README, report its heading, run the fixed tests check, no edits). A regression test locks this default. Run this before attempting any coding task after the context-budget hardening.
